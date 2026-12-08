@@ -1,2 +1,0 @@
-# web-ntkhanh
-thích
