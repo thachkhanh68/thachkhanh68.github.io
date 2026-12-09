@@ -125,9 +125,9 @@
     <!-- Top Header with Custom Neon Logo -->
     <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
       <div class="flex items-center gap-3.5 sm:gap-4">
-        <!-- Custom Neon Logo (FCY / Lightning Shield) -->
-        <div onclick="goHome()" title="Về trang chủ" class="cursor-pointer shrink-0 w-14 h-14 sm:w-16 sm:h-16 rounded-xl bg-black border border-[#1c422c] flex items-center justify-center p-1.5 neon-glow hover:scale-105 transition-transform">
-          <svg class="w-full h-full logo-svg" viewBox="0 0 200 185" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Custom Neon Logo (FCY / Lightning Shield) -> Link to Discord -->
+        <a href="https://discord.gg/Z8TsJnN7R" target="_blank" rel="noopener noreferrer" title="Tham gia cộng đồng Discord" class="group cursor-pointer shrink-0 w-14 h-14 sm:w-16 sm:h-16 rounded-xl bg-black border border-[#1c422c] hover:border-[#00ff66] flex items-center justify-center p-1.5 neon-glow hover:scale-105 hover:shadow-[0_0_24px_rgba(0,255,102,0.55)] transition-all duration-200">
+          <svg class="w-full h-full logo-svg group-hover:brightness-110 transition" viewBox="0 0 200 185" fill="none" xmlns="http://www.w3.org/2000/svg">
             <defs>
               <linearGradient id="neonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                 <stop offset="0%" stop-color="#80ffaa" />
@@ -161,7 +161,7 @@
             <!-- Right/Bottom Stylized C & Y -->
             <path d="M126 52 H152 L140 76 H125 L118 89 H148 L100 162 L73 114 L82 101 L100 134 L125 95 H106 L126 52Z" fill="#072412" stroke="url(#neonGrad)" stroke-width="3.8" filter="url(#glow)"/>
           </svg>
-        </div>
+        </a>
 
         <!-- Title & Subtitle -->
         <div>
@@ -446,6 +446,29 @@
 
       </div>
     </section>
+
+    <!-- ================= FOOTER: CONTACT LINK ================= -->
+    <footer class="mt-8 pt-6 border-t border-[#183324]">
+      <div class="cyber-card p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-3 text-center sm:text-left">
+          <div class="w-9 h-9 rounded-lg bg-[#00ff66]/10 border border-[#00ff66]/40 flex items-center justify-center text-[#00ff66] shrink-0">
+            ⚡
+          </div>
+          <div>
+            <p class="text-sm font-semibold text-white">Ôn tập Đo lường đại lượng không điện · EPU</p>
+            <p class="text-xs text-slate-400">Hỗ trợ học tập &amp; chia sẻ tài liệu kỹ thuật</p>
+          </div>
+        </div>
+
+        <a href="https://guns.lol/thachkhanh" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-[#080e0b] hover:bg-[#00ff66]/15 border border-[#1d3d2b] hover:border-[#00ff66] text-sm font-semibold text-slate-100 hover:text-[#00ff66] transition-all duration-200 hover:shadow-[0_0_16px_rgba(0,255,102,0.28)]">
+          <span class="w-2 h-2 rounded-full bg-[#00ff66] animate-pulse"></span>
+          <span>Liên hệ: <span class="text-[#00ff66] underline decoration-[#00ff66]/40 group-hover:decoration-[#00ff66] underline-offset-4">guns.lol/thachkhanh</span></span>
+          <svg class="w-4 h-4 text-[#00ff66] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7V16" />
+          </svg>
+        </a>
+      </div>
+    </footer>
 
   </div>
 
