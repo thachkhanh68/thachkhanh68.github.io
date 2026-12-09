@@ -1,0 +1,1369 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn tập Đo lường đại lượng không điện (Lý thuyết) - EPU</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            cyber: {
+              bg: '#060a08',
+              card: '#0c1410',
+              panel: '#09100c',
+              border: '#183324',
+              borderHover: '#26543a',
+              neon: '#00ff66',
+              neonDim: '#00cc52',
+              neonDark: '#063b1e',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #060a08;
+      color: #f1f5f9;
+      font-family: 'Inter', sans-serif;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(0, 255, 102, 0.06) 0%, transparent 35%),
+        radial-gradient(circle at 85% 90%, rgba(0, 255, 102, 0.04) 0%, transparent 40%);
+      min-height: 100vh;
+    }
+
+    .neon-glow {
+      box-shadow: 0 0 18px rgba(0, 255, 102, 0.25), inset 0 0 8px rgba(0, 255, 102, 0.1);
+    }
+
+    .neon-btn {
+      background: linear-gradient(135deg, #00e65c 0%, #00b347 100%);
+      color: #03140a;
+      font-weight: 700;
+      box-shadow: 0 4px 16px rgba(0, 255, 102, 0.28);
+      transition: all 0.2s ease;
+    }
+
+    .neon-btn:hover {
+      background: linear-gradient(135deg, #1aff75 0%, #00cc52 100%);
+      box-shadow: 0 6px 22px rgba(0, 255, 102, 0.45);
+      transform: translateY(-1px);
+    }
+
+    .neon-btn:active {
+      transform: translateY(0);
+    }
+
+    .cyber-card {
+      background-color: #0c1410;
+      border: 1px solid #183324;
+      border-radius: 0.875rem;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .cyber-subcard {
+      background-color: #080e0b;
+      border: 1px solid #142b1e;
+      border-radius: 0.75rem;
+    }
+
+    .cyber-input {
+      background-color: #070c09;
+      border: 1px solid #1d3d2b;
+      color: #f8fafc;
+      border-radius: 0.5rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .cyber-input:focus {
+      outline: none;
+      border-color: #00ff66;
+      box-shadow: 0 0 0 2px rgba(0, 255, 102, 0.2);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #060a08;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1a3827;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #00cc52;
+    }
+
+    @keyframes pulseLightning {
+      0%, 100% { filter: drop-shadow(0 0 5px rgba(0, 255, 102, 0.85)); }
+      50% { filter: drop-shadow(0 0 11px rgba(0, 255, 102, 1)); }
+    }
+    .logo-svg {
+      animation: pulseLightning 3s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#00ff66] selection:text-[#04140a]">
+
+  <!-- Main App Wrapper -->
+  <div id="app" class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- Top Header with Custom Neon Logo -->
+    <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+      <div class="flex items-center gap-3.5 sm:gap-4">
+        <!-- Custom Neon Logo (FCY / Lightning Shield) -->
+        <div onclick="goHome()" title="Về trang chủ" class="cursor-pointer shrink-0 w-14 h-14 sm:w-16 sm:h-16 rounded-xl bg-black border border-[#1c422c] flex items-center justify-center p-1.5 neon-glow hover:scale-105 transition-transform">
+          <svg class="w-full h-full logo-svg" viewBox="0 0 200 185" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="neonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#80ffaa" />
+                <stop offset="45%" stop-color="#00ff66" />
+                <stop offset="100%" stop-color="#00993d" />
+              </linearGradient>
+              <linearGradient id="metalGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#d1d5db" />
+                <stop offset="50%" stop-color="#4b5563" />
+                <stop offset="100%" stop-color="#9ca3af" />
+              </linearGradient>
+              <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+                <feGaussianBlur stdDeviation="3.5" result="blur" />
+                <feComposite in="SourceGraphic" in2="blur" operator="over" />
+              </filter>
+            </defs>
+            <!-- Outer Metallic Corners -->
+            <path d="M10 14 H62 L46 42 L34 26 H22 L42 56 L36 64 L10 14Z" stroke="url(#metalGrad)" stroke-width="2.5" fill="#0c1510"/>
+            <path d="M190 14 H138 L154 42 L166 26 H178 L158 56 L164 64 L190 14Z" stroke="url(#metalGrad)" stroke-width="2.5" fill="#0c1510"/>
+            <path d="M84 128 L100 156 L116 128 L122 135 L100 176 L78 135 L84 128Z" stroke="url(#metalGrad)" stroke-width="2.5" fill="#0c1510"/>
+
+            <!-- Main Neon Frame -->
+            <path d="M26 24 H76 L83 14 H117 L124 24 H174 L152 66 H134 L145 45 H55 L42 66 L26 24Z" fill="#051a0d" stroke="url(#neonGrad)" stroke-width="4" filter="url(#glow)"/>
+
+            <!-- Left Letter F -->
+            <path d="M48 52 H96 L87 68 H67 L72 77 H89 L81 91 H79 L71 106 L48 52Z" fill="#072412" stroke="url(#neonGrad)" stroke-width="3.8" filter="url(#glow)"/>
+
+            <!-- Center Lightning Bolt -->
+            <path d="M116 44 L85 88 H101 L89 114 L126 74 H109 L123 44 H116Z" fill="#ffffff" stroke="#00ff66" stroke-width="3" filter="url(#glow)"/>
+
+            <!-- Right/Bottom Stylized C & Y -->
+            <path d="M126 52 H152 L140 76 H125 L118 89 H148 L100 162 L73 114 L82 101 L100 134 L125 95 H106 L126 52Z" fill="#072412" stroke="url(#neonGrad)" stroke-width="3.8" filter="url(#glow)"/>
+          </svg>
+        </div>
+
+        <!-- Title & Subtitle -->
+        <div>
+          <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white leading-snug">
+            Đo lường đại lượng không điện <span class="text-[#00ff66]">(EPU)</span>
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-400 mt-0.5">
+            Đo lường đại lượng không điện (Lý thuyết) · <span id="total-count-label" class="text-slate-200 font-medium">231</span> câu từ file đề · tiến độ lưu trong trình duyệt này
+          </p>
+        </div>
+      </div>
+
+      <!-- Sound Controls -->
+      <div class="flex items-center gap-2 self-start sm:self-center">
+        <button id="sound-toggle-btn" onclick="toggleSound()" class="flex items-center gap-2 px-3 py-2 rounded-lg bg-[#0d1812] border border-[#1d3d2b] hover:border-[#00ff66] text-xs sm:text-sm font-medium text-slate-200 transition-colors" title="Bật hoặc tắt âm thanh phản hồi">
+          <span id="sound-icon">🔊</span>
+          <span id="sound-label">Âm thanh: Bật</span>
+        </button>
+        <div class="flex items-center rounded-lg bg-[#0d1812] border border-[#1d3d2b] overflow-hidden">
+          <button onclick="playCorrectSound(true)" class="px-2.5 py-2 text-xs text-[#00ff66] hover:bg-[#13291d] border-r border-[#1d3d2b]" title="Nghe thử âm thanh chọn Đúng">
+            ♪ Đúng
+          </button>
+          <button onclick="playWrongSound(true)" class="px-2.5 py-2 text-xs text-rose-400 hover:bg-[#291318]" title="Nghe thử âm thanh chọn Sai">
+            ♪ Sai
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ================= VIEW 1: DASHBOARD ================= -->
+    <main id="dashboard-view" class="space-y-4">
+
+      <!-- Top 3-Column Stats Bar -->
+      <section class="cyber-card p-4 sm:p-5">
+        <div class="grid grid-cols-3 gap-3 sm:gap-4">
+          <div class="cyber-subcard py-4 px-3 text-center">
+            <div id="stat-done" class="text-2xl sm:text-3xl font-extrabold text-white">0</div>
+            <div class="text-xs sm:text-sm text-slate-400 mt-1">Đã làm</div>
+          </div>
+          <div class="cyber-subcard py-4 px-3 text-center">
+            <div id="stat-accuracy" class="text-2xl sm:text-3xl font-extrabold text-[#00ff66]">0%</div>
+            <div class="text-xs sm:text-sm text-slate-400 mt-1">Đúng gần nhất</div>
+          </div>
+          <div class="cyber-subcard py-4 px-3 text-center">
+            <div id="stat-wrong" class="text-2xl sm:text-3xl font-extrabold text-rose-400">0</div>
+            <div class="text-xs sm:text-sm text-slate-400 mt-1">Câu sai cần ôn</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Block 1: Luyện tập (có đáp án ngay) -->
+      <section class="cyber-card p-5 sm:p-6">
+        <h2 class="text-base sm:text-lg font-bold text-white mb-4">Luyện tập (có đáp án ngay)</h2>
+
+        <!-- Chapter quick filter pills -->
+        <div class="flex flex-wrap gap-1.5 mb-4">
+          <button onclick="selectPartRange(0)" data-part="0" class="part-pill active px-3 py-1.5 rounded-lg text-xs font-medium bg-[#00ff66]/15 text-[#00ff66] border border-[#00ff66]/40 transition">
+            Tất cả (231)
+          </button>
+          <button onclick="selectPartRange(1)" data-part="1" class="part-pill px-3 py-1.5 rounded-lg text-xs font-medium bg-[#09100c] text-slate-300 border border-[#183324] hover:border-[#00ff66]/50 transition">
+            P1: Nhiệt độ (1–59)
+          </button>
+          <button onclick="selectPartRange(2)" data-part="2" class="part-pill px-3 py-1.5 rounded-lg text-xs font-medium bg-[#09100c] text-slate-300 border border-[#183324] hover:border-[#00ff66]/50 transition">
+            P2: Áp suất (60–100)
+          </button>
+          <button onclick="selectPartRange(3)" data-part="3" class="part-pill px-3 py-1.5 rounded-lg text-xs font-medium bg-[#09100c] text-slate-300 border border-[#183324] hover:border-[#00ff66]/50 transition">
+            P3: Lưu lượng (101–130)
+          </button>
+          <button onclick="selectPartRange(4)" data-part="4" class="part-pill px-3 py-1.5 rounded-lg text-xs font-medium bg-[#09100c] text-slate-300 border border-[#183324] hover:border-[#00ff66]/50 transition">
+            P4: Mức (131–212)
+          </button>
+          <button onclick="selectPartRange(5)" data-part="5" class="part-pill px-3 py-1.5 rounded-lg text-xs font-medium bg-[#09100c] text-slate-300 border border-[#183324] hover:border-[#00ff66]/50 transition">
+            P5: Tốc độ (213–231)
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 sm:gap-4 mb-4">
+          <div class="flex items-center gap-2">
+            <label for="practice-from" class="text-sm text-slate-300">Từ câu</label>
+            <input id="practice-from" type="number" min="1" max="231" value="1" class="cyber-input w-20 sm:w-24 px-3 py-2 text-sm font-medium" />
+          </div>
+          <div class="flex items-center gap-2">
+            <label for="practice-to" class="text-sm text-slate-300">đến</label>
+            <input id="practice-to" type="number" min="1" max="231" value="231" class="cyber-input w-20 sm:w-24 px-3 py-2 text-sm font-medium" />
+          </div>
+          <label class="inline-flex items-center gap-2 cursor-pointer select-none ml-1">
+            <input id="practice-shuffle" type="checkbox" class="w-4 h-4 rounded accent-[#00ff66] bg-[#070c09] border-[#1d3d2b]" />
+            <span class="text-sm text-slate-200">Xáo trộn</span>
+          </label>
+        </div>
+
+        <button onclick="startPractice()" class="neon-btn px-5 py-2.5 rounded-lg text-sm">
+          Bắt đầu luyện tập
+        </button>
+      </section>
+
+      <!-- Block 2: Thi thử (chấm điểm khi nộp bài) -->
+      <section class="cyber-card p-5 sm:p-6">
+        <h2 class="text-base sm:text-lg font-bold text-white mb-4">Thi thử (chấm điểm khi nộp bài)</h2>
+
+        <div class="flex flex-wrap items-center gap-3 sm:gap-5 mb-4">
+          <div class="flex items-center gap-2">
+            <label for="exam-count" class="text-sm text-slate-300">Số câu</label>
+            <input id="exam-count" type="number" min="5" max="231" value="40" class="cyber-input w-20 sm:w-24 px-3 py-2 text-sm font-medium" />
+          </div>
+          <div class="flex items-center gap-2">
+            <label for="exam-minutes" class="text-sm text-slate-300">Thời gian (phút)</label>
+            <input id="exam-minutes" type="number" min="1" max="180" value="30" class="cyber-input w-20 sm:w-24 px-3 py-2 text-sm font-medium" />
+          </div>
+        </div>
+
+        <button onclick="startExam()" class="neon-btn px-5 py-2.5 rounded-lg text-sm">
+          Bắt đầu thi thử
+        </button>
+      </section>
+
+      <!-- Block 3: Ôn tập thông minh -->
+      <section class="cyber-card p-5 sm:p-6">
+        <h2 class="text-base sm:text-lg font-bold text-white mb-4">Ôn tập thông minh</h2>
+
+        <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
+          <button onclick="startWrongReview()" class="px-4 py-2.5 rounded-lg bg-[#0d1712] hover:bg-[#13241b] border border-[#1d3d2b] hover:border-rose-400/60 text-sm font-medium text-slate-100 transition flex items-center gap-2">
+            <span>Làm lại câu sai</span>
+            <span id="btn-wrong-badge" class="px-2 py-0.5 text-xs rounded-full bg-rose-500/20 text-rose-300 font-semibold">0</span>
+          </button>
+
+          <button onclick="startStarredReview()" class="px-4 py-2.5 rounded-lg bg-[#0d1712] hover:bg-[#13241b] border border-[#1d3d2b] hover:border-amber-400/60 text-sm font-medium text-slate-100 transition flex items-center gap-2">
+            <span>Câu đã đánh dấu ★</span>
+            <span id="btn-star-badge" class="px-2 py-0.5 text-xs rounded-full bg-amber-500/20 text-amber-300 font-semibold">0</span>
+          </button>
+
+          <button onclick="openResetModal()" class="px-4 py-2.5 rounded-lg bg-[#0d1712] hover:bg-rose-950/40 border border-[#1d3d2b] hover:border-rose-500/60 text-sm font-medium text-slate-300 hover:text-rose-300 transition">
+            Xóa tiến độ
+          </button>
+        </div>
+
+        <p class="text-xs text-slate-400 mt-3.5">
+          Nhấn <span class="text-amber-400 font-semibold">★</span> trong lúc làm bài để đánh dấu câu khó.
+        </p>
+      </section>
+
+    </main>
+
+    <!-- ================= VIEW 2: QUIZ / EXAM INTERFACE ================= -->
+    <section id="quiz-view" class="hidden space-y-4">
+
+      <!-- Quiz Top Control Bar -->
+      <div class="cyber-card p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <button onclick="goHome()" class="px-3 py-1.5 rounded-lg bg-[#080e0b] hover:bg-[#122119] border border-[#1c3b29] text-xs sm:text-sm text-slate-200 font-medium transition">
+            ← Trang chủ
+          </button>
+          <div>
+            <span id="quiz-mode-title" class="text-sm sm:text-base font-bold text-[#00ff66]">Luyện tập</span>
+            <span id="quiz-progress-text" class="text-xs sm:text-sm text-slate-400 ml-2">Câu 1 / 10</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2.5">
+          <!-- Timer (Exam Mode) -->
+          <div id="exam-timer-box" class="hidden px-3 py-1.5 rounded-lg bg-[#080e0b] border border-[#00ff66]/40 text-sm font-mono font-bold text-[#00ff66]">
+            ⏱ <span id="exam-timer">30:00</span>
+          </div>
+
+          <!-- Star Button -->
+          <button id="star-btn" onclick="toggleStarCurrent()" class="px-3 py-1.5 rounded-lg bg-[#080e0b] border border-[#1d3d2b] hover:border-amber-400 text-sm font-semibold text-slate-300 transition" title="Đánh dấu câu khó">
+            ☆ Đánh dấu
+          </button>
+
+          <!-- Submit Exam Button -->
+          <button id="submit-exam-btn" onclick="confirmSubmitExam()" class="hidden neon-btn px-4 py-1.5 rounded-lg text-xs sm:text-sm">
+            Nộp bài
+          </button>
+        </div>
+      </div>
+
+      <!-- Exam Summary Banner (Shown after exam submitted) -->
+      <div id="exam-result-banner" class="hidden cyber-card p-5 border-[#00ff66]/50 neon-glow">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <div class="text-xs uppercase tracking-wider text-[#00ff66] font-bold">Kết quả bài thi thử</div>
+            <h3 id="exam-score-headline" class="text-2xl font-extrabold text-white mt-1">Đúng 32 / 40 câu (80%)</h3>
+            <p id="exam-score-sub" class="text-sm text-slate-400 mt-0.5">Các câu làm sai đã được lưu vào danh sách "Câu sai cần ôn".</p>
+          </div>
+          <div class="flex gap-2.5">
+            <button onclick="startExam()" class="px-4 py-2 rounded-lg bg-[#0d1812] border border-[#1d3d2b] hover:border-[#00ff66] text-sm font-medium text-white">
+              Thi đề khác
+            </button>
+            <button onclick="goHome()" class="neon-btn px-4 py-2 rounded-lg text-sm">
+              Về bảng điều khiển
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Question & Navigator Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+
+        <!-- Question Card (2 cols on desktop) -->
+        <div class="lg:col-span-2 cyber-card p-5 sm:p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span id="q-part-badge" class="px-2.5 py-1 rounded-md text-xs font-semibold bg-[#00ff66]/10 text-[#00ff66] border border-[#00ff66]/30">
+                Phần 1: Nhiệt độ
+              </span>
+              <span id="q-original-num" class="text-xs text-slate-400 font-mono">
+                Mã câu #1
+              </span>
+            </div>
+
+            <h3 id="q-text" class="text-base sm:text-lg font-semibold text-white leading-relaxed mb-5">
+              Nội dung câu hỏi...
+            </h3>
+
+            <!-- Options Container -->
+            <div id="options-container" class="space-y-2.5">
+              <!-- Options rendered dynamically -->
+            </div>
+
+            <!-- Feedback Banner (Practice / Post-Exam) -->
+            <div id="q-feedback" class="hidden mt-4 p-3.5 rounded-lg text-sm font-medium"></div>
+          </div>
+
+          <!-- Next / Prev Controls -->
+          <div class="flex items-center justify-between gap-3 pt-6 mt-6 border-t border-[#162e20]">
+            <button id="prev-btn" onclick="prevQuestion()" class="px-4 py-2 rounded-lg bg-[#09110d] hover:bg-[#122219] border border-[#1c3b29] text-sm font-medium text-slate-200 disabled:opacity-40 disabled:pointer-events-none transition">
+              ← Câu trước
+            </button>
+
+            <div class="text-xs text-slate-400 hidden sm:block">
+              Mẹo: Phím <kbd class="px-1.5 py-0.5 bg-[#080e0b] border border-[#1c3b29] rounded">1-4</kbd> chọn đáp án, <kbd class="px-1.5 py-0.5 bg-[#080e0b] border border-[#1c3b29] rounded">←</kbd> <kbd class="px-1.5 py-0.5 bg-[#080e0b] border border-[#1c3b29] rounded">→</kbd> chuyển câu
+            </div>
+
+            <button id="next-btn" onclick="nextQuestion()" class="neon-btn px-5 py-2 rounded-lg text-sm">
+              Câu tiếp →
+            </button>
+          </div>
+        </div>
+
+        <!-- Question Palette Sidebar -->
+        <div class="cyber-card p-4 sm:p-5 flex flex-col">
+          <div class="flex items-center justify-between mb-3">
+            <h4 class="text-sm font-bold text-white">Danh sách câu hỏi</h4>
+            <span id="palette-legend" class="text-xs text-slate-400">0/0</span>
+          </div>
+
+          <div id="question-grid" class="grid grid-cols-6 sm:grid-cols-8 lg:grid-cols-5 gap-1.5 max-h-[340px] overflow-y-auto pr-1">
+            <!-- Numbered buttons -->
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-[#162e20] grid grid-cols-2 gap-2 text-xs text-slate-400">
+            <div class="flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded-sm bg-[#00ff66]/20 border border-[#00ff66] inline-block"></span> Đúng / Đã chọn
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded-sm bg-rose-500/20 border border-rose-500 inline-block"></span> Sai
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded-sm bg-amber-400/20 border border-amber-400 inline-block"></span> Đánh dấu ★
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded-sm bg-[#080e0b] border border-[#1a3626] inline-block"></span> Chưa làm
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Custom Modal (Alert / Confirm Replacement) -->
+  <div id="custom-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="cyber-card max-w-md w-full p-6 border-[#234d35]">
+      <h3 id="modal-title" class="text-lg font-bold text-white">Xác nhận</h3>
+      <p id="modal-message" class="text-sm text-slate-300 mt-2 leading-relaxed">Nội dung thông báo</p>
+      <div id="modal-actions" class="flex justify-end gap-2.5 mt-6">
+        <button id="modal-cancel-btn" onclick="closeModal()" class="px-4 py-2 rounded-lg bg-[#09110d] border border-[#1d3d2b] text-sm font-medium text-slate-300 hover:text-white">
+          Hủy
+        </button>
+        <button id="modal-confirm-btn" class="neon-btn px-4 py-2 rounded-lg text-sm">
+          Đồng ý
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <div id="toast-box" class="px-4 py-3 rounded-xl bg-[#0c1a13] border border-[#00ff66]/60 text-sm font-medium text-white shadow-lg flex items-center gap-2.5">
+      <span id="toast-icon" class="text-[#00ff66]">⚡</span>
+      <span id="toast-text">Thông báo</span>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. WEB AUDIO API SOUND ENGINE (2 DISTINCT SOUNDS: CORRECT VS WRONG)
+    // =========================================================================
+    let audioCtx = null;
+    let soundEnabled = JSON.parse(localStorage.getItem('epu_dldlkd_sound') ?? 'true');
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContext();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    /**
+     * Âm thanh 1: KHI CHỌN ĐÚNG
+     * Hợp âm chuông pha lê sáng, vút lên tích cực (C5 -> E5 -> G5 -> C6)
+     */
+    function playCorrectSound(force = false) {
+      if (!soundEnabled && !force) return;
+      try {
+        initAudio();
+        const now = audioCtx.currentTime;
+        const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+
+        notes.forEach((freq, idx) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.065);
+
+          gain.gain.setValueAtTime(0.001, now + idx * 0.065);
+          gain.gain.exponentialRampToValueAtTime(0.18, now + idx * 0.065 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.065 + 0.35);
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+
+          osc.start(now + idx * 0.065);
+          osc.stop(now + idx * 0.065 + 0.36);
+        });
+      } catch (e) {
+        console.warn('Audio error:', e);
+      }
+    }
+
+    /**
+     * Âm thanh 2: KHI CHỌN SAI
+     * Âm trầm cảnh báo đi xuống rõ rệt (Sawtooth + Lowpass filter: E3 -> Bb2)
+     */
+    function playWrongSound(force = false) {
+      if (!soundEnabled && !force) return;
+      try {
+        initAudio();
+        const now = audioCtx.currentTime;
+        const notes = [164.81, 116.54]; // E3 -> Bb2 (quãng giảm trầm đặc trưng)
+
+        notes.forEach((freq, idx) => {
+          const osc = audioCtx.createOscillator();
+          const filter = audioCtx.createBiquadFilter();
+          const gain = audioCtx.createGain();
+
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.14);
+          osc.frequency.linearRampToValueAtTime(freq * 0.92, now + idx * 0.14 + 0.18);
+
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(520, now + idx * 0.14);
+
+          gain.gain.setValueAtTime(0.001, now + idx * 0.14);
+          gain.gain.linearRampToValueAtTime(0.22, now + idx * 0.14 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.14 + 0.24);
+
+          osc.connect(filter);
+          filter.connect(gain);
+          gain.connect(audioCtx.destination);
+
+          osc.start(now + idx * 0.14);
+          osc.stop(now + idx * 0.14 + 0.25);
+        });
+      } catch (e) {
+        console.warn('Audio error:', e);
+      }
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      localStorage.setItem('epu_dldlkd_sound', JSON.stringify(soundEnabled));
+      updateSoundUI();
+      if (soundEnabled) {
+        playCorrectSound(true);
+        showToast('Đã bật hiệu ứng âm thanh');
+      } else {
+        showToast('Đã tắt âm thanh');
+      }
+    }
+
+    function updateSoundUI() {
+      const icon = document.getElementById('sound-icon');
+      const label = document.getElementById('sound-label');
+      if (soundEnabled) {
+        icon.textContent = '🔊';
+        label.textContent = 'Âm thanh: Bật';
+      } else {
+        icon.textContent = '🔇';
+        label.textContent = 'Âm thanh: Tắt';
+      }
+    }
+
+    // =========================================================================
+    // 2. COMPLETE QUESTION BANK (231 QUESTIONS FROM EPU DOCUMENT)
+    // =========================================================================
+    const QUESTIONS = [
+      // ================= PHẦN 1: NHIỆT ĐỘ (59 CÂU) =================
+      { id: 1, part: "Phần 1: Nhiệt độ", q: "Pt100 là tên gọi của nhiệt trở kim loại Pt và có:", options: ["Điện trở tại nhiệt độ 0°K là 100Ω.", "Điện trở tại nhiệt độ 100°C là 100Ω.", "Điện trở tại nhiệt độ 0°C là 100Ω.", "Điện trở tại nhiệt độ 0°F là 100Ω."], ans: 2 },
+      { id: 2, part: "Phần 1: Nhiệt độ", q: "Cặp nhiệt ngẫu loại E có nghĩa là:", options: ["Được chế tạo gồm Sắt – Constantan.", "Được chế tạo gồm Platinum – Constantan.", "Được chế tạo gồm Sắt – Đồng.", "Được chế tạo gồm Crom – Constantan."], ans: 0 },
+      { id: 3, part: "Phần 1: Nhiệt độ", q: "Vật liệu hỏa điện được ứng dụng trong:", options: ["Sản xuất cảm biến tia hồng ngoại.", "Đo độ thay đổi nhiệt độ của môi trường.", "Chế tạo hỏa kế quang học.", "Tất cả đều đúng."], ans: 3 },
+      { id: 4, part: "Phần 1: Nhiệt độ", q: "Độ nhạy của cảm biến LM35:", options: ["10mV/°C", "10mV/°K", "5mV/°C", "10mV/°F"], ans: 0 },
+      { id: 5, part: "Phần 1: Nhiệt độ", q: "Độ nhạy của cảm biến LM335:", options: ["10mV/°C", "10mV/°K", "5mV/°C", "10mV/°F"], ans: 1 },
+      { id: 6, part: "Phần 1: Nhiệt độ", q: "Đặc điểm của nhiệt điện trở bán dẫn là:", options: ["Độ nhạy cao và đặc tính là tuyến tính", "Độ nhạy cao và đặc tính là phi tuyến tính", "Độ nhạy thấp và đặc tính là phi tuyến tính", "Độ nhạy thấp và đặc tính là tuyến tính"], ans: 1 },
+      { id: 7, part: "Phần 1: Nhiệt độ", q: "Đơn vị đo lường nhiệt độ trong hệ SI là:", options: ["°C", "°K", "°F", "Tất cả đều đúng."], ans: 1 },
+      { id: 8, part: "Phần 1: Nhiệt độ", q: "100°C tương ứng với:", options: ["273°K", "56,9°F", "373,15°K", "Tất cả đều sai."], ans: 2 },
+      { id: 9, part: "Phần 1: Nhiệt độ", q: "Nhiệt điện trở bán dẫn có tính chất:", options: ["Hệ số nhiệt trở dương", "Hệ số nhiệt trở âm", "Giá trị hệ số nhiệt trở khá lớn", "Tất cả đều đúng."], ans: 3 },
+      { id: 10, part: "Phần 1: Nhiệt độ", q: "PTC được chế tạo từ than chì có tính chất:", options: ["Đặc tuyến có dạng tuyến tính", "Hệ số nhiệt dương", "Hệ số nhiệt âm", "Tất cả đều đúng"], ans: 1 },
+      { id: 11, part: "Phần 1: Nhiệt độ", q: "Nhiệt điện trở PTC thường được dùng để:", options: ["Bù nhiệt cho các linh kiện bán dẫn.", "Bảo vệ quá nhiệt cho các thiết bị.", "Bảo vệ quá dòng cho các thiết bị.", "Tất cả đều đúng."], ans: 3 },
+      { id: 12, part: "Phần 1: Nhiệt độ", q: "Nhiệt điện trở NTC:", options: ["Đặc tuyến có dạng tuyến tính", "Hệ số nhiệt dương", "Hệ số nhiệt âm", "Tất cả đều đúng"], ans: 2 },
+      { id: 13, part: "Phần 1: Nhiệt độ", q: "Nhiệt điện trở kim loại thường được chế tạo từ:", options: ["Nikel", "Platinum", "Đồng", "Tất cả đều đúng."], ans: 3 },
+      { id: 14, part: "Phần 1: Nhiệt độ", q: "Ở nhiệt độ cao hơn 300°C người ta thường dùng:", options: ["Nhiệt trở kim loại Ni", "Nhiệt trở kim loại Pt", "Nhiệt trở kim loại Cu", "a và b đúng."], ans: 1 },
+      { id: 15, part: "Phần 1: Nhiệt độ", q: "Trong số các cảm biến đo nhiệt độ dạng điện trở kim loại dưới đây, cảm biến nào có độ tuyến tính lớn nhất:", options: ["Nikel", "Bạch kim", "Vonfram", "Đồng"], ans: 1 },
+      { id: 16, part: "Phần 1: Nhiệt độ", q: "Trong các cặp nhiệt điện dưới đây, cảm biến nào có dải đo nhiệt độ lớn nhất:", options: ["Cặp nhiệt điện loại S", "Cặp nhiệt điện loại J", "Cặp nhiệt điện loại W3", "Cặp nhiệt điện loại K"], ans: 2 },
+      { id: 17, part: "Phần 1: Nhiệt độ", q: "Trong các cặp nhiệt điện dưới đây, cảm biến nào có độ chính xác cao nhất:", options: ["Cặp nhiệt điện loại S", "Cặp nhiệt điện loại J", "Cặp nhiệt điện loại W3", "Cặp nhiệt điện loại K"], ans: 0 },
+      { id: 18, part: "Phần 1: Nhiệt độ", q: "Nhược điểm của cảm biến nhiệt độ vi mạch điện tử là:", options: ["Độ nhạy thấp", "Giới hạn đo không cao", "Đặc tính là phi tuyến", "Độ chính xác thấp"], ans: 1 },
+      { id: 19, part: "Phần 1: Nhiệt độ", q: "Vi mạch cảm biến đo nhiệt độ LM34 thường sử dụng để đo nhiệt độ trong khoảng nào sau đây:", options: ["0 ÷ 50°C", "-45 ÷ 145°C", "-200 ÷ 200°C", "0 ÷ 1000°C"], ans: 1 },
+      { id: 20, part: "Phần 1: Nhiệt độ", q: "Trong các cặp nhiệt điện dưới đây, cảm biến nào có độ tuyến tính lớn nhất:", options: ["Cặp nhiệt điện loại S", "Cặp nhiệt điện loại J", "Cặp nhiệt điện loại K", "Cặp nhiệt điện loại W3"], ans: 2 },
+      { id: 21, part: "Phần 1: Nhiệt độ", q: "Nhiệt kế nào sau đây có thể đo được nhiệt độ tại 1 điểm:", options: ["Nhiệt kế áp kế", "Nhiệt điện trở", "Cặp nhiệt điện", "Nhiệt điện trở và cặp nhiệt."], ans: 2 },
+      { id: 22, part: "Phần 1: Nhiệt độ", q: "Để đo chênh lệch nhiệt độ giữa 2 điểm, cách đơn giản, rẻ tiền và có độ tin cậy cao là:", options: ["Dùng 2 cặp nhiệt đo 2 điểm và tín hiệu ra 2 cặp nhiệt đó đưa về 2 đồng hồ đo nhiệt độ tương ứng, sau đó lấy kết quả trên hai đồng hồ đó trừ cho nhau", "Dùng 2 cặp nhiệt đo 2 điểm và tín hiệu ra 2 cặp nhiệt đó đưa về 2 đồng hồ đo nhiệt độ tương ứng, 2 đồng hồ đó có kết nối cùng 1 máy tính có phần mềm tính toán để hiện thị trực tiếp giá trị chênh lệch nhiệt độ", "Dùng 2 cặp nhiệt mắc song song và mắc vào đồng hồ đo nhiệt độ để hiện thị trực tiếp giá trị nhiệt độ", "Dùng 2 cặp nhiệt mắc nối tiếp ngược, hai đầu của cụm cặp nhiệt điện này đấu nối vào đồng hồ đo nhiệt độ để hiện thị trực tiếp giá trị chênh lệch nhiệt độ."], ans: 3 },
+      { id: 23, part: "Phần 1: Nhiệt độ", q: "Nhiệt trở kim loại Cu được dùng làm cảm biến trong phạm vi đến 150°C do:", options: ["Đường đặc tuyến rất tuyến tính.", "Điện trở ít thay đổi theo nhiệt độ.", "Ở nhiệt độ cao dễ bị oxy hóa.", "Tất cả đều sai."], ans: 0 },
+      { id: 24, part: "Phần 1: Nhiệt độ", q: "Các cảm biến tiếp xúc trực tiếp với môi trường đo bao gồm:", options: ["Cảm biến giãn nở", "Cảm biến giãn nở, cảm biến nhiệt điện trở.", "Cảm biến giãn nở, cảm biến nhiệt điện trở, cặp nhiệt điện", "Cảm biến giãn nở, cảm biến nhiệt điện trở, cặp nhiệt điện, hỏa kế"], ans: 2 },
+      { id: 25, part: "Phần 1: Nhiệt độ", q: "Các loại nhiệt điện trở là:", options: ["Nhiệt điện trở kim loại", "Nhiệt điện trở Silic", "Nhiệt điện trở kim loại, nhiệt điện trở Silic, nhiệt điện trở oxit bán dẫn.", "Nhiệt điện trở oxit bán dẫn."], ans: 2 },
+      { id: 26, part: "Phần 1: Nhiệt độ", q: "Nhiệt điện trở có hệ số nhiệt độ dương là:", options: ["Giá trị điện trở giảm khi nhiệt độ tăng", "Đo được nhiệt độ lớn hơn 0°C.", "Giá trị điện trở tăng khi nhiệt độ tăng", "Đo được nhiệt độ nhỏ hơn 0°C."], ans: 2 },
+      { id: 27, part: "Phần 1: Nhiệt độ", q: "Nhiệt điện trở có hệ số nhiệt độ âm là:", options: ["Giá trị điện trở giảm khi nhiệt độ tăng", "Đo được nhiệt độ lớn hơn 0°C.", "Giá trị điện trở tăng khi nhiệt độ tăng.", "Đo được nhiệt độ nhỏ hơn 0°C."], ans: 0 },
+      { id: 28, part: "Phần 1: Nhiệt độ", q: "Thermocouple là:", options: ["Nhiệt điện trở", "Nhiệt kế giãn nở", "Cặp nhiệt điện.", "Hỏa kế"], ans: 2 },
+      { id: 29, part: "Phần 1: Nhiệt độ", q: "Nguyên lý của cặp nhiệt điện dựa trên:", options: ["Sự phân bố bức xạ nhiệt do dao động nhiệt.", "Cơ sở hiệu ứng nhiệt điện", "Sự giãn nở của vật rắn.", "Cả 3 đáp án đều sai"], ans: 1 },
+      { id: 30, part: "Phần 1: Nhiệt độ", q: "Nguyên lý đo của nhiệt kế giãn nở dùng chất rắn là khi nhiệt độ thay đổi thì:", options: ["Chiều dài vật liệu thay đổi", "Thể tích vật liệu thay đổi", "Điện trở vật liệu thay đổi", "Điện trở suất của vật liệu thay đổi."], ans: 0 },
+      { id: 31, part: "Phần 1: Nhiệt độ", q: "Nguyên lý đo của nhiệt kế giãn nở dùng chất lỏng là khi nhiệt độ thay đổi thì:", options: ["Chiều dài vật liệu thay đổi", "Điện trở vật liệu thay đổi", "Thể tích chất lỏng thay đổi", "Điện trở suất của vật liệu thay đổi."], ans: 2 },
+      { id: 32, part: "Phần 1: Nhiệt độ", q: "Thiết bị nào dưới đây đo nhiệt độ theo phương pháp không tiếp xúc:", options: ["Cặp nhiệt điện.", "Nhiệt điện trở bán dẫn", "Hỏa kế", "Tất cả các câu trên đều sai"], ans: 2 },
+      { id: 33, part: "Phần 1: Nhiệt độ", q: "Để tăng độ tin cậy của phép đo nhiệt độ, trong công nghiệp người ta thường dùng các cặp nhiệt điện giống nhau mắc song song với nhau vì:", options: ["Khi đứt 1 hoặc nhiều hơn 1 cặp nhiệt điện thì kết quả đo lường vẫn không thay đổi", "Dòng điện phát ra trong cụm nhiều cặp nhiệt điện mắc song song sẽ mạnh hơn nên độ tin cậy đo lường cao hơn", "Điện trở của cụm nhiều cặp nhiệt điện mắc song song sẽ nhỏ hơn khi chỉ có 1 cặp nhiệt điện", "Cả 3 lý do trên"], ans: 0 },
+      { id: 34, part: "Phần 1: Nhiệt độ", q: "Hệ thống nối tiếp n bộ cặp nhiệt điện giống nhau thường có tính chất:", options: ["Nhiệt độ các mối nối chuẩn giống nhau", "Sức điện động tổng tăng lên n lần", "Độ nhạy toàn bộ hệ thống tăng lên n lần.", "Tất cả các phương án trên đều đúng"], ans: 3 },
+      { id: 35, part: "Phần 1: Nhiệt độ", q: "Trong công nghiệp, để tăng độ tin cậy của phép đo nhiệt độ người ta thường dùng:", options: ["Các nhiệt kế áp kế mắc song song với nhau", "Các nhiệt điện trở mắc song song với nhau", "Các cặp nhiệt điện mắc song song với nhau", "Các cặp nhiệt điện mắc nối tiếp nhau"], ans: 2 },
+      { id: 36, part: "Phần 1: Nhiệt độ", q: "Cặp nhiệt nào sau đây đo được lâu dài trong môi trường có nhiệt độ 1300°C:", options: ["Platin Rôđi - Platin", "Crômen - Alumen", "Đồng - Côpen", "Crômen - Niken."], ans: 0 },
+      { id: 37, part: "Phần 1: Nhiệt độ", q: "Nhiệt điện trở đo nhiệt độ dựa trên mối quan hệ nào sau đây:", options: ["Dựa trên mối quan hệ giữa nhiệt độ và dòng điện trong nhiệt điện trở", "Dựa trên mối quan hệ giữa dòng điện và điện áp trên hai đầu điện trở", "Dựa trên mối quan hệ giữa nhiệt độ và điện trở của vật dẫn hoặc vật bán dẫn", "Tất cả các mối quan hệ trên"], ans: 2 },
+      { id: 38, part: "Phần 1: Nhiệt độ", q: "Để chuyển đổi thông số nhiệt độ trong cảm biến điện trở kim loại thành thông số điện, người ta thường dùng kỹ thuật nào sau đây là phù hợp nhất:", options: ["Bơm dòng điện trong dải từ 0-4mA đi qua điện trở", "Bơm dòng điện trong dải từ 0-10mA qua điện trở", "Bơm dòng điện trong dải từ 0-20mA qua điện trở", "Bơm dòng điện trong dải từ 0-100mA qua điện trở"], ans: 0 },
+      { id: 39, part: "Phần 1: Nhiệt độ", q: "Vật liệu có tính chất nào sau đây thường dùng để chế tạo nhiệt điện trở:", options: ["Vật liệu có hệ số nhiệt độ của điện trở nhỏ", "Vật liệu có điện trở suất nhỏ", "Vật liệu có hệ số nhiệt độ của điện trở lớn", "Cả 3 trường hợp trên đều đúng"], ans: 2 },
+      { id: 40, part: "Phần 1: Nhiệt độ", q: "Những vật liệu nào sau đây thường dùng để chế tạo nhiệt điện trở:", options: ["Cu, Pt", "Al, Fe", "Ni, Ag", "Cả 3 trường hợp trên đều đúng"], ans: 0 },
+      { id: 41, part: "Phần 1: Nhiệt độ", q: "Cảm biến điện trở đồng (Cu) đo nhiệt độ trong dải:", options: ["(-50 ÷ 180)°C", "(-200 ÷ 1200)°C", "(0 ÷ 550)°C", "(-250 ÷ 550)°C"], ans: 0 },
+      { id: 42, part: "Phần 1: Nhiệt độ", q: "Phương trình biểu thị mối quan hệ giữa điện trở đồng (Cu) và nhiệt độ là:", options: ["Rt = R0[1 + at + bt² + ct³(t - 100)]", "Rt = R0(1 + at + bt² + ct³)", "Rt = R0(1 + αt)", "Rt = R0(a + bt)"], ans: 2 },
+      { id: 43, part: "Phần 1: Nhiệt độ", q: "Độ nguyên chất của đồng (Cu) được đánh giá thông qua hệ số:", options: ["R100 / R0", "R150 / R0", "R200 / R0", "R300 / R0"], ans: 0 },
+      { id: 44, part: "Phần 1: Nhiệt độ", q: "Điện trở bạch kim (Pt) đo nhiệt độ dựa trên mối quan hệ nào sau đây:", options: ["Mối quan hệ giữa nhiệt độ và điện trở của bạch kim", "Mối quan hệ giữa nhiệt độ và dòng điện chạy trong điện trở bạch kim", "Mối quan hệ giữa dòng điện và điện áp trên hai đầu điện trở của bạch kim", "Cả 3 trường hợp trên đều đúng"], ans: 0 },
+      { id: 45, part: "Phần 1: Nhiệt độ", q: "Điện trở bạch kim (Pt) đo nhiệt độ trong dải nào sau đây:", options: ["(-200 ÷ 1200)°C", "(-200 ÷ 1800)°C", "(-50 ÷ 180)°C", "(-250 ÷ 550)°C"], ans: 0 },
+      { id: 46, part: "Phần 1: Nhiệt độ", q: "Cảm biến điện trở đồng (Cu) không dùng tốt trong môi trường nào sau đây:", options: ["Môi trường có tính ăn mòn và có hơi nước ẩm", "Môi trường nóng", "Môi trường lạnh sâu", "Cả 3 môi trường trên"], ans: 0 },
+      { id: 47, part: "Phần 1: Nhiệt độ", q: "Ý nghĩa của số 50 trong cảm biến có ký hiệu Cu50 là gì:", options: ["Dòng điện 50mA chạy qua cảm biến", "Điện áp đặt lên hai đầu điện trở 50mV", "Điện trở của cảm biến Cu ở 0°C là 50Ω", "Giới hạn dải đo của cảm biến"], ans: 2 },
+      { id: 48, part: "Phần 1: Nhiệt độ", q: "Ý nghĩa của số 100 trong cảm biến có ký hiệu Pt100 là gì:", options: ["Dòng điện 100mA chạy qua cảm biến", "Điện áp đặt lên hai đầu điện trở bạch kim 100mV", "Điện trở của cảm biến Pt ở 0°C là 100Ω", "Giới hạn dải đo của cảm biến"], ans: 2 },
+      { id: 49, part: "Phần 1: Nhiệt độ", q: "Khi chế tạo cảm biến nhiệt điện trở kim loại, người ta thường gập đôi sợi dây kim loại lại để quấn, việc đó có ý nghĩa gì:", options: ["Tránh điện cảm trên các vòng dây", "Để tăng độ bền của cảm biến", "Để tăng điện trở của cảm biến dẫn tới tín hiệu đo phát ra lớn nên giảm được sai số đo lường", "Cả 3 trường hợp trên đều đúng"], ans: 3 },
+      { id: 50, part: "Phần 1: Nhiệt độ", q: "Nhiệt kế điện trở dùng chất bán dẫn đo nhiệt độ trong dải nào sau đây:", options: ["(-200 ÷ 1200)°C", "(-200 ÷ 1800)°C", "(-50 ÷ 150)°C", "(-250 ÷ 550)°C"], ans: 2 },
+      { id: 51, part: "Phần 1: Nhiệt độ", q: "Hỏa kế bức xạ đơn sắc đo nhiệt độ dựa vào quan hệ giữa:", options: ["Độ sáng bức xạ đơn sắc hoặc cường độ bức xạ đơn sắc đối với bước sóng λ và nhiệt độ T", "Độ sáng bức xạ toàn phần đối với sóng λ và nhiệt độ T", "Năng lượng của toàn bộ các tia bức xạ và nhiệt độ T", "Cả 3 trường hợp trên đều đúng"], ans: 0 },
+      { id: 52, part: "Phần 1: Nhiệt độ", q: "Dải đo của hỏa kế bức xạ đơn sắc kiểu dây tóc biến mất là:", options: ["(-200 ÷ 1200)°C", "(200 ÷ 3000)°C", "(700 ÷ 6000)°C", "(0 ÷ 2000)°C"], ans: 2 },
+      { id: 53, part: "Phần 1: Nhiệt độ", q: "Để đo nhiệt độ thấp thực tế người ta dùng nhiệt kế nào là phù hợp nhất:", options: ["Nhiệt kế giãn nở", "Nhiệt điện trở", "Cặp nhiệt điện", "Hỏa kế"], ans: 2 },
+      { id: 54, part: "Phần 1: Nhiệt độ", q: "Mối quan hệ giữa t°C và T°F là:", options: ["T°F = (5/9)·t°C + 32", "T°F = (5/9)·t°C - 32", "T°F = (9/5)·t°C + 32", "T°F = (9/5)·t°C - 32"], ans: 2 },
+      { id: 55, part: "Phần 1: Nhiệt độ", q: "Nhược điểm của cảm biến nhiệt độ dùng chất bán dẫn là:", options: ["a. Dải đo nhiệt độ thấp", "b. Cần mạch kích thích", "Giá thành cao", "Cả A và B đều đúng"], ans: 3 },
+      { id: 56, part: "Phần 1: Nhiệt độ", q: "Độ nhạy của IC AD590 là:", options: ["10mV/°C", "10mV/°F", "1µA/K", "1mV/°F."], ans: 2 },
+      { id: 57, part: "Phần 1: Nhiệt độ", q: "Cảm biến nhiệt độ RTD có R = 100Ω, α = 0.00389 Ω/Ω/°K tại 0°C. Độ nhạy của cảm biến là:", options: ["0.389 Ω/°K", "0.0389 Ω/°K", "3.89 Ω/°K", "Không có đáp án nào đúng"], ans: 0 },
+      { id: 58, part: "Phần 1: Nhiệt độ", q: "Ưu điểm của cặp nhiệt điện:", options: ["Giá thành thấp.", "Ổn định cơ học", "Ứng dụng được trong nhiều môi trường đo", "Cả 3 đáp án trên đều đúng"], ans: 3 },
+      { id: 59, part: "Phần 1: Nhiệt độ", q: "Nguyên lý chung để đo nhiệt độ của cảm biến nhiệt độ IC:", options: ["a. Nhận tín hiệu nhiệt độ và chuyển thành tín hiệu điện áp.", "b. Nhận tín hiệu nhiệt độ và chuyển thành tín hiệu dòng điện", "Nhận tín hiệu nhiệt độ và chuyển thành tín hiệu điện dung.", "Cả A và B đều đúng"], ans: 3 },
+
+      // ================= PHẦN 2: CẢM BIẾN ÁP SUẤT (41 CÂU) =================
+      { id: 60, part: "Phần 2: Cảm biến áp suất", q: "Trong các cảm biến đo áp suất sau đây, cảm biến nào có độ nhạy cao nhất:", options: ["Lò xo ống 1 vòng", "Màng đàn hồi lượn sóng", "Màng hộp", "Màng đàn hồi phẳng"], ans: 2 },
+      { id: 61, part: "Phần 2: Cảm biến áp suất", q: "Màng đàn hồi phẳng ít được sử dụng do:", options: ["Độ nhạy thấp", "Đặc tính là phi tuyến", "Độ chính xác không cao", "Dải đo hẹp"], ans: 1 },
+      { id: 62, part: "Phần 2: Cảm biến áp suất", q: "Cảm biến đàn hồi 2 phần tử đo áp suất có (về phần tử thứ cấp):", options: ["Phần tử thứ cấp biến đổi áp suất thành độ dịch chuyển", "Phần tử sơ cấp biến đổi độ dịch chuyển thành áp suất", "Phần tử thứ cấp biến đổi độ dịch chuyển thành tín hiệu điện", "Phần tử sơ cấp biến đổi độ dịch chuyển thành tín hiệu điện"], ans: 2 },
+      { id: 63, part: "Phần 2: Cảm biến áp suất", q: "Cảm biến đàn hồi 2 phần tử đo áp suất có (về phần tử sơ cấp):", options: ["Phần tử sơ cấp biến đổi áp suất thành độ dịch chuyển", "Phần tử sơ cấp biến đổi áp suất thành tín hiệu điện", "Phần tử sơ cấp biến đổi độ dịch chuyển thành tín hiệu điện", "Cả 3 đáp án trên đều đúng"], ans: 2 },
+      { id: 64, part: "Phần 2: Cảm biến áp suất", q: "Phát biểu nào sau đây đúng với cảm biến đo lường lực:", options: ["Dựa trên hiệu ứng nhiệt điện", "Dựa trên hiệu ứng áp điện", "Dựa trên hiệu ứng hỏa điện", "Tất cả đều sai."], ans: 1 },
+      { id: 65, part: "Phần 2: Cảm biến áp suất", q: "Đơn vị đo lường lực trong hệ SI là (theo bộ đề):", options: ["psi", "bar", "kgf", "Tất cả đều sai (đơn vị chuẩn là N)."], ans: 1 },
+      { id: 66, part: "Phần 2: Cảm biến áp suất", q: "Cảm biến biến dạng áp điện trở có:", options: ["Độ dài thay đổi khi bị kéo, nén hay xoắn", "Hệ số biến dạng GF là hằng số", "Giá trị điện trở thay đổi khi bị kéo, nén hay xoắn.", "Tất cả đều đúng"], ans: 2 },
+      { id: 67, part: "Phần 2: Cảm biến áp suất", q: "Đơn vị đo lường áp suất trong hệ SI là (theo đáp án bộ đề):", options: ["bar.", "kgf.", "Pa.", "Tất cả đều sai."], ans: 3 },
+      { id: 68, part: "Phần 2: Cảm biến áp suất", q: "Đơn vị đo lường áp suất thường dùng là:", options: ["bar.", "mmHg.", "Pa.", "Tất cả đều đúng"], ans: 2 },
+      { id: 69, part: "Phần 2: Cảm biến áp suất", q: "Cảm biến đàn hồi tuyến tính đo áp suất P với λ là độ biến dạng của phần tử đàn hồi thì độ cứng của nó được xác định theo công thức:", options: ["K = P / λ", "K = λ / P", "K = f(P)", "K = f(λ)"], ans: 3 },
+      { id: 70, part: "Phần 2: Cảm biến áp suất", q: "Áp suất dư là:", options: ["Giá trị áp suất môi trường lớn hơn áp suất chân không", "Giá trị áp suất môi trường thấp hơn áp suất khí quyển.", "Giá trị áp suất môi trường lớn hơn áp suất khí quyển.", "Giá trị áp suất môi trường thấp hơn áp suất chân không"], ans: 0 },
+      { id: 71, part: "Phần 2: Cảm biến áp suất", q: "Áp suất chân không là:", options: ["Giá trị áp suất môi trường lớn hơn áp suất khí quyển.", "Giá trị áp suất môi trường thấp hơn áp suất khí quyển", "Giá trị áp suất chênh lệch giữa áp suất đo và áp suất khí quyển.", "Giá trị áp suất chênh lệch giữa hai môi trường đo."], ans: 2 },
+      { id: 72, part: "Phần 2: Cảm biến áp suất", q: "Áp suất toàn phần có giá trị là tổng của:", options: ["Áp suất dư và áp suất chân không.", "Áp suất dư và áp suất khí quyển.", "Áp suất đo và áp suất khí quyển.", "Áp suất đo và áp suất chân không."], ans: 1 },
+      { id: 73, part: "Phần 2: Cảm biến áp suất", q: "Áp suất tương đối là áp suất chênh lệch giữa:", options: ["Áp suất đo và áp suất chân không", "Áp suất môi trường và áp suất chân không", "Áp suất đo và áp suất khí quyển", "Áp suất môi trường và áp suất khí quyển."], ans: 2 },
+      { id: 74, part: "Phần 2: Cảm biến áp suất", q: "Áp suất tuyệt đối là áp suất chênh lệch giữa:", options: ["Áp suất môi trường và áp suất khí quyển.", "Áp suất đo và áp suất chân không", "Áp suất môi trường và áp suất chân không", "Áp suất đo và áp suất khí quyển"], ans: 2 },
+      { id: 75, part: "Phần 2: Cảm biến áp suất", q: "Thông số nào phù hợp đối với cảm biến áp suất:", options: ["Dải làm việc 500 psi, điện áp ngõ ra định mức 2,9mV/V", "Dải làm việc 500 inchH2O, điện áp ngõ ra 0 – 10 V", "Dải làm việc 500 mmH2O, ngõ ra 4 - 20 mA", "Tất cả đều đúng."], ans: 2 },
+      { id: 76, part: "Phần 2: Cảm biến áp suất", q: "Cảm biến áp suất được chế tạo với phần tử chuyển đổi là:", options: ["Piezo electric", "Pyro electric", "Photo electric", "Tất cả đều đúng"], ans: 3 },
+      { id: 77, part: "Phần 2: Cảm biến áp suất", q: "Cảm biến áp suất không dựa trên nguyên lý chuyển đổi (theo đáp án đề):", options: ["Áp điện", "Hỏa điện", "Điện dung", "Áp trở"], ans: 0 },
+      { id: 78, part: "Phần 2: Cảm biến áp suất", q: "Cảm biến áp suất dựa trên nguyên lý chuyển đổi:", options: ["Áp điện", "Điện dung", "Áp trở", "Tất cả các đáp án trên"], ans: 1 },
+      { id: 79, part: "Phần 2: Cảm biến áp suất", q: "Thông số nào phù hợp đối với cảm biến loadcell:", options: ["Khả năng chịu tải 500Kg, tổng trở ngõ vào 350Ω", "Khả năng chịu tải 1.200 N, tổng trở ngõ ra 350Ω", "Điện áp ngõ ra lớn nhất 2±0,1% mV/V, cấp bảo vệ IP68", "Tất cả đều đúng"], ans: 2 },
+      { id: 80, part: "Phần 2: Cảm biến áp suất", q: "Hiệu ứng áp điện là hiện tượng:", options: ["Được phát hiện vào thế kỷ 18 bởi Marie Curie", "Xuất hiện phân cực điện của một số chất khi bị biến dạng dưới tác dụng của lực", "Xuất hiện phân cực điện của một số chất khi bị biến dạng", "Tất cả đều đúng."], ans: 1 },
+      { id: 81, part: "Phần 2: Cảm biến áp suất", q: "Hiệu ứng áp điện là hiệu ứng:", options: ["Có tính thuận nghịch", "Mô tả bởi biểu thức Q = dF", "Dưới tác dụng của điện trường có chiều thích hợp vật liệu sẽ bị biến dạng", "a và b đúng."], ans: 1 },
+      { id: 82, part: "Phần 2: Cảm biến áp suất", q: "Hiệu ứng áp điện được xác định bởi biểu thức:", options: ["Q = dF với F: lực tác dụng lên chất điện môi (N/m).", "Q = dF với d: bề dày của chất điện môi.", "Q = dF với d: độ nhạy nạp điện của tinh thể", "Tất cả đều đúng"], ans: 0 },
+      { id: 83, part: "Phần 2: Cảm biến áp suất", q: "Cảm biến điện trở lực căng thường có giá trị nào sau đây thấp:", options: ["Hệ số nhiệt điện trở", "Hệ số nhạy cảm", "Điện trở", "Cả 3 giá trị trên"], ans: 0 },
+      { id: 84, part: "Phần 2: Cảm biến áp suất", q: "Cảm biến đàn hồi phi tuyến tính đo áp suất P với λ là độ biến dạng của phần tử đàn hồi thì độ cứng của nó được xác định theo công thức:", options: ["K = Δλ / ΔP", "K = f(P)", "K = f(λ)", "K = ΔP / Δλ"], ans: 0 },
+      { id: 85, part: "Phần 2: Cảm biến áp suất", q: "Cảm biến đàn hồi phi tuyến tính đo áp suất P với λ là độ biến dạng của phần tử đàn hồi thì độ nhạy của nó được xác định theo công thức:", options: ["S = f(P)", "S = Δλ / ΔP", "S = f(λ)", "S = ΔP / Δλ"], ans: 3 },
+      { id: 86, part: "Phần 2: Cảm biến áp suất", q: "Cảm biến đàn hồi tuyến tính đo áp suất P với λ là độ biến dạng của phần tử đàn hồi thì độ nhạy của nó được xác định theo công thức sau:", options: ["S = P / λ", "S = f(P)", "S = λ / P", "S = f(λ)"], ans: 0 },
+      { id: 87, part: "Phần 2: Cảm biến áp suất", q: "Cảm biến đàn hồi tuyến tính đo áp suất P với λ là độ biến dạng của phần tử đàn hồi thì đặc tính của nó được xác định theo công thức sau:", options: ["λ = f(P)", "λ = K.P", "P = f(λ)", "λ = a.P + b; với a, b là các hằng số"], ans: 1 },
+      { id: 88, part: "Phần 2: Cảm biến áp suất", q: "Cảm biến đàn hồi phi tuyến đo áp suất P với λ là độ biến dạng của phần tử đàn hồi thì đặc tính của nó được xác định theo công thức sau:", options: ["λ = f(P)", "λ = K.P", "P = f(λ)", "λ = a.P + b; với a, b là các hệ số"], ans: 0 },
+      { id: 89, part: "Phần 2: Cảm biến áp suất", q: "Cảm biến điện trở lực căng có hệ số nhạy cảm tương đối K phụ thuộc vào các yếu tố nào sau đây:", options: ["Hệ số poatxông của vật liệu.", "Tính chất của vật liệu.", "Kích thước hình học của dây dẫn", "Tất cả các phương án đều đúng"], ans: 1 },
+      { id: 90, part: "Phần 2: Cảm biến áp suất", q: "Để tăng độ nhạy của lò xo ống 1 vòng, người ta phải:", options: ["Thay đổi góc quay", "Tăng số vòng của lò xo", "Thay đổi vật liệu chế tạo", "Thay đổi kích thước hình học của lò xo"], ans: 0 },
+      { id: 91, part: "Phần 2: Cảm biến áp suất", q: "Chuyển đổi biến áp vi sai tuyến tính LVDT hoạt động dựa trên nguyên lý đại lượng cần đo làm thay đổi:", options: ["Hỗ cảm giữa các cuộn dây sơ cấp và thứ cấp", "Từ thẩm của lõi thép", "Giá trị điện cảm của cuộn dây", "Tất cả các phương án trên đều sai."], ans: 2 },
+      { id: 92, part: "Phần 2: Cảm biến áp suất", q: "Chuyển đổi biến áp vi sai tuyến tính LVDT:", options: ["Biến đổi tín hiệu đầu vào thành tín hiệu xoay chiều đầu ra", "Biến đổi tín hiệu đầu vào thành tín hiệu khí nén đầu ra", "Biến đổi tín hiệu đầu vào thành tín hiệu điện áp xoay chiều", "Biến đổi tín hiệu đầu vào thành tín hiệu dòng điện xoay chiều"], ans: 1 },
+      { id: 93, part: "Phần 2: Cảm biến áp suất", q: "Cảm biến áp trở đo áp suất làm việc dựa trên nguyên lý:", options: ["Sự thay đổi điện trở của dây dẫn khi có biến dạng cơ học.", "Thay đổi điện trở của vật liệu tinh thể dưới tác dụng của ứng suất cơ.", "Vật liệu khi chịu tác động của một lực cơ học biến thiên thì trên bề mặt của nó xuất hiện các điện tích.", "Chất điện môi đặt trong điện trường thì kích thước hình học của nó sẽ thay đổi."], ans: 0 },
+      { id: 94, part: "Phần 2: Cảm biến áp suất", q: "Để tăng độ nhạy của cảm biến áp điện đo áp suất sử dụng tinh thể thạch anh, người ta thường:", options: ["Tăng số lượng các bản thạch anh mắc song song với nhau.", "Tăng số lượng các bản thạch anh mắc nối tiếp với nhau.", "Thay đổi chất điện môi của cảm biến.", "Tất cả các phương án trên đều sai."], ans: 3 },
+      { id: 95, part: "Phần 2: Cảm biến áp suất", q: "Điện tích Q sinh ra của cảm biến áp điện đo áp suất phụ thuộc vào:", options: ["Kích thước hình học của tinh thể thạch anh", "Lực tác động", "Hệ số áp điện", "Lực tác động và hệ số áp điện"], ans: 1 },
+      { id: 96, part: "Phần 2: Cảm biến áp suất", q: "Dưới tác động lực F, cảm biến áp điện đo áp suất (cấu tạo gồm 2 bản thạch anh) sinh ra điện tích Q là (với d là hệ số áp điện):", options: ["Q = d.F", "Q = 2d.F", "Q = 4d.F", "Q = 3d.F"], ans: 2 },
+      { id: 97, part: "Phần 2: Cảm biến áp suất", q: "Dưới tác động lực F, cảm biến áp điện đo áp suất (cấu tạo gồm 6 bản thạch anh) sinh ra điện tích Q là (với d là hệ số áp điện):", options: ["Q = d.F", "Q = 4d.F", "Q = 5d.F", "Q = 6d.F"], ans: 1 },
+      { id: 98, part: "Phần 2: Cảm biến áp suất", q: "Cảm biến điện trở lực căng có đặc tính:", options: ["Không đổi", "Tuyến tính", "Phi tuyến", "Hàm mũ"], ans: 1 },
+      { id: 99, part: "Phần 2: Cảm biến áp suất", q: "Cảm biến điện trở lực căng có:", options: ["Hệ số nhạy cảm thấp", "Hệ số nhạy cảm cao", "Phi tuyến", "Hàm mũ"], ans: 1 },
+      { id: 100, part: "Phần 2: Cảm biến áp suất", q: "Chuyển đổi LVDT dùng để:", options: ["Đo vận tốc góc", "Đo lực", "Đo khối lượng", "Đo độ rung"], ans: 1 },
+
+      // ================= PHẦN 3: LƯU LƯỢNG (30 CÂU) =================
+      { id: 101, part: "Phần 3: Lưu lượng", q: "Lưu lượng kế turbin là thiết bị đo lưu lượng dựa trên nguyên lý:", options: ["Đo gián tiếp thông qua phép đo chênh áp", "Đo gián tiếp thông qua tốc độ quay dựa trên quan hệ lưu lượng dòng chảy và tốc độ quay turbin", "Đo trực tiếp thông qua tốc độ quay dựa trên quan hệ lưu lượng dòng chảy và tốc độ quay turbin", "Tất cả các đáp án trên đều sai."], ans: 1 },
+      { id: 102, part: "Phần 3: Lưu lượng", q: "Nhược điểm của lưu lượng kế từ điện là:", options: ["Cấu tạo phức tạp", "Bị ảnh hưởng của nhiễu từ trường", "Độ chính xác không cao", "Ảnh hưởng của hiện tượng phân cực"], ans: 3 },
+      { id: 103, part: "Phần 3: Lưu lượng", q: "Cảm biến từ đàn hồi (kiểu cuộn cảm) có điện cảm của cuộn dây phụ thuộc vào:", options: ["Số vòng khung dây.", "Tiết diện của mạch từ.", "Chiều dài của mạch từ", "Điện trở của khung dây"], ans: 0 },
+      { id: 104, part: "Phần 3: Lưu lượng", q: "Ống venturi tiêu chuẩn thường được dùng để đo lưu lượng trong đường ống có đường kính D trong khoảng nào sau đây:", options: ["D ≤ 20mm", "20mm ≤ D ≤ 100mm", "D ≤ 50mm", "100mm ≤ D ≤ 800mm"], ans: 3 },
+      { id: 105, part: "Phần 3: Lưu lượng", q: "Hệ số poatxông của vật liệu đặc trưng cho:", options: ["Sự biến dạng của vật liệu", "Tính chất của vật liệu", "Sự đàn hồi của vật liệu", "Tất cả các phương án đều đúng"], ans: 0 },
+      { id: 106, part: "Phần 3: Lưu lượng", q: "Lưu lượng kế chênh áp là thiết bị đo:", options: ["Dựa trên quan hệ giữa lưu lượng dòng chảy và tốc độ quay turbin.", "Dựa trên thay đổi điện dung hoặc điện cảm khi lưu lượng dòng chảy thay đổi.", "Đo không tiếp xúc sử dụng sóng siêu âm và xác định vận tốc dòng chảy dựa trên hiệu ứng Doppler", "Dựa trên quan hệ giữa bình phương lưu lượng dòng chảy và độ chênh áp suất qua một thiết bị thu hẹp đường ống"], ans: 3 },
+      { id: 107, part: "Phần 3: Lưu lượng", q: "Lưu lượng kế tuabin là thiết bị đo:", options: ["Dựa trên quan hệ giữa lưu lượng dòng chảy và tốc độ quay tuabin.", "Dựa trên thay đổi điện dung hoặc điện cảm khi lưu lượng dòng chảy thay đổi.", "Đo không tiếp xúc sử dụng sóng siêu âm và xác định vận tốc dòng chảy dựa trên hiệu ứng Doppler", "Dựa trên quan hệ giữa lưu lượng dòng chảy và độ chênh áp suất qua một thiết bị thu hẹp đường ống"], ans: 0 },
+      { id: 108, part: "Phần 3: Lưu lượng", q: "Lưu lượng kế điện từ là thiết bị đo:", options: ["Dựa trên quan hệ giữa lưu lượng dòng chảy và tốc độ quay tuabin.", "Dựa trên hiện tượng cảm ứng điện từ khi lưu lượng dòng chảy thay đổi.", "Đo không tiếp xúc sử dụng sóng siêu âm và xác định vận tốc dòng chảy dựa trên hiệu ứng Doppler", "Dựa trên quan hệ giữa lưu lượng dòng chảy và độ chênh áp suất qua một thiết bị thu hẹp đường ống"], ans: 1 },
+      { id: 109, part: "Phần 3: Lưu lượng", q: "Lưu lượng kế siêu âm là thiết bị đo:", options: ["Dựa trên quan hệ giữa lưu lượng dòng chảy và tốc độ quay tuabin.", "Dựa trên thay đổi điện dung hoặc điện cảm khi lưu lượng dòng chảy thay đổi.", "Đo không tiếp xúc sử dụng sóng siêu âm và xác định vận tốc dòng chảy dựa trên hiệu ứng Doppler", "Dựa trên quan hệ giữa lưu lượng dòng chảy và độ chênh áp suất qua một thiết bị thu hẹp đường ống"], ans: 2 },
+      { id: 110, part: "Phần 3: Lưu lượng", q: "Các thiết bị thu hẹp tiêu chuẩn là:", options: ["Tấm lỗ tiêu chuẩn, mỏ phun tiêu chuẩn", "Mỏ phun venturi tiêu chuẩn, ống venturi tiêu chuẩn", "Ống venturi tiêu chuẩn, tấm chắn lỗ tiêu chuẩn", "Tấm chắn lỗ tiêu chuẩn, ống phun tiêu chuẩn, ống phun venturi tiêu chuẩn"], ans: 3 },
+      { id: 111, part: "Phần 3: Lưu lượng", q: "Đơn vị đo của lưu lượng phụ thuộc vào:", options: ["Đơn vị đo vật chất", "Đơn vị đo thời gian", "Cả A và B đúng", "Cả 3 đáp án sai."], ans: 2 },
+      { id: 112, part: "Phần 3: Lưu lượng", q: "Nếu gọi Q là lưu lượng thể tích. Lưu lượng tức thời là:", options: ["Qt = m / t", "Qt = Q / t", "Qt = dQ / dt", "Qt = Q(t1 - t2)"], ans: 2 },
+      { id: 113, part: "Phần 3: Lưu lượng", q: "Gọi m là tiết diện tương đối trong tấm chắn tiết lưu, tấm chắn lỗ tiêu chuẩn là thiết bị thu hẹp tiêu chuẩn được sử dụng để đo lưu lượng trong đường ống có đường kính:", options: ["D ≥ 50mm; 0,05 ≤ m ≤ 0,07", "D ≥ 50mm; 0,025 ≤ m ≤ 0,07", "D ≥ 50mm; 0,025 ≤ m ≤ 0,7", "Cả 3 đáp án không đúng"], ans: 2 },
+      { id: 114, part: "Phần 3: Lưu lượng", q: "Gọi m là tiết diện tương đối trong tấm chắn tiết lưu, ống phun tiêu chuẩn là thiết bị thu hẹp tiêu chuẩn được sử dụng để đo lưu lượng trong đường ống có đường kính:", options: ["D ≥ 50mm; 0,05 ≤ m ≤ 0,65", "Chưa có đáp án", "D ≥ 50mm; 0,05 ≤ m ≤ 0,6", "Cả 3 đáp án không đúng"], ans: 2 },
+      { id: 115, part: "Phần 3: Lưu lượng", q: "Gọi m là tiết diện tương đối trong tấm chắn tiết lưu, ống phun venturi tiêu chuẩn được sử dụng để đo lưu lượng trong đường ống đường kính:", options: ["D ≥ 50mm; 0,05 ≤ m ≤ 0,65", "Chưa có đáp án (D ≥ 65mm; 0,05 ≤ m ≤ 0,6)", "D ≥ 50mm; 0,05 ≤ m ≤ 0,6", "Cả 3 đáp án không đúng"], ans: 1 },
+      { id: 116, part: "Phần 3: Lưu lượng", q: "Trong lưu lượng kế điện từ thường sử dụng loại từ trường nào:", options: ["Từ trường một chiều", "Cả từ trường xoay chiều và một chiều", "Từ trường xoay chiều", "Cả 3 đáp án đều sai"], ans: 2 },
+      { id: 117, part: "Phần 3: Lưu lượng", q: "Sức điện động được tạo ra giữa 2 cực của đường ống trong lưu lượng kế điện từ là:", options: ["E = 4BQ / (πD)", "E = BQ / (4πD)", "E = 2BQ / (πD)", "E = BQ / D"], ans: 0 },
+      { id: 118, part: "Phần 3: Lưu lượng", q: "Sức điện động trong lưu lượng kế điện từ được tính theo công thức:", options: ["E = vDB", "E = vDq", "E = vD/B", "E = vD/q"], ans: 0 },
+      { id: 119, part: "Phần 3: Lưu lượng", q: "Nhược điểm cơ bản của lưu tốc kế siêu âm là:", options: ["Cấu tạo phức tạp", "Giá thành cao", "Cả A và B đều đúng", "Độ chính xác thấp"], ans: 2 },
+      { id: 120, part: "Phần 3: Lưu lượng", q: "Ưu điểm cơ bản của lưu lượng kế siêu âm là:", options: ["Độ chính xác cao", "Cấu tạo đơn giản", "Đo lưu lượng dòng chảy trong đường ống mà không phải cắt phá đường ống", "Cả A và C đều đúng"], ans: 3 },
+      { id: 121, part: "Phần 3: Lưu lượng", q: "Bộ phận quan trọng nhất của lưu lượng kế siêu âm là:", options: ["Bộ chuyển mạch", "Bộ điều khiển chuyển mạch", "Bộ khuếch đại", "Đầu thu phát siêu âm"], ans: 3 },
+      { id: 122, part: "Phần 3: Lưu lượng", q: "Đầu thu phát siêu âm trong lưu tốc kế siêu âm phải phát ra tần số:", options: ["> 2.000 Hz", "> 200.000 Hz", "> 20.000 Hz", "Cả 3 đáp án đều sai"], ans: 2 },
+      { id: 123, part: "Phần 3: Lưu lượng", q: "Ưu điểm của lưu tốc kế nhiệt là:", options: ["Kích thước cảm biến nhỏ", "Độ bền vững cao", "Đáp ứng được độ chính xác cần thiết của phép đo", "Cả 3 đáp án đều đúng"], ans: 3 },
+      { id: 124, part: "Phần 3: Lưu lượng", q: "Công thức tính chênh lệch nhiệt độ trong lưu tốc kế nhiệt với dòng điện I không đổi là:", options: ["ΔT = Rt·I²·V^0.4 / C", "ΔT = Rt·I·V^-0.4 / C", "ΔT = Rt·I²·V^-0.4 / C", "Cả 3 đáp án đều sai"], ans: 2 },
+      { id: 125, part: "Phần 3: Lưu lượng", q: "Điện áp tạo ra trong lưu tốc kế siêu âm là:", options: ["U = k2·v / (2k1·w·l)", "U = 2k1·v / (k2·w·l)", "U = 2k2·v / (k1·w·l)", "U = 2k2·v / (k1·w)"], ans: 2 },
+      { id: 126, part: "Phần 3: Lưu lượng", q: "Lưu lượng kế điện từ chế tạo để đo lưu lượng trong đường ống có đường kính là:", options: ["100mm đến 1000mm", "500mm đến 2500mm", "2.5mm đến 2600mm", "Không có đáp án nào đúng"], ans: 2 },
+      { id: 127, part: "Phần 3: Lưu lượng", q: "Đối với lưu lượng kế điện từ trong công nghiệp cho phép tính không đồng đều của từ trường là:", options: ["10% đến 15%", "4% đến 10%", "1% đến 5%", "Cả 3 đáp án đều sai."], ans: 2 },
+      { id: 128, part: "Phần 3: Lưu lượng", q: "Nhược điểm sử dụng từ trường một chiều trong lưu lượng kế điện từ là:", options: ["Gây ra hiện tượng phân cực phá vỡ đặc tính chia độ của cảm biến đo", "Tạo ra nội trở rất lớn nên khó chế tạo một bộ khuếch đại tin cậy", "Cả A và B đều đúng", "Gây ra sai số lớn"], ans: 2 },
+      { id: 129, part: "Phần 3: Lưu lượng", q: "Ưu điểm của sử dụng từ trường một chiều trong lưu lượng kế điện từ là:", options: ["Không bị tác động nhiễu do từ trường xoay chiều gây nên", "Tăng độ nhạy cho cảm biến đo", "Giảm sai số cho cảm biến đo", "Không có đáp án nào đúng"], ans: 0 },
+      { id: 130, part: "Phần 3: Lưu lượng", q: "Trong lưu lượng kế điện từ sử dụng từ trường xoay chiều vì:", options: ["Giảm sai số của cảm biến đo", "Tăng độ nhạy của cảm biến đo", "Giảm ảnh hưởng của hiện tượng phân cực lên kết quả đo", "Cả 3 đáp án đều sai"], ans: 2 },
+
+      // ================= PHẦN 4: MỨC (82 CÂU) =================
+      { id: 131, part: "Phần 4: Mức", q: "Thiết bị đo mức kiểu phao trong phạm vi hẹp là phao hình cầu có đường kính là:", options: ["10 ÷ 50 mm", "80 ÷ 200 mm", "200 ÷ 500 mm", "500 ÷ 800 mm"], ans: 1 },
+      { id: 132, part: "Phần 4: Mức", q: "Thiết bị đo mức nào sau đây có nguyên tắc làm việc theo định luật Acsimet:", options: ["Đo mức bằng phao đứng", "Đo mức bằng ống thủy tinh", "Đo mức kiểu hiệu áp", "Đo mức kiểu điện"], ans: 0 },
+      { id: 133, part: "Phần 4: Mức", q: "Thiết bị đo mức chất nước kiểu điện dùng điện trở có nhược điểm là:", options: ["Độ nhạy kém", "Có cấu trúc đo phức tạp", "Có giá thành cao", "Dễ mắc phải sai số lớn vì phần tử nhúng trong nước bị bám bẩn"], ans: 3 },
+      { id: 134, part: "Phần 4: Mức", q: "Nhân tố nào trong thiết bị đo mức nước kiểu điện dung có mối quan hệ với mức nước thay đổi:", options: ["Điện áp", "Dòng điện", "Điện dung", "Điện trở"], ans: 2 },
+      { id: 135, part: "Phần 4: Mức", q: "Mối quan hệ giữa điện dung và mức cần đo trong thiết bị đo mức kiểu điện dung là:", options: ["C = C1 + C0(1 + (εd - ε1)h/H)", "C = C1·C0(1 + (εd - ε1)h/H)", "C = C1 + C0(1 + (εd - ε1)h/2H)", "C = C1 + C0(1 + (εd - ε1)h/4H)"], ans: 0 },
+      { id: 136, part: "Phần 4: Mức", q: "Thông số nào sau đây không phải của thiết bị đo mức 7ML 19981GD61 của Siemens:", options: ["Độ phân giải 3mm", "Dải đo chuẩn 0.25 m đến 5m", "Nguồn cung cấp 5V đến 10 V", "Dạng tín hiệu ra 4mA đến 20mA"], ans: 2 },
+      { id: 137, part: "Phần 4: Mức", q: "Đo mức chất nước có tính chất ăn mòn thường dùng loại cảm biến mức:", options: ["Cảm biến mức dựa trên phương pháp phóng xạ, siêu âm", "Đo mức kiểu điện dùng điện trở", "Đo mức kiểu điện dùng điện dung", "Đo mức kiểu hiệu áp"], ans: 0 },
+      { id: 138, part: "Phần 4: Mức", q: "Khi thực hiện đo mức cao của hạt chất rắn rời rạc, mức cao của kim loại nóng chảy người ta dùng loại cảm biến mức:", options: ["Đo mức bằng sóng siêu âm", "Dụng cụ đo mức vật chất kiểu phóng xạ", "Đo mức kiểu hiệu áp", "Đo mức kiểu điện dùng điện dung"], ans: 1 },
+      { id: 139, part: "Phần 4: Mức", q: "Thiết bị đo mức chất nước có nhiệt độ cao, áp suất cao:", options: ["Đo mức kiểu điện dùng điện trở", "Dụng cụ đo mức vật chất kiểu phóng xạ", "Đo mức kiểu hiệu áp", "Đo mức kiểu điện dung hoặc ống thủy tinh chịu áp suất cao kết hợp với hiệu áp kế"], ans: 3 },
+      { id: 140, part: "Phần 4: Mức", q: "Đo mức kiểu phao ở phạm vi hẹp có cấp chính xác là:", options: ["2.5", "0.5", "1.5", "1"], ans: 2 },
+      { id: 141, part: "Phần 4: Mức", q: "Có mấy cách thực hiện đo mức bằng sóng siêu âm:", options: ["3", "1", "2", "4"], ans: 2 },
+      { id: 142, part: "Phần 4: Mức", q: "Thời gian phát thu sóng siêu âm được xác định theo công thức:", options: ["t = 2(H - h)/c", "t = 2(H + h)/c", "t = 2(H - h)/3c", "t = 2(H - h)/5c"], ans: 0 },
+      { id: 143, part: "Phần 4: Mức", q: "Phương pháp đo mức bằng sóng siêu âm thông qua lớp khí trên bề mặt dịch thể không dùng để đo dịch thể:", options: ["Độ chân không bé", "Áp suất bé", "Dịch thể đồng nhất", "Tất cả các phương án trên đều không đúng"], ans: 3 },
+      { id: 144, part: "Phần 4: Mức", q: "Phương pháp đo mức nào sau đây là phương pháp đo mức không tiếp xúc:", options: ["Đo mức chất nước kiểu điện dùng điện dung", "Đo mức chất nước kiểu điện dùng điện trở", "Đo mức dùng chất đồng vị phóng xạ", "Đo mức kiểu hiệu áp"], ans: 2 },
+      { id: 145, part: "Phần 4: Mức", q: "Định nghĩa về đo mức trong hệ thống điều khiển tự động là:", options: ["Chiều cao điền đầy của chất lỏng, các dạng hạt được chứa bên trong các thiết bị công nghệ", "Đo trọng lượng của khối chất lỏng trong bình chứa", "Đo thể tích của khối chất lỏng trong bình chứa", "Đo thể tích và trọng lượng của chất lỏng trong bình chứa"], ans: 0 },
+      { id: 146, part: "Phần 4: Mức", q: "Đơn vị đo mức thông thường là:", options: ["Đơn vị đo chiều dài", "Đơn vị đo tốc độ", "Đơn vị đo trọng lượng riêng", "Đơn vị đo khối lượng"], ans: 0 },
+      { id: 147, part: "Phần 4: Mức", q: "Mục đích của việc đo và phát hiện mức chất lưu là:", options: ["Xác định mức độ, chiều cao tính từ đáy hoặc khối lượng chất lưu trong bình chứa", "Xác định thể tích của chất lỏng trong bình chứa", "Xác định trọng lượng riêng của chất lỏng", "Cả 3 ý đã liệt kê"], ans: 0 },
+      { id: 148, part: "Phần 4: Mức", q: "Đo liên tục trong phương pháp đo mức là:", options: ["Giám sát chiều cao của chất lưu hiện có hoặc thay đổi liên tục theo thời gian", "Sử dụng các điện cực với những khoảng cách đặt cách nhau trong bồn chứa", "Đo theo những khoảng thời gian quy định trước để xác định mức chất lỏng", "Đo theo khoảng thời gian ngẫu nhiên để xác định mức chất lỏng"], ans: 0 },
+      { id: 149, part: "Phần 4: Mức", q: "Đo ngưỡng của phương pháp đo mức là:", options: ["Cảm biến đưa ra tín hiệu dạng nhị phân, cho biết thông tin và tình trạng hiện tại của mức ngưỡng có đạt giá trị đặt ban đầu hay không.", "Đo chiều cao của chất lỏng trong bồn chứa theo khoảng thời gian quy định", "Đo chiều cao của chất lỏng trong bồn chứa trong khoảng thời gian ngẫu nhiên", "Cả 3 ý đã liệt kê"], ans: 0 },
+      { id: 150, part: "Phần 4: Mức", q: "Phương pháp cơ học để đo mức chất lỏng (theo sơ đồ minh họa chuẩn) là:", options: ["Hình 1", "Hình 1 và 2", "Hình 1 và 3", "Hình 2 và 3"], ans: 0 },
+      { id: 151, part: "Phần 4: Mức", q: "Phương pháp điện để đo mức chất lỏng (theo sơ đồ minh họa chuẩn) là:", options: ["Hình 2", "Hình 1", "Hình 3", "Hình 4"], ans: 0 },
+      { id: 152, part: "Phần 4: Mức", q: "Phương pháp phóng xạ để đo mức chất lỏng (theo sơ đồ minh họa chuẩn) là:", options: ["Hình 3", "Hình 1", "Hình 2", "Hình 4"], ans: 0 },
+      { id: 153, part: "Phần 4: Mức", q: "Phương pháp đo cơ khí kiểu phao có nguyên lý là:", options: ["Sử dụng đối trọng trượt trên thước đo khi phao trong bình chứa thay đổi vị trí theo mức chất lưu (kết nối qua ròng rọc)", "Sử dụng phương pháp đo trực tiếp, dùng cảm biến đo và hiển thị số", "Sử dụng đo gián tiếp, cảm biến đưa ra tín hiệu điện như dòng và áp", "Sử dụng cả đo trực tiếp và gián tiếp"], ans: 0 },
+      { id: 154, part: "Phần 4: Mức", q: "Phương pháp đo mức kiểu điện hoạt động theo nguyên tắc:", options: ["Chuyển đổi sự biến thiên mức chất lỏng dẫn điện thành tín hiệu điện", "Chuyển đổi gián tiếp, biến mức chất lỏng thành các dạng đại lượng vật lý khác", "Dùng cảm biến kiểu điện áp như dòng và áp để đo mức trực tiếp", "Đo mức chất lỏng từ đáy bình chứa đến mặt chất lỏng"], ans: 0 },
+      { id: 155, part: "Phần 4: Mức", q: "Cảm biến để đo mức kiểu điện thường là cảm biến gì?", options: ["Cảm biến độ dẫn và cảm biến điện dung", "Cảm biến nhiệt điện trở", "Cảm biến quang", "Cảm biến Hall"], ans: 0 },
+      { id: 156, part: "Phần 4: Mức", q: "Cảm biến độ dẫn dùng trong đo mức chất lỏng để làm gì?", options: ["Phát hiện ngưỡng. Khi mức chất lỏng đạt tới điện cực, dòng điện trong mạch sẽ thay đổi về biên độ.", "Phát hiện độ dẫn điện của chất lỏng", "Phát hiện liên tục mức của chất lỏng trong bình chứa", "Cả 3 ý đã liệt kê"], ans: 0 },
+      { id: 157, part: "Phần 4: Mức", q: "Cảm biến tụ điện nhúng trong chất lỏng thường dùng trong đo mức trong trường hợp nào?", options: ["Chất lỏng là chất cách điện", "Chất lỏng là chất dẫn điện", "Chất lỏng lẫn với hạt như cát, đường, muối…", "Chất lỏng có tính nhớt như dầu, xăng…"], ans: 0 },
+      { id: 158, part: "Phần 4: Mức", q: "Khi chất lưu là chất dẫn điện, thì cảm biến tụ điện đo mức có cấu tạo nào sau đây?", options: ["Một điện cực kim loại bên ngoài phủ cách điện, lớp phủ đóng vai trò điện môi, chất lưu đóng vai trò điện cực thứ hai.", "Là dạng tụ điện thông thường", "Là dạng tụ điện có điện cực là 2 mặt bình chứa không cố định, điện môi là chất lưu", "Là dạng tụ điện có điện cực cố định cả 2 cực. Môi chất chất lưu"], ans: 0 },
+      { id: 159, part: "Phần 4: Mức", q: "Cảm biến phóng xạ dùng để đo mức có ưu điểm là?", options: ["Dùng để đo mức chất lưu mà không cần tiếp xúc với môi trường đo.", "Dùng để đo mức chất lưu, tiếp xúc trực tiếp với môi trường đo", "Đo các hệ thống đơn giản, nhanh có kết quả", "Đo những lưu chất như nước, hoặc hạt như than, cát…"], ans: 0 },
+      { id: 160, part: "Phần 4: Mức", q: "Cấu tạo của cảm biến phóng xạ đo mức chất lưu bao gồm:", options: ["Một nguồn phát tia phóng xạ và bộ thu, đặt ở hai phía bình chứa (góc 180 độ).", "Một nguồn phát và một bộ thu, đặt cạnh nhau và song song về 1 hướng", "Một nguồn phát tia và bộ thu, đặt vuông góc với nhau", "Một nguồn phát tia và bộ thu, đặt dưới đáy và mặt trên của bình chứa"], ans: 0 },
+      { id: 161, part: "Phần 4: Mức", q: "Đo mức chất lỏng bằng phương pháp siêu âm có nguyên lý là?", options: ["Phương pháp đo không tiếp xúc. Sử dụng cảm biến phát ra chùm sóng siêu âm, sóng này chạm bề mặt chất lỏng và phản xạ lại. Đo thời gian thu phát sóng sẽ tính ra khoảng cách giữa cảm biến và mặt chất lỏng cần đo.", "Phương pháp đo tiếp xúc. Đo thời gian thu phát của tín hiệu để tính ra khoảng cách của chất lỏng với mặt bình chứa", "Sử dụng bộ thu và phát tín hiệu siêu âm. Đo thời gian phát sóng và thời gian nhận được sóng phản xạ, tính ra vận tốc và khoảng cách giữa cảm biến và mặt chất lỏng cần đo.", "Sử dụng bộ phát và thu tín hiệu siêu âm. Từ vận tốc của tín hiệu siêu âm và thời gian phát sóng - thu sóng sẽ tính được khoảng cách giữa mặt chất lỏng và nắp bình chứa."], ans: 0 },
+      { id: 162, part: "Phần 4: Mức", q: "Ưu điểm của phương pháp đo mức bằng sóng siêu âm:", options: ["Đo chính xác, sai số rất nhỏ.", "Đo không chính xác, sai số cao.", "Đo chính xác, sai số lớn.", "Đo không chính xác, sai số nhỏ."], ans: 0 },
+      { id: 163, part: "Phần 4: Mức", q: "Nhược điểm của phương pháp đo mức bằng sóng siêu âm:", options: ["Không hoạt động ở nhiệt độ cao, có khoảng mù.", "Lắp đặt và bảo dưỡng dễ dàng. Hoạt động ở mọi môi trường", "Lắp đặt khó, nhưng hoạt động ở mọi môi trường kể cả nhiệt độ cao.", "Lắp đặt cảm biến dễ, không có điểm deadband."], ans: 0 },
+      { id: 164, part: "Phần 4: Mức", q: "Ưu điểm của phương pháp đo mức chất lỏng sử dụng cảm biến điện dung?", options: ["Là phương pháp đo trực tiếp. Độ chính xác cao, phù hợp với vị trí đo có nhiệt độ cao và áp suất lớn. Đo được nhiều loại chất lỏng khác nhau cũng như chất rắn dạng hạt.", "Là phương pháp đo gián tiếp. Độ chính xác cao, phù hợp với vị trí đo có nhiệt độ và áp suất lớn.", "Là phương pháp đo trực tiếp. Độ chính xác không cao nhưng phù hợp với vị trí đo có nhiệt độ và áp suất lớn.", "Là phương pháp đo gián tiếp. Độ chính xác không cao, phù hợp với mọi vị trí đo."], ans: 0 },
+      { id: 165, part: "Phần 4: Mức", q: "Nhược điểm của phương pháp đo mức chất lỏng sử dụng cảm biến điện dung là?", options: ["Khó đo được khoảng cách quá xa. Chiều dài đo phụ thuộc vào que đo cũng như khoảng cách điện cực", "Khó đo được khoảng cách quá gần.", "Chiều dài đo bị giới hạn. Không đo được khoảng cách gần.", "Khó đo được khoảng cách quá xa hoặc quá gần."], ans: 0 },
+      { id: 166, part: "Phần 4: Mức", q: "Phương pháp đo mức sử dụng chênh lệch áp suất dùng trong:", options: ["Hệ thống kín, khó thay đổi kết cấu của thiết bị chứa.", "Hệ thống hở, khó thay đổi kết cấu của thiết bị chứa.", "Hệ thống kín, dễ thay đổi kết cấu của thiết bị chứa.", "Hệ thống hở, dễ thay đổi kết cấu của thiết bị chứa."], ans: 0 },
+      { id: 167, part: "Phần 4: Mức", q: "Nguyên lý của phương pháp đo mức bằng chênh lệch áp suất là:", options: ["So sánh áp suất của cột nước có mức cao không đổi và của cột nước có mức cao biến đổi, từ hiệu áp suất giữa hai cột nước đó có thể biết được mức cao của cột nước thay đổi.", "Xác định chênh lệch áp suất theo từng mức chất lỏng và thực hiện phép trừ giữa áp chuẩn và áp đo được.", "Xác định mức áp suất từng vị trí và so sánh với bảng số liệu chuẩn.", "Không có ý nào đúng."], ans: 0 },
+      { id: 168, part: "Phần 4: Mức", q: "Ưu nhược điểm của phương pháp đo mức dạng chênh áp:", options: ["Ưu: dễ sử dụng, lắp đặt và bảo trì nhanh chóng. Nhược: độ chính xác phụ thuộc vào cảm biến áp suất.", "Ưu: độ chính xác cao. Nhược: khó sử dụng và khó bảo trì.", "Ưu: độ chính xác cao. Nhược: độ chính xác phụ thuộc vào cảm biến, khó sử dụng.", "Ưu: độ chính xác cao, dễ sử dụng. Nhược: khó lắp đặt và cảm biến khó chế tạo."], ans: 0 },
+      { id: 169, part: "Phần 4: Mức", q: "Cảm biến mức kiểu điện cực đặt ở đáy và đỉnh bồn chứa dùng để đo mức dạng nào?", options: ["Đo mức cạn, mức đầy của bồn chứa.", "Đo mức liên tục của bồn chứa.", "Đo mức kiểu chênh áp.", "Đo mức kiểu 2 vị trí ON/OFF."], ans: 0 },
+      { id: 170, part: "Phần 4: Mức", q: "Nguyên tắc làm việc của thiết bị đo mức bằng phao đứng:", options: ["Tuân theo định luật Acsimet", "Tuân theo định luật Newton", "Tuân theo định luật Ôm", "Tuân theo định luật bảo toàn năng lượng"], ans: 0 },
+      { id: 171, part: "Phần 4: Mức", q: "Thông thường, thiết bị đo mức bằng phao làm việc ở nhiệt độ:", options: ["Âm 40 đến 400 độ C", "Từ 0 đến 100 độ C", "Từ âm 100 đến 500 độ C", "Từ âm 250 đến 850 độ C"], ans: 0 },
+      { id: 172, part: "Phần 4: Mức", q: "Đo mức chất lỏng bằng ống thuỷ tinh có đặc điểm gì đặc biệt?", options: ["Ống thuỷ tinh có độ tin cậy cao", "Ống thuỷ tinh, sai số nhỏ, độ chính xác cao", "Khe hở bằng thuỷ tinh để dễ quan sát, độ chính xác cao", "Ống thuỷ tinh chịu lực, có sai số nhỏ"], ans: 0 },
+      { id: 173, part: "Phần 4: Mức", q: "Với đo mực nước kiểu tĩnh áp, thì trị số áp suất của cột nước trong áp kế chữ U chính bằng:", options: ["Độ cao của cột nước cần đo", "2 lần của độ cao cột nước", "3 lần của độ cao cột nước", "4 lần của độ cao cột nước"], ans: 0 },
+      { id: 174, part: "Phần 4: Mức", q: "Đo mức nước dùng điện trở có đặc điểm là:", options: ["Dễ mắc sai số lớn, tính dẫn điện của nước phụ thuộc vào thành phần nước và nhiệt độ nước lúc đo", "Sai số nhỏ, tính dẫn điện phụ thuộc vào thành phần nước, không phụ thuộc nhiệt độ", "Sai số nhỏ, phụ thuộc vào nhiệt độ nước lúc đo", "Sai số lớn, phụ thuộc vào nhiệt độ nước lúc đo, không phụ thuộc vào thành phần nước"], ans: 0 },
+      { id: 175, part: "Phần 4: Mức", q: "Đo mức của chất dạng hạt như than, cát… có tính rời rạc thì mặt phân giới giữa chất và khoảng không bình chứa có đặc điểm gì?", options: ["Mặt phân giới không phải là dạng mặt phẳng nằm ngang như chất lỏng. Phụ thuộc vào hình dạng hạt, mặt phẳng phân cách hay kích thước hình dáng bình chứa.", "Mặt phân giới phụ thuộc vào lúc đưa chất hạt vào bình chứa. Không phụ thuộc vào dạng hạt, không phụ thuộc vào kích thước hình dáng bình chứa.", "Mặt phân giới phẳng, dễ đo đạc", "Dễ đo đạc, mặt phân giới không phải dạng phẳng thông thường"], ans: 0 },
+      { id: 176, part: "Phần 4: Mức", q: "Với các phương pháp đo mức của chất dạng hạt, thì đặc điểm của phương pháp đo này là?", options: ["Không nhạy và độ chính xác không cao, khoảng đo không liên tục, kết quả đo theo chu kỳ.", "Độ nhạy và độ chính xác cao, đo không liên tục.", "Độ nhạy thấp, đo liên tục, kết quả đo theo chu kỳ", "Độ nhạy cao, độ chính xác thấp, kết quả đo theo chu kỳ"], ans: 0 },
+      { id: 177, part: "Phần 4: Mức", q: "Đo mức dùng phương pháp phóng xạ theo phương thẳng đứng thì chất phóng xạ đặt ở đâu?", options: ["Đặt ở đáy hoặc đặt trên phao nổi", "Đặt ở đỉnh bình chứa", "Đặt ở bên ngoài, ngang bình chứa", "Đặt tuỳ ý theo cách sử dụng"], ans: 0 },
+      { id: 178, part: "Phần 4: Mức", q: "Đo mức dùng phương pháp phóng xạ phương ngang thì chất phóng xạ đặt ở vị trí nào?", options: ["Nguồn phóng xạ đặt thẳng đứng ở một bên bình chứa", "Đặt ở bên ngoài, đỉnh bình chứa", "Đặt tuỳ ý theo cách sử dụng", "Đặt ở đáy bình chứa"], ans: 0 },
+      { id: 179, part: "Phần 4: Mức", q: "Nhược điểm của đo mức bằng phương pháp phóng xạ theo phương ngang là?", options: ["Khó đảm bảo an toàn, chế tạo khó khăn, thay đổi phạm vi đo phức tạp và tốn công.", "Đảm bảo an toàn, dễ chế tạo, thay đổi phạm vi đo linh hoạt", "Khó đảm bảo an toàn, dễ chế tạo, phạm vi đo linh hoạt", "Đảm bảo an toàn, khó chế tạo, dễ dàng thay đổi phạm vi đo"], ans: 0 },
+      { id: 180, part: "Phần 4: Mức", q: "Phương pháp thủy tĩnh là phương pháp mà:", options: ["Tín hiệu ra của cảm biến là hàm rời rạc tỷ lệ với thể tích của chất lưu trong bình", "Tín hiệu ra của cảm biến là hàm rời rạc tỷ lệ với chiều cao của chất lưu trong bình", "Tín hiệu ra của cảm biến là hàm liên tục tỷ lệ với chiều cao của chất lưu trong bình", "Cả 3 đáp án đều sai"], ans: 2 },
+      { id: 181, part: "Phần 4: Mức", q: "Đo mức theo phương pháp thủy tĩnh là:", options: ["Đo mức bằng phao", "Đo mức bằng phương pháp đo áp suất thủy tĩnh", "Đo mức bằng cảm biến điện dung", "Cả A và B đều đúng"], ans: 3 },
+      { id: 182, part: "Phần 4: Mức", q: "Nhược điểm của phương pháp đo mức bằng cảm biến quang:", options: ["Sai số lớn", "Độ nhạy thấp", "Phải dùng đến một số lượng lớn cảm biến", "Dễ bị ảnh hưởng của nhiễu"], ans: 2 },
+      { id: 183, part: "Phần 4: Mức", q: "Có mấy phương pháp đo mức:", options: ["5", "4", "2", "3"], ans: 2 },
+      { id: 184, part: "Phần 4: Mức", q: "Ưu điểm của phương pháp đo mức bằng cảm biến quang:", options: ["Độ nhạy cao", "Sai số nhỏ", "Thực hiện dự báo mức cho hệ điều khiển rất thuận tiện", "Cả 3 đáp án đều sai"], ans: 2 },
+      { id: 185, part: "Phần 4: Mức", q: "Đo mức bằng phương pháp đo áp suất thủy tĩnh khi cảm biến đặt tại vị trí thấp nhất của tầng chất lỏng có hàm truyền là:", options: ["P = ρg + h", "P = ρgh + P0", "P = ρgh", "Cả 3 đáp án đều sai"], ans: 2 },
+      { id: 186, part: "Phần 4: Mức", q: "Đo mức bằng phương pháp đo áp suất thủy tĩnh khi cảm biến đặt tại đáy bình có hàm truyền là:", options: ["P = ρgh + P0", "P = ρgh - P0", "P = ρgh", "Cả 3 đáp án đều sai"], ans: 0 },
+      { id: 187, part: "Phần 4: Mức", q: "Đo mức dùng cảm biến điện dung sử dụng cho loại chất lỏng:", options: ["Dễ bay hơi", "Dễ nổ", "Ăn mòn", "Cả 3 đáp án đều đúng"], ans: 3 },
+      { id: 188, part: "Phần 4: Mức", q: "Ưu điểm của cảm biến điện dung là:", options: ["Sai số nhỏ", "Độ nhạy cao", "Đạt độ tuyến tính trong khoảng đo lớn", "Đạt độ tuyến tính trong khoảng đo nhỏ"], ans: 2 },
+      { id: 189, part: "Phần 4: Mức", q: "Đầu ra của cảm biến đo mức sử dụng cảm biến điện dung là:", options: ["Dòng điện một chiều", "Dòng điện xoay chiều", "Điện áp một chiều", "Cả 3 đáp án đều sai"], ans: 2 },
+      { id: 190, part: "Phần 4: Mức", q: "Hàm truyền của cảm biến đo mức sử dụng cảm biến siêu âm là:", options: ["H = Δt·v / 4", "H = Δt / (2v)", "H = Δt·v / 2", "Cả 3 đáp án đều sai"], ans: 2 },
+      { id: 191, part: "Phần 4: Mức", q: "Mức là gì?", options: ["Mức là chiều cao của cột chất lỏng", "Mức là chiều cao của các hạt trong các bình chứa ở nhà máy xi măng", "Mức là chiều cao của các thiết bị công nghệ", "Mức là chiều cao điền đầy các chất lỏng hay các hạt trong các thiết bị công nghệ."], ans: 3 },
+      { id: 192, part: "Phần 4: Mức", q: "Mức có khoảng đo rộng thường là bao nhiêu và ứng dụng ở đâu?", options: ["Từ 1m đến 100m, ứng dụng ở các đập nước", "Từ 5m đến 80m, ứng dụng ở các thiết bị công nghệ", "Từ 10m đến 100m, ứng dụng ở các đập nước", "Khoảng rộng (giới hạn từ 0,5 - 80m) ứng dụng cho các quá trình kiểm kê hàng, hoặc mức nước ở các ao hồ, đập nước lớn."], ans: 3 },
+      { id: 193, part: "Phần 4: Mức", q: "Mức có khoảng đo hẹp thường là bao nhiêu và ứng dụng ở đâu?", options: ["Từ 1m đến 10m, ứng dụng ở các đập nước", "Từ 0,5m đến 5m, ứng dụng ở các thiết bị công nghệ", "Từ 0,25m đến 1m, ứng dụng ở các bình chứa", "Khoảng đo hẹp có giới hạn từ (0 ÷ 100mm) hoặc (0 ÷ 450mm) thường dùng trong hệ thống điều chỉnh tự động."], ans: 3 },
+      { id: 194, part: "Phần 4: Mức", q: "Mục đích của việc đo mức là gì?", options: ["Đánh giá lượng vật chất dự trữ", "Đảm bảo an toàn của thiết bị", "Đảm bảo chất lượng của dây chuyền công nghệ", "Tất cả các phương án trên."], ans: 3 },
+      { id: 195, part: "Phần 4: Mức", q: "Ưu điểm của đo mức bằng phao cơ là gì?", options: ["Đạt độ chính xác cao", "Dễ lưu lại số liệu đo lường và dễ kết nối với các thiết bị đo khác", "Rẻ tiền, tin cậy, dễ thực hiện", "Rẻ tiền, tin cậy, dễ thực hiện, sai số nhỏ."], ans: 2 },
+      { id: 196, part: "Phần 4: Mức", q: "Nhược điểm của đo mức bằng phao cơ là gì?", options: ["Dải đo hẹp, khó mở rộng dải đo, sai số lớn", "Không lưu lại được số liệu đo lường", "Không đưa được số liệu đo hiển thị trên máy tính", "Tất cả các phương án trên."], ans: 3 },
+      { id: 197, part: "Phần 4: Mức", q: "Cần làm gì để mở rộng dải đo khi sử dụng phao thuần túy cơ đo mức?", options: ["Biến tín hiệu cơ thành tín hiệu điện", "Dùng biến trở có chiều dài lớn hơn hoặc bằng chiều cao mức cần đo", "Thu hẹp chiều cao mức cần đo theo tỷ lệ chiều dài biến trở", "Tất cả các phương án trên."], ans: 1 },
+      { id: 198, part: "Phần 4: Mức", q: "Tại sao người ta không sử dụng phao cơ đo mức cho dải đo rộng?", options: ["Vì khi dải đo rộng thì biến trở có gắn thước chia độ phải có kích thước lớn, gây tốn kém nguyên vật liệu và khó thi công", "Vì con người chưa khám phá ra phương pháp mở rộng thang đo đối với phao cơ", "Vì tuổi thọ phao cơ và thước chia độ không cao", "Tất cả các phương án trên."], ans: 0 },
+      { id: 199, part: "Phần 4: Mức", q: "Người ta mở rộng dải đo mức bằng phao cơ-điện theo phương pháp nào sau đây? (và sai số phụ thuộc vào độ chính xác thước chia độ, độ nổi của phao, độ nhạy con trượt)", options: ["Biến tín hiệu cơ thành tín hiệu điện", "Làm hình dáng của phao cơ có chiều dài bằng chiều cao cột mức cần đo, và trên phao cơ có gắn thước đo", "Làm dây phao cơ dài bằng cột mức cần đo", "Tất cả các phương án trên."], ans: 0 },
+      { id: 200, part: "Phần 4: Mức", q: "Một phao cơ hoạt động bình thường, bộ phận nào thường gây ra sai số lớn nhất cho phao cơ?", options: ["Thước chia độ của phao cơ", "Trọng lượng phao cơ", "Con trượt trên thước chia độ", "Ròng rọc của phao cơ"], ans: 0 },
+      { id: 201, part: "Phần 4: Mức", q: "Phương pháp đo mức nào cho bình kín được phát hiện sớm nhất?", options: ["Đo mức bằng ống thủy tinh", "Đo mức bằng phao cơ", "Đo mức bằng phao cơ-điện", "Đo mức bằng điện dung"], ans: 0 },
+      { id: 202, part: "Phần 4: Mức", q: "Thước chia độ trong phương pháp đo mức bằng ống thủy tinh được gắn ở đâu?", options: ["Gắn trên bình cần đo mức", "Gắn trên thước đo đặt ngay sát ống thủy tinh", "Gắn giữa vị trí của ống thủy tinh và bình đo cần mức", "Gắn trên ống thủy tinh"], ans: 3 },
+      { id: 203, part: "Phần 4: Mức", q: "Đo mức bằng ống thủy tinh chỉ đo được trong phạm vi nào?", options: ["Phạm vi hẹp", "Phạm vi rộng", "Phạm vi rộng hoặc phạm vi hẹp", "Phạm vi rất hẹp (vài mm nước)"], ans: 2 },
+      { id: 204, part: "Phần 4: Mức", q: "Đâu là yếu tố gây ra sai số cho thước chia độ trong phương pháp đo mức bằng ống thủy tinh?", options: ["Dải đo của thước đo", "Độ nét của vạch chia độ", "Khoảng chia độ", "Chiều dài của vạch chia độ"], ans: 2 },
+      { id: 205, part: "Phần 4: Mức", q: "Yếu tố gây ra sai số cho thước chia độ trong phương pháp đo mức bằng ống thủy tinh là:", options: ["Độ nét của vạch chia độ", "Chiều rộng vạch chia độ", "Chiều dài của vạch chia độ", "Số lượng vạch chia độ"], ans: 1 },
+      { id: 206, part: "Phần 4: Mức", q: "Đo mức bằng ống thủy tinh thường chịu được áp suất nào?", options: ["Áp suất cao", "Áp suất thấp", "Áp suất thấp và áp suất cao", "Tất cả các trường hợp trên"], ans: 1 },
+      { id: 207, part: "Phần 4: Mức", q: "Đo mức bằng ống thủy tinh được kẹp bởi khung thép chịu được áp suất nào?", options: ["Áp suất cao", "Áp suất thấp", "Áp suất thấp và áp suất cao", "Tất cả các trường hợp trên"], ans: 0 },
+      { id: 208, part: "Phần 4: Mức", q: "Đo mức bằng ống thủy tinh cho đối tượng có áp suất cao thường dùng ống thủy tinh loại nào?", options: ["Ống thủy tinh được kẹp bởi khung thép", "Ống thủy tinh thường", "Ống thủy tinh dày", "Tất cả các trường hợp trên"], ans: 0 },
+      { id: 209, part: "Phần 4: Mức", q: "Ống thủy tinh loại thường đo mức trong phạm vi bao nhiêu?", options: ["Không quá 0,8m", "Không quá 1,2m", "Không quá 1,4m", "Không quá 1,6m"], ans: 0 },
+      { id: 210, part: "Phần 4: Mức", q: "Ống thủy tinh loại tấm đo mức trong phạm vi bao nhiêu?", options: ["Không quá 0,35m", "Không quá 0,5m", "Không quá 0,7m", "Không quá 1,0m"], ans: 0 },
+      { id: 211, part: "Phần 4: Mức", q: "Nhược điểm của phương pháp đo mức bằng ống thủy tinh là gì? (về độ bền, bám bẩn, truyền xa)", options: ["Dễ vỡ", "Dễ bị bám bẩn", "Không truyền được số đo đi xa", "Tất cả các trường hợp trên"], ans: 3 },
+      { id: 212, part: "Phần 4: Mức", q: "Đâu là nhược điểm của phương pháp đo mức bằng ống thủy tinh? (về độ rõ ràng của số đọc)", options: ["Dễ vỡ", "Số đọc không đủ rõ ràng", "Không truyền được số đo đi xa", "Tất cả các trường hợp trên"], ans: 3 },
+
+      // ================= PHẦN 5: CẢM BIẾN TỐC ĐỘ (19 CÂU) =================
+      { id: 213, part: "Phần 5: Cảm biến tốc độ", q: "Gia tốc kế áp trở có cấu tạo gồm:", options: ["Tấm mỏng đàn hồi (1 đầu gắn với giá đỡ, 1 đầu gắn với khối lượng rung), trên tấm mỏng gắn 2 đến 4 áp trở mắc dạng mạch cầu Wheatstone", "Tấm mỏng không đàn hồi (1 đầu gắn giá đỡ, 1 đầu gắn khối lượng rung), trên tấm gắn 2 đến 4 áp trở mắc mạch cầu", "Tấm mỏng đàn hồi, trên tấm gắn 1 áp trở", "Tấm mỏng không đàn hồi, trên tấm gắn 1 áp trở"], ans: 0 },
+      { id: 214, part: "Phần 5: Cảm biến tốc độ", q: "Đặc điểm của cảm biến gia tốc điện dung:", options: ["Giá thành rẻ, phát hiện tần số rung động nhỏ, dễ dàng tích hợp với mạch điện tử", "Giá thành rẻ, không phát hiện được tần số rung động nhỏ, dễ tích hợp với mạch điện tử", "Giá thành đắt, phát hiện được tần số rung nhỏ, dễ tích hợp mạch điện tử", "Giá thành đắt, không phát hiện tần số rung nhỏ, khó tích hợp mạch điện tử"], ans: 0 },
+      { id: 215, part: "Phần 5: Cảm biến tốc độ", q: "Vật liệu thường được dùng để chế tạo gia tốc kế áp điện là:", options: ["Silicon đơn tinh thể", "Silicon đa tinh thể", "Sắt từ", "Điện dung"], ans: 0 },
+      { id: 216, part: "Phần 5: Cảm biến tốc độ", q: "Hiệu ứng Piezoresistive dùng trong đo gia tốc kế dựa trên nguyên lý nào?", options: ["Thay đổi điện trở của vật liệu bán dẫn do tác động cơ học bên trong", "Thay đổi hình dạng của vật liệu kim loại do tác động lực", "Thay đổi tính chất vật lý của vật khi bị tác động của lực bên ngoài", "Thay đổi điện áp khi bị lực tác động từ bên ngoài."], ans: 0 },
+      { id: 217, part: "Phần 5: Cảm biến tốc độ", q: "Phát biểu nào sau đây đúng với cảm biến đo lường gia tốc:", options: ["Dựa trên hiệu ứng nhiệt điện", "Dựa trên hiệu ứng áp điện", "Dựa trên hiệu ứng hỏa điện", "Tất cả đều sai"], ans: 1 },
+      { id: 218, part: "Phần 5: Cảm biến tốc độ", q: "Đơn vị đo lường gia tốc trong hệ SI là:", options: ["m/s² (ms⁻²)", "g", "vòng / phút", "Tất cả đều sai"], ans: 0 },
+      { id: 219, part: "Phần 5: Cảm biến tốc độ", q: "Gia tốc kế là:", options: ["Thiết bị có thể phát hiện sự chuyển động hay vị trí vật", "Thiết bị chuyển đổi sự chuyển động quay trở thành vị trí vật", "Thiết bị có thể phát hiện sự chuyển động hay sự rung động vật", "Tất cả đều đúng"], ans: 2 },
+      { id: 220, part: "Phần 5: Cảm biến tốc độ", q: "Gia tốc kế sử dụng:", options: ["Các cảm biến biến dạng áp điện trở", "Các cảm biến biến dạng áp điện", "Các phần tử chuyển đổi điện dung", "Tất cả đều đúng"], ans: 3 },
+      { id: 221, part: "Phần 5: Cảm biến tốc độ", q: "Cảm biến gia tốc sử dụng phần tử chuyển đổi:", options: ["Piezoresistor", "Piezo electric", "Biến đổi tần số sóng radio", "Tất cả đều đúng"], ans: 3 },
+      { id: 222, part: "Phần 5: Cảm biến tốc độ", q: "Cảm biến đo lường gia tốc hoạt động chủ yếu dựa trên nguyên lý:", options: ["Dựa trên hiệu ứng nhiệt điện", "Dựa trên hiệu ứng áp điện", "Dựa trên hiệu ứng hỏa điện", "Tất cả đều sai"], ans: 1 },
+      { id: 223, part: "Phần 5: Cảm biến tốc độ", q: "Encoder là:", options: ["Thiết bị cơ điện có thể phát hiện sự chuyển động hay vị trí vật", "Thiết bị dựa trên quang trở có thể phát hiện sự chuyển động hay vị trí vật", "Thiết bị cơ điện chuyển đổi sự chuyển động quay trở thành vị trí vật", "Tất cả đều đúng"], ans: 1 },
+      { id: 224, part: "Phần 5: Cảm biến tốc độ", q: "Đĩa quay dùng trong encoder:", options: ["Tương đối, sóng ra dạng sin", "Tuyệt đối, sóng ra có mã BCD", "Tương đối, sóng ra dạng vuông", "Tất cả đều sai"], ans: 2 },
+      { id: 225, part: "Phần 5: Cảm biến tốc độ", q: "Số lỗ đục trên đĩa xác định:", options: ["Phạm vi hoạt động của encoder", "Tốc độ làm việc của encoder", "Độ phân giải của encoder", "Tất cả đều đúng."], ans: 2 },
+      { id: 226, part: "Phần 5: Cảm biến tốc độ", q: "Để kết quả đo được chính xác người ta cần chọn:", options: ["Encoder có tần số làm việc cao", "Encoder có hai kênh ngõ ra A, B", "Encoder có độ phân giải cao", "Bao gồm các điều kiện trên"], ans: 3 },
+      { id: 227, part: "Phần 5: Cảm biến tốc độ", q: "Cho số rãnh của đĩa là 100 rãnh. Trong 1 giây vi điều khiển đếm được 2500 xung. Hỏi tốc độ động cơ bằng bao nhiêu (vòng/giây)?", options: ["5 vòng/giây", "10 vòng/giây", "15 vòng/giây", "25 vòng/giây"], ans: 3 },
+      { id: 228, part: "Phần 5: Cảm biến tốc độ", q: "Cho số rãnh của đĩa là 100 rãnh. Trong 2 phút vi điều khiển đếm được 50000 xung. Hỏi tốc độ động cơ bằng bao nhiêu (vòng/phút)?", options: ["150 vòng/phút", "200 vòng/phút", "300 vòng/phút", "250 vòng/phút"], ans: 3 },
+      { id: 229, part: "Phần 5: Cảm biến tốc độ", q: "Cho số rãnh của đĩa là 100 rãnh. Trong 2 phút vi điều khiển đếm được 50000 xung. Hỏi tốc độ động cơ bằng bao nhiêu (vòng/giây)?", options: ["2.5 vòng/giây", "3 vòng/giây", "5 vòng/giây", "4.17 vòng/giây"], ans: 3 },
+      { id: 230, part: "Phần 5: Cảm biến tốc độ", q: "Cho số rãnh của đĩa là 100 rãnh. Trong 1 giây vi điều khiển đếm được 2500 xung. Hỏi tốc độ động cơ bằng bao nhiêu (vòng/phút)?", options: ["300 vòng/phút", "600 vòng/phút", "900 vòng/phút", "1500 vòng/phút"], ans: 3 },
+      { id: 231, part: "Phần 5: Cảm biến tốc độ", q: "Đĩa trong encoder càng nhiều vòng khoét lỗ thì độ chính xác khi đo tốc độ:", options: ["Càng thấp", "Không thay đổi", "Càng cao", "Tất cả đều sai"], ans: 2 }
+    ];
+
+    // =========================================================================
+    // 3. STATE MANAGEMENT & LOCAL STORAGE
+    // =========================================================================
+    const STORAGE_KEY = 'epu_dldlkd_progress_v1';
+
+    let progress = loadProgress();
+    let activeSession = null; // { mode: 'practice'|'exam'|'wrong'|'starred', items: [], currentIndex: 0, answers: {}, submitted: false, timerId: null, secondsLeft: 0 }
+
+    function loadProgress() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (saved && typeof saved === 'object') {
+          return {
+            doneIds: Array.isArray(saved.doneIds) ? saved.doneIds : [],
+            wrongIds: Array.isArray(saved.wrongIds) ? saved.wrongIds : [],
+            starredIds: Array.isArray(saved.starredIds) ? saved.starredIds : [],
+            lastAccuracy: typeof saved.lastAccuracy === 'number' ? saved.lastAccuracy : 0
+          };
+        }
+      } catch (e) {}
+      return { doneIds: [], wrongIds: [], starredIds: [], lastAccuracy: 0 };
+    }
+
+    function saveProgress() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+      renderDashboardStats();
+    }
+
+    function renderDashboardStats() {
+      document.getElementById('total-count-label').textContent = QUESTIONS.length;
+      document.getElementById('stat-done').textContent = progress.doneIds.length;
+      document.getElementById('stat-accuracy').textContent = `${progress.lastAccuracy}%`;
+      document.getElementById('stat-wrong').textContent = progress.wrongIds.length;
+
+      document.getElementById('btn-wrong-badge').textContent = progress.wrongIds.length;
+      document.getElementById('btn-star-badge').textContent = progress.starredIds.length;
+    }
+
+    // =========================================================================
+    // 4. DASHBOARD ACTIONS & PART FILTER
+    // =========================================================================
+    function selectPartRange(partNum) {
+      const ranges = {
+        0: [1, QUESTIONS.length],
+        1: [1, 59],
+        2: [60, 100],
+        3: [101, 130],
+        4: [131, 212],
+        5: [213, 231]
+      };
+      const [from, to] = ranges[partNum] || [1, QUESTIONS.length];
+      document.getElementById('practice-from').value = from;
+      document.getElementById('practice-to').value = to;
+
+      document.querySelectorAll('.part-pill').forEach(btn => {
+        if (Number(btn.dataset.part) === partNum) {
+          btn.className = 'part-pill active px-3 py-1.5 rounded-lg text-xs font-medium bg-[#00ff66]/15 text-[#00ff66] border border-[#00ff66]/40 transition';
+        } else {
+          btn.className = 'part-pill px-3 py-1.5 rounded-lg text-xs font-medium bg-[#09100c] text-slate-300 border border-[#183324] hover:border-[#00ff66]/50 transition';
+        }
+      });
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function startPractice() {
+      let from = parseInt(document.getElementById('practice-from').value, 10) || 1;
+      let to = parseInt(document.getElementById('practice-to').value, 10) || QUESTIONS.length;
+      const isShuffle = document.getElementById('practice-shuffle').checked;
+
+      from = Math.max(1, Math.min(from, QUESTIONS.length));
+      to = Math.max(from, Math.min(to, QUESTIONS.length));
+
+      let subset = QUESTIONS.slice(from - 1, to);
+      if (isShuffle) subset = shuffleArray(subset);
+
+      launchSession({
+        mode: 'practice',
+        title: `Luyện tập (Câu ${from}–${to})`,
+        items: subset
+      });
+    }
+
+    function startExam() {
+      let count = parseInt(document.getElementById('exam-count').value, 10) || 40;
+      let minutes = parseInt(document.getElementById('exam-minutes').value, 10) || 30;
+
+      count = Math.max(1, Math.min(count, QUESTIONS.length));
+      minutes = Math.max(1, Math.min(minutes, 180));
+
+      const subset = shuffleArray(QUESTIONS).slice(0, count);
+
+      launchSession({
+        mode: 'exam',
+        title: `Thi thử (${count} câu)`,
+        items: subset,
+        secondsLeft: minutes * 60
+      });
+    }
+
+    function startWrongReview() {
+      if (progress.wrongIds.length === 0) {
+        showToast('Tuyệt vời! Bạn chưa có câu sai nào cần ôn.');
+        return;
+      }
+      const subset = QUESTIONS.filter(q => progress.wrongIds.includes(q.id));
+      launchSession({
+        mode: 'wrong',
+        title: `Ôn tập câu sai (${subset.length} câu)`,
+        items: subset
+      });
+    }
+
+    function startStarredReview() {
+      if (progress.starredIds.length === 0) {
+        showToast('Bạn chưa đánh dấu ★ câu hỏi nào.');
+        return;
+      }
+      const subset = QUESTIONS.filter(q => progress.starredIds.includes(q.id));
+      launchSession({
+        mode: 'starred',
+        title: `Câu đã đánh dấu ★ (${subset.length} câu)`,
+        items: subset
+      });
+    }
+
+    // =========================================================================
+    // 5. QUIZ SESSION & INTERACTION
+    // =========================================================================
+    function launchSession({ mode, title, items, secondsLeft = 0 }) {
+      stopTimer();
+      activeSession = {
+        mode,
+        title,
+        items,
+        currentIndex: 0,
+        answers: {}, // { questionId: selectedOptionIndex }
+        submitted: false,
+        secondsLeft,
+        timerId: null
+      };
+
+      document.getElementById('dashboard-view').classList.add('hidden');
+      document.getElementById('quiz-view').classList.remove('hidden');
+      document.getElementById('exam-result-banner').classList.add('hidden');
+      document.getElementById('quiz-mode-title').textContent = title;
+
+      const timerBox = document.getElementById('exam-timer-box');
+      const submitBtn = document.getElementById('submit-exam-btn');
+
+      if (mode === 'exam') {
+        timerBox.classList.remove('hidden');
+        submitBtn.classList.remove('hidden');
+        updateTimerDisplay();
+        activeSession.timerId = setInterval(() => {
+          activeSession.secondsLeft--;
+          updateTimerDisplay();
+          if (activeSession.secondsLeft <= 0) {
+            stopTimer();
+            submitExam(true);
+          }
+        }, 1000);
+      } else {
+        timerBox.classList.add('hidden');
+        submitBtn.classList.add('hidden');
+      }
+
+      renderQuestion();
+      renderPalette();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function stopTimer() {
+      if (activeSession && activeSession.timerId) {
+        clearInterval(activeSession.timerId);
+        activeSession.timerId = null;
+      }
+    }
+
+    function updateTimerDisplay() {
+      if (!activeSession) return;
+      const m = Math.floor(Math.max(0, activeSession.secondsLeft) / 60);
+      const s = Math.max(0, activeSession.secondsLeft) % 60;
+      document.getElementById('exam-timer').textContent =
+        `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function goHome() {
+      stopTimer();
+      activeSession = null;
+      document.getElementById('quiz-view').classList.add('hidden');
+      document.getElementById('dashboard-view').classList.remove('hidden');
+      renderDashboardStats();
+    }
+
+    function renderQuestion() {
+      if (!activeSession) return;
+      const { items, currentIndex, mode, answers, submitted } = activeSession;
+      const q = items[currentIndex];
+
+      document.getElementById('quiz-progress-text').textContent = `Câu ${currentIndex + 1} / ${items.length}`;
+      document.getElementById('q-part-badge').textContent = q.part;
+      document.getElementById('q-original-num').textContent = `Câu gốc #${q.id}`;
+      document.getElementById('q-text').textContent = `Câu ${currentIndex + 1}: ${q.q}`;
+
+      // Update Star button
+      const isStarred = progress.starredIds.includes(q.id);
+      const starBtn = document.getElementById('star-btn');
+      if (isStarred) {
+        starBtn.innerHTML = '★ Đã đánh dấu';
+        starBtn.className = 'px-3 py-1.5 rounded-lg bg-amber-500/15 border border-amber-400 text-sm font-semibold text-amber-300 transition';
+      } else {
+        starBtn.innerHTML = '☆ Đánh dấu';
+        starBtn.className = 'px-3 py-1.5 rounded-lg bg-[#080e0b] border border-[#1d3d2b] hover:border-amber-400 text-sm font-semibold text-slate-300 transition';
+      }
+
+      // Render Options
+      const container = document.getElementById('options-container');
+      container.innerHTML = '';
+
+      const userChoice = answers[q.id];
+      const revealAnswer = (mode !== 'exam') ? (userChoice !== undefined) : submitted;
+      const letters = ['A', 'B', 'C', 'D'];
+
+      q.options.forEach((optText, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+
+        let cardClass = 'w-full text-left p-3.5 sm:p-4 rounded-xl border transition-all flex items-start gap-3 ';
+        let badgeClass = 'w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 mt-0.5 ';
+
+        if (!revealAnswer) {
+          if (userChoice === idx) {
+            cardClass += 'bg-[#00ff66]/15 border-[#00ff66] text-white';
+            badgeClass += 'bg-[#00ff66] text-[#04140a]';
+          } else {
+            cardClass += 'bg-[#080e0b] hover:bg-[#0e1a14] border-[#183324] hover:border-[#00ff66]/50 text-slate-200';
+            badgeClass += 'bg-[#101f17] text-slate-300 border border-[#1e3d2b]';
+          }
+        } else {
+          if (idx === q.ans) {
+            cardClass += 'bg-[#00ff66]/15 border-[#00ff66] text-white shadow-[0_0_15px_rgba(0,255,102,0.15)]';
+            badgeClass += 'bg-[#00ff66] text-[#04140a]';
+          } else if (userChoice === idx && idx !== q.ans) {
+            cardClass += 'bg-rose-500/15 border-rose-500 text-rose-100';
+            badgeClass += 'bg-rose-500 text-white';
+          } else {
+            cardClass += 'bg-[#080e0b]/70 border-[#13261b] text-slate-400 opacity-75';
+            badgeClass += 'bg-[#0e1a14] text-slate-500';
+          }
+        }
+
+        btn.className = cardClass;
+        btn.disabled = (mode !== 'exam' && userChoice !== undefined) || submitted;
+        btn.onclick = () => handleSelectOption(idx);
+
+        btn.innerHTML = `
+          <span class="${badgeClass}">${letters[idx]}</span>
+          <span class="text-sm sm:text-base leading-relaxed">${optText}</span>
+        `;
+        container.appendChild(btn);
+      });
+
+      // Feedback banner
+      const fb = document.getElementById('q-feedback');
+      if (revealAnswer) {
+        fb.classList.remove('hidden');
+        if (userChoice === q.ans) {
+          fb.className = 'mt-4 p-3.5 rounded-xl bg-[#00ff66]/10 border border-[#00ff66]/40 text-sm font-medium text-[#00ff66]';
+          fb.innerHTML = `✔ Chính xác! Đáp án đúng là <strong>${letters[q.ans]}</strong>.`;
+        } else if (userChoice === undefined) {
+          fb.className = 'mt-4 p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/40 text-sm font-medium text-amber-300';
+          fb.innerHTML = `⚠ Bạn chưa chọn đáp án. Đáp án đúng là <strong>${letters[q.ans]}. ${q.options[q.ans]}</strong>`;
+        } else {
+          fb.className = 'mt-4 p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/40 text-sm font-medium text-rose-300';
+          fb.innerHTML = `✘ Chưa đúng! Đáp án chính xác là <strong>${letters[q.ans]}. ${q.options[q.ans]}</strong>`;
+        }
+      } else {
+        fb.classList.add('hidden');
+      }
+
+      // Nav buttons state
+      document.getElementById('prev-btn').disabled = currentIndex === 0;
+      const nextBtn = document.getElementById('next-btn');
+      if (currentIndex === items.length - 1) {
+        nextBtn.textContent = mode === 'exam' && !submitted ? 'Nộp bài ✓' : 'Hoàn thành ✓';
+      } else {
+        nextBtn.textContent = 'Câu tiếp →';
+      }
+
+      renderPalette();
+    }
+
+    function handleSelectOption(optIdx) {
+      if (!activeSession) return;
+      const { mode, items, currentIndex, answers, submitted } = activeSession;
+      if (submitted) return;
+
+      const q = items[currentIndex];
+      if (mode !== 'exam' && answers[q.id] !== undefined) return;
+
+      answers[q.id] = optIdx;
+
+      if (mode !== 'exam') {
+        const isCorrect = (optIdx === q.ans);
+
+        // Play Distinct Audio Feedback
+        if (isCorrect) {
+          playCorrectSound();
+        } else {
+          playWrongSound();
+        }
+
+        // Track Done & Wrong in LocalStorage
+        if (!progress.doneIds.includes(q.id)) {
+          progress.doneIds.push(q.id);
+        }
+
+        if (isCorrect) {
+          progress.wrongIds = progress.wrongIds.filter(id => id !== q.id);
+        } else {
+          if (!progress.wrongIds.includes(q.id)) {
+            progress.wrongIds.push(q.id);
+          }
+        }
+
+        // Update session accuracy
+        const answeredIds = Object.keys(answers).map(Number);
+        const correctCount = answeredIds.filter(id => {
+          const item = items.find(x => x.id === id);
+          return item && answers[id] === item.ans;
+        }).length;
+        progress.lastAccuracy = Math.round((correctCount / answeredIds.length) * 100);
+
+        saveProgress();
+      }
+
+      renderQuestion();
+    }
+
+    function prevQuestion() {
+      if (!activeSession || activeSession.currentIndex === 0) return;
+      activeSession.currentIndex--;
+      renderQuestion();
+    }
+
+    function nextQuestion() {
+      if (!activeSession) return;
+      if (activeSession.currentIndex < activeSession.items.length - 1) {
+        activeSession.currentIndex++;
+        renderQuestion();
+      } else {
+        if (activeSession.mode === 'exam' && !activeSession.submitted) {
+          confirmSubmitExam();
+        } else {
+          goHome();
+        }
+      }
+    }
+
+    function jumpToQuestion(idx) {
+      if (!activeSession) return;
+      activeSession.currentIndex = idx;
+      renderQuestion();
+    }
+
+    function toggleStarCurrent() {
+      if (!activeSession) return;
+      const q = activeSession.items[activeSession.currentIndex];
+      const exists = progress.starredIds.includes(q.id);
+      if (exists) {
+        progress.starredIds = progress.starredIds.filter(id => id !== q.id);
+        showToast('Đã bỏ đánh dấu câu hỏi');
+      } else {
+        progress.starredIds.push(q.id);
+        showToast('Đã đánh dấu ★ câu khó');
+      }
+      saveProgress();
+      renderQuestion();
+    }
+
+    function renderPalette() {
+      if (!activeSession) return;
+      const { items, currentIndex, answers, mode, submitted } = activeSession;
+      const grid = document.getElementById('question-grid');
+      grid.innerHTML = '';
+
+      const answeredCount = Object.keys(answers).length;
+      document.getElementById('palette-legend').textContent = `${answeredCount}/${items.length}`;
+
+      items.forEach((item, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = idx + 1;
+
+        const userChoice = answers[item.id];
+        const isCurrent = idx === currentIndex;
+        const isStar = progress.starredIds.includes(item.id);
+        const reveal = (mode !== 'exam') ? (userChoice !== undefined) : submitted;
+
+        let cls = 'h-8 rounded-md text-xs font-semibold border transition flex items-center justify-center relative ';
+
+        if (reveal) {
+          if (userChoice === item.ans) {
+            cls += 'bg-[#00ff66]/20 border-[#00ff66] text-[#00ff66] ';
+          } else {
+            cls += 'bg-rose-500/20 border-rose-500 text-rose-300 ';
+          }
+        } else if (userChoice !== undefined) {
+          cls += 'bg-[#00ff66]/20 border-[#00ff66]/70 text-[#00ff66] ';
+        } else if (isStar) {
+          cls += 'bg-amber-500/15 border-amber-400/70 text-amber-300 ';
+        } else {
+          cls += 'bg-[#080e0b] border-[#183324] text-slate-400 hover:border-slate-500 ';
+        }
+
+        if (isCurrent) {
+          cls += 'ring-2 ring-white scale-105 z-10 ';
+        }
+
+        btn.className = cls;
+        btn.onclick = () => jumpToQuestion(idx);
+        grid.appendChild(btn);
+      });
+    }
+
+    // =========================================================================
+    // 6. EXAM SUBMISSION & MODALS
+    // =========================================================================
+    function confirmSubmitExam() {
+      if (!activeSession || activeSession.submitted) return;
+      const total = activeSession.items.length;
+      const done = Object.keys(activeSession.answers).length;
+      const unans = total - done;
+
+      openModal({
+        title: 'Nộp bài thi thử?',
+        message: unans > 0
+          ? `Bạn đã làm ${done}/${total} câu (còn ${unans} câu chưa chọn). Bạn có chắc chắn muốn nộp bài ngay bây giờ?`
+          : `Bạn đã hoàn thành tất cả ${total}/${total} câu. Xác nhận nộp bài để xem điểm?`,
+        confirmText: 'Nộp bài ngay',
+        onConfirm: () => submitExam(false)
+      });
+    }
+
+    function submitExam(isTimeUp = false) {
+      if (!activeSession || activeSession.submitted) return;
+      stopTimer();
+      activeSession.submitted = true;
+
+      let correctCount = 0;
+      activeSession.items.forEach(q => {
+        const choice = activeSession.answers[q.id];
+        if (!progress.doneIds.includes(q.id)) {
+          progress.doneIds.push(q.id);
+        }
+        if (choice === q.ans) {
+          correctCount++;
+          progress.wrongIds = progress.wrongIds.filter(id => id !== q.id);
+        } else {
+          if (!progress.wrongIds.includes(q.id)) {
+            progress.wrongIds.push(q.id);
+          }
+        }
+      });
+
+      const pct = Math.round((correctCount / activeSession.items.length) * 100);
+      progress.lastAccuracy = pct;
+      saveProgress();
+
+      if (pct >= 50) playCorrectSound();
+      else playWrongSound();
+
+      document.getElementById('submit-exam-btn').classList.add('hidden');
+      const banner = document.getElementById('exam-result-banner');
+      banner.classList.remove('hidden');
+      document.getElementById('exam-score-headline').textContent =
+        `${isTimeUp ? 'Hết giờ! ' : ''}Đúng ${correctCount} / ${activeSession.items.length} câu (${pct}%)`;
+
+      activeSession.currentIndex = 0;
+      renderQuestion();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openResetModal() {
+      openModal({
+        title: 'Xóa toàn bộ tiến độ?',
+        message: 'Hành động này sẽ đặt lại số câu đã làm, tỷ lệ đúng gần nhất, danh sách câu sai và câu đánh dấu ★ về 0. Bạn có chắc chắn?',
+        confirmText: 'Xóa tiến độ',
+        onConfirm: () => {
+          progress = { doneIds: [], wrongIds: [], starredIds: [], lastAccuracy: 0 };
+          saveProgress();
+          showToast('Đã xóa toàn bộ tiến độ học tập');
+        }
+      });
+    }
+
+    function openModal({ title, message, confirmText, onConfirm }) {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-message').textContent = message;
+      const confirmBtn = document.getElementById('modal-confirm-btn');
+      confirmBtn.textContent = confirmText || 'Đồng ý';
+      confirmBtn.onclick = () => {
+        closeModal();
+        if (onConfirm) onConfirm();
+      };
+      document.getElementById('custom-modal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('custom-modal').classList.add('hidden');
+    }
+
+    let toastTimeout = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-text').textContent = msg;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 2500);
+    }
+
+    // Keyboard shortcuts
+    document.addEventListener('keydown', (e) => {
+      if (!activeSession || !document.getElementById('custom-modal').classList.contains('hidden')) return;
+      if (['1', '2', '3', '4'].includes(e.key)) {
+        handleSelectOption(Number(e.key) - 1);
+      } else if (e.key === 'ArrowRight') {
+        nextQuestion();
+      } else if (e.key === 'ArrowLeft') {
+        prevQuestion();
+      }
+    });
+
+    // Initialize App on Load
+    window.onload = function () {
+      updateSoundUI();
+      renderDashboardStats();
+    };
+  </script>
+</body>
+</html>
