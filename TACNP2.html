@@ -1,0 +1,1511 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tiếng Anh Chuyên Ngành (EPU) - Ôn Tập Trắc Nghiệm</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            emeraldMint: {
+              bg: '#081410',
+              surface: '#0e221b',
+              primary: '#2ee59d',
+              highlight: '#5ef0b8',
+              darkText: '#041710',
+              text: '#edf7f3',
+              muted: '#8cb0a2',
+              coral: '#ff6b7a',
+              coralDark: '#2f1218',
+              amber: '#fbbf24',
+              amberDark: '#2c2008',
+            }
+          },
+          boxShadow: {
+            'mint': '0 0 24px rgba(46, 229, 157, 0.28)',
+            'mint-strong': '0 0 34px rgba(46, 229, 157, 0.50)',
+            'logo-glow': '0 0 22px rgba(46, 229, 157, 0.42)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #081410;
+      color: #edf7f3;
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Ambient Deep Forest Emerald Liquid Background */
+    .ambient-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(46, 229, 157, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 84% 26%, rgba(94, 240, 184, 0.10) 0%, transparent 46%),
+        radial-gradient(circle at 50% 90%, rgba(20, 83, 62, 0.25) 0%, transparent 55%),
+        linear-gradient(180deg, #06100d 0%, #081410 50%, #050d0a 100%);
+    }
+
+    .bokeh-orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(85px);
+      opacity: 0.45;
+      animation: floatOrb 18s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      width: 380px;
+      height: 380px;
+      background: rgba(46, 229, 157, 0.18);
+      top: -80px;
+      left: -50px;
+    }
+
+    .orb-2 {
+      width: 440px;
+      height: 440px;
+      background: rgba(16, 118, 86, 0.24);
+      bottom: 5%;
+      right: -90px;
+      animation-delay: -6s;
+    }
+
+    .orb-3 {
+      width: 300px;
+      height: 300px;
+      background: rgba(94, 240, 184, 0.12);
+      top: 44%;
+      left: 36%;
+      animation-delay: -11s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(26px, -20px, 0) scale(1.06); }
+    }
+
+    /* Sticky Top Glass Navbar */
+    .liquid-navbar {
+      background: linear-gradient(180deg, rgba(14, 34, 27, 0.78) 0%, rgba(8, 20, 16, 0.72) 100%);
+      backdrop-filter: blur(24px) saturate(150%);
+      -webkit-backdrop-filter: blur(24px) saturate(150%);
+      border-bottom: 1px solid rgba(46, 229, 157, 0.16);
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.65), inset 0 1px 0 0 rgba(255, 255, 255, 0.10);
+    }
+
+    /* Liquid Glass Panels with Specular Top/Left Highlights & Radial Emerald Glow */
+    .liquid-glass {
+      position: relative;
+      background:
+        radial-gradient(120% 90% at 50% 0%, rgba(46, 229, 157, 0.11) 0%, rgba(14, 34, 27, 0.62) 55%, rgba(9, 23, 18, 0.78) 100%);
+      backdrop-filter: blur(24px) saturate(150%);
+      -webkit-backdrop-filter: blur(24px) saturate(150%);
+      border: 1px solid rgba(46, 229, 157, 0.18);
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      border-left: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow:
+        0 18px 40px -12px rgba(0, 0, 0, 0.72),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .liquid-glass-featured {
+      border-color: rgba(46, 229, 157, 0.35);
+      box-shadow:
+        0 20px 45px -12px rgba(0, 0, 0, 0.75),
+        0 0 32px -8px rgba(46, 229, 157, 0.22),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.18);
+    }
+
+    .liquid-subglass {
+      background: linear-gradient(160deg, rgba(16, 40, 32, 0.62) 0%, rgba(8, 21, 17, 0.78) 100%);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(46, 229, 157, 0.16);
+      border-top: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+    }
+
+    .liquid-pill {
+      background: rgba(14, 34, 27, 0.68);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(46, 229, 157, 0.20);
+      border-top: 1px solid rgba(255, 255, 255, 0.10);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.07);
+    }
+
+    .liquid-pill:hover {
+      background: rgba(22, 52, 42, 0.85);
+      border-color: rgba(94, 240, 184, 0.45);
+    }
+
+    .liquid-pill.active {
+      background: linear-gradient(135deg, rgba(46, 229, 157, 0.24) 0%, rgba(14, 38, 30, 0.9) 100%);
+      border-color: #2ee59d;
+      color: #5ef0b8;
+      box-shadow: 0 0 18px rgba(46, 229, 157, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+
+    /* Custom Scrollbar */
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: rgba(8, 20, 16, 0.65);
+      border-radius: 8px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: rgba(46, 229, 157, 0.30);
+      border-radius: 8px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #2ee59d;
+    }
+
+    /* Custom Liquid Checkbox */
+    .neon-checkbox {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 18px;
+      height: 18px;
+      border: 1.5px solid rgba(94, 240, 184, 0.45);
+      border-radius: 6px;
+      background: rgba(8, 20, 16, 0.80);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.18s ease;
+      flex-shrink: 0;
+    }
+    .neon-checkbox:checked {
+      background-color: #2ee59d;
+      border-color: #2ee59d;
+      box-shadow: 0 0 12px rgba(46, 229, 157, 0.55);
+    }
+    .neon-checkbox:checked::after {
+      content: '✓';
+      color: #041710;
+      font-weight: 800;
+      font-size: 12px;
+      line-height: 1;
+    }
+
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      opacity: 0.45;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-emeraldMint-primary selection:text-emeraldMint-darkText">
+
+  <!-- AMBIENT LIQUID BACKGROUND -->
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="bokeh-orb orb-1"></div>
+    <div class="bokeh-orb orb-2"></div>
+    <div class="bokeh-orb orb-3"></div>
+  </div>
+
+  <!-- STICKY TOP GLASS NAVBAR -->
+  <header class="liquid-navbar sticky top-0 z-40 w-full">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-col md:flex-row md:items-center justify-between gap-3.5">
+      <div class="flex items-center gap-3.5">
+        <!-- Logo with Discord Link -->
+        <a href="https://discord.gg/Z8TsJnN7R" target="_blank" rel="noopener noreferrer" 
+           title="Tham gia cộng đồng Discord"
+           class="group relative w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[#07130f] border border-emeraldMint-primary/60 shadow-logo-glow hover:shadow-mint-strong hover:border-emeraldMint-highlight transition-all duration-200 flex items-center justify-center overflow-hidden shrink-0">
+          <img src="Ảnh chụp màn hình 2026-12-10 081540.jpg" alt="Logo EPU" 
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200" />
+          <svg style="display:none;" viewBox="0 0 140 140" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="stoneBg" cx="50%" cy="50%" r="65%">
+                <stop offset="0%" stop-color="#132e24"/>
+                <stop offset="55%" stop-color="#0b1c16"/>
+                <stop offset="100%" stop-color="#06100d"/>
+              </radialGradient>
+              <linearGradient id="neonTri" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#5ef0b8"/>
+                <stop offset="50%" stop-color="#2ee59d"/>
+                <stop offset="100%" stop-color="#10b981"/>
+              </linearGradient>
+              <filter id="glow" x="-25%" y="-25%" width="150%" height="150%">
+                <feGaussianBlur stdDeviation="3.2" result="blur"/>
+                <feMerge>
+                  <feMergeNode in="blur"/>
+                  <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+              </filter>
+            </defs>
+            <rect width="140" height="140" fill="url(#stoneBg)"/>
+            <path d="M0 30 L28 18 L45 45 L15 62 Z M140 20 L105 35 L118 70 L140 58 Z M12 115 L42 95 L58 135 L10 140 Z M92 102 L128 92 L138 135 L85 138 Z" fill="#183329" opacity="0.55"/>
+            <circle cx="24" cy="96" r="2.2" fill="#2ee59d" opacity="0.85"/>
+            <circle cx="114" cy="108" r="2.6" fill="#5ef0b8" opacity="0.9"/>
+            <circle cx="118" cy="34" r="1.8" fill="#2ee59d" opacity="0.75"/>
+            <polygon points="14,22 126,22 70,124" fill="none" stroke="#64748b" stroke-width="6" stroke-linejoin="round" opacity="0.55"/>
+            <polygon points="18,25 122,25 70,119" fill="rgba(46,229,157,0.10)" stroke="url(#neonTri)" stroke-width="3.5" stroke-linejoin="round" filter="url(#glow)"/>
+            <path d="M36 38 H62 V46 H45 V53 H59 V60 H45 V74 H36 Z" fill="none" stroke="#2ee59d" stroke-width="2.4" filter="url(#glow)"/>
+            <path d="M104 38 H78 V62 H94 V74 H76" fill="none" stroke="#2ee59d" stroke-width="2.4" filter="url(#glow)"/>
+            <path d="M74 33 L54 68 H69 L61 102 L88 62 H72 Z" fill="#2ee59d" stroke="#edf7f3" stroke-width="1.4" filter="url(#glow)"/>
+          </svg>
+        </a>
+
+        <div>
+          <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-emeraldMint-text leading-snug">
+            Tiếng Anh Chuyên Ngành <span class="text-emeraldMint-primary">(EPU)</span>
+          </h1>
+          <p class="text-xs sm:text-sm text-emeraldMint-muted mt-0.5">
+            <span id="totalHeaderCount" class="text-emeraldMint-text font-semibold">109</span> câu từ 3 đề thi · lưu tiến độ tự động
+          </p>
+        </div>
+      </div>
+
+      <!-- Sound Controls -->
+      <div class="flex items-center gap-2 self-start md:self-auto">
+        <button id="btnToggleSound" onclick="toggleSound()" 
+                class="liquid-pill flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-emeraldMint-text transition cursor-pointer">
+          <span id="soundIcon" class="text-base">🔊</span>
+          <span id="soundLabel">Âm thanh: Bật</span>
+        </button>
+
+        <div class="liquid-pill flex items-center rounded-xl overflow-hidden">
+          <button onclick="playCorrectSound(true)" title="Nghe thử âm thanh chọn Đúng"
+                  class="flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-semibold text-emeraldMint-primary hover:bg-emeraldMint-primary/15 border-r border-emeraldMint-primary/20 transition cursor-pointer">
+            <span>🎵</span>
+            <span>Đúng</span>
+          </button>
+          <button onclick="playWrongSound(true)" title="Nghe thử âm thanh chọn Sai"
+                  class="flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-semibold text-emeraldMint-coral hover:bg-emeraldMint-coral/15 transition cursor-pointer">
+            <span>🎵</span>
+            <span>Sai</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN WRAPPER -->
+  <div class="relative z-10 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 flex-1 flex flex-col">
+
+    <!-- ==================== VIEW 1: DASHBOARD (HOME VIEW) ==================== -->
+    <main id="dashboardView" class="space-y-5 flex-1">
+      
+      <!-- Status Pill Badge -->
+      <div class="flex items-center justify-between flex-wrap gap-3">
+        <div class="liquid-pill inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium text-emeraldMint-highlight">
+          <span class="w-2 h-2 rounded-full bg-emeraldMint-primary shadow-[0_0_8px_#2ee59d]"></span>
+          <span>Hệ thống luyện thi trắc nghiệm trực tuyến</span>
+        </div>
+      </div>
+
+      <!-- Stats Panel -->
+      <section class="liquid-glass p-4 sm:p-5 rounded-2xl">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+          <div class="liquid-subglass p-4 rounded-xl text-center">
+            <div id="statDone" class="text-2xl sm:text-3xl font-extrabold text-emeraldMint-text">0</div>
+            <div class="text-xs sm:text-sm text-emeraldMint-muted mt-1">Đã làm</div>
+          </div>
+          <div class="liquid-subglass p-4 rounded-xl text-center">
+            <div id="statAccuracy" class="text-2xl sm:text-3xl font-extrabold text-emeraldMint-primary">0%</div>
+            <div class="text-xs sm:text-sm text-emeraldMint-muted mt-1">Đúng gần nhất</div>
+          </div>
+          <div class="liquid-subglass p-4 rounded-xl text-center">
+            <div id="statWrongCount" class="text-2xl sm:text-3xl font-extrabold text-emeraldMint-coral">0</div>
+            <div class="text-xs sm:text-sm text-emeraldMint-muted mt-1">Câu sai cần ôn</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Block 1: Luyện tập -->
+      <section class="liquid-glass liquid-glass-featured p-5 sm:p-6 rounded-2xl space-y-4">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <h2 class="text-base sm:text-lg font-bold text-emeraldMint-text">Luyện tập (có đáp án ngay)</h2>
+          <span class="text-xs text-emeraldMint-muted">Chọn từng đề hoặc khoảng câu tùy ý</span>
+        </div>
+        
+        <div id="partFilters" class="flex flex-wrap gap-2">
+          <button data-part="all" data-from="1" data-to="109" onclick="selectPartFilter(this)"
+                  class="part-pill liquid-pill active px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer">
+            Tất cả (109)
+          </button>
+          <button data-part="1" data-from="1" data-to="48" onclick="selectPartFilter(this)"
+                  class="part-pill liquid-pill px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium text-emeraldMint-text transition cursor-pointer">
+            Đề 1: DE1TA (1–48)
+          </button>
+          <button data-part="2" data-from="49" data-to="63" onclick="selectPartFilter(this)"
+                  class="part-pill liquid-pill px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium text-emeraldMint-text transition cursor-pointer">
+            Đề 2 (49–63)
+          </button>
+          <button data-part="3" data-from="64" data-to="109" onclick="selectPartFilter(this)"
+                  class="part-pill liquid-pill px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium text-emeraldMint-text transition cursor-pointer">
+            Đề 3: DE3TA (64–109)
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-4 pt-1">
+          <div class="flex items-center gap-2 text-sm text-emeraldMint-muted">
+            <span>Từ câu</span>
+            <input id="practiceFrom" type="number" min="1" max="109" value="1"
+                   class="liquid-subglass w-20 px-3 py-2 rounded-xl focus:border-emeraldMint-primary focus:outline-none text-emeraldMint-text font-semibold text-center" />
+            <span>đến</span>
+            <input id="practiceTo" type="number" min="1" max="109" value="109"
+                   class="liquid-subglass w-20 px-3 py-2 rounded-xl focus:border-emeraldMint-primary focus:outline-none text-emeraldMint-text font-semibold text-center" />
+          </div>
+
+          <label class="flex items-center gap-2 cursor-pointer select-none text-sm text-emeraldMint-text hover:text-emeraldMint-highlight">
+            <input id="practiceShuffleQ" type="checkbox" class="neon-checkbox" />
+            <span>Xáo trộn câu hỏi</span>
+          </label>
+
+          <label class="flex items-center gap-2 cursor-pointer select-none text-sm text-emeraldMint-primary font-medium">
+            <input id="practiceShuffleA" type="checkbox" checked class="neon-checkbox" />
+            <span>Xáo trộn đáp án</span>
+          </label>
+        </div>
+
+        <div>
+          <button onclick="startPractice()" 
+                  class="px-5 py-2.5 rounded-xl bg-emeraldMint-primary hover:bg-emeraldMint-highlight text-emeraldMint-darkText font-bold text-sm shadow-mint hover:shadow-mint-strong transition cursor-pointer">
+            Bắt đầu luyện tập
+          </button>
+        </div>
+      </section>
+
+      <!-- Block 2: Thi thử -->
+      <section class="liquid-glass p-5 sm:p-6 rounded-2xl space-y-4">
+        <h2 class="text-base sm:text-lg font-bold text-emeraldMint-text">Thi thử (chấm điểm khi nộp bài)</h2>
+
+        <div class="flex flex-wrap items-center gap-4">
+          <div class="flex items-center gap-2 text-sm text-emeraldMint-muted">
+            <span>Số câu</span>
+            <input id="examCount" type="number" min="5" max="109" value="40"
+                   class="liquid-subglass w-20 px-3 py-2 rounded-xl focus:border-emeraldMint-primary focus:outline-none text-emeraldMint-text font-semibold text-center" />
+          </div>
+
+          <div class="flex items-center gap-2 text-sm text-emeraldMint-muted">
+            <span>Thời gian (phút)</span>
+            <input id="examMinutes" type="number" min="1" max="180" value="30"
+                   class="liquid-subglass w-20 px-3 py-2 rounded-xl focus:border-emeraldMint-primary focus:outline-none text-emeraldMint-text font-semibold text-center" />
+          </div>
+
+          <label class="flex items-center gap-2 cursor-pointer select-none text-sm text-emeraldMint-primary font-medium">
+            <input id="examShuffleA" type="checkbox" checked class="neon-checkbox" />
+            <span>Xáo trộn đáp án</span>
+          </label>
+        </div>
+
+        <div>
+          <button onclick="startExam()" 
+                  class="px-5 py-2.5 rounded-xl bg-emeraldMint-primary hover:bg-emeraldMint-highlight text-emeraldMint-darkText font-bold text-sm shadow-mint hover:shadow-mint-strong transition cursor-pointer">
+            Bắt đầu thi thử
+          </button>
+        </div>
+      </section>
+
+      <!-- Block 3: Ôn tập thông minh -->
+      <section class="liquid-glass p-5 sm:p-6 rounded-2xl space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-base sm:text-lg font-bold text-emeraldMint-text">Ôn tập thông minh</h2>
+          <label class="flex items-center gap-2 cursor-pointer select-none text-xs sm:text-sm text-emeraldMint-primary font-medium">
+            <input id="smartShuffleA" type="checkbox" checked class="neon-checkbox" />
+            <span>Xáo trộn đáp án khi ôn</span>
+          </label>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <button onclick="startWrongReview()" 
+                  class="liquid-pill flex items-center gap-2 px-4 py-2.5 rounded-xl hover:border-emeraldMint-coral/60 text-sm font-medium text-emeraldMint-text transition cursor-pointer">
+            <span>Làm lại câu sai</span>
+            <span id="badgeWrong" class="px-2 py-0.5 rounded-full text-xs font-bold bg-emeraldMint-coral/20 text-emeraldMint-coral">0</span>
+          </button>
+
+          <button onclick="startStarredReview()" 
+                  class="liquid-pill flex items-center gap-2 px-4 py-2.5 rounded-xl hover:border-emeraldMint-amber/60 text-sm font-medium text-emeraldMint-text transition cursor-pointer">
+            <span>Câu đã đánh dấu ★</span>
+            <span id="badgeStarred" class="px-2 py-0.5 rounded-full text-xs font-bold bg-emeraldMint-amber/20 text-emeraldMint-amber">0</span>
+          </button>
+
+          <button onclick="openResetModal()" 
+                  class="liquid-pill px-4 py-2.5 rounded-xl hover:border-emeraldMint-coral/50 text-sm font-medium text-emeraldMint-muted hover:text-emeraldMint-coral transition cursor-pointer">
+            Xóa tiến độ
+          </button>
+        </div>
+
+        <p class="text-xs text-emeraldMint-muted">
+          Nhấn <span class="text-emeraldMint-amber font-semibold">★</span> trong lúc làm bài để đánh dấu câu khó. Phím tắt <span class="text-emeraldMint-text font-mono">1–4</span> / <span class="text-emeraldMint-text font-mono">A–D</span> chọn đáp án, <span class="text-emeraldMint-text font-mono">← →</span> chuyển câu.
+        </p>
+      </section>
+    </main>
+
+    <!-- ==================== VIEW 2: QUIZ / EXAM VIEW ==================== -->
+    <main id="quizView" class="hidden space-y-4 flex-1">
+      
+      <!-- Top Bar -->
+      <div class="liquid-glass flex flex-wrap items-center justify-between gap-3 p-3.5 sm:px-5 rounded-2xl">
+        <div class="flex items-center gap-3 flex-wrap">
+          <button onclick="exitToDashboard()" 
+                  class="liquid-pill px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium text-emeraldMint-text transition cursor-pointer">
+            ← Trang chủ
+          </button>
+          <div class="flex items-center gap-2.5 text-sm sm:text-base">
+            <span id="quizModeTitle" class="font-bold text-emeraldMint-primary">Luyện tập (Câu 1–109)</span>
+            <span id="quizProgressText" class="text-emeraldMint-muted font-medium">Câu 1 / 109</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2.5">
+          <div id="examTimerBox" class="hidden items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-emeraldMint-primary/15 border border-emeraldMint-primary/50 text-emeraldMint-primary font-mono font-bold text-sm">
+            <span>⏱</span>
+            <span id="examTimerText">30:00</span>
+          </div>
+
+          <button id="btnStarQuestion" onclick="toggleStarCurrent()" 
+                  class="liquid-pill px-3.5 py-1.5 rounded-xl hover:border-emeraldMint-amber text-xs sm:text-sm font-semibold text-emeraldMint-text transition cursor-pointer">
+            ★ Đánh dấu
+          </button>
+
+          <button id="btnSubmitExam" onclick="confirmSubmitExam()" 
+                  class="hidden px-4 py-1.5 rounded-xl bg-emeraldMint-primary hover:bg-emeraldMint-highlight text-emeraldMint-darkText font-bold text-xs sm:text-sm shadow-mint transition cursor-pointer">
+            Nộp bài
+          </button>
+        </div>
+      </div>
+
+      <!-- Split Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        
+        <!-- Left Question Panel -->
+        <div class="lg:col-span-8 liquid-glass p-5 sm:p-6 rounded-2xl flex flex-col justify-between min-h-[430px]">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span id="qPartBadge" class="px-3 py-1 rounded-xl bg-emeraldMint-primary/15 border border-emeraldMint-primary/40 text-emeraldMint-highlight text-xs font-semibold">
+                Đề 1: DE1TA
+              </span>
+              <span id="qOrigNumber" class="text-xs text-emeraldMint-muted font-medium">
+                Mã ngân hàng #1
+              </span>
+            </div>
+
+            <h3 id="qText" class="text-base sm:text-lg font-bold text-emeraldMint-text leading-relaxed mb-5 whitespace-pre-wrap">
+              Câu 1: ...
+            </h3>
+
+            <div id="optionsContainer" class="space-y-3"></div>
+
+            <!-- Instant Feedback Banner -->
+            <div id="instantFeedback" class="hidden mt-4 p-3.5 rounded-xl border text-xs sm:text-sm font-medium leading-relaxed"></div>
+          </div>
+
+          <div class="pt-5 mt-6 border-t border-emeraldMint-primary/15 flex flex-wrap items-center justify-between gap-3">
+            <button id="btnPrevQ" onclick="prevQuestion()" 
+                    class="liquid-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-emeraldMint-text disabled:opacity-40 transition cursor-pointer">
+              ← Câu trước
+            </button>
+
+            <div class="hidden sm:flex items-center gap-1.5 text-xs text-emeraldMint-muted">
+              <span>Phím tắt:</span>
+              <kbd class="px-1.5 py-0.5 rounded bg-black/35 border border-emeraldMint-primary/25 text-emeraldMint-text font-mono">1-4</kbd>
+              <span>/</span>
+              <kbd class="px-1.5 py-0.5 rounded bg-black/35 border border-emeraldMint-primary/25 text-emeraldMint-text font-mono">A-D</kbd>
+              <span>chọn,</span>
+              <kbd class="px-1.5 py-0.5 rounded bg-black/35 border border-emeraldMint-primary/25 text-emeraldMint-text font-mono">←</kbd>
+              <kbd class="px-1.5 py-0.5 rounded bg-black/35 border border-emeraldMint-primary/25 text-emeraldMint-text font-mono">→</kbd>
+              <span>chuyển câu</span>
+            </div>
+
+            <button id="btnNextQ" onclick="nextQuestion()" 
+                    class="px-5 py-2 rounded-xl bg-emeraldMint-primary hover:bg-emeraldMint-highlight text-emeraldMint-darkText font-bold text-xs sm:text-sm shadow-mint transition cursor-pointer">
+              Câu tiếp →
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Question Map -->
+        <div class="lg:col-span-4 liquid-glass p-5 rounded-2xl">
+          <div class="flex items-center justify-between mb-3.5">
+            <h4 class="text-sm sm:text-base font-bold text-emeraldMint-text">Danh sách câu hỏi</h4>
+            <span id="gridProgressCounter" class="text-xs sm:text-sm font-semibold text-emeraldMint-primary">0/109</span>
+          </div>
+
+          <div id="questionGrid" class="grid grid-cols-5 gap-2 max-h-[330px] overflow-y-auto pr-1 custom-scrollbar"></div>
+
+          <div class="grid grid-cols-2 gap-y-2 gap-x-3 pt-4 mt-4 border-t border-emeraldMint-primary/15 text-xs text-emeraldMint-muted">
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-sm border border-emeraldMint-primary bg-emeraldMint-primary/25 inline-block"></span>
+              <span>Đúng / Đã chọn</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-sm border border-emeraldMint-coral bg-emeraldMint-coralDark inline-block"></span>
+              <span>Sai</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-sm border border-emeraldMint-amber bg-emeraldMint-amberDark inline-block"></span>
+              <span>Đã đánh dấu ★</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-sm border border-emeraldMint-primary/25 bg-black/30 inline-block"></span>
+              <span>Chưa làm</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- ==================== VIEW 3: RESULT VIEW ==================== -->
+    <main id="resultView" class="hidden space-y-5 flex-1">
+      <section class="liquid-glass liquid-glass-featured p-6 sm:p-8 rounded-2xl text-center space-y-3">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emeraldMint-primary/15 border border-emeraldMint-primary/40 text-emeraldMint-highlight text-xs font-bold uppercase tracking-wider">
+          Kết quả hoàn thành
+        </div>
+        <div id="resScoreBig" class="text-4xl sm:text-5xl font-extrabold text-emeraldMint-text">34 / 40 (85%)</div>
+        <p id="resSubText" class="text-sm sm:text-base text-emeraldMint-muted">Điểm quy đổi thang 10: 8.50 · Thời gian: 12 phút 30 giây</p>
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-3">
+          <button id="btnResultRetryWrong" onclick="startWrongReview()" 
+                  class="px-5 py-2.5 rounded-xl bg-emeraldMint-primary hover:bg-emeraldMint-highlight text-emeraldMint-darkText font-bold text-sm shadow-mint transition cursor-pointer disabled:opacity-40">
+            Làm lại câu sai
+          </button>
+          <button onclick="backToHomeFromResult()" 
+                  class="liquid-pill px-5 py-2.5 rounded-xl text-sm font-semibold text-emeraldMint-text transition cursor-pointer">
+            Về trang chủ
+          </button>
+        </div>
+      </section>
+
+      <section class="liquid-glass p-5 sm:p-6 rounded-2xl space-y-4">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <h3 class="text-base sm:text-lg font-bold text-emeraldMint-text">Chi tiết bài làm</h3>
+          <span id="resDetailCount" class="text-xs text-emeraldMint-muted">Hiển thị toàn bộ câu đã làm</span>
+        </div>
+        <div id="resultDetailList" class="space-y-3"></div>
+      </section>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="liquid-glass mt-8 p-4 sm:px-6 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm">
+      <div class="text-emeraldMint-muted">
+        Liên hệ: 
+        <a href="https://guns.lol/thachkhanh" target="_blank" rel="noopener noreferrer" 
+           class="text-emeraldMint-primary hover:text-emeraldMint-highlight underline underline-offset-4 font-semibold transition">
+          https://guns.lol/thachkhanh
+        </a>
+      </div>
+
+      <a href="https://discord.gg/Z8TsJnN7R" target="_blank" rel="noopener noreferrer" 
+         class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emeraldMint-primary hover:bg-emeraldMint-highlight text-emeraldMint-darkText font-bold text-xs sm:text-sm shadow-mint hover:shadow-mint-strong transition">
+        <span>Tham gia nhóm Discord</span>
+        <span>↗</span>
+      </a>
+    </footer>
+  </div>
+
+  <!-- ==================== CUSTOM LIQUID MODAL ==================== -->
+  <div id="customModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="liquid-glass w-full max-w-md rounded-2xl p-6 shadow-2xl space-y-4">
+      <h3 id="modalTitle" class="text-lg font-bold text-emeraldMint-text">Xác nhận</h3>
+      <p id="modalMessage" class="text-sm text-emeraldMint-muted leading-relaxed">Nội dung thông báo</p>
+      <div class="flex items-center justify-end gap-2.5 pt-2">
+        <button id="modalCancelBtn" onclick="closeModal()" 
+                class="liquid-pill px-4 py-2 rounded-xl text-sm font-medium text-emeraldMint-text transition cursor-pointer">
+          Hủy
+        </button>
+        <button id="modalConfirmBtn" 
+                class="px-4 py-2 rounded-xl bg-emeraldMint-primary hover:bg-emeraldMint-highlight text-emeraldMint-darkText font-bold text-sm shadow-mint transition cursor-pointer">
+          Đồng ý
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. NGÂN HÀNG ĐẦY ĐỦ 109 CÂU HỎI TỪ 3 ĐỀ (ĐÃ LÀM SẠCH LINK WIKIPEDIA)
+    // =========================================================================
+    const RAW_QUESTIONS = [
+      // ==================== ĐỀ 1 (DE1TA.docx - 48 CÂU: ID 1..48) ====================
+      { id: 1, deck: "Đề 1: DE1TA", origNum: 1, q: "Fill in the blank to complete the sentence: PLCs are well adapted to a range of (................) tasks.", options: ["automation", "production", "system", "control"], ans: 0 },
+      { id: 2, deck: "Đề 1: DE1TA", origNum: 2, q: "Fill in the blank to complete the sentence: An early development of (................) control was relay logic, by which electrical relays engage electrical contacts which either start or interrupt power to a device.", options: ["logical", "discrete", "computer", "sequential"], ans: 3 },
+      { id: 3, deck: "Đề 1: DE1TA", origNum: 3, q: "Fill in the blank with one suitable word or phrase: A servomotor is composed (........) a motor coupled to a sensor for position feedback, through a reduction gearbox.", options: ["in", "with", "of", "on"], ans: 2 },
+      { id: 4, deck: "Đề 1: DE1TA", origNum: 4, q: "Fill in the blank with one suitable word or phrase: A (........) can store electric energy when disconnected from its charging circuit, so it can be used like a temporary battery.", options: ["resistor", "diode", "capacitor", "thyristor"], ans: 2 },
+      { id: 5, deck: "Đề 1: DE1TA", origNum: 5, q: "Fill in the blank with one suitable word or phrase: Synchronous DC motors, such as the brushless DC motor and the stepper motor, require external (............) to generate torque.", options: ["rectification", "conduction", "commutation", "induction"], ans: 2 },
+      { id: 6, deck: "Đề 1: DE1TA", origNum: 6, q: "Fill in the blank with one suitable word or phrase: In a high-voltage circuit, attention must sometimes be paid to the rated maximum working (............) of the resistor.", options: ["voltage", "resistance", "size", "power"], ans: 0 },
+      { id: 7, deck: "Đề 1: DE1TA", origNum: 7, q: "Put the sentences into the right order: Modern / hundred / audio / transistor / amplifiers / few / inexpensive / of / to / a / watts / up / are / common / relatively / and", options: ["Modern relatively inexpensive transistor and audio amplifiers of up to a few hundred watts are common", "Modern transistor amplifiers audio of up to a few hundred watts are common and relatively inexpensive", "Modern transistor audio amplifiers of up to a few hundred watts are common and relatively inexpensive", "Modern audio amplifiers transistor of up to a few hundred watts are common and relatively inexpensive"], ans: 2 },
+      { id: 8, deck: "Đề 1: DE1TA", origNum: 8, q: "Fill in each blank with one suitable word or phrase: It was thought that the displacement of human workers by ............ systems would lead to severe unemployment.", options: ["computerized", "computing", "computer", "computers"], ans: 0 },
+      { id: 9, deck: "Đề 1: DE1TA", origNum: 9, q: "Select the missing part of the sentence to complete the sentence: Very complex process control, such as used in the chemical industry, may require algorithms and performance (...............)", options: ["even high performance of PLCs beyond the capability.", "beyond the capability of even high-performance PLCs.", "beyond of PLCs even high-performance the capability.", "the capability beyond of even PLCs high-performance."], ans: 1 },
+      { id: 10, deck: "Đề 1: DE1TA", origNum: 10, q: "Fill in each blank with one suitable word or phrase: Transistors are commonly used as electronic (........).", options: ["locks", "elements", "switches", "brakes"], ans: 2 },
+      { id: 11, deck: "Đề 1: DE1TA", origNum: 11, q: "Fill in the blank with one suitable word or phrase: Electrons can be excited across the (........) band gap of a semiconductor by various means.", options: ["load", "power", "material", "energy"], ans: 3 },
+      { id: 12, deck: "Đề 1: DE1TA", origNum: 12, q: "Fill in each blank with one suitable word or phrase: There are (........) types of transistors, which have slight differences in how they are used in a circuit.", options: ["two", "many", "three", "much"], ans: 0 },
+      { id: 13, deck: "Đề 1: DE1TA", origNum: 13, q: "Put the sentence into the right order: Distributed / continuous / systems / batch-oriented / processes / are / control / systems / used / manufacturing / dedicated / are / in / that / or", options: ["Distributed control systems are dedicated systems used in manufacturing processes that are continuous or batch-oriented.", "Distributed systems control used in manufacturing processes that are continuous or batch-oriented are systems dedicated.", "Distributed control systems are systems dedicated that are continuous or batch-oriented used in manufacturing processes.", "Distributed systems control used in manufacturing processes that are continuous or batch-oriented are systems dedicated."], ans: 0 },
+      { id: 14, deck: "Đề 1: DE1TA", origNum: 14, q: "Choose the correct information below:", options: ["Another major shift in automation is the reduced emphasis on flexibility and convertibility in the manufacturing process", "Another major shift in automation is the decreased emphasis on flexibility and convertibility in the manufacturing process", "Another major shift in automation is the increased emphasis on flexibility and convertibility in the quality", "Another major shift in automation is the increased emphasis on flexibility and convertibility in the manufacturing process"], ans: 3 },
+      { id: 15, deck: "Đề 1: DE1TA", origNum: 15, q: "Fill in the blank with one suitable word or phrase: Input modules read signal from the (........) of instruments in the process and output modules transmit instructions to the inputs of instruments in the field.", options: ["inputs", "outputs", "settings", "maintenances"], ans: 1 },
+      { id: 16, deck: "Đề 1: DE1TA", origNum: 16, q: "Fill in the blank to complete the sentence: A programmable logic controller, PLC, or programmable controller is an industrial digital computer which has been ruggedized and adapted for the control of (...................) processes, such as assembly lines, or robotic devices.", options: ["environment", "automobile", "automation", "manufacturing"], ans: 3 },
+      { id: 17, deck: "Đề 1: DE1TA", origNum: 17, q: "Choose the correct information below:", options: ["Automation plays an increasingly important role in only the global economy", "Automation plays an increasingly important role in the global economy and in daily life", "Automation plays an increasingly unimportant role in the global economy and in daily life", "Automation plays the most important role in the global economy and in daily life"], ans: 1 },
+      { id: 18, deck: "Đề 1: DE1TA", origNum: 18, q: "Fill in the blank to complete the sentence: In open loop control, the control action from the (................) is independent of the \"process output\" (or \"controlled process variable\").", options: ["temperature", "process", "controller", "building"], ans: 2 },
+      { id: 19, deck: "Đề 1: DE1TA", origNum: 19, q: "Fill in the blank with one suitable word or phrase: Capacitors are connected in parallel with the power circuits of most electronic (........) and larger systems.", options: ["elements", "applications", "devices", "components"], ans: 2 },
+      { id: 20, deck: "Đề 1: DE1TA", origNum: 20, q: "Fill the blank to complete the sentence: A distributed control system (DCS) is a computerized control system for a process or plant usually with a large number of control loops, in which autonomous controllers are (................) throughout the system, but there is central operator supervisory control.", options: ["integrated", "distributed", "supplied", "located"], ans: 1 },
+      { id: 21, deck: "Đề 1: DE1TA", origNum: 21, q: "Choose the incorrect information below:", options: ["Early capacitors were also known as condensers.", "Capacitors cannot be used in a DC electric circuit.", "Capacitance is normally measured in farads.", "Capacitors are commonly used in electronic devices to maintain power supply while batteries are being changed."], ans: 1 },
+      { id: 22, deck: "Đề 1: DE1TA", origNum: 22, q: "Fill in the blank with one suitable word or phrase: Motors and (........) have many similarities and many types of electric motors can be run as generators.", options: ["thyristors", "generators", "resistors", "transformers"], ans: 1 },
+      { id: 23, deck: "Đề 1: DE1TA", origNum: 23, q: "Fill in the blank with one suitable word or phrase: Distributed control (........) (DCSs) are used in industrial, electrical, computer and instrumentation and control engineering applications to monitor and control distributed equipment with or without remote human intervention, the nomenclature for the former 'manual control' and the latter 'automated control'.", options: ["terms", "options", "industries", "systems"], ans: 3 },
+      { id: 24, deck: "Đề 1: DE1TA", origNum: 24, q: "Fill in the blank with one suitable word or phrase: The old (........) on using automation simply to increase productivity and reduce costs", options: ["focus", "value", "diode", "resistor"], ans: 0 },
+      { id: 25, deck: "Đề 1: DE1TA", origNum: 25, q: "Put the sentence into the right order: Automation / quality / is / manufacturing / now / often / increase / applied / primarily / to / in / the / process", options: ["Automation is now often applied to increase quality in the primarily manufacturing process", "Automation is now often applied in the manufacturing process to increase primarily quality", "Automation is now often applied primarily to increase quality in the manufacturing process", "Automation is now often applied primarily to increase in the manufacturing process quality"], ans: 2 },
+      { id: 26, deck: "Đề 1: DE1TA", origNum: 26, q: "Complete the sentence with the most suitable part given below: PLCs were invented as replacements for automated systems that", options: ["would use of relays, timers, and sequencers hundreds or thousands.", "relays, timers and sequencers hundreds or thousands would use.", "would use hundreds or thousands of relays, timers, and sequencers.", "hundreds or thousands would use relays, timers, and sequencers."], ans: 2 },
+      { id: 27, deck: "Đề 1: DE1TA", origNum: 27, q: "Fill in each blank with one suitable word or phrase: The two main parts of an electrical machine can be described in either (............) or electrical terms.", options: ["mechanics", "mechatronics", "mechanic", "mechanical"], ans: 3 },
+      { id: 28, deck: "Đề 1: DE1TA", origNum: 28, q: "Select the missing part of the sentence to complete the sentence: A DCS typically uses computers as controllers and use both proprietary interconnections", options: ["communication and protocols for.", "for and protocols communication.", "protocols and communication for.", "and protocols for communication."], ans: 3 },
+      { id: 29, deck: "Đề 1: DE1TA", origNum: 29, q: "Fill in the blank with one suitable word or phrase: Some accelerometers use MEMS capacitors etched on a chip to measure the magnitude and direction of the (........) vector.", options: ["accelerational", "accelerotation", "acceleration", "acceler"], ans: 2 },
+      { id: 30, deck: "Đề 1: DE1TA", origNum: 30, q: "Fill in the blank with one suitable word or phrase: A (........) is a semiconductor device used to amplify and switch electronic signals and electrical power.", options: ["diode", "thyristor", "triac", "transistor"], ans: 3 },
+      { id: 31, deck: "Đề 1: DE1TA", origNum: 31, q: "Fill in the blank with one suitable word or phrase: The two main ........ of AC motors are distinguished by the type of rotor used, namely, induction motors, and synchronous motors.", options: ["types", "categories", "ways", "classifies"], ans: 0 },
+      { id: 32, deck: "Đề 1: DE1TA", origNum: 32, q: "Choose the correct information below:", options: ["A small PLC has only a small number of inputs", "A small PLC has a variable number of inputs and outputs", "A small PLC has a large number of inputs and outputs", "A small PLC has a fixed number of inputs and outputs"], ans: 3 },
+      { id: 33, deck: "Đề 1: DE1TA", origNum: 33, q: "Fill in the blank with one suitable word or phrase: In a transformer, changing the current in the (...................) changes the magnetic flux that is developed.", options: ["primary coil", "secondary coil", "transformer core", "external circuit"], ans: 0 },
+      { id: 34, deck: "Đề 1: DE1TA", origNum: 34, q: "Put the sentence into the right order: Power / the / capacitors / as a local / reserve / for / source / the / DC / and / AC / bypass / currents / from / power / the / supply", options: ["The capacitors act as a local reserve for the AC power source, and bypass DC currents from the power supply", "The capacitors act as a local reserve for the DC power supply, and bypass AC currents from the power source", "The capacitors act as a local reserve for the AC power supply, and bypass AC currents from the power source", "The capacitors act as a local reserve for the DC power source, and bypass AC currents from the power supply"], ans: 3 },
+      { id: 35, deck: "Đề 1: DE1TA", origNum: 35, q: "Fill in each blank to complete the sentence: Capacitors are widely used in electronic circuits for blocking direct (........) while allowing alternating (........) to pass.", options: ["power", "voltage", "energy", "current"], ans: 3 },
+      { id: 36, deck: "Đề 1: DE1TA", origNum: 36, q: "Choose the correct information below:", options: ["The collector voltage drops because of reduced current from collector to emitter.", "The collector voltage increases because of reduced resistance from collector to emitter.", "The collector voltage drops because of reduced resistance from collector to emitter.", "The collector voltage drops because of increased resistance from collector to emitter."], ans: 2 },
+      { id: 37, deck: "Đề 1: DE1TA", origNum: 37, q: "Put the sentences into the right order: A transformer / it / that / an electrical device / changes / is / takes / and / electricity of one voltage / into another voltage", options: ["It is that an electrical device takes electricity of one voltage and it changes another voltage into a transformer.", "A transformer is an electrical device that takes electricity of one voltage and changes it into another voltage.", "A transformer takes electricity of one voltage is that an electrical device and changes it into another voltage.", "It is a transformer that an electrical device takes electricity of one voltage and it changes another voltage into."], ans: 1 },
+      { id: 38, deck: "Đề 1: DE1TA", origNum: 38, q: "Fill in the blank with one suitable phrase: In electric (........), capacitors are used for power factor correction.", options: ["power generation", "power distribution", "power transmission", "power system"], ans: 1 },
+      { id: 39, deck: "Đề 1: DE1TA", origNum: 39, q: "Fill in the blank with a suitable word or phrase: Nowadays, automation is often applied primarily to increase (........) in the manufacturing processes.", options: ["quality", "intelligence", "assistance", "lines"], ans: 0 },
+      { id: 40, deck: "Đề 1: DE1TA", origNum: 40, q: "Fill in each blank with one suitable phrase: In any switching circuit, values of (........) would be chosen such that the output is either completely off, or completely on.", options: ["input frequency", "input voltage", "input resistor", "input current"], ans: 1 },
+      { id: 41, deck: "Đề 1: DE1TA", origNum: 41, q: "Complete the sentence with the most suitable part given below: The modern understanding of the properties of a semiconductor relies on quantum physics to explain ...................................................................................................", options: ["the movement of electrons and holes inside a lattice.", "the movement of a lattice and holes inside electrons.", "the holes inside electrons and movement of a lattice.", "the holes lattice and the electrons inside a movement."], ans: 0 },
+      { id: 42, deck: "Đề 1: DE1TA", origNum: 42, q: "Choose the correct information below:", options: ["A practical resistor has a diode in series and a small capacitor in parallel.", "A practical resistor has an inductor in series and a small capacitor in parallel.", "A practical resistor has a conductor in series and a small inductor in parallel.", "A practical resistor has a capacitor in series and a small inductor in parallel."], ans: 1 },
+      { id: 43, deck: "Đề 1: DE1TA", origNum: 43, q: "Fill in the blank with one suitable word or phrase: When the secondary (...........) is placed at an angle with respect to the primary winding, a rotating electric field is created.", options: ["core", "sheet", "winding", "wind"], ans: 2 },
+      { id: 44, deck: "Đề 1: DE1TA", origNum: 44, q: "Fill in the blank with one suitable word or phrase: A (........) is a material which has electrical conductivity between that of a conductor such as copper and that of an insulator such as glass.", options: ["resistor", "semiconductor", "capacitor", "metal"], ans: 1 },
+      { id: 45, deck: "Đề 1: DE1TA", origNum: 45, q: "Choose the correct information below:", options: ["Synchronous motors are self-starting motors.", "Synchronous motors are not easy starting motors.", "Synchronous motors are not self-starting motors.", "Synchronous motors are not self-starter motors."], ans: 2 },
+      { id: 46, deck: "Đề 1: DE1TA", origNum: 46, q: "Fill in the blank with one suitable word or phrase: Semiconductors are the foundation of modern (........), including transistors, solar cells, light-emitting diodes.", options: ["electronics", "electric", "system", "electrical"], ans: 0 },
+      { id: 47, deck: "Đề 1: DE1TA", origNum: 47, q: "Fill in the blank with one suitable word or phrase: The continuing evolution of systems engineering comprises the development and identification of new methods and modeling (................).", options: ["technician", "technology", "technological", "techniques"], ans: 3 },
+      { id: 48, deck: "Đề 1: DE1TA", origNum: 48, q: "Fill in the blank to complete the sentence: PLCs may include logic for single-variable feedback analog control loop, a proportional, integral, derivative (PID) (................).", options: ["algorithm", "controller", "temperature", "loop"], ans: 1 },
+
+      // ==================== ĐỀ 2 (15 CÂU: ID 49..63) ====================
+      { id: 49, deck: "Đề 2", origNum: 1, q: "Select the missing part of the sentence to complete the sentence: A DCS typically uses computers as controllers and use both proprietary interconnections ...................................................................................................", options: ["communication and protocols for.", "for and protocols communication.", "and protocols for communication.", "protocols and communication for."], ans: 2 },
+      { id: 50, deck: "Đề 2", origNum: 2, q: "Fill in the blank with one suitable word or phrase: The voltage drop across a forward-biased diode (........) only a little with the current, and is a function of temperature.", options: ["vary", "varies", "varying", "varied"], ans: 1 },
+      { id: 51, deck: "Đề 2", origNum: 4, q: "Complete the sentence with the most suitable part given below: The modern understanding of the properties of a semiconductor relies on quantum physics to explain ...................................................................................................", options: ["the holes lattice and the electrons inside a movement.", "the movement of a lattice and holes inside electrons.", "the movement of electrons and holes inside a lattice.", "the holes inside electrons and movement of a lattice."], ans: 2 },
+      { id: 52, deck: "Đề 2", origNum: 5, q: "Select the missing part of the sentence to complete the sentence: The benefit of automation include labor saving, savings in electricity costs, saving in material costs and (................).", options: ["accuracy improvements to quality, and precision.", "improvements precision, accuracy to and quality.", "precision improvements to accuracy, and quality.", "improvements to quality, accuracy and precision."], ans: 3 },
+      { id: 53, deck: "Đề 2", origNum: 6, q: "Fill in the blank with one suitable word or phrase: Diodes and thyristors are commonly used in a (an) (........) to convert an alternating current into a direct current.", options: ["chopper", "DC circuit", "rectifier", "AC circuit"], ans: 2 },
+      { id: 54, deck: "Đề 2", origNum: 18, q: "Fill in the blank with one suitable word or phrase: A (........) is a material which has electrical conductivity between that of a conductor such as copper and that of an insulator such as glass.", options: ["semiconductor", "metal", "resistor", "capacitor"], ans: 0 },
+      { id: 55, deck: "Đề 2", origNum: 39, q: "Fill in the blank to complete the sentence: An early development of (................) control was relay logic, by which electrical relays engage electrical contacts which either start or interrupt power to a device.", options: ["sequential", "logical", "computer", "discrete"], ans: 0 },
+      { id: 56, deck: "Đề 2", origNum: 40, q: "Choose the correct information below:", options: ["The collector voltage increases because of reduced resistance from collector to emitter.", "The collector voltage drops because of reduced resistance from collector to emitter.", "The collector voltage drops because of reduced current from collector to emitter.", "The collector voltage drops because of increased resistance from collector to emitter."], ans: 1 },
+      { id: 57, deck: "Đề 2", origNum: 41, q: "Choose the correct information below:", options: ["A practical resistor has a capacitor in series and a small inductor in parallel.", "A practical resistor has a diode in series and a small capacitor in parallel.", "A practical resistor has an inductor in series and a small capacitor in parallel.", "A practical resistor has a conductor in series and a small inductor in parallel."], ans: 2 },
+      { id: 58, deck: "Đề 2", origNum: 42, q: "Fill in the blank with one suitable word or phrase: In a transformer, changing the current in the (...................) changes the magnetic flux that is developed.", options: ["secondary coil", "external circuit", "transformer core", "primary coil"], ans: 3 },
+      { id: 59, deck: "Đề 2", origNum: 43, q: "Fill in the blank to complete the sentence: PLCs can range from small “building bricks” devices with tens of inputs and outputs (I/O), in a housing integral with the processor, to large rack-mounted modular devices with a (...................) of thousands of I/O.", options: ["count", "industry", "network", "system"], ans: 0 },
+      { id: 60, deck: "Đề 2", origNum: 44, q: "Fill in the blank with a suitable word or phrase: Triac, from triode for (................), is a generic trademark for a three terminal electronic component that conducts current in either direction when triggered.", options: ["alternating voltage", "direct current", "alternating current", "direct voltage"], ans: 2 },
+      { id: 61, deck: "Đề 2", origNum: 45, q: "Fill in each blank with one suitable word or phrase: Some of the properties of (........) materials were observed throughout the mid 19th and first decades of the 20th century.", options: ["induction", "inductive", "conductor", "semiconductor"], ans: 3 },
+      { id: 62, deck: "Đề 2", origNum: 46, q: "Fill in the blank to complete the sentence: PLCs may include logic for single-variable feedback analog control loop, a proportional, integral, derivative (PID) (................).", options: ["algorithm", "temperature", "controller", "loop"], ans: 2 },
+      { id: 63, deck: "Đề 2", origNum: 47, q: "Choose the correct information below:", options: ["Automation plays an increasingly unimportant role in the global economy and in daily life", "Automation plays the most important role in the global economy and in daily life", "Automation plays an increasingly important role in only the global economy", "Automation plays an increasingly important role in the global economy and in daily life"], ans: 3 },
+
+      // ==================== ĐỀ 3 (DE3TA.docx - 46 CÂU: ID 64..109) ====================
+      { id: 64, deck: "Đề 3: DE3TA", origNum: 8, q: "Put the sentences into the right order: A major / application of / wires / is to increase / electricity / before carrying / voltage / over long distances / through / transformers", options: ["A major application of transformers is to increase electricity voltage before carrying wires through over long distances", "A major application of transformers is to increase voltage before carrying electricity over long distances through wires.", "A major application of wires is to increase electricity voltage before carrying over long distances through transformers", "A major transformers application of wires is to increase voltage before carrying electricity through over long distances"], ans: 1 },
+      { id: 65, deck: "Đề 3: DE3TA", origNum: 15, q: "Complete the sentence with the most suitable part given below: The modern understanding of the properties of a semiconductor relies on quantum physics to explain ...................................................................................................", options: ["the holes lattice and the electrons inside a movement.", "the movement of a lattice and holes inside electrons.", "the movement of electrons and holes inside a lattice.", "the holes inside electrons and movement of a lattice."], ans: 2 },
+      { id: 66, deck: "Đề 3: DE3TA", origNum: 37, q: "Fill in the blank with one suitable phrase: In electric (........), capacitors are used for power factor correction.", options: ["power transmission", "power distribution", "power system", "power generation"], ans: 1 },
+      { id: 67, deck: "Đề 3: DE3TA", origNum: 21, q: "Fill in the blank with one suitable word or phrase: A (........) is a semiconductor device used to amplify and switch electronic signals and electrical power.", options: ["diode", "thyristor", "triac", "transistor"], ans: 3 },
+      { id: 68, deck: "Đề 3: DE3TA", origNum: 2, q: "Choose the correct information below:", options: ["Another major shift in automation is the reduced emphasis on flexibility and convertibility in the manufacturing process", "Another major shift in automation is the decreased emphasis on flexibility and convertibility in the manufacturing process", "Another major shift in automation is the increased emphasis on flexibility and convertibility in the quality", "Another major shift in automation is the increased emphasis on flexibility and convertibility in the manufacturing process"], ans: 3 },
+      { id: 69, deck: "Đề 3: DE3TA", origNum: 24, q: "Fill in the blank to complete the sentence: The capacitance of a capacitor is (................) to the surface area of the plates (conductors) and inversely related to the gap between them.", options: ["integral", "proportional", "general", "derivative"], ans: 1 },
+      { id: 70, deck: "Đề 3: DE3TA", origNum: 11, q: "Fill in the blank with one suitable word or phrase: The electrical conductivity of a (an) (........) increases with increasing temperature, which is behaviour opposite to that of a metal.", options: ["conductor material", "semiconductor material", "dielectric material", "insulator material"], ans: 1 },
+      { id: 71, deck: "Đề 3: DE3TA", origNum: 19, q: "Fill in the blank with a suitable word or phrase: Nowadays, automation is often applied primarily to increase (........) in the manufacturing processes.", options: ["quality", "assistance", "intelligence", "lines"], ans: 0 },
+      { id: 72, deck: "Đề 3: DE3TA", origNum: 43, q: "Fill in the blank to complete the sentence: A programmable logic controller, PLC, or programmable controller is an industrial digital computer which has been ruggedized and adapted for the control of (...................) processes, such as assembly lines, or robotic devices.", options: ["automation", "automobile", "environment", "manufacturing"], ans: 3 },
+      { id: 73, deck: "Đề 3: DE3TA", origNum: 34, q: "Fill in the blank with one suitable word or phrase: The earliest PLCs mostly expressed all decision making logics in simple ladder logic which appeared similar to (.....).", options: ["power systems.", "computer programs.", "a digital circuits.", "electrical diagrams."], ans: 3 },
+      { id: 74, deck: "Đề 3: DE3TA", origNum: 13, q: "Rearrange words into complete sentence: A / amplify / is / or / switch / to / and / power / signals / a / device / transistor / semiconductor / used / electrical / electronic", options: ["A semiconductor device used to amplify electrical power or switch electronic signals and is a transistor.", "A transistor device to amplify and switch electronic signals or electrical power used is a semiconductor.", "A semiconductor device used to amplify or switch electronic signals and electrical power is a transistor.", "A transistor is a semiconductor device used to amplify or switch electronic signals and electrical power."], ans: 3 },
+      { id: 75, deck: "Đề 3: DE3TA", origNum: 12, q: "Fill in the blank with one suitable word or phrase: In a transformer, changing the current in the (...................) changes the magnetic flux that is developed.", options: ["transformer core", "primary coil", "secondary coil", "external circuit"], ans: 1 },
+      { id: 76, deck: "Đề 3: DE3TA", origNum: 32, q: "Put the sentence into the right order: Distributed / continuous / systems / batch-oriented / processes / are / control / systems / used / manufacturing / dedicated / are / in / that / or", options: ["Distributed control systems are systems dedicated that are continuous or batch-oriented used in manufacturing processes.", "Distributed systems control used in manufacturing processes that are continuous or batch-oriented are systems dedicated.", "Distributed systems control used in manufacturing processes that are continuous or batch-oriented are systems dedicated.", "Distributed control systems are dedicated systems used in manufacturing processes that are continuous or batch-oriented."], ans: 3 },
+      { id: 77, deck: "Đề 3: DE3TA", origNum: 41, q: "Fill in the blank to complete the sentence: The 1980s also witnessed the first PLCs (................) into the DCS infrastructure.", options: ["implemented", "introduced", "achieved", "integrated"], ans: 3 },
+      { id: 78, deck: "Đề 3: DE3TA", origNum: 29, q: "Fill in the blank with one suitable word or phrase: Semiconductors are the foundation of modern (........), including transistors, solar cells, light-emitting diodes.", options: ["electronics", "electrical", "system", "electric"], ans: 0 },
+      { id: 79, deck: "Đề 3: DE3TA", origNum: 17, q: "Choose the correct information below:", options: ["Induction motors only use squirrel - cage rotors.", "A synchronous motor always runs at a speed with a small slip ratio of synchronous speed.", "There is only one type of synchronous motors, namely non-excited motors.", "Induction motors are now preferred choice for industrial motors."], ans: 3 },
+      { id: 80, deck: "Đề 3: DE3TA", origNum: 23, q: "Fill in the blank with one suitable word or phrase: Automation raises several (........) social issues.", options: ["generally", "importance", "unimportant", "important"], ans: 3 },
+      { id: 81, deck: "Đề 3: DE3TA", origNum: 9, q: "Fill in each blank with one suitable word or phrase: It was thought that the displacement of human workers by ............ systems would lead to severe unemployment.", options: ["computer", "computerized", "computing", "computers"], ans: 1 },
+      { id: 82, deck: "Đề 3: DE3TA", origNum: 27, q: "Fill in the blank with one suitable word or phrase: The voltage drop across a forward-biased diode (........) only a little with the current, and is a function of temperature.", options: ["varied", "vary", "varying", "varies"], ans: 3 },
+      { id: 83, deck: "Đề 3: DE3TA", origNum: 14, q: "Select the missing part of the sentence to complete the sentence: When digital computers became available, being general-purpose programmable devices, PLCs ...................................................................................................", options: ["combinatorial logic to control sequential and were soon applied in industrial processes.", "were soon applied to control sequential and combinatorial logic in industrial processes.", "in industrial processes were soon applied and combinatorial logic to control sequential.", "to control sequential were soon applied in industrial processes and logic combinatorial."], ans: 1 },
+      { id: 84, deck: "Đề 3: DE3TA", origNum: 33, q: "Which answer is NOT suitable in the following sentence? Electric motors are found in applications as diversely as:", options: ["machine tools", "pumps", "disk drives", "plastics"], ans: 3 },
+      { id: 85, deck: "Đề 3: DE3TA", origNum: 30, q: "Fill in the blank with one suitable word or phrase: A (........) is a material which has electrical conductivity between that of a conductor such as copper and that of an insulator such as glass.", options: ["semiconductor", "capacitor", "resistor", "metal"], ans: 0 },
+      { id: 86, deck: "Đề 3: DE3TA", origNum: 10, q: "Fill in the blank with one suitable phrase: (........) are applied together in tuned circuits to select information in particular frequency bands.", options: ["Capacitors and inductors", "Capacitors and diodes", "Resistors and inductors", "Thyristors and resistors"], ans: 0 },
+      { id: 87, deck: "Đề 3: DE3TA", origNum: 28, q: "Fill in the blank to complete the sentence: Process control of large industrial plants has evolved through many (................)", options: ["arrangements.", "networks.", "parts.", "stages."], ans: 3 },
+      { id: 88, deck: "Đề 3: DE3TA", origNum: 42, q: "Fill in the blank with one suitable word or phrase: When the secondary (........) is placed at an angle with respect to the primary winding, a rotating electric field is created.", options: ["core", "wind", "winding", "sheet"], ans: 2 },
+      { id: 89, deck: "Đề 3: DE3TA", origNum: 35, q: "Fill in the blank with one suitable word or phrase: In electronics, a (........) is a two-terminal electronic component with asymmetric conductance.", options: ["resistor", "diode", "conductor", "thyristor"], ans: 1 },
+      { id: 90, deck: "Đề 3: DE3TA", origNum: 47, q: "Fill in the blank to complete the sentence: Resistor is a passive electrical (........) with the primary function to limit the flow of electric current.", options: ["device", "conductor", "component", "element"], ans: 2 },
+      { id: 91, deck: "Đề 3: DE3TA", origNum: 16, q: "Fill in the blank with one suitable word or phrase: Capacitors are widely used in electronic circuits for blocking (........) current.", options: ["direct", "hard", "flow", "high"], ans: 0 },
+      { id: 92, deck: "Đề 3: DE3TA", origNum: 45, q: "Fill in the blank to complete the sentence: Central to the DCS model was the inclusion of control (................) blocks.", options: ["component", "function", "concept", "method"], ans: 1 },
+      { id: 93, deck: "Đề 3: DE3TA", origNum: 18, q: "Fill in the blank with one suitable word or phrase: A servomotor is composed (........) a motor coupled to a sensor for position feedback, through a reduction gearbox.", options: ["on", "in", "of", "with"], ans: 2 },
+      { id: 94, deck: "Đề 3: DE3TA", origNum: 38, q: "Fill in the blank to complete the sentence: A DC motor is an electric motor that runs on direct (........) electricity.", options: ["Voltage", "Power", "System", "Current"], ans: 3 },
+      { id: 95, deck: "Đề 3: DE3TA", origNum: 40, q: "Fill in each blank with one suitable word or phrase: Today automation is quite ............, and continues to advance more rapidly throughout the world.", options: ["advance", "development", "advantages", "advanced"], ans: 3 },
+      { id: 96, deck: "Đề 3: DE3TA", origNum: 20, q: "Fill in each blank with one suitable phrase: In any switching circuit, values of (........) would be chosen such that the output is either completely off, or completely on.", options: ["input voltage", "input current", "input resistor", "input frequency"], ans: 0 },
+      { id: 97, deck: "Đề 3: DE3TA", origNum: 26, q: "Fill in each blank with one suitable word or phrase: The two main parts of an electrical machine can be described in either (........) or electrical terms.", options: ["mechanic", "mechatronics", "mechanical", "mechanics"], ans: 2 },
+      { id: 98, deck: "Đề 3: DE3TA", origNum: 7, q: "Choose the correct information below:", options: ["In electric power distribution, capacitors are used for power factor correction.", "In electric power distribution, capacitors are used for power switch correction.", "In electric power distribution, capacitors are used for power object correction.", "In electric power distribution, capacitors are used for power converter correction."], ans: 0 },
+      { id: 99, deck: "Đề 3: DE3TA", origNum: 36, q: "Fill in each blank with one suitable word or phrase: Programmable controllers were initially adopted by the (........) manufacturing industry.", options: ["automotive", "automation", "mobile", "automated"], ans: 0 },
+      { id: 100, deck: "Đề 3: DE3TA", origNum: 6, q: "Fill in the blank with one suitable word or phrase: The processor receives information from (........) modules and sends information to output modules.", options: ["protocol", "communication", "output", "input"], ans: 3 },
+      { id: 101, deck: "Đề 3: DE3TA", origNum: 22, q: "Choose the correct information below:", options: ["Automation plays an increasingly unimportant role in the global economy and in daily life", "Automation plays the most important role in the global economy and in daily life", "Automation plays an increasingly important role in the global economy and in daily life", "Automation plays an increasingly important role in only the global economy"], ans: 2 },
+      { id: 102, deck: "Đề 3: DE3TA", origNum: 3, q: "Complete the sentence with the most suitable part given below: PLCs were invented as replacements for automated systems that ...................................................................................................", options: ["relays, timers and sequencers hundreds or thousands would use.", "would use hundreds or thousands of relays, timers, and sequencers.", "would use of relays, timers, and sequencers hundreds or thousands.", "hundreds or thousands would use relays, timers, and sequencers."], ans: 1 },
+      { id: 103, deck: "Đề 3: DE3TA", origNum: 4, q: "Fill in the blank with one suitable word or phrase: The continuing evolution of systems engineering comprises the development and identification of new methods and modeling (............).", options: ["technological", "technology", "techniques", "technician"], ans: 2 },
+      { id: 104, deck: "Đề 3: DE3TA", origNum: 1, q: "Choose the correct information below:", options: ["The collector voltage increases because of reduced resistance from collector to emitter.", "The collector voltage drops because of increased resistance from collector to emitter.", "The collector voltage drops because of reduced current from collector to emitter.", "The collector voltage drops because of reduced resistance from collector to emitter."], ans: 3 },
+      { id: 105, deck: "Đề 3: DE3TA", origNum: 46, q: "Put the sentence into the right order: PLCs / designed / replace / logic / systems / Early / were / to", options: ["Early PLCs to replace logic systems were designed.", "Early logic systems were designed to replace PLCs.", "Early PLCs were designed to replace logic systems.", "Early logic systems to replace PLCs were designed."], ans: 2 },
+      { id: 106, deck: "Đề 3: DE3TA", origNum: 25, q: "Which answer is NOT suitable in this sentence? Resistors may have fixed resistances or variable resistances, such as those found in (........)", options: ["refrigerators.", "varistors.", "potentiometers.", "thermistors."], ans: 0 },
+      { id: 107, deck: "Đề 3: DE3TA", origNum: 39, q: "Fill in the blank to complete the sentence: Automation is the technology by which a process or procedure is performed without (...................) assistance.", options: ["machine", "human", "aircraft", "equipment"], ans: 1 },
+      { id: 108, deck: "Đề 3: DE3TA", origNum: 44, q: "Put the sentence into the right order: Given conductor / the material / the resistance / depends on / it is made of / of a / and on / its dimensions.", options: ["Given conductor depends on the material and on the resistance of a it is made of its dimensions.", "The resistance depends on it is made of the material of a given conductor and on its dimensions.", "The resistance of a given conductor depends on the material it is made of and on its dimensions.", "It is made of the resistance of a given conductor and on the material depends on its dimensions."], ans: 2 },
+      { id: 109, deck: "Đề 3: DE3TA", origNum: 5, q: "Put the sentences into the right order: Automation / dramatically / is / same / on / ever / more / jobs / skilled / yet / during / well-being / the / period / the / general / the / encroaching / of / people / in / the / world / has / increased / most", options: ["Automation is encroaching on ever more skilled jobs, yet during the same period the general well-being of most people in the world has increased dramatically.", "Automation is encroaching the general well-being of most people on ever more skilled jobs, yet during the same period in the world has increased dramatically.", "Automation in the world has increased dramatically is encroaching on ever more skilled jobs, yet during the same period the general well-being of most people.", "Automation is encroaching yet during the same period the general well-being of most people in the world has increased dramatically, on ever more skilled jobs."], ans: 0 }
+    ];
+
+    // =========================================================================
+    // 2. HỆ THỐNG ÂM THANH WEB AUDIO API (2 ÂM THANH KHÁC NHAU ĐÚNG / SAI)
+    // =========================================================================
+    const STORAGE_KEY = 'epu_tacn_emerald_mint_v1';
+    let audioCtx = null;
+
+    let userProgress = {
+      soundEnabled: true,
+      doneIds: [],
+      wrongIds: [],
+      starredIds: [],
+      lastAccuracy: 0
+    };
+
+    function loadProgress() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          userProgress = { ...userProgress, ...parsed };
+        }
+      } catch (e) {
+        console.warn("Storage load failed:", e);
+      }
+      document.getElementById('totalHeaderCount').textContent = RAW_QUESTIONS.length;
+      updateSoundUI();
+      updateDashboardStats();
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(userProgress));
+      } catch (e) {
+        console.warn("Storage save failed:", e);
+      }
+      updateDashboardStats();
+    }
+
+    function getAudioContext() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContextClass();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function toggleSound() {
+      userProgress.soundEnabled = !userProgress.soundEnabled;
+      updateSoundUI();
+      saveProgress();
+      if (userProgress.soundEnabled) {
+        playCorrectSound(true);
+      }
+    }
+
+    function updateSoundUI() {
+      const icon = document.getElementById('soundIcon');
+      const label = document.getElementById('soundLabel');
+      if (userProgress.soundEnabled) {
+        icon.textContent = '🔊';
+        label.textContent = 'Âm thanh: Bật';
+      } else {
+        icon.textContent = '🔇';
+        label.textContent = 'Âm thanh: Tắt';
+      }
+    }
+
+    // Âm thanh 1: CHỌN ĐÚNG - Chuỗi hợp âm chuông pha lê đi lên tươi sáng (C5 -> E5 -> G5 -> C6)
+    function playCorrectSound(forcePreview = false) {
+      if (!userProgress.soundEnabled && !forcePreview) return;
+      try {
+        const ctx = getAudioContext();
+        const now = ctx.currentTime;
+        const notes = [523.25, 659.25, 783.99, 1046.50];
+
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+
+          osc.type = idx % 2 === 0 ? 'sine' : 'triangle';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.065);
+
+          gain.gain.setValueAtTime(0.001, now + idx * 0.065);
+          gain.gain.exponentialRampToValueAtTime(0.18, now + idx * 0.065 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.065 + 0.34);
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+
+          osc.start(now + idx * 0.065);
+          osc.stop(now + idx * 0.065 + 0.36);
+        });
+      } catch (e) {
+        console.warn("Audio error:", e);
+      }
+    }
+
+    // Âm thanh 2: CHỌN SAI - Âm báo trầm cảnh báo đi xuống (F3 -> C#3) qua bộ lọc low-pass
+    function playWrongSound(forcePreview = false) {
+      if (!userProgress.soundEnabled && !forcePreview) return;
+      try {
+        const ctx = getAudioContext();
+        const now = ctx.currentTime;
+        const notes = [174.61, 138.59];
+
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const filter = ctx.createBiquadFilter();
+          const gain = ctx.createGain();
+
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.14);
+          osc.frequency.linearRampToValueAtTime(freq * 0.94, now + idx * 0.14 + 0.18);
+
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(520, now + idx * 0.14);
+
+          gain.gain.setValueAtTime(0.001, now + idx * 0.14);
+          gain.gain.exponentialRampToValueAtTime(0.22, now + idx * 0.14 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.14 + 0.24);
+
+          osc.connect(filter);
+          filter.connect(gain);
+          gain.connect(ctx.destination);
+
+          osc.start(now + idx * 0.14);
+          osc.stop(now + idx * 0.14 + 0.26);
+        });
+      } catch (e) {
+        console.warn("Audio error:", e);
+      }
+    }
+
+    // =========================================================================
+    // 3. QUẢN LÝ PHIÊN LÀM BÀI & XÁO TRỘN
+    // =========================================================================
+    let session = {
+      mode: 'practice',
+      title: '',
+      questions: [],
+      currentIndex: 0,
+      submitted: false,
+      timerInterval: null,
+      secondsLeft: 0,
+      totalSeconds: 0
+    };
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function prepareQuestionSet(rawList, shuffleQ, shuffleA) {
+      let list = shuffleQ ? shuffleArray(rawList) : [...rawList];
+      return list.map(item => {
+        let mappedOptions = item.options.map((optText, idx) => ({
+          text: optText,
+          isCorrect: idx === item.ans
+        }));
+        if (shuffleA) {
+          mappedOptions = shuffleArray(mappedOptions);
+        }
+        return {
+          id: item.id,
+          deck: item.deck,
+          origNum: item.origNum,
+          q: item.q,
+          options: mappedOptions,
+          userSelected: null
+        };
+      });
+    }
+
+    function switchView(viewId) {
+      ['dashboardView', 'quizView', 'resultView'].forEach(id => {
+        document.getElementById(id).classList.toggle('hidden', id !== viewId);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateDashboardStats() {
+      document.getElementById('statDone').textContent = userProgress.doneIds.length;
+      document.getElementById('statAccuracy').textContent = `${userProgress.lastAccuracy}%`;
+      document.getElementById('statWrongCount').textContent = userProgress.wrongIds.length;
+      document.getElementById('badgeWrong').textContent = userProgress.wrongIds.length;
+      document.getElementById('badgeStarred').textContent = userProgress.starredIds.length;
+    }
+
+    function selectPartFilter(btn) {
+      document.querySelectorAll('.part-pill').forEach(el => {
+        el.classList.remove('active');
+        el.classList.add('text-emeraldMint-text');
+      });
+      btn.classList.add('active');
+      btn.classList.remove('text-emeraldMint-text');
+
+      document.getElementById('practiceFrom').value = btn.dataset.from;
+      document.getElementById('practiceTo').value = btn.dataset.to;
+    }
+
+    function startPractice() {
+      const maxLen = RAW_QUESTIONS.length;
+      let from = parseInt(document.getElementById('practiceFrom').value, 10) || 1;
+      let to = parseInt(document.getElementById('practiceTo').value, 10) || maxLen;
+      from = Math.max(1, Math.min(maxLen, from));
+      to = Math.max(from, Math.min(maxLen, to));
+
+      document.getElementById('practiceFrom').value = from;
+      document.getElementById('practiceTo').value = to;
+
+      const shuffleQ = document.getElementById('practiceShuffleQ').checked;
+      const shuffleA = document.getElementById('practiceShuffleA').checked;
+
+      const filtered = RAW_QUESTIONS.filter(q => q.id >= from && q.id <= to);
+      launchSession({
+        mode: 'practice',
+        title: `Luyện tập (Câu ${from}–${to})`,
+        questions: prepareQuestionSet(filtered, shuffleQ, shuffleA),
+        minutes: 0
+      });
+    }
+
+    function startExam() {
+      const maxLen = RAW_QUESTIONS.length;
+      let count = parseInt(document.getElementById('examCount').value, 10) || 40;
+      let minutes = parseInt(document.getElementById('examMinutes').value, 10) || 30;
+      count = Math.max(5, Math.min(maxLen, count));
+      minutes = Math.max(1, Math.min(180, minutes));
+
+      document.getElementById('examCount').value = count;
+      document.getElementById('examMinutes').value = minutes;
+
+      const shuffleA = document.getElementById('examShuffleA').checked;
+      const picked = shuffleArray(RAW_QUESTIONS).slice(0, count);
+
+      launchSession({
+        mode: 'exam',
+        title: `Thi thử (${count} câu)`,
+        questions: prepareQuestionSet(picked, false, shuffleA),
+        minutes: minutes
+      });
+    }
+
+    function startWrongReview() {
+      if (userProgress.wrongIds.length === 0) {
+        showAlertModal("Chưa có câu sai", "Tuyệt vời! Bạn hiện không có câu sai nào trong danh sách cần ôn.");
+        return;
+      }
+      const shuffleA = document.getElementById('smartShuffleA').checked;
+      const filtered = RAW_QUESTIONS.filter(q => userProgress.wrongIds.includes(q.id));
+      launchSession({
+        mode: 'practice',
+        title: `Ôn tập câu sai (${filtered.length} câu)`,
+        questions: prepareQuestionSet(filtered, true, shuffleA),
+        minutes: 0
+      });
+    }
+
+    function startStarredReview() {
+      if (userProgress.starredIds.length === 0) {
+        showAlertModal("Chưa có câu đánh dấu", "Bạn chưa đánh dấu câu nào. Hãy nhấn nút ★ Đánh dấu trong lúc làm bài để lưu câu khó nhé!");
+        return;
+      }
+      const shuffleA = document.getElementById('smartShuffleA').checked;
+      const filtered = RAW_QUESTIONS.filter(q => userProgress.starredIds.includes(q.id));
+      launchSession({
+        mode: 'practice',
+        title: `Câu đã đánh dấu ★ (${filtered.length} câu)`,
+        questions: prepareQuestionSet(filtered, false, shuffleA),
+        minutes: 0
+      });
+    }
+
+    function launchSession({ mode, title, questions, minutes }) {
+      if (session.timerInterval) clearInterval(session.timerInterval);
+
+      session = {
+        mode,
+        title,
+        questions,
+        currentIndex: 0,
+        submitted: false,
+        timerInterval: null,
+        secondsLeft: minutes * 60,
+        totalSeconds: minutes * 60
+      };
+
+      switchView('quizView');
+      document.getElementById('quizModeTitle').textContent = title;
+
+      const timerBox = document.getElementById('examTimerBox');
+      const submitBtn = document.getElementById('btnSubmitExam');
+
+      if (mode === 'exam') {
+        timerBox.classList.remove('hidden');
+        timerBox.classList.add('flex');
+        submitBtn.classList.remove('hidden');
+        updateTimerDisplay();
+        session.timerInterval = setInterval(() => {
+          session.secondsLeft--;
+          updateTimerDisplay();
+          if (session.secondsLeft <= 0) {
+            clearInterval(session.timerInterval);
+            showResultScreen(true);
+          }
+        }, 1000);
+      } else {
+        timerBox.classList.add('hidden');
+        timerBox.classList.remove('flex');
+        submitBtn.classList.add('hidden');
+      }
+
+      renderQuestion();
+      renderGrid();
+    }
+
+    function updateTimerDisplay() {
+      const m = Math.floor(Math.max(0, session.secondsLeft) / 60);
+      const s = Math.max(0, session.secondsLeft) % 60;
+      document.getElementById('examTimerText').textContent = 
+        `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function exitToDashboard() {
+      if (session.mode === 'exam' && !session.submitted) {
+        showConfirmModal(
+          "Thoát bài thi thử?",
+          "Bài thi thử hiện tại chưa được nộp. Bạn có chắc chắn muốn quay về trang chủ?",
+          () => {
+            if (session.timerInterval) clearInterval(session.timerInterval);
+            switchView('dashboardView');
+            updateDashboardStats();
+          }
+        );
+        return;
+      }
+      if (session.timerInterval) clearInterval(session.timerInterval);
+      switchView('dashboardView');
+      updateDashboardStats();
+    }
+
+    function backToHomeFromResult() {
+      switchView('dashboardView');
+      updateDashboardStats();
+    }
+
+    // =========================================================================
+    // 4. HIỂN THỊ CÂU HỎI & XỬ LÝ CHỌN ĐÁP ÁN
+    // =========================================================================
+    function renderQuestion() {
+      const total = session.questions.length;
+      const idx = session.currentIndex;
+      const item = session.questions[idx];
+
+      document.getElementById('quizProgressText').textContent = `Câu ${idx + 1} / ${total}`;
+      document.getElementById('qPartBadge').textContent = `${item.deck} (Câu ${item.origNum} đề gốc)`;
+      document.getElementById('qOrigNumber').textContent = `Mã ngân hàng #${item.id}`;
+      document.getElementById('qText').textContent = `Câu ${idx + 1}: ${item.q}`;
+
+      const isStarred = userProgress.starredIds.includes(item.id);
+      const starBtn = document.getElementById('btnStarQuestion');
+      if (isStarred) {
+        starBtn.className = "px-3.5 py-1.5 rounded-xl bg-emeraldMint-amberDark/90 border border-emeraldMint-amber text-xs sm:text-sm font-bold text-emeraldMint-amber transition cursor-pointer";
+        starBtn.textContent = "★ Đã đánh dấu";
+      } else {
+        starBtn.className = "liquid-pill px-3.5 py-1.5 rounded-xl hover:border-emeraldMint-amber text-xs sm:text-sm font-semibold text-emeraldMint-text transition cursor-pointer";
+        starBtn.textContent = "★ Đánh dấu";
+      }
+
+      const container = document.getElementById('optionsContainer');
+      container.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+      const revealAnswer = (session.mode === 'practice' && item.userSelected !== null) || (session.mode === 'exam' && session.submitted);
+
+      item.options.forEach((opt, optIdx) => {
+        const isSelected = item.userSelected === optIdx;
+        let cardClass = "liquid-subglass hover:border-emeraldMint-primary/55 text-emeraldMint-text";
+        let badgeClass = "bg-black/35 border-emeraldMint-primary/30 text-emeraldMint-muted";
+
+        if (revealAnswer) {
+          if (opt.isCorrect) {
+            cardClass = "border-emeraldMint-primary bg-emeraldMint-primary/18 text-emeraldMint-text shadow-[0_0_20px_rgba(46,229,157,0.20)]";
+            badgeClass = "bg-emeraldMint-primary border-emeraldMint-primary text-emeraldMint-darkText font-extrabold";
+          } else if (isSelected && !opt.isCorrect) {
+            cardClass = "border-emeraldMint-coral bg-emeraldMint-coralDark/90 text-emeraldMint-text";
+            badgeClass = "bg-emeraldMint-coral border-emeraldMint-coral text-white font-extrabold";
+          } else {
+            cardClass = "border-emeraldMint-primary/10 bg-black/25 text-emeraldMint-muted opacity-65";
+          }
+        } else if (session.mode === 'exam' && isSelected) {
+          cardClass = "border-emeraldMint-primary bg-emeraldMint-primary/15 text-emeraldMint-text shadow-[0_0_16px_rgba(46,229,157,0.16)]";
+          badgeClass = "bg-emeraldMint-primary border-emeraldMint-primary text-emeraldMint-darkText font-extrabold";
+        }
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.disabled = (session.mode === 'practice' && item.userSelected !== null) || session.submitted;
+        btn.onclick = () => selectAnswer(optIdx);
+        btn.className = `w-full text-left p-3.5 sm:p-4 rounded-xl border transition flex items-start gap-3.5 ${cardClass}`;
+
+        btn.innerHTML = `
+          <span class="w-7 h-7 rounded-lg border flex items-center justify-center text-xs sm:text-sm font-bold shrink-0 mt-0.5 ${badgeClass}">
+            ${letters[optIdx]}
+          </span>
+          <span class="text-sm sm:text-base leading-relaxed flex-1">${escapeHtml(opt.text)}</span>
+        `;
+        container.appendChild(btn);
+      });
+
+      // Instant Feedback Box
+      const fbBox = document.getElementById('instantFeedback');
+      if (revealAnswer) {
+        const correctIdx = item.options.findIndex(o => o.isCorrect);
+        const isUserRight = item.userSelected !== null && item.options[item.userSelected].isCorrect;
+        fbBox.classList.remove('hidden');
+        if (isUserRight) {
+          fbBox.className = "mt-4 p-3.5 rounded-xl border border-emeraldMint-primary/50 bg-emeraldMint-primary/12 text-emeraldMint-highlight text-xs sm:text-sm font-medium";
+          fbBox.textContent = `✓ Chính xác! Đáp án đúng là ${letters[correctIdx]}.`;
+        } else {
+          fbBox.className = "mt-4 p-3.5 rounded-xl border border-emeraldMint-coral/50 bg-emeraldMint-coralDark/85 text-rose-200 text-xs sm:text-sm font-medium";
+          fbBox.textContent = `✕ Chưa chính xác. Đáp án đúng là ${letters[correctIdx]}. ${item.options[correctIdx].text}`;
+        }
+      } else {
+        fbBox.classList.add('hidden');
+      }
+
+      document.getElementById('btnPrevQ').disabled = idx === 0;
+      const nextBtn = document.getElementById('btnNextQ');
+      if (idx === total - 1) {
+        nextBtn.textContent = session.mode === 'exam' && !session.submitted ? 'Kiểm tra lại' : 'Xem kết quả ✓';
+      } else {
+        nextBtn.textContent = 'Câu tiếp →';
+      }
+    }
+
+    function selectAnswer(optIdx) {
+      const item = session.questions[session.currentIndex];
+
+      if (session.mode === 'practice') {
+        if (item.userSelected !== null) return;
+        item.userSelected = optIdx;
+        const chosenOpt = item.options[optIdx];
+
+        if (chosenOpt.isCorrect) {
+          playCorrectSound();
+          userProgress.wrongIds = userProgress.wrongIds.filter(id => id !== item.id);
+        } else {
+          playWrongSound();
+          if (!userProgress.wrongIds.includes(item.id)) {
+            userProgress.wrongIds.push(item.id);
+          }
+        }
+
+        if (!userProgress.doneIds.includes(item.id)) {
+          userProgress.doneIds.push(item.id);
+        }
+
+        const answered = session.questions.filter(q => q.userSelected !== null);
+        const correctCount = answered.filter(q => q.options[q.userSelected].isCorrect).length;
+        if (answered.length > 0) {
+          userProgress.lastAccuracy = Math.round((correctCount / answered.length) * 100);
+        }
+
+        saveProgress();
+        renderQuestion();
+        renderGrid();
+      } else if (session.mode === 'exam') {
+        if (session.submitted) return;
+        item.userSelected = optIdx;
+        renderQuestion();
+        renderGrid();
+      }
+    }
+
+    function renderGrid() {
+      const grid = document.getElementById('questionGrid');
+      grid.innerHTML = '';
+
+      const answeredCount = session.questions.filter(q => q.userSelected !== null).length;
+      document.getElementById('gridProgressCounter').textContent = `${answeredCount}/${session.questions.length}`;
+
+      session.questions.forEach((item, idx) => {
+        const isCurrent = idx === session.currentIndex;
+        const isStarred = userProgress.starredIds.includes(item.id);
+        const hasAnswered = item.userSelected !== null;
+
+        let cellStyle = "bg-black/30 border-emeraldMint-primary/20 text-emeraldMint-muted hover:border-emeraldMint-primary/60";
+
+        if (session.mode === 'practice' && hasAnswered) {
+          const isRight = item.options[item.userSelected].isCorrect;
+          cellStyle = isRight
+            ? "bg-emeraldMint-primary/20 border-emeraldMint-primary text-emeraldMint-highlight font-bold"
+            : "bg-emeraldMint-coralDark border-emeraldMint-coral text-emeraldMint-coral font-bold";
+        } else if (session.mode === 'exam') {
+          if (session.submitted) {
+            if (hasAnswered && item.options[item.userSelected].isCorrect) {
+              cellStyle = "bg-emeraldMint-primary/20 border-emeraldMint-primary text-emeraldMint-highlight font-bold";
+            } else {
+              cellStyle = "bg-emeraldMint-coralDark border-emeraldMint-coral text-emeraldMint-coral font-bold";
+            }
+          } else if (hasAnswered) {
+            cellStyle = "bg-emeraldMint-primary/20 border-emeraldMint-primary text-emeraldMint-highlight font-bold";
+          }
+        }
+
+        if (isStarred && !hasAnswered && !session.submitted) {
+          cellStyle = "bg-emeraldMint-amberDark border-emeraldMint-amber text-emeraldMint-amber font-bold";
+        }
+
+        if (isCurrent) {
+          cellStyle += " ring-2 ring-emeraldMint-text border-emeraldMint-text";
+        }
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => {
+          session.currentIndex = idx;
+          renderQuestion();
+          renderGrid();
+        };
+        btn.className = `relative h-9 rounded-lg border text-xs font-semibold flex items-center justify-center transition cursor-pointer ${cellStyle}`;
+        btn.innerHTML = `
+          <span>${idx + 1}</span>
+          ${isStarred ? '<span class="absolute -top-1 -right-1 text-[9px] text-emeraldMint-amber">★</span>' : ''}
+        `;
+        grid.appendChild(btn);
+      });
+
+      const activeCell = grid.children[session.currentIndex];
+      if (activeCell) {
+        activeCell.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      }
+    }
+
+    function prevQuestion() {
+      if (session.currentIndex > 0) {
+        session.currentIndex--;
+        renderQuestion();
+        renderGrid();
+      }
+    }
+
+    function nextQuestion() {
+      if (session.currentIndex < session.questions.length - 1) {
+        session.currentIndex++;
+        renderQuestion();
+        renderGrid();
+      } else if (session.mode === 'practice') {
+        showResultScreen(false);
+      }
+    }
+
+    function toggleStarCurrent() {
+      const item = session.questions[session.currentIndex];
+      const exists = userProgress.starredIds.includes(item.id);
+      if (exists) {
+        userProgress.starredIds = userProgress.starredIds.filter(id => id !== item.id);
+      } else {
+        userProgress.starredIds.push(item.id);
+      }
+      saveProgress();
+      renderQuestion();
+      renderGrid();
+    }
+
+    function confirmSubmitExam() {
+      const unanswered = session.questions.filter(q => q.userSelected === null).length;
+      const msg = unanswered > 0
+        ? `Bạn còn ${unanswered} câu chưa chọn đáp án. Bạn có chắc chắn muốn nộp bài ngay bây giờ?`
+        : `Bạn đã hoàn thành tất cả ${session.questions.length} câu hỏi. Xác nhận nộp bài và chấm điểm?`;
+
+      showConfirmModal("Nộp bài thi thử", msg, () => showResultScreen(false));
+    }
+
+    // =========================================================================
+    // 5. MÀN HÌNH KẾT QUẢ TỔNG HỢP & CHI TIẾT
+    // =========================================================================
+    function showResultScreen(isTimeUp = false) {
+      if (session.timerInterval) clearInterval(session.timerInterval);
+
+      if (session.mode === 'exam' && !session.submitted) {
+        session.submitted = true;
+        session.questions.forEach(item => {
+          const isCorrect = item.userSelected !== null && item.options[item.userSelected].isCorrect;
+          if (isCorrect) {
+            userProgress.wrongIds = userProgress.wrongIds.filter(id => id !== item.id);
+          } else if (!userProgress.wrongIds.includes(item.id)) {
+            userProgress.wrongIds.push(item.id);
+          }
+          if (!userProgress.doneIds.includes(item.id)) {
+            userProgress.doneIds.push(item.id);
+          }
+        });
+      }
+
+      const evaluatedItems = session.mode === 'exam'
+        ? session.questions
+        : session.questions.filter(q => q.userSelected !== null);
+
+      const total = evaluatedItems.length;
+      const correctCount = evaluatedItems.filter(q => q.userSelected !== null && q.options[q.userSelected].isCorrect).length;
+      const accuracy = total > 0 ? Math.round((correctCount / total) * 100) : 0;
+      const score10 = total > 0 ? ((correctCount / total) * 10).toFixed(2) : "0.00";
+
+      if (total > 0) {
+        userProgress.lastAccuracy = accuracy;
+      }
+      saveProgress();
+
+      if (accuracy >= 50) {
+        playCorrectSound();
+      } else {
+        playWrongSound();
+      }
+
+      document.getElementById('resScoreBig').textContent = `${correctCount} / ${total} (${accuracy}%)`;
+
+      if (session.mode === 'exam') {
+        const elapsed = session.totalSeconds - Math.max(0, session.secondsLeft);
+        const mins = Math.floor(elapsed / 60);
+        const secs = elapsed % 60;
+        document.getElementById('resSubText').textContent =
+          `${isTimeUp ? 'Hết giờ làm bài! ' : ''}Điểm quy đổi thang 10: ${score10} · Thời gian hoàn thành: ${mins} phút ${secs} giây`;
+      } else {
+        document.getElementById('resSubText').textContent =
+          `Điểm quy đổi thang 10: ${score10} · Tính trên ${total} câu bạn đã trả lời trong phiên luyện tập`;
+      }
+
+      document.getElementById('btnResultRetryWrong').disabled = userProgress.wrongIds.length === 0;
+      document.getElementById('resDetailCount').textContent = `${total} câu đã chấm`;
+
+      const listEl = document.getElementById('resultDetailList');
+      listEl.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+
+      if (evaluatedItems.length === 0) {
+        listEl.innerHTML = `<div class="liquid-subglass p-4 rounded-xl text-sm text-emeraldMint-muted text-center">Chưa có câu nào được trả lời trong phiên này.</div>`;
+      } else {
+        evaluatedItems.forEach((item, idx) => {
+          const correctIdx = item.options.findIndex(o => o.isCorrect);
+          const isRight = item.userSelected !== null && item.options[item.userSelected].isCorrect;
+          const userText = item.userSelected !== null
+            ? `${letters[item.userSelected]}. ${item.options[item.userSelected].text}`
+            : "(Bỏ trống)";
+          const correctText = `${letters[correctIdx]}. ${item.options[correctIdx].text}`;
+
+          const card = document.createElement('div');
+          card.className = `liquid-subglass p-4 rounded-xl border ${isRight ? 'border-emeraldMint-primary/35' : 'border-emeraldMint-coral/40'} space-y-1.5`;
+          card.innerHTML = `
+            <div class="flex items-center justify-between gap-2 text-xs text-emeraldMint-muted">
+              <span>${escapeHtml(item.deck)} · Mã #${item.id}</span>
+              <span class="font-bold ${isRight ? 'text-emeraldMint-primary' : 'text-emeraldMint-coral'}">${isRight ? '✓ Đúng' : '✕ Sai'}</span>
+            </div>
+            <div class="text-sm sm:text-base font-semibold text-emeraldMint-text">Câu ${idx + 1}: ${escapeHtml(item.q)}</div>
+            <div class="text-xs sm:text-sm ${isRight ? 'text-emeraldMint-highlight' : 'text-emeraldMint-coral'}">
+              Bạn chọn: ${escapeHtml(userText)}
+            </div>
+            ${!isRight ? `<div class="text-xs sm:text-sm text-emeraldMint-primary font-semibold">Đáp án đúng: ${escapeHtml(correctText)}</div>` : ''}
+          `;
+          listEl.appendChild(card);
+        });
+      }
+
+      switchView('resultView');
+    }
+
+    function openResetModal() {
+      showConfirmModal(
+        "Xóa toàn bộ tiến độ?",
+        "Hành động này sẽ đặt lại số câu đã làm, tỷ lệ đúng, danh sách câu sai và câu đánh dấu sao về 0. Bạn chắc chắn chứ?",
+        () => {
+          userProgress.doneIds = [];
+          userProgress.wrongIds = [];
+          userProgress.starredIds = [];
+          userProgress.lastAccuracy = 0;
+          saveProgress();
+        }
+      );
+    }
+
+    // =========================================================================
+    // 6. MODAL & PHÍM TẮT
+    // =========================================================================
+    function showConfirmModal(title, message, onConfirm) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalMessage').textContent = message;
+      const cancelBtn = document.getElementById('modalCancelBtn');
+      const confirmBtn = document.getElementById('modalConfirmBtn');
+      cancelBtn.classList.remove('hidden');
+      confirmBtn.textContent = 'Đồng ý';
+      confirmBtn.onclick = () => {
+        closeModal();
+        if (onConfirm) onConfirm();
+      };
+      document.getElementById('customModal').classList.remove('hidden');
+    }
+
+    function showAlertModal(title, message) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalMessage').textContent = message;
+      const cancelBtn = document.getElementById('modalCancelBtn');
+      const confirmBtn = document.getElementById('modalConfirmBtn');
+      cancelBtn.classList.add('hidden');
+      confirmBtn.textContent = 'Đóng';
+      confirmBtn.onclick = () => closeModal();
+      document.getElementById('customModal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('customModal').classList.add('hidden');
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (!document.getElementById('customModal').classList.contains('hidden')) {
+        if (e.key === 'Escape') closeModal();
+        return;
+      }
+      if (document.getElementById('quizView').classList.contains('hidden')) return;
+      if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+
+      const key = e.key.toUpperCase();
+      if (key === '1' || key === 'A') selectAnswer(0);
+      else if (key === '2' || key === 'B') selectAnswer(1);
+      else if (key === '3' || key === 'C') selectAnswer(2);
+      else if (key === '4' || key === 'D') selectAnswer(3);
+      else if (e.key === 'ArrowLeft') prevQuestion();
+      else if (e.key === 'ArrowRight') nextQuestion();
+    });
+
+    window.addEventListener('DOMContentLoaded', loadProgress);
+  </script>
+</body>
+</html>
