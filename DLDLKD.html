@@ -17,15 +17,12 @@
             sans: ['Inter', 'sans-serif'],
           },
           colors: {
-            cyber: {
-              bg: '#060a08',
-              card: '#0c1410',
-              panel: '#09100c',
-              border: '#183324',
-              borderHover: '#26543a',
-              neon: '#00ff66',
-              neonDim: '#00cc52',
-              neonDark: '#063b1e',
+            emeraldGlass: {
+              bg: '#05130e',
+              deep: '#071913',
+              mint: '#22e58b',
+              mintHover: '#3ef09d',
+              mintDark: '#10b981',
             }
           }
         }
@@ -33,63 +30,173 @@
     }
   </script>
   <style>
+    :root {
+      --glass-bg: rgba(13, 35, 28, 0.52);
+      --glass-sub-bg: rgba(8, 23, 18, 0.58);
+      --glass-border: rgba(255, 255, 255, 0.09);
+      --glass-highlight: rgba(255, 255, 255, 0.14);
+      --mint-primary: #22e58b;
+      --mint-secondary: #10b981;
+    }
+
     body {
-      background-color: #060a08;
+      background-color: #05130e;
       color: #f1f5f9;
       font-family: 'Inter', sans-serif;
-      background-image:
-        radial-gradient(circle at 15% 10%, rgba(0, 255, 102, 0.06) 0%, transparent 35%),
-        radial-gradient(circle at 85% 90%, rgba(0, 255, 102, 0.04) 0%, transparent 40%);
       min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 12% 14%, rgba(34, 229, 139, 0.14) 0%, transparent 42%),
+        radial-gradient(circle at 86% 22%, rgba(16, 185, 129, 0.11) 0%, transparent 45%),
+        radial-gradient(circle at 50% 88%, rgba(5, 150, 105, 0.13) 0%, transparent 50%),
+        linear-gradient(180deg, #071a13 0%, #04100b 100%);
+      background-attachment: fixed;
     }
 
-    .neon-glow {
-      box-shadow: 0 0 18px rgba(0, 255, 102, 0.25), inset 0 0 8px rgba(0, 255, 102, 0.1);
+    /* Ambient floating liquid blobs for depth */
+    .ambient-orb {
+      position: fixed;
+      border-radius: 9999px;
+      filter: blur(90px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.45;
     }
 
-    .neon-btn {
-      background: linear-gradient(135deg, #00e65c 0%, #00b347 100%);
-      color: #03140a;
-      font-weight: 700;
-      box-shadow: 0 4px 16px rgba(0, 255, 102, 0.28);
-      transition: all 0.2s ease;
+    /* Liquid Glass Topbar & Footer */
+    .liquid-glass-bar {
+      background: rgba(14, 38, 30, 0.55);
+      backdrop-filter: blur(22px) saturate(170%);
+      -webkit-backdrop-filter: blur(22px) saturate(170%);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
     }
 
-    .neon-btn:hover {
-      background: linear-gradient(135deg, #1aff75 0%, #00cc52 100%);
-      box-shadow: 0 6px 22px rgba(0, 255, 102, 0.45);
+    /* Main Liquid Glass Card */
+    .liquid-glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid var(--glass-border);
+      border-radius: 1.125rem;
+      box-shadow:
+        0 14px 36px rgba(0, 0, 0, 0.38),
+        inset 0 1px 1px var(--glass-highlight),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.25);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    /* Nested Liquid Glass Subcard */
+    .liquid-glass-subcard {
+      background: var(--glass-sub-bg);
+      backdrop-filter: blur(16px) saturate(150%);
+      -webkit-backdrop-filter: blur(16px) saturate(150%);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 0.875rem;
+      box-shadow:
+        0 6px 18px rgba(0, 0, 0, 0.24),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    /* Glass Pill Button */
+    .glass-btn {
+      background: rgba(16, 42, 33, 0.55);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09);
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .glass-btn:hover {
+      background: rgba(24, 58, 46, 0.72);
+      border-color: rgba(34, 229, 139, 0.45);
       transform: translateY(-1px);
     }
 
-    .neon-btn:active {
+    .glass-btn:active {
       transform: translateY(0);
     }
 
-    .cyber-card {
-      background-color: #0c1410;
-      border: 1px solid #183324;
-      border-radius: 0.875rem;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    /* Mint Liquid Primary Button */
+    .mint-liquid-btn {
+      background: linear-gradient(135deg, #2ef296 0%, #16c978 100%);
+      color: #031c11;
+      font-weight: 700;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      box-shadow:
+        0 6px 20px rgba(34, 229, 139, 0.28),
+        inset 0 1px 1px rgba(255, 255, 255, 0.55);
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .cyber-subcard {
-      background-color: #080e0b;
-      border: 1px solid #142b1e;
-      border-radius: 0.75rem;
+    .mint-liquid-btn:hover {
+      background: linear-gradient(135deg, #4bf7a6 0%, #22e58b 100%);
+      box-shadow:
+        0 8px 26px rgba(34, 229, 139, 0.42),
+        inset 0 1px 1px rgba(255, 255, 255, 0.65);
+      transform: translateY(-1px);
     }
 
-    .cyber-input {
-      background-color: #070c09;
-      border: 1px solid #1d3d2b;
+    .mint-liquid-btn:active {
+      transform: translateY(0);
+    }
+
+    /* Glass Input */
+    .glass-input {
+      background: rgba(6, 18, 14, 0.68);
+      border: 1px solid rgba(255, 255, 255, 0.11);
       color: #f8fafc;
-      border-radius: 0.5rem;
-      transition: border-color 0.2s, box-shadow 0.2s;
+      border-radius: 0.65rem;
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.35);
+      transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
     }
 
-    .cyber-input:focus {
+    .glass-input:focus {
       outline: none;
-      border-color: #00ff66;
-      box-shadow: 0 0 0 2px rgba(0, 255, 102, 0.2);
+      background: rgba(8, 24, 18, 0.85);
+      border-color: #22e58b;
+      box-shadow:
+        0 0 0 3px rgba(34, 229, 139, 0.18),
+        inset 0 2px 5px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Custom Circular Checkbox matching screenshot */
+    .liquid-checkbox {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 1.15rem;
+      height: 1.15rem;
+      border-radius: 9999px;
+      background: rgba(8, 23, 18, 0.75);
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      display: inline-grid;
+      place-content: center;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      flex-shrink: 0;
+    }
+
+    .liquid-checkbox:hover {
+      border-color: #22e58b;
+    }
+
+    .liquid-checkbox:checked {
+      background: #22e58b;
+      border-color: #22e58b;
+      box-shadow: 0 0 10px rgba(34, 229, 139, 0.45);
+    }
+
+    .liquid-checkbox:checked::before {
+      content: "";
+      width: 0.62rem;
+      height: 0.62rem;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%23031c11'%3E%3Cpath fill-rule='evenodd' d='M16.704 5.29a1 1 0 010 1.42l-7.5 7.5a1 1 0 01-1.414 0l-3.5-3.5a1 1 0 011.414-1.42L8.5 12.09l6.793-6.8a1 1 0 011.411 0z' clip-rule='evenodd'/%3E%3C/svg%3E");
+      background-size: contain;
+      background-repeat: no-repeat;
     }
 
     /* Custom Scrollbar */
@@ -98,46 +205,57 @@
       height: 6px;
     }
     ::-webkit-scrollbar-track {
-      background: #060a08;
+      background: rgba(5, 19, 14, 0.6);
     }
     ::-webkit-scrollbar-thumb {
-      background: #1a3827;
+      background: rgba(34, 229, 139, 0.25);
       border-radius: 9999px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: #00cc52;
+      background: rgba(34, 229, 139, 0.5);
     }
 
     @keyframes pulseLightning {
-      0%, 100% { filter: drop-shadow(0 0 5px rgba(0, 255, 102, 0.85)); }
-      50% { filter: drop-shadow(0 0 11px rgba(0, 255, 102, 1)); }
+      0%, 100% { filter: drop-shadow(0 0 5px rgba(34, 229, 139, 0.8)); }
+      50% { filter: drop-shadow(0 0 12px rgba(34, 229, 139, 1)); }
     }
     .logo-svg {
       animation: pulseLightning 3s infinite ease-in-out;
     }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.55; transform: scale(0.88); }
+    }
+    .status-dot {
+      animation: pulseDot 2.2s infinite ease-in-out;
+    }
   </style>
 </head>
-<body class="antialiased selection:bg-[#00ff66] selection:text-[#04140a]">
+<body class="antialiased selection:bg-[#22e58b] selection:text-[#031c11]">
 
-  <!-- Main App Wrapper -->
-  <div id="app" class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+  <!-- Ambient Liquid Orbs -->
+  <div class="ambient-orb w-96 h-96 bg-[#22e58b]/20 -top-24 -left-24"></div>
+  <div class="ambient-orb w-[28rem] h-[28rem] bg-[#10b981]/15 top-1/3 -right-32"></div>
+  <div class="ambient-orb w-80 h-80 bg-[#059669]/20 bottom-0 left-1/4"></div>
 
-    <!-- Top Header with Custom Neon Logo -->
-    <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-      <div class="flex items-center gap-3.5 sm:gap-4">
+  <!-- Floating Top Header Bar -->
+  <div class="sticky top-0 z-30 px-3 sm:px-6 pt-3">
+    <header class="liquid-glass-bar max-w-5xl mx-auto rounded-2xl px-4 sm:px-5 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="flex items-center gap-3.5">
         <!-- Custom Neon Logo (FCY / Lightning Shield) linking to Discord -->
-        <a href="https://discord.gg/Z8TsJnN7R" target="_blank" rel="noopener noreferrer" title="Mở nhóm Discord (https://discord.gg/Z8TsJnN7R)" aria-label="Mở nhóm Discord" class="shrink-0 w-14 h-14 sm:w-16 sm:h-16 rounded-xl bg-black border border-[#1c422c] hover:border-[#00ff66] flex items-center justify-center p-1.5 neon-glow hover:scale-105 transition-all">
+        <a href="https://discord.gg/Z8TsJnN7R" target="_blank" rel="noopener noreferrer" title="Mở nhóm Discord (https://discord.gg/Z8TsJnN7R)" aria-label="Mở nhóm Discord" class="shrink-0 w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#061812]/80 border border-white/15 hover:border-[#22e58b] flex items-center justify-center p-1.5 shadow-[0_0_20px_rgba(34,229,139,0.22)] hover:scale-105 transition-all">
           <svg class="w-full h-full logo-svg" viewBox="0 0 200 185" fill="none" xmlns="http://www.w3.org/2000/svg">
             <defs>
               <linearGradient id="neonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#80ffaa" />
-                <stop offset="45%" stop-color="#00ff66" />
-                <stop offset="100%" stop-color="#00993d" />
+                <stop offset="0%" stop-color="#9effcb" />
+                <stop offset="45%" stop-color="#22e58b" />
+                <stop offset="100%" stop-color="#059669" />
               </linearGradient>
               <linearGradient id="metalGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#d1d5db" />
-                <stop offset="50%" stop-color="#4b5563" />
-                <stop offset="100%" stop-color="#9ca3af" />
+                <stop offset="0%" stop-color="#e2e8f0" />
+                <stop offset="50%" stop-color="#64748b" />
+                <stop offset="100%" stop-color="#cbd5e1" />
               </linearGradient>
               <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
                 <feGaussianBlur stdDeviation="3.5" result="blur" />
@@ -145,177 +263,192 @@
               </filter>
             </defs>
             <!-- Outer Metallic Corners -->
-            <path d="M10 14 H62 L46 42 L34 26 H22 L42 56 L36 64 L10 14Z" stroke="url(#metalGrad)" stroke-width="2.5" fill="#0c1510"/>
-            <path d="M190 14 H138 L154 42 L166 26 H178 L158 56 L164 64 L190 14Z" stroke="url(#metalGrad)" stroke-width="2.5" fill="#0c1510"/>
-            <path d="M84 128 L100 156 L116 128 L122 135 L100 176 L78 135 L84 128Z" stroke="url(#metalGrad)" stroke-width="2.5" fill="#0c1510"/>
+            <path d="M10 14 H62 L46 42 L34 26 H22 L42 56 L36 64 L10 14Z" stroke="url(#metalGrad)" stroke-width="2.5" fill="#081c14"/>
+            <path d="M190 14 H138 L154 42 L166 26 H178 L158 56 L164 64 L190 14Z" stroke="url(#metalGrad)" stroke-width="2.5" fill="#081c14"/>
+            <path d="M84 128 L100 156 L116 128 L122 135 L100 176 L78 135 L84 128Z" stroke="url(#metalGrad)" stroke-width="2.5" fill="#081c14"/>
 
             <!-- Main Neon Frame -->
-            <path d="M26 24 H76 L83 14 H117 L124 24 H174 L152 66 H134 L145 45 H55 L42 66 L26 24Z" fill="#051a0d" stroke="url(#neonGrad)" stroke-width="4" filter="url(#glow)"/>
+            <path d="M26 24 H76 L83 14 H117 L124 24 H174 L152 66 H134 L145 45 H55 L42 66 L26 24Z" fill="#062116" stroke="url(#neonGrad)" stroke-width="4" filter="url(#glow)"/>
 
             <!-- Left Letter F -->
-            <path d="M48 52 H96 L87 68 H67 L72 77 H89 L81 91 H79 L71 106 L48 52Z" fill="#072412" stroke="url(#neonGrad)" stroke-width="3.8" filter="url(#glow)"/>
+            <path d="M48 52 H96 L87 68 H67 L72 77 H89 L81 91 H79 L71 106 L48 52Z" fill="#082b1d" stroke="url(#neonGrad)" stroke-width="3.8" filter="url(#glow)"/>
 
             <!-- Center Lightning Bolt -->
-            <path d="M116 44 L85 88 H101 L89 114 L126 74 H109 L123 44 H116Z" fill="#ffffff" stroke="#00ff66" stroke-width="3" filter="url(#glow)"/>
+            <path d="M116 44 L85 88 H101 L89 114 L126 74 H109 L123 44 H116Z" fill="#ffffff" stroke="#22e58b" stroke-width="3" filter="url(#glow)"/>
 
             <!-- Right/Bottom Stylized C & Y -->
-            <path d="M126 52 H152 L140 76 H125 L118 89 H148 L100 162 L73 114 L82 101 L100 134 L125 95 H106 L126 52Z" fill="#072412" stroke="url(#neonGrad)" stroke-width="3.8" filter="url(#glow)"/>
+            <path d="M126 52 H152 L140 76 H125 L118 89 H148 L100 162 L73 114 L82 101 L100 134 L125 95 H106 L126 52Z" fill="#082b1d" stroke="url(#neonGrad)" stroke-width="3.8" filter="url(#glow)"/>
           </svg>
         </a>
 
         <!-- Title & Subtitle -->
         <div>
-          <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white leading-snug">
-            Đo lường đại lượng không điện <span class="text-[#00ff66]">(EPU)</span>
+          <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-white leading-snug">
+            Đo lường đại lượng không điện <span class="text-[#22e58b]">(EPU)</span>
           </h1>
-          <p class="text-xs sm:text-sm text-slate-400 mt-0.5">
-            Đo lường đại lượng không điện (Lý thuyết) · <span id="total-count-label" class="text-slate-200 font-medium">231</span> câu từ file đề · tiến độ lưu trong trình duyệt này
+          <p class="text-xs text-slate-300/80 mt-0.5">
+            <span id="total-count-label" class="text-white font-semibold">231</span> câu từ file đề · lưu tiến độ tự động
           </p>
         </div>
       </div>
 
       <!-- Sound Controls -->
       <div class="flex items-center gap-2 self-start sm:self-center">
-        <button id="sound-toggle-btn" onclick="toggleSound()" class="flex items-center gap-2 px-3 py-2 rounded-lg bg-[#0d1812] border border-[#1d3d2b] hover:border-[#00ff66] text-xs sm:text-sm font-medium text-slate-200 transition-colors" title="Bật hoặc tắt âm thanh phản hồi">
+        <button id="sound-toggle-btn" onclick="toggleSound()" class="glass-btn flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-medium text-slate-100" title="Bật hoặc tắt âm thanh phản hồi">
           <span id="sound-icon">🔊</span>
           <span id="sound-label">Âm thanh: Bật</span>
         </button>
-        <div class="flex items-center rounded-lg bg-[#0d1812] border border-[#1d3d2b] overflow-hidden">
-          <button onclick="playCorrectSound(true)" class="px-2.5 py-2 text-xs text-[#00ff66] hover:bg-[#13291d] border-r border-[#1d3d2b]" title="Nghe thử âm thanh chọn Đúng">
+        <div class="glass-btn flex items-center rounded-xl overflow-hidden p-0">
+          <button onclick="playCorrectSound(true)" class="px-3 py-2 text-xs font-semibold text-[#22e58b] hover:bg-[#22e58b]/15 border-r border-white/10 transition-colors" title="Nghe thử âm thanh chọn Đúng">
             ♪ Đúng
           </button>
-          <button onclick="playWrongSound(true)" class="px-2.5 py-2 text-xs text-rose-400 hover:bg-[#291318]" title="Nghe thử âm thanh chọn Sai">
+          <button onclick="playWrongSound(true)" class="px-3 py-2 text-xs font-semibold text-rose-400 hover:bg-rose-500/15 transition-colors" title="Nghe thử âm thanh chọn Sai">
             ♪ Sai
           </button>
         </div>
       </div>
     </header>
+  </div>
+
+  <!-- Main App Wrapper -->
+  <div id="app" class="relative z-10 max-w-5xl mx-auto px-3 sm:px-6 pt-5 pb-8">
+
+    <!-- Status Pill Badge -->
+    <div class="mb-4">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full liquid-glass-bar text-xs font-medium text-emerald-200/90">
+        <span class="w-2 h-2 rounded-full bg-[#22e58b] shadow-[0_0_8px_#22e58b] status-dot"></span>
+        <span>Hệ thống luyện thi trắc nghiệm trực tuyến</span>
+      </div>
+    </div>
 
     <!-- ================= VIEW 1: DASHBOARD ================= -->
     <main id="dashboard-view" class="space-y-4">
 
       <!-- Top 3-Column Stats Bar -->
-      <section class="cyber-card p-4 sm:p-5">
+      <section class="liquid-glass-card p-4 sm:p-5">
         <div class="grid grid-cols-3 gap-3 sm:gap-4">
-          <div class="cyber-subcard py-4 px-3 text-center">
-            <div id="stat-done" class="text-2xl sm:text-3xl font-extrabold text-white">0</div>
-            <div class="text-xs sm:text-sm text-slate-400 mt-1">Đã làm</div>
+          <div class="liquid-glass-subcard py-5 px-3 text-center">
+            <div id="stat-done" class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">0</div>
+            <div class="text-xs sm:text-sm text-slate-300/75 mt-1">Đã làm</div>
           </div>
-          <div class="cyber-subcard py-4 px-3 text-center">
-            <div id="stat-accuracy" class="text-2xl sm:text-3xl font-extrabold text-[#00ff66]">0%</div>
-            <div class="text-xs sm:text-sm text-slate-400 mt-1">Đúng gần nhất</div>
+          <div class="liquid-glass-subcard py-5 px-3 text-center">
+            <div id="stat-accuracy" class="text-2xl sm:text-3xl font-extrabold text-[#22e58b] tracking-tight">0%</div>
+            <div class="text-xs sm:text-sm text-slate-300/75 mt-1">Đúng gần nhất</div>
           </div>
-          <div class="cyber-subcard py-4 px-3 text-center">
-            <div id="stat-wrong" class="text-2xl sm:text-3xl font-extrabold text-rose-400">0</div>
-            <div class="text-xs sm:text-sm text-slate-400 mt-1">Câu sai cần ôn</div>
+          <div class="liquid-glass-subcard py-5 px-3 text-center">
+            <div id="stat-wrong" class="text-2xl sm:text-3xl font-extrabold text-rose-400 tracking-tight">0</div>
+            <div class="text-xs sm:text-sm text-slate-300/75 mt-1">Câu sai cần ôn</div>
           </div>
         </div>
       </section>
 
       <!-- Block 1: Luyện tập (có đáp án ngay) -->
-      <section class="cyber-card p-5 sm:p-6">
-        <h2 class="text-base sm:text-lg font-bold text-white mb-4">Luyện tập (có đáp án ngay)</h2>
+      <section class="liquid-glass-card p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <h2 class="text-base sm:text-lg font-bold text-white">Luyện tập (có đáp án ngay)</h2>
+          <span class="text-xs text-slate-300/65">Chọn từng phần hoặc khoảng câu tùy ý</span>
+        </div>
 
         <!-- Chapter quick filter pills -->
-        <div class="flex flex-wrap gap-1.5 mb-4">
-          <button onclick="selectPartRange(0)" data-part="0" class="part-pill active px-3 py-1.5 rounded-lg text-xs font-medium bg-[#00ff66]/15 text-[#00ff66] border border-[#00ff66]/40 transition">
+        <div class="flex flex-wrap gap-2 mb-4">
+          <button onclick="selectPartRange(0)" data-part="0" class="part-pill active px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#22e58b]/15 text-[#22e58b] border border-[#22e58b]/60 shadow-[0_0_12px_rgba(34,229,139,0.18)] transition">
             Tất cả (231)
           </button>
-          <button onclick="selectPartRange(1)" data-part="1" class="part-pill px-3 py-1.5 rounded-lg text-xs font-medium bg-[#09100c] text-slate-300 border border-[#183324] hover:border-[#00ff66]/50 transition">
+          <button onclick="selectPartRange(1)" data-part="1" class="part-pill px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/[0.04] text-slate-200 border border-white/10 hover:border-[#22e58b]/45 hover:bg-white/[0.08] transition">
             P1: Nhiệt độ (1–59)
           </button>
-          <button onclick="selectPartRange(2)" data-part="2" class="part-pill px-3 py-1.5 rounded-lg text-xs font-medium bg-[#09100c] text-slate-300 border border-[#183324] hover:border-[#00ff66]/50 transition">
+          <button onclick="selectPartRange(2)" data-part="2" class="part-pill px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/[0.04] text-slate-200 border border-white/10 hover:border-[#22e58b]/45 hover:bg-white/[0.08] transition">
             P2: Áp suất (60–100)
           </button>
-          <button onclick="selectPartRange(3)" data-part="3" class="part-pill px-3 py-1.5 rounded-lg text-xs font-medium bg-[#09100c] text-slate-300 border border-[#183324] hover:border-[#00ff66]/50 transition">
+          <button onclick="selectPartRange(3)" data-part="3" class="part-pill px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/[0.04] text-slate-200 border border-white/10 hover:border-[#22e58b]/45 hover:bg-white/[0.08] transition">
             P3: Lưu lượng (101–130)
           </button>
-          <button onclick="selectPartRange(4)" data-part="4" class="part-pill px-3 py-1.5 rounded-lg text-xs font-medium bg-[#09100c] text-slate-300 border border-[#183324] hover:border-[#00ff66]/50 transition">
+          <button onclick="selectPartRange(4)" data-part="4" class="part-pill px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/[0.04] text-slate-200 border border-white/10 hover:border-[#22e58b]/45 hover:bg-white/[0.08] transition">
             P4: Mức (131–212)
           </button>
-          <button onclick="selectPartRange(5)" data-part="5" class="part-pill px-3 py-1.5 rounded-lg text-xs font-medium bg-[#09100c] text-slate-300 border border-[#183324] hover:border-[#00ff66]/50 transition">
+          <button onclick="selectPartRange(5)" data-part="5" class="part-pill px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/[0.04] text-slate-200 border border-white/10 hover:border-[#22e58b]/45 hover:bg-white/[0.08] transition">
             P5: Tốc độ (213–231)
           </button>
         </div>
 
-        <div class="flex flex-wrap items-center gap-3 sm:gap-4 mb-4">
+        <div class="flex flex-wrap items-center gap-3 sm:gap-4 mb-5">
           <div class="flex items-center gap-2">
             <label for="practice-from" class="text-sm text-slate-300">Từ câu</label>
-            <input id="practice-from" type="number" min="1" max="231" value="1" class="cyber-input w-20 sm:w-24 px-3 py-2 text-sm font-medium" />
+            <input id="practice-from" type="number" min="1" max="231" value="1" class="glass-input w-20 sm:w-24 px-3 py-2 text-sm font-semibold text-center" />
           </div>
           <div class="flex items-center gap-2">
             <label for="practice-to" class="text-sm text-slate-300">đến</label>
-            <input id="practice-to" type="number" min="1" max="231" value="231" class="cyber-input w-20 sm:w-24 px-3 py-2 text-sm font-medium" />
+            <input id="practice-to" type="number" min="1" max="231" value="231" class="glass-input w-20 sm:w-24 px-3 py-2 text-sm font-semibold text-center" />
           </div>
           <div class="flex flex-wrap items-center gap-4 ml-1">
             <label class="inline-flex items-center gap-2 cursor-pointer select-none">
-              <input id="practice-shuffle-q" type="checkbox" class="w-4 h-4 rounded accent-[#00ff66] bg-[#070c09] border-[#1d3d2b]" />
+              <input id="practice-shuffle-q" type="checkbox" class="liquid-checkbox" />
               <span class="text-sm text-slate-200">Xáo trộn câu hỏi</span>
             </label>
             <label class="inline-flex items-center gap-2 cursor-pointer select-none">
-              <input id="practice-shuffle-opt" type="checkbox" class="w-4 h-4 rounded accent-[#00ff66] bg-[#070c09] border-[#1d3d2b]" />
-              <span class="text-sm text-[#00ff66] font-medium">Xáo trộn đáp án</span>
+              <input id="practice-shuffle-opt" type="checkbox" checked class="liquid-checkbox" />
+              <span class="text-sm text-[#22e58b] font-medium">Xáo trộn đáp án</span>
             </label>
           </div>
         </div>
 
-        <button onclick="startPractice()" class="neon-btn px-5 py-2.5 rounded-lg text-sm">
+        <button onclick="startPractice()" class="mint-liquid-btn px-5 py-2.5 rounded-xl text-sm">
           Bắt đầu luyện tập
         </button>
       </section>
 
       <!-- Block 2: Thi thử (chấm điểm khi nộp bài) -->
-      <section class="cyber-card p-5 sm:p-6">
+      <section class="liquid-glass-card p-5 sm:p-6">
         <h2 class="text-base sm:text-lg font-bold text-white mb-4">Thi thử (chấm điểm khi nộp bài)</h2>
 
-        <div class="flex flex-wrap items-center gap-3 sm:gap-5 mb-4">
+        <div class="flex flex-wrap items-center gap-3 sm:gap-5 mb-5">
           <div class="flex items-center gap-2">
             <label for="exam-count" class="text-sm text-slate-300">Số câu</label>
-            <input id="exam-count" type="number" min="5" max="231" value="40" class="cyber-input w-20 sm:w-24 px-3 py-2 text-sm font-medium" />
+            <input id="exam-count" type="number" min="5" max="231" value="40" class="glass-input w-20 sm:w-24 px-3 py-2 text-sm font-semibold text-center" />
           </div>
           <div class="flex items-center gap-2">
             <label for="exam-minutes" class="text-sm text-slate-300">Thời gian (phút)</label>
-            <input id="exam-minutes" type="number" min="1" max="180" value="30" class="cyber-input w-20 sm:w-24 px-3 py-2 text-sm font-medium" />
+            <input id="exam-minutes" type="number" min="1" max="180" value="30" class="glass-input w-20 sm:w-24 px-3 py-2 text-sm font-semibold text-center" />
           </div>
           <label class="inline-flex items-center gap-2 cursor-pointer select-none ml-1">
-            <input id="exam-shuffle-opt" type="checkbox" checked class="w-4 h-4 rounded accent-[#00ff66] bg-[#070c09] border-[#1d3d2b]" />
-            <span class="text-sm text-[#00ff66] font-medium">Xáo trộn đáp án</span>
+            <input id="exam-shuffle-opt" type="checkbox" checked class="liquid-checkbox" />
+            <span class="text-sm text-[#22e58b] font-medium">Xáo trộn đáp án</span>
           </label>
         </div>
 
-        <button onclick="startExam()" class="neon-btn px-5 py-2.5 rounded-lg text-sm">
+        <button onclick="startExam()" class="mint-liquid-btn px-5 py-2.5 rounded-xl text-sm">
           Bắt đầu thi thử
         </button>
       </section>
 
       <!-- Block 3: Ôn tập thông minh -->
-      <section class="cyber-card p-5 sm:p-6">
+      <section class="liquid-glass-card p-5 sm:p-6">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
           <h2 class="text-base sm:text-lg font-bold text-white">Ôn tập thông minh</h2>
           <label class="inline-flex items-center gap-2 cursor-pointer select-none">
-            <input id="smart-shuffle-opt" type="checkbox" checked class="w-4 h-4 rounded accent-[#00ff66] bg-[#070c09] border-[#1d3d2b]" />
-            <span class="text-sm text-[#00ff66] font-medium">Xáo trộn đáp án khi ôn</span>
+            <input id="smart-shuffle-opt" type="checkbox" checked class="liquid-checkbox" />
+            <span class="text-sm text-[#22e58b] font-medium">Xáo trộn đáp án khi ôn</span>
           </label>
         </div>
 
         <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
-          <button onclick="startWrongReview()" class="px-4 py-2.5 rounded-lg bg-[#0d1712] hover:bg-[#13241b] border border-[#1d3d2b] hover:border-rose-400/60 text-sm font-medium text-slate-100 transition flex items-center gap-2">
+          <button onclick="startWrongReview()" class="glass-btn px-4 py-2.5 rounded-xl text-sm font-medium text-slate-100 hover:border-rose-400/50 flex items-center gap-2.5">
             <span>Làm lại câu sai</span>
-            <span id="btn-wrong-badge" class="px-2 py-0.5 text-xs rounded-full bg-rose-500/20 text-rose-300 font-semibold">0</span>
+            <span id="btn-wrong-badge" class="px-2 py-0.5 text-xs rounded-full bg-rose-500/20 border border-rose-400/30 text-rose-300 font-bold">0</span>
           </button>
 
-          <button onclick="startStarredReview()" class="px-4 py-2.5 rounded-lg bg-[#0d1712] hover:bg-[#13241b] border border-[#1d3d2b] hover:border-amber-400/60 text-sm font-medium text-slate-100 transition flex items-center gap-2">
+          <button onclick="startStarredReview()" class="glass-btn px-4 py-2.5 rounded-xl text-sm font-medium text-slate-100 hover:border-amber-400/50 flex items-center gap-2.5">
             <span>Câu đã đánh dấu ★</span>
-            <span id="btn-star-badge" class="px-2 py-0.5 text-xs rounded-full bg-amber-500/20 text-amber-300 font-semibold">0</span>
+            <span id="btn-star-badge" class="px-2 py-0.5 text-xs rounded-full bg-amber-500/20 border border-amber-400/30 text-amber-300 font-bold">0</span>
           </button>
 
-          <button onclick="openResetModal()" class="px-4 py-2.5 rounded-lg bg-[#0d1712] hover:bg-rose-950/40 border border-[#1d3d2b] hover:border-rose-500/60 text-sm font-medium text-slate-300 hover:text-rose-300 transition">
+          <button onclick="openResetModal()" class="glass-btn px-4 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:text-rose-300 hover:border-rose-500/50">
             Xóa tiến độ
           </button>
         </div>
 
-        <p class="text-xs text-slate-400 mt-3.5">
-          Nhấn <span class="text-amber-400 font-semibold">★</span> trong lúc làm bài để đánh dấu câu khó.
+        <p class="text-xs text-slate-300/70 mt-4">
+          Nhấn <span class="text-amber-400 font-semibold">★</span> trong lúc làm bài để đánh dấu câu khó. Phím tắt <strong class="text-slate-200">1-4 / A-D</strong> chọn đáp án, <strong class="text-slate-200">← →</strong> chuyển câu.
         </p>
       </section>
 
@@ -325,48 +458,48 @@
     <section id="quiz-view" class="hidden space-y-4">
 
       <!-- Quiz Top Control Bar -->
-      <div class="cyber-card p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+      <div class="liquid-glass-card p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-3">
-          <button onclick="goHome()" class="px-3 py-1.5 rounded-lg bg-[#080e0b] hover:bg-[#122119] border border-[#1c3b29] text-xs sm:text-sm text-slate-200 font-medium transition">
+          <button onclick="goHome()" class="glass-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm text-slate-100 font-medium">
             ← Trang chủ
           </button>
           <div>
-            <span id="quiz-mode-title" class="text-sm sm:text-base font-bold text-[#00ff66]">Luyện tập</span>
-            <span id="quiz-progress-text" class="text-xs sm:text-sm text-slate-400 ml-2">Câu 1 / 10</span>
+            <span id="quiz-mode-title" class="text-sm sm:text-base font-bold text-[#22e58b]">Luyện tập</span>
+            <span id="quiz-progress-text" class="text-xs sm:text-sm text-slate-300/80 ml-2">Câu 1 / 10</span>
           </div>
         </div>
 
         <div class="flex items-center gap-2.5">
           <!-- Timer (Exam Mode) -->
-          <div id="exam-timer-box" class="hidden px-3 py-1.5 rounded-lg bg-[#080e0b] border border-[#00ff66]/40 text-sm font-mono font-bold text-[#00ff66]">
+          <div id="exam-timer-box" class="hidden px-3.5 py-1.5 rounded-xl bg-[#071c14]/80 border border-[#22e58b]/40 text-sm font-mono font-bold text-[#22e58b] shadow-[0_0_12px_rgba(34,229,139,0.18)]">
             ⏱ <span id="exam-timer">30:00</span>
           </div>
 
           <!-- Star Button -->
-          <button id="star-btn" onclick="toggleStarCurrent()" class="px-3 py-1.5 rounded-lg bg-[#080e0b] border border-[#1d3d2b] hover:border-amber-400 text-sm font-semibold text-slate-300 transition" title="Đánh dấu câu khó">
+          <button id="star-btn" onclick="toggleStarCurrent()" class="glass-btn px-3.5 py-1.5 rounded-xl text-sm font-semibold text-slate-200" title="Đánh dấu câu khó">
             ☆ Đánh dấu
           </button>
 
           <!-- Submit Exam Button -->
-          <button id="submit-exam-btn" onclick="confirmSubmitExam()" class="hidden neon-btn px-4 py-1.5 rounded-lg text-xs sm:text-sm">
+          <button id="submit-exam-btn" onclick="confirmSubmitExam()" class="hidden mint-liquid-btn px-4 py-1.5 rounded-xl text-xs sm:text-sm">
             Nộp bài
           </button>
         </div>
       </div>
 
       <!-- Exam Summary Banner (Shown after exam submitted) -->
-      <div id="exam-result-banner" class="hidden cyber-card p-5 border-[#00ff66]/50 neon-glow">
+      <div id="exam-result-banner" class="hidden liquid-glass-card p-5 border-[#22e58b]/50 shadow-[0_0_25px_rgba(34,229,139,0.16)]">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <div class="text-xs uppercase tracking-wider text-[#00ff66] font-bold">Kết quả bài thi thử</div>
+            <div class="text-xs uppercase tracking-wider text-[#22e58b] font-bold">Kết quả bài thi thử</div>
             <h3 id="exam-score-headline" class="text-2xl font-extrabold text-white mt-1">Đúng 32 / 40 câu (80%)</h3>
-            <p id="exam-score-sub" class="text-sm text-slate-400 mt-0.5">Các câu làm sai đã được lưu vào danh sách "Câu sai cần ôn".</p>
+            <p id="exam-score-sub" class="text-sm text-slate-300/80 mt-0.5">Các câu làm sai đã được lưu vào danh sách "Câu sai cần ôn".</p>
           </div>
           <div class="flex gap-2.5">
-            <button onclick="startExam()" class="px-4 py-2 rounded-lg bg-[#0d1812] border border-[#1d3d2b] hover:border-[#00ff66] text-sm font-medium text-white">
+            <button onclick="startExam()" class="glass-btn px-4 py-2 rounded-xl text-sm font-medium text-white">
               Thi đề khác
             </button>
-            <button onclick="goHome()" class="neon-btn px-4 py-2 rounded-lg text-sm">
+            <button onclick="goHome()" class="mint-liquid-btn px-4 py-2 rounded-xl text-sm">
               Về bảng điều khiển
             </button>
           </div>
@@ -377,14 +510,14 @@
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
 
         <!-- Question Card (2 cols on desktop) -->
-        <div class="lg:col-span-2 cyber-card p-5 sm:p-6 flex flex-col justify-between">
+        <div class="lg:col-span-2 liquid-glass-card p-5 sm:p-6 flex flex-col justify-between">
           <div>
-            <div class="flex items-center justify-between gap-2 mb-3">
-              <span id="q-part-badge" class="px-2.5 py-1 rounded-md text-xs font-semibold bg-[#00ff66]/10 text-[#00ff66] border border-[#00ff66]/30">
+            <div class="flex items-center justify-between gap-2 mb-3.5">
+              <span id="q-part-badge" class="px-3 py-1 rounded-full text-xs font-semibold bg-[#22e58b]/15 text-[#22e58b] border border-[#22e58b]/35">
                 Phần 1: Nhiệt độ
               </span>
-              <span id="q-original-num" class="text-xs text-slate-400 font-mono">
-                Mã câu #1
+              <span id="q-original-num" class="text-xs text-slate-300/70 font-mono">
+                Câu gốc #1
               </span>
             </div>
 
@@ -398,48 +531,48 @@
             </div>
 
             <!-- Feedback Banner (Practice / Post-Exam) -->
-            <div id="q-feedback" class="hidden mt-4 p-3.5 rounded-lg text-sm font-medium"></div>
+            <div id="q-feedback" class="hidden mt-4 p-3.5 rounded-xl text-sm font-medium backdrop-blur-md"></div>
           </div>
 
           <!-- Next / Prev Controls -->
-          <div class="flex items-center justify-between gap-3 pt-6 mt-6 border-t border-[#162e20]">
-            <button id="prev-btn" onclick="prevQuestion()" class="px-4 py-2 rounded-lg bg-[#09110d] hover:bg-[#122219] border border-[#1c3b29] text-sm font-medium text-slate-200 disabled:opacity-40 disabled:pointer-events-none transition">
+          <div class="flex items-center justify-between gap-3 pt-6 mt-6 border-t border-white/10">
+            <button id="prev-btn" onclick="prevQuestion()" class="glass-btn px-4 py-2 rounded-xl text-sm font-medium text-slate-200 disabled:opacity-40 disabled:pointer-events-none">
               ← Câu trước
             </button>
 
-            <div class="text-xs text-slate-400 hidden sm:block">
-              Mẹo: Phím <kbd class="px-1.5 py-0.5 bg-[#080e0b] border border-[#1c3b29] rounded">1-4</kbd> chọn đáp án, <kbd class="px-1.5 py-0.5 bg-[#080e0b] border border-[#1c3b29] rounded">←</kbd> <kbd class="px-1.5 py-0.5 bg-[#080e0b] border border-[#1c3b29] rounded">→</kbd> chuyển câu
+            <div class="text-xs text-slate-300/70 hidden sm:block">
+              Phím <kbd class="px-1.5 py-0.5 bg-white/10 border border-white/15 rounded">1-4</kbd> / <kbd class="px-1.5 py-0.5 bg-white/10 border border-white/15 rounded">A-D</kbd> chọn, <kbd class="px-1.5 py-0.5 bg-white/10 border border-white/15 rounded">←</kbd> <kbd class="px-1.5 py-0.5 bg-white/10 border border-white/15 rounded">→</kbd> chuyển câu
             </div>
 
-            <button id="next-btn" onclick="nextQuestion()" class="neon-btn px-5 py-2 rounded-lg text-sm">
+            <button id="next-btn" onclick="nextQuestion()" class="mint-liquid-btn px-5 py-2 rounded-xl text-sm">
               Câu tiếp →
             </button>
           </div>
         </div>
 
         <!-- Question Palette Sidebar -->
-        <div class="cyber-card p-4 sm:p-5 flex flex-col">
+        <div class="liquid-glass-card p-4 sm:p-5 flex flex-col">
           <div class="flex items-center justify-between mb-3">
             <h4 class="text-sm font-bold text-white">Danh sách câu hỏi</h4>
-            <span id="palette-legend" class="text-xs text-slate-400">0/0</span>
+            <span id="palette-legend" class="text-xs text-slate-300/80 font-mono">0/0</span>
           </div>
 
           <div id="question-grid" class="grid grid-cols-6 sm:grid-cols-8 lg:grid-cols-5 gap-1.5 max-h-[340px] overflow-y-auto pr-1">
             <!-- Numbered buttons -->
           </div>
 
-          <div class="mt-4 pt-3 border-t border-[#162e20] grid grid-cols-2 gap-2 text-xs text-slate-400">
+          <div class="mt-4 pt-3 border-t border-white/10 grid grid-cols-2 gap-2 text-xs text-slate-300/80">
             <div class="flex items-center gap-1.5">
-              <span class="w-3 h-3 rounded-sm bg-[#00ff66]/20 border border-[#00ff66] inline-block"></span> Đúng / Đã chọn
+              <span class="w-3 h-3 rounded-sm bg-[#22e58b]/25 border border-[#22e58b] inline-block"></span> Đúng / Đã chọn
             </div>
             <div class="flex items-center gap-1.5">
-              <span class="w-3 h-3 rounded-sm bg-rose-500/20 border border-rose-500 inline-block"></span> Sai
+              <span class="w-3 h-3 rounded-sm bg-rose-500/25 border border-rose-500 inline-block"></span> Sai
             </div>
             <div class="flex items-center gap-1.5">
-              <span class="w-3 h-3 rounded-sm bg-amber-500/20 border border-amber-400 inline-block"></span> Đã đánh dấu ★
+              <span class="w-3 h-3 rounded-sm bg-amber-500/25 border border-amber-400 inline-block"></span> Đã đánh dấu ★
             </div>
             <div class="flex items-center gap-1.5">
-              <span class="w-3 h-3 rounded-sm bg-[#080e0b] border border-[#183324] inline-block"></span> Chưa làm
+              <span class="w-3 h-3 rounded-sm bg-white/5 border border-white/15 inline-block"></span> Chưa làm
             </div>
           </div>
         </div>
@@ -447,16 +580,16 @@
       </div>
     </section>
 
-    <!-- Footer with Contact Link & Discord Button -->
-    <footer class="mt-8 pt-5 border-t border-[#162e20] flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-400">
+    <!-- Floating Liquid Glass Footer -->
+    <footer class="liquid-glass-bar mt-8 rounded-2xl px-4 sm:px-5 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-300/85">
       <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
         <span>Liên hệ:</span>
-        <a href="https://guns.lol/thachkhanh" target="_blank" rel="noopener noreferrer" class="text-[#00ff66] hover:text-[#66ff9e] underline underline-offset-4 font-medium transition-colors">
+        <a href="https://guns.lol/thachkhanh" target="_blank" rel="noopener noreferrer" class="text-[#22e58b] hover:text-[#66ffba] underline underline-offset-4 font-medium transition-colors">
           https://guns.lol/thachkhanh
         </a>
       </div>
 
-      <a href="https://discord.gg/Z8TsJnN7R" target="_blank" rel="noopener noreferrer" class="neon-btn px-4 py-2 rounded-lg text-xs sm:text-sm inline-flex items-center gap-2 shrink-0">
+      <a href="https://discord.gg/Z8TsJnN7R" target="_blank" rel="noopener noreferrer" class="mint-liquid-btn px-4 py-2 rounded-xl text-xs sm:text-sm inline-flex items-center gap-2 shrink-0">
         <span>Tham gia nhóm Discord</span>
         <span aria-hidden="true">↗</span>
       </a>
@@ -464,26 +597,26 @@
 
   </div>
 
-  <!-- Custom Modal (Alert / Confirm Replacement) -->
-  <div id="custom-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="cyber-card max-w-md w-full p-6 border-[#234d35]">
+  <!-- Custom Glass Modal (Alert / Confirm Replacement) -->
+  <div id="custom-modal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="liquid-glass-card max-w-md w-full p-6 border-white/15">
       <h3 id="modal-title" class="text-lg font-bold text-white">Xác nhận</h3>
-      <p id="modal-message" class="text-sm text-slate-300 mt-2 leading-relaxed">Nội dung thông báo</p>
+      <p id="modal-message" class="text-sm text-slate-200/85 mt-2 leading-relaxed">Nội dung thông báo</p>
       <div id="modal-actions" class="flex justify-end gap-2.5 mt-6">
-        <button id="modal-cancel-btn" onclick="closeModal()" class="px-4 py-2 rounded-lg bg-[#09110d] border border-[#1d3d2b] text-sm font-medium text-slate-300 hover:text-white">
+        <button id="modal-cancel-btn" onclick="closeModal()" class="glass-btn px-4 py-2 rounded-xl text-sm font-medium text-slate-200 hover:text-white">
           Hủy
         </button>
-        <button id="modal-confirm-btn" class="neon-btn px-4 py-2 rounded-lg text-sm">
+        <button id="modal-confirm-btn" class="mint-liquid-btn px-4 py-2 rounded-xl text-sm">
           Đồng ý
         </button>
       </div>
     </div>
   </div>
 
-  <!-- Toast Notification -->
+  <!-- Liquid Glass Toast Notification -->
   <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
-    <div id="toast-box" class="px-4 py-3 rounded-xl bg-[#0c1a13] border border-[#00ff66]/60 text-sm font-medium text-white shadow-lg flex items-center gap-2.5">
-      <span id="toast-icon" class="text-[#00ff66]">⚡</span>
+    <div id="toast-box" class="liquid-glass-bar px-4 py-3 rounded-2xl border-[#22e58b]/45 text-sm font-medium text-white flex items-center gap-2.5">
+      <span id="toast-icon" class="text-[#22e58b]">⚡</span>
       <span id="toast-text">Thông báo</span>
     </div>
   </div>
@@ -547,7 +680,7 @@
       try {
         initAudio();
         const now = audioCtx.currentTime;
-        const notes = [164.81, 116.54]; // E3 -> Bb2 (quãng giảm trầm đặc trưng)
+        const notes = [164.81, 116.54]; // E3 -> Bb2
 
         notes.forEach((freq, idx) => {
           const osc = audioCtx.createOscillator();
@@ -771,7 +904,7 @@
       { id: 157, part: "Phần 4: Mức", q: "Cảm biến tụ điện nhúng trong chất lỏng thường dùng trong đo mức trong trường hợp nào?", options: ["Chất lỏng là chất cách điện", "Chất lỏng là chất dẫn điện", "Chất lỏng lẫn với hạt như cát, đường, muối…", "Chất lỏng có tính nhớt như dầu, xăng…"], ans: 0 },
       { id: 158, part: "Phần 4: Mức", q: "Khi chất lưu là chất dẫn điện, thì cảm biến tụ điện đo mức có cấu tạo nào sau đây?", options: ["Một điện cực kim loại bên ngoài phủ cách điện, lớp phủ đóng vai trò điện môi, chất lưu đóng vai trò điện cực thứ hai.", "Là dạng tụ điện thông thường", "Là dạng tụ điện có điện cực là 2 mặt bình chứa không cố định, điện môi là chất lưu", "Là dạng tụ điện có điện cực cố định cả 2 cực. Môi chất chất lưu"], ans: 0 },
       { id: 159, part: "Phần 4: Mức", q: "Cảm biến phóng xạ dùng để đo mức có ưu điểm là?", options: ["Dùng để đo mức chất lưu mà không cần tiếp xúc với môi trường đo.", "Dùng để đo mức chất lưu, tiếp xúc trực tiếp với môi trường đo", "Đo các hệ thống đơn giản, nhanh có kết quả", "Đo những lưu chất như nước, hoặc hạt như than, cát…"], ans: 0 },
-      { id: 160, part: "Phần 4: Mức", q: "Cấu tạo của cảm biến phóng xạ đo mức chất lưu bao gồm:", options: ["Một nguồn phát tia phóng xạ và bộ thu, đặt ở hai phía bình chứa (góc 180 độ).", "Một nguồn phát và một bộ thu, đặt cạnh nhau và song song về 1 hướng", "Một nguồn phát tia và bộ thu, đặt vuông góc với nhau", "Một nguồn phát tia và bộ thu, đặt dưới đáy và mặt trên của bình chứa"], ans: 0 },
+      { id: 160, part: "Phần 4: Mức", q: "Cấu tạo của cảm biến phóng xạ đo mức chất lưu bao gồm:", options: ["Một nguồn phát tia phóng xạ và bộ thu, đặt ở hai phía bình chứa (góc 180 độ).", "Một nguồn phát và một bộ thu, đặt cạnh nhau và song song về 1 hướng", "Một nguồn phát tia và bộ thu, đặt vuông góc với nhau", "Một nguồn phát tia và thu, đặt dưới đáy và mặt trên của bình chứa"], ans: 0 },
       { id: 161, part: "Phần 4: Mức", q: "Đo mức chất lỏng bằng phương pháp siêu âm có nguyên lý là?", options: ["Phương pháp đo không tiếp xúc. Sử dụng cảm biến phát ra chùm sóng siêu âm, sóng này chạm bề mặt chất lỏng và phản xạ lại. Đo thời gian thu phát sóng sẽ tính ra khoảng cách giữa cảm biến và mặt chất lỏng cần đo.", "Phương pháp đo tiếp xúc. Đo thời gian thu phát của tín hiệu để tính ra khoảng cách của chất lỏng với mặt bình chứa", "Sử dụng bộ thu và phát tín hiệu siêu âm. Đo thời gian phát sóng và thời gian nhận được sóng phản xạ, tính ra vận tốc và khoảng cách giữa cảm biến và mặt chất lỏng cần đo.", "Sử dụng bộ phát và thu tín hiệu siêu âm. Từ vận tốc của tín hiệu siêu âm và thời gian phát sóng - thu sóng sẽ tính được khoảng cách giữa mặt chất lỏng và nắp bình chứa."], ans: 0 },
       { id: 162, part: "Phần 4: Mức", q: "Ưu điểm của phương pháp đo mức bằng sóng siêu âm:", options: ["Đo chính xác, sai số rất nhỏ.", "Đo không chính xác, sai số cao.", "Đo chính xác, sai số lớn.", "Đo không chính xác, sai số nhỏ."], ans: 0 },
       { id: 163, part: "Phần 4: Mức", q: "Nhược điểm của phương pháp đo mức bằng sóng siêu âm:", options: ["Không hoạt động ở nhiệt độ cao, có khoảng mù.", "Lắp đặt và bảo dưỡng dễ dàng. Hoạt động ở mọi môi trường", "Lắp đặt khó, nhưng hoạt động ở mọi môi trường kể cả nhiệt độ cao.", "Lắp đặt cảm biến dễ, không có điểm deadband."], ans: 0 },
@@ -827,7 +960,7 @@
 
       // ================= PHẦN 5: CẢM BIẾN TỐC ĐỘ (19 CÂU) =================
       { id: 213, part: "Phần 5: Cảm biến tốc độ", q: "Gia tốc kế áp trở có cấu tạo gồm:", options: ["Tấm mỏng đàn hồi (1 đầu gắn với giá đỡ, 1 đầu gắn với khối lượng rung), trên tấm mỏng gắn 2 đến 4 áp trở mắc dạng mạch cầu Wheatstone", "Tấm mỏng không đàn hồi (1 đầu gắn giá đỡ, 1 đầu gắn khối lượng rung), trên tấm gắn 2 đến 4 áp trở mắc mạch cầu", "Tấm mỏng đàn hồi, trên tấm gắn 1 áp trở", "Tấm mỏng không đàn hồi, trên tấm gắn 1 áp trở"], ans: 0 },
-      { id: 214, part: "Phần 5: Cảm biến tốc độ", q: "Đặc điểm của cảm biến gia tốc điện dung:", options: ["Giá thành rẻ, phát hiện tần số rung động nhỏ, dễ dàng tích hợp với mạch điện tử", "Giá thành rẻ, không phát hiện được tần số rung động nhỏ, dễ tích hợp với mạch điện tử", "Giá thành đắt, phát hiện được tần số rung nhỏ, dễ tích hợp mạch điện tử", "Giá thành đắt, không phát hiện tần số rung nhỏ, khó tích hợp mạch điện tử"], ans: 0 },
+      { id: 214, part: "Phần 5: Cảm biến tốc độ", q: "Đặc điểm của cảm biến gia tốc điện dung:", options: ["Giá thành rẻ, phát hiện tần số rung động nhỏ, dễ dàng tích hợp với mạch điện tử", "Giá thành rẻ, không phát hiện được tần số rung động nhỏ, dễ tích hợp với mạch điện tử", "Giá thành đắt, phát hiện được tần số rung nhỏ, dễ tích hợp với mạch điện tử", "Giá thành đắt, không phát hiện tần số rung nhỏ, khó tích hợp với mạch điện tử"], ans: 0 },
       { id: 215, part: "Phần 5: Cảm biến tốc độ", q: "Vật liệu thường được dùng để chế tạo gia tốc kế áp điện là:", options: ["Silicon đơn tinh thể", "Silicon đa tinh thể", "Sắt từ", "Điện dung"], ans: 0 },
       { id: 216, part: "Phần 5: Cảm biến tốc độ", q: "Hiệu ứng Piezoresistive dùng trong đo gia tốc kế dựa trên nguyên lý nào?", options: ["Thay đổi điện trở của vật liệu bán dẫn do tác động cơ học bên trong", "Thay đổi hình dạng của vật liệu kim loại do tác động lực", "Thay đổi tính chất vật lý của vật khi bị tác động của lực bên ngoài", "Thay đổi điện áp khi bị lực tác động từ bên ngoài."], ans: 0 },
       { id: 217, part: "Phần 5: Cảm biến tốc độ", q: "Phát biểu nào sau đây đúng với cảm biến đo lường gia tốc:", options: ["Dựa trên hiệu ứng nhiệt điện", "Dựa trên hiệu ứng áp điện", "Dựa trên hiệu ứng hỏa điện", "Tất cả đều sai"], ans: 1 },
@@ -853,7 +986,7 @@
     const STORAGE_KEY = 'epu_dldlkd_progress_v1';
 
     let progress = loadProgress();
-    let activeSession = null; // { mode: 'practice'|'exam'|'wrong'|'starred', items: [], currentIndex: 0, answers: {}, submitted: false, timerId: null, secondsLeft: 0 }
+    let activeSession = null;
 
     function loadProgress() {
       try {
@@ -903,9 +1036,9 @@
 
       document.querySelectorAll('.part-pill').forEach(btn => {
         if (Number(btn.dataset.part) === partNum) {
-          btn.className = 'part-pill active px-3 py-1.5 rounded-lg text-xs font-medium bg-[#00ff66]/15 text-[#00ff66] border border-[#00ff66]/40 transition';
+          btn.className = 'part-pill active px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#22e58b]/15 text-[#22e58b] border border-[#22e58b]/60 shadow-[0_0_12px_rgba(34,229,139,0.18)] transition';
         } else {
-          btn.className = 'part-pill px-3 py-1.5 rounded-lg text-xs font-medium bg-[#09100c] text-slate-300 border border-[#183324] hover:border-[#00ff66]/50 transition';
+          btn.className = 'part-pill px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/[0.04] text-slate-200 border border-white/10 hover:border-[#22e58b]/45 hover:bg-white/[0.08] transition';
         }
       });
     }
@@ -933,14 +1066,12 @@
           };
         }
 
-        // Tạo mảng chỉ số gốc [0, 1, 2, 3] và xáo trộn Fisher-Yates
         const indices = item.options.map((_, idx) => idx);
         for (let i = indices.length - 1; i > 0; i--) {
           const j = Math.floor(Math.random() * (i + 1));
           [indices[i], indices[j]] = [indices[j], indices[i]];
         }
 
-        // Bản đồ từ vị trí cũ -> vị trí mới (ví dụ: 0 -> 2 tức là A cũ chuyển thành C mới)
         const oldToNewLetter = {};
         indices.forEach((oldIdx, newIdx) => {
           oldToNewLetter[letters[oldIdx]] = letters[newIdx];
@@ -948,7 +1079,6 @@
 
         const newOptions = indices.map((oldIdx) => {
           let text = item.options[oldIdx];
-          // Tự động cập nhật tham chiếu "Cả A và B..." nếu vị trí A/B/C/D thay đổi
           text = text.replace(/\b(Cả\s+)([A-D])(\s+và\s+)([A-D])\b/gi, (_, prefix, l1, mid, l2) => {
             const m1 = oldToNewLetter[l1.toUpperCase()] || l1;
             const m2 = oldToNewLetter[l2.toUpperCase()] || l2;
@@ -1039,49 +1169,6 @@
       });
     }
 
-    function startExam() {
-      let count = parseInt(document.getElementById('exam-count').value, 10) || 40;
-      let minutes = parseInt(document.getElementById('exam-minutes').value, 10) || 30;
-
-      count = Math.max(1, Math.min(count, QUESTIONS.length));
-      minutes = Math.max(1, Math.min(minutes, 180));
-
-      const subset = shuffleArray(QUESTIONS).slice(0, count);
-
-      launchSession({
-        mode: 'exam',
-        title: `Thi thử (${count} câu)`,
-        items: subset,
-        secondsLeft: minutes * 60
-      });
-    }
-
-    function startWrongReview() {
-      if (progress.wrongIds.length === 0) {
-        showToast('Tuyệt vời! Bạn chưa có câu sai nào cần ôn.');
-        return;
-      }
-      const subset = QUESTIONS.filter(q => progress.wrongIds.includes(q.id));
-      launchSession({
-        mode: 'wrong',
-        title: `Ôn tập câu sai (${subset.length} câu)`,
-        items: subset
-      });
-    }
-
-    function startStarredReview() {
-      if (progress.starredIds.length === 0) {
-        showToast('Bạn chưa đánh dấu ★ câu hỏi nào.');
-        return;
-      }
-      const subset = QUESTIONS.filter(q => progress.starredIds.includes(q.id));
-      launchSession({
-        mode: 'starred',
-        title: `Câu đã đánh dấu ★ (${subset.length} câu)`,
-        items: subset
-      });
-    }
-
     // =========================================================================
     // 5. QUIZ SESSION & INTERACTION
     // =========================================================================
@@ -1092,7 +1179,7 @@
         title,
         items,
         currentIndex: 0,
-        answers: {}, // { questionId: selectedOptionIndex }
+        answers: {},
         submitted: false,
         secondsLeft,
         timerId: null
@@ -1166,10 +1253,10 @@
       const starBtn = document.getElementById('star-btn');
       if (isStarred) {
         starBtn.innerHTML = '★ Đã đánh dấu';
-        starBtn.className = 'px-3 py-1.5 rounded-lg bg-amber-500/15 border border-amber-400 text-sm font-semibold text-amber-300 transition';
+        starBtn.className = 'px-3.5 py-1.5 rounded-xl bg-amber-500/20 border border-amber-400/70 text-sm font-semibold text-amber-300 shadow-[0_0_12px_rgba(251,191,36,0.2)] transition';
       } else {
         starBtn.innerHTML = '☆ Đánh dấu';
-        starBtn.className = 'px-3 py-1.5 rounded-lg bg-[#080e0b] border border-[#1d3d2b] hover:border-amber-400 text-sm font-semibold text-slate-300 transition';
+        starBtn.className = 'glass-btn px-3.5 py-1.5 rounded-xl text-sm font-semibold text-slate-200';
       }
 
       // Render Options
@@ -1184,27 +1271,27 @@
         const btn = document.createElement('button');
         btn.type = 'button';
 
-        let cardClass = 'w-full text-left p-3.5 sm:p-4 rounded-xl border transition-all flex items-start gap-3 ';
+        let cardClass = 'w-full text-left p-3.5 sm:p-4 rounded-xl border backdrop-blur-md transition-all flex items-start gap-3 ';
         let badgeClass = 'w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 mt-0.5 ';
 
         if (!revealAnswer) {
           if (userChoice === idx) {
-            cardClass += 'bg-[#00ff66]/15 border-[#00ff66] text-white';
-            badgeClass += 'bg-[#00ff66] text-[#04140a]';
+            cardClass += 'bg-[#22e58b]/18 border-[#22e58b] text-white shadow-[0_0_15px_rgba(34,229,139,0.2)]';
+            badgeClass += 'bg-[#22e58b] text-[#031c11]';
           } else {
-            cardClass += 'bg-[#080e0b] hover:bg-[#0e1a14] border-[#183324] hover:border-[#00ff66]/50 text-slate-200';
-            badgeClass += 'bg-[#101f17] text-slate-300 border border-[#1e3d2b]';
+            cardClass += 'bg-white/[0.035] hover:bg-white/[0.08] border-white/10 hover:border-[#22e58b]/55 text-slate-100';
+            badgeClass += 'bg-white/10 text-slate-200 border border-white/15';
           }
         } else {
           if (idx === q.ans) {
-            cardClass += 'bg-[#00ff66]/15 border-[#00ff66] text-white shadow-[0_0_15px_rgba(0,255,102,0.15)]';
-            badgeClass += 'bg-[#00ff66] text-[#04140a]';
+            cardClass += 'bg-[#22e58b]/20 border-[#22e58b] text-white shadow-[0_0_18px_rgba(34,229,139,0.24)]';
+            badgeClass += 'bg-[#22e58b] text-[#031c11]';
           } else if (userChoice === idx && idx !== q.ans) {
-            cardClass += 'bg-rose-500/15 border-rose-500 text-rose-100';
+            cardClass += 'bg-rose-500/20 border-rose-500 text-rose-100 shadow-[0_0_15px_rgba(244,63,94,0.2)]';
             badgeClass += 'bg-rose-500 text-white';
           } else {
-            cardClass += 'bg-[#080e0b]/70 border-[#13261b] text-slate-400 opacity-75';
-            badgeClass += 'bg-[#0e1a14] text-slate-500';
+            cardClass += 'bg-white/[0.02] border-white/[0.06] text-slate-400 opacity-70';
+            badgeClass += 'bg-white/5 text-slate-500';
           }
         }
 
@@ -1224,13 +1311,13 @@
       if (revealAnswer) {
         fb.classList.remove('hidden');
         if (userChoice === q.ans) {
-          fb.className = 'mt-4 p-3.5 rounded-xl bg-[#00ff66]/10 border border-[#00ff66]/40 text-sm font-medium text-[#00ff66]';
+          fb.className = 'mt-4 p-3.5 rounded-xl bg-[#22e58b]/15 border border-[#22e58b]/45 text-sm font-medium text-[#22e58b] backdrop-blur-md';
           fb.innerHTML = `✔ Chính xác! Đáp án đúng là <strong>${letters[q.ans]}</strong>.`;
         } else if (userChoice === undefined) {
-          fb.className = 'mt-4 p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/40 text-sm font-medium text-amber-300';
+          fb.className = 'mt-4 p-3.5 rounded-xl bg-amber-500/15 border border-amber-500/45 text-sm font-medium text-amber-300 backdrop-blur-md';
           fb.innerHTML = `⚠ Bạn chưa chọn đáp án. Đáp án đúng là <strong>${letters[q.ans]}. ${q.options[q.ans]}</strong>`;
         } else {
-          fb.className = 'mt-4 p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/40 text-sm font-medium text-rose-300';
+          fb.className = 'mt-4 p-3.5 rounded-xl bg-rose-500/15 border border-rose-500/45 text-sm font-medium text-rose-300 backdrop-blur-md';
           fb.innerHTML = `✘ Chưa đúng! Đáp án chính xác là <strong>${letters[q.ans]}. ${q.options[q.ans]}</strong>`;
         }
       } else {
@@ -1255,6 +1342,7 @@
       if (submitted) return;
 
       const q = items[currentIndex];
+      if (!q || optIdx < 0 || optIdx >= q.options.length) return;
       if (mode !== 'exam' && answers[q.id] !== undefined) return;
 
       answers[q.id] = optIdx;
@@ -1262,14 +1350,12 @@
       if (mode !== 'exam') {
         const isCorrect = (optIdx === q.ans);
 
-        // Play Distinct Audio Feedback
         if (isCorrect) {
           playCorrectSound();
         } else {
           playWrongSound();
         }
 
-        // Track Done & Wrong in LocalStorage
         if (!progress.doneIds.includes(q.id)) {
           progress.doneIds.push(q.id);
         }
@@ -1282,7 +1368,6 @@
           }
         }
 
-        // Update session accuracy
         const answeredIds = Object.keys(answers).map(Number);
         const correctCount = answeredIds.filter(id => {
           const item = items.find(x => x.id === id);
@@ -1356,20 +1441,20 @@
         const isStar = progress.starredIds.includes(item.id);
         const reveal = (mode !== 'exam') ? (userChoice !== undefined) : submitted;
 
-        let cls = 'h-8 rounded-md text-xs font-semibold border transition flex items-center justify-center relative ';
+        let cls = 'h-8 rounded-lg text-xs font-semibold border transition flex items-center justify-center relative ';
 
         if (reveal) {
           if (userChoice === item.ans) {
-            cls += 'bg-[#00ff66]/20 border-[#00ff66] text-[#00ff66] ';
+            cls += 'bg-[#22e58b]/20 border-[#22e58b] text-[#22e58b] ';
           } else {
             cls += 'bg-rose-500/20 border-rose-500 text-rose-300 ';
           }
         } else if (userChoice !== undefined) {
-          cls += 'bg-[#00ff66]/20 border-[#00ff66]/70 text-[#00ff66] ';
+          cls += 'bg-[#22e58b]/20 border-[#22e58b]/70 text-[#22e58b] ';
         } else if (isStar) {
-          cls += 'bg-amber-500/15 border-amber-400/70 text-amber-300 ';
+          cls += 'bg-amber-500/20 border-amber-400/70 text-amber-300 ';
         } else {
-          cls += 'bg-[#080e0b] border-[#183324] text-slate-400 hover:border-slate-500 ';
+          cls += 'bg-white/[0.04] border-white/10 text-slate-300 hover:border-white/30 ';
         }
 
         if (isCurrent) {
@@ -1480,11 +1565,14 @@
       }, 2500);
     }
 
-    // Keyboard shortcuts
+    // Keyboard shortcuts (1-4, A-D, Left/Right arrows)
     document.addEventListener('keydown', (e) => {
       if (!activeSession || !document.getElementById('custom-modal').classList.contains('hidden')) return;
-      if (['1', '2', '3', '4'].includes(e.key)) {
-        handleSelectOption(Number(e.key) - 1);
+      const key = e.key.toUpperCase();
+      if (['1', '2', '3', '4'].includes(key)) {
+        handleSelectOption(Number(key) - 1);
+      } else if (['A', 'B', 'C', 'D'].includes(key)) {
+        handleSelectOption(['A', 'B', 'C', 'D'].indexOf(key));
       } else if (e.key === 'ArrowRight') {
         nextQuestion();
       } else if (e.key === 'ArrowLeft') {
