@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EPUQUIZZ - Cổng Ôn Tập Trắc Nghiệm</title>
+    
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        emeraldGlow: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            200: '#a7f3d0',
+                            300: '#6ee7b7',
+                            400: '#34d399',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
+                        }
+                    },
+                    animation: {
+                        'blob': 'blob 12s infinite alternate',
+                        'blob-reverse': 'blobReverse 15s infinite alternate',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(35px, -45px) scale(1.08)' },
+                            '66%': { transform: 'translate(-25px, 25px) scale(0.95)' },
+                            '100%': { transform: 'translate(15px, -15px) scale(1.03)' },
+                        },
+                        blobReverse: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '50%': { transform: 'translate(-40px, 30px) scale(1.1)' },
+                            '100%': { transform: 'translate(30px, -20px) scale(0.95)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* ==========================================================================
+           APPLE LIQUID GLASS DESIGN SYSTEM & CUSTOM STYLES
+           ========================================================================== */
+        :root {
+            /* Light Mode: Pastel Mint & Fresh Emerald */
+            --bg-gradient: linear-gradient(135deg, #e8f8f0 0%, #f0fdf6 45%, #dff5ea 100%);
+            --glass-bg: rgba(255, 255, 255, 0.58);
+            --glass-bg-hover: rgba(255, 255, 255, 0.78);
+            --glass-border: rgba(255, 255, 255, 0.85);
+            --glass-border-accent: rgba(16, 185, 129, 0.35);
+            --glass-shadow: 0 10px 35px -5px rgba(6, 78, 59, 0.08), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+            --glass-shadow-hover: 0 20px 45px -10px rgba(16, 185, 129, 0.2), inset 0 1px 1px rgba(255, 255, 255, 1);
+            --nav-bg: rgba(244, 252, 248, 0.72);
+            --text-primary: #063729;
+            --text-secondary: #3b6356;
+            --logo-glow: drop-shadow(0 0 8px rgba(16, 185, 129, 0.45));
+        }
+
+        html.dark {
+            /* Dark Mode: Deep Obsidian Forest & Neon Emerald */
+            --bg-gradient: linear-gradient(135deg, #040d0a 0%, #071611 50%, #030a07 100%);
+            --glass-bg: rgba(13, 31, 25, 0.52);
+            --glass-bg-hover: rgba(20, 46, 37, 0.68);
+            --glass-border: rgba(52, 211, 153, 0.18);
+            --glass-border-accent: rgba(52, 211, 153, 0.45);
+            --glass-shadow: 0 12px 40px -8px rgba(0, 0, 0, 0.65), inset 0 1px 1px rgba(110, 231, 183, 0.15);
+            --glass-shadow-hover: 0 22px 50px -10px rgba(16, 185, 129, 0.25), inset 0 1px 1px rgba(110, 231, 183, 0.3);
+            --nav-bg: rgba(7, 20, 15, 0.72);
+            --text-primary: #ecfdf5;
+            --text-secondary: #94b8ab;
+            --logo-glow: drop-shadow(0 0 12px rgba(52, 211, 153, 0.8));
+        }
+
+        body {
+            background: var(--bg-gradient);
+            color: var(--text-primary);
+            min-height: 100vh;
+            transition: background 0.45s ease, color 0.3s ease;
+            overflow-x: hidden;
+        }
+
+        /* Hiệu ứng kính lỏng cốt lõi (Apple Liquid Glass) */
+        .liquid-glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(22px) saturate(185%);
+            -webkit-backdrop-filter: blur(22px) saturate(185%);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow);
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .liquid-glass-card:hover {
+            background: var(--glass-bg-hover);
+            border-color: var(--glass-border-accent);
+            box-shadow: var(--glass-shadow-hover);
+            transform: translateY(-5px);
+        }
+
+        .liquid-nav {
+            background: var(--nav-bg);
+            backdrop-filter: blur(24px) saturate(190%);
+            -webkit-backdrop-filter: blur(24px) saturate(190%);
+            border-bottom: 1px solid var(--glass-border);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.04);
+        }
+
+        /* Điểm sáng viền kính (Specular highlight) */
+        .glass-shine {
+            position: relative;
+            overflow: hidden;
+        }
+        .glass-shine::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255, 255, 255, 0.25),
+                transparent
+            );
+            transform: skewX(-25deg);
+            transition: left 0.7s ease;
+            pointer-events: none;
+        }
+        .glass-shine:hover::before {
+            left: 150%;
+        }
+
+        /* Logo Neon Glow */
+        .logo-svg-glow {
+            filter: var(--logo-glow);
+            transition: transform 0.3s ease, filter 0.3s ease;
+        }
+        .logo-trigger:hover .logo-svg-glow {
+            transform: scale(1.06);
+        }
+
+        /* Tab Transition Animation */
+        .tab-panel {
+            display: none;
+            animation: fadeSlideUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .tab-panel.active {
+            display: block;
+        }
+
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(14px) scale(0.99);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(16, 185, 129, 0.3);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(16, 185, 129, 0.55);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-emerald-500/30 selection:text-emerald-900 dark:selection:text-emerald-200">
+
+    <!-- ==========================================================================
+         AMBIENT LIQUID BLOBS (Đốm sáng xanh lá di chuyển tạo chiều sâu sau lớp kính)
+         ========================================================================== -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden -z-10">
+        <!-- Blob 1: Top Left Mint -->
+        <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-emerald-300/40 dark:bg-emerald-500/20 blur-[95px] animate-blob"></div>
+        <!-- Blob 2: Top Right Neon Green -->
+        <div class="absolute top-1/4 -right-20 w-[28rem] h-[28rem] rounded-full bg-teal-300/35 dark:bg-emerald-400/15 blur-[110px] animate-blob-reverse"></div>
+        <!-- Blob 3: Bottom Center Soft Green -->
+        <div class="absolute -bottom-32 left-1/3 w-[32rem] h-[32rem] rounded-full bg-green-300/40 dark:bg-teal-600/20 blur-[120px] animate-blob"></div>
+    </div>
+
+    <!-- ==========================================================================
+         TOP NAVIGATION BAR (Phỏng theo bố cục ảnh 1 với chất liệu Liquid Glass)
+         ========================================================================== -->
+    <header class="sticky top-0 z-50 liquid-nav transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-[72px]">
+                
+                <!-- LEFT: Custom SVG Logo (Mô phỏng logo tam giác ngược tia sét ảnh 2) + Menu Links -->
+                <div class="flex items-center gap-6 lg:gap-9">
+                    <!-- Logo Button -> Quay về Trang chủ -->
+                    <button onclick="switchTab('home')" class="logo-trigger flex items-center gap-2.5 focus:outline-none group" title="Về Trang chủ">
+                        <!-- Custom SVG phỏng theo logo tam giác ngược xanh phát sáng có tia sét ở giữa -->
+                        <div class="relative w-10 h-10 sm:w-11 sm:h-11 flex items-center justify-center rounded-xl bg-emerald-950/90 dark:bg-black/70 border border-emerald-400/50 shadow-inner">
+                            <svg class="w-8 h-8 logo-svg-glow" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="neonGreenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#6ee7b7" />
+                                        <stop offset="50%" stop-color="#10b981" />
+                                        <stop offset="100%" stop-color="#059669" />
+                                    </linearGradient>
+                                    <linearGradient id="boltGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+                                        <stop offset="0%" stop-color="#ffffff" />
+                                        <stop offset="45%" stop-color="#6ee7b7" />
+                                        <stop offset="100%" stop-color="#10b981" />
+                                    </linearGradient>
+                                </defs>
+                                <!-- Khung tam giác ngược cách điệu bên ngoài -->
+                                <path d="M12 18 H38 L43 13 H57 L62 18 H88 L50 86 L12 18 Z" 
+                                      stroke="url(#neonGreenGrad)" stroke-width="4.5" stroke-linejoin="round" fill="rgba(16, 185, 129, 0.12)"/>
+                                <!-- Các nét chữ góc cạnh bên trong (F - C) -->
+                                <path d="M25 27 H44 M29 36 H41 M25 27 L37 49" 
+                                      stroke="#34d399" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M75 27 H58 L53 38 H68 L61 49" 
+                                      stroke="#34d399" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                                <!-- Tia sét phát sáng ở trung tâm -->
+                                <path d="M54 21 L41 44 H51 L45 66 L61 41 H50 L54 21 Z" 
+                                      fill="url(#boltGrad)" stroke="#ecfdf5" stroke-width="1" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="flex flex-col text-left">
+                            <span class="font-display font-extrabold text-lg sm:text-xl tracking-tight bg-gradient-to-r from-emerald-600 via-teal-600 to-green-600 dark:from-emerald-300 dark:via-green-300 dark:to-teal-200 bg-clip-text text-transparent">
+                                FCQUIZZ
+                            </span>
+                            <span class="text-[10px] font-medium tracking-wider uppercase text-emerald-700/75 dark:text-emerald-300/70 -mt-1 hidden sm:block">
+                                Ôn Tập Trắc Nghiệm
+                            </span>
+                        </div>
+                    </button>
+
+                    <!-- Desktop Navigation Links -->
+                    <nav class="hidden md:flex items-center gap-1 lg:gap-2" aria-label="Menu chính">
+                        <button onclick="switchTab('home')" data-tab="home" class="nav-link active-nav px-3.5 py-2 rounded-xl text-sm font-semibold transition-all duration-200 flex items-center gap-1.5">
+                            <span>Trang chủ</span>
+                        </button>
+                        <button onclick="switchTab('projects')" data-tab="projects" class="nav-link px-3.5 py-2 rounded-xl text-sm font-semibold transition-all duration-200 flex items-center gap-1.5">
+                            <span>Dự án</span>
+                        </button>
+                        <button onclick="switchTab('docs')" data-tab="docs" class="nav-link px-3.5 py-2 rounded-xl text-sm font-semibold transition-all duration-200 flex items-center gap-1.5">
+                            <span>Tài liệu</span>
+                        </button>
+                        <button onclick="switchTab('collab')" data-tab="collab" class="nav-link px-3.5 py-2 rounded-xl text-sm font-semibold transition-all duration-200 flex items-center gap-1.5">
+                            <span>Hợp tác</span>
+                        </button>
+                    </nav>
+                </div>
+
+                <!-- RIGHT: Theme Toggle + Nút "Liên Hệ" (Dropdown 2 mục) + Avatar tròn cuối -->
+                <div class="flex items-center gap-2.5 sm:gap-3">
+                    
+                    <!-- Nút chuyển đổi Sáng / Tối (Mặt trời / Mặt trăng) -->
+                    <button id="themeToggleBtn" onclick="toggleTheme()" 
+                            class="w-10 h-10 rounded-xl liquid-glass flex items-center justify-center text-amber-500 dark:text-emerald-300 hover:scale-105 active:scale-95 transition-transform focus:outline-none"
+                            title="Chuyển chế độ Sáng / Tối" aria-label="Chuyển giao diện Sáng Tối">
+                        <!-- Sun Icon (Hiển thị ở Dark mode để bấm sang Light mode, hoặc ngược lại) -->
+                        <svg id="sunIcon" class="w-5 h-5 hidden dark:block text-amber-400 drop-shadow-[0_0_6px_rgba(251,191,36,0.6)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="4" fill="currentColor" fill-opacity="0.25"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2m0 14v2m9-9h-2M5 12H3m15.364-6.364l-1.414 1.414M7.05 16.95l-1.414 1.414m12.728 0l-1.414-1.414M7.05 7.05L5.636 5.636"/>
+                        </svg>
+                        <!-- Moon Icon (Hiển thị ở Light mode) -->
+                        <svg id="moonIcon" class="w-5 h-5 block dark:hidden text-emerald-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+                        </svg>
+                    </button>
+
+                    <!-- Nút "Liên Hệ" (Thay thế cho "Vào ứng dụng") + Popover Liquid Glass 2 mục -->
+                    <div class="relative" id="contactDropdownWrapper">
+                        <button id="contactBtn" onclick="toggleContactMenu(event)"
+                                class="glass-shine px-4 sm:px-5 py-2.5 rounded-xl font-semibold text-sm text-white bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 shadow-lg shadow-emerald-500/25 dark:shadow-emerald-500/20 border border-emerald-300/40 flex items-center gap-2 transition-all active:scale-95">
+                            <span>Liên Hệ</span>
+                            <svg id="contactChevron" class="w-4 h-4 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </button>
+
+                        <!-- Dropdown Popover Liquid Glass hiển thị 2 mục theo yêu cầu -->
+                        <div id="contactPopover" 
+                             class="hidden absolute right-0 mt-3 w-64 rounded-2xl liquid-glass p-2 shadow-2xl border border-emerald-400/30 z-50 origin-top-right transition-all duration-200">
+                            <div class="px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300/80">
+                                Kết nối trực tiếp
+                            </div>
+                            
+                            <!-- Mục 1: Logo hình người -> https://guns.lol/thachkhanh -->
+                            <a href="https://guns.lol/thachkhanh" target="_blank" rel="noopener noreferrer"
+                               class="flex items-center gap-3.5 p-3 rounded-xl hover:bg-emerald-500/15 dark:hover:bg-emerald-400/15 transition-colors group">
+                                <div class="w-10 h-10 rounded-xl bg-emerald-500/20 dark:bg-emerald-400/20 border border-emerald-500/30 flex items-center justify-center text-emerald-700 dark:text-emerald-300 group-hover:scale-105 transition-transform">
+                                    <!-- Icon hình người (User) -->
+                                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                                    </svg>
+                                </div>
+                                <div class="flex-1 min-w-0">
+                                    <p class="text-sm font-bold text-emerald-950 dark:text-emerald-50 truncate">Cá nhân (Admin)</p>
+                                    <p class="text-xs text-emerald-700/80 dark:text-emerald-300/70 truncate">guns.lol/thachkhanh</p>
+                                </div>
+                                <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-400 opacity-60 group-hover:translate-x-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                                </svg>
+                            </a>
+
+                            <!-- Mục 2: Logo nhiều người -> https://discord.gg/Z8TsJnN7R -->
+                            <a href="https://discord.gg/Z8TsJnN7R" target="_blank" rel="noopener noreferrer"
+                               class="flex items-center gap-3.5 p-3 mt-1 rounded-xl hover:bg-emerald-500/15 dark:hover:bg-emerald-400/15 transition-colors group">
+                                <div class="w-10 h-10 rounded-xl bg-teal-500/20 dark:bg-teal-400/20 border border-teal-500/30 flex items-center justify-center text-teal-700 dark:text-teal-300 group-hover:scale-105 transition-transform">
+                                    <!-- Icon nhiều người (Users / Community) -->
+                                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                                    </svg>
+                                </div>
+                                <div class="flex-1 min-w-0">
+                                    <p class="text-sm font-bold text-emerald-950 dark:text-emerald-50 truncate">Cộng đồng Discord</p>
+                                    <p class="text-xs text-emerald-700/80 dark:text-emerald-300/70 truncate">discord.gg/Z8TsJnN7R</p>
+                                </div>
+                                <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-400 opacity-60 group-hover:translate-x-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Nút Avatar tròn ở cuối bên phải -> Chuyển sang https://guns.lol/thachkhanh -->
+                    <a href="https://guns.lol/thachkhanh" target="_blank" rel="noopener noreferrer"
+                       class="relative group flex items-center justify-center w-10 h-10 rounded-full liquid-glass border-2 border-emerald-400/60 hover:border-emerald-400 transition-transform hover:scale-105 active:scale-95"
+                       title="Trang cá nhân Thạch Khánh (guns.lol/thachkhanh)">
+                        <span class="font-display font-bold text-sm text-emerald-800 dark:text-emerald-200">K</span>
+                        <!-- Huy hiệu nhỏ góc dưới giống ảnh 1 -->
+                        <span class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-emerald-500 border-2 border-white dark:border-emerald-950 flex items-center justify-center">
+                            <span class="w-1.5 h-1.5 rounded-full bg-white animate-ping"></span>
+                        </span>
+                    </a>
+
+                    <!-- Mobile Hamburger Button -->
+                    <button id="mobileMenuBtn" onclick="toggleMobileMenu()" class="md:hidden w-10 h-10 rounded-xl liquid-glass flex items-center justify-center text-emerald-800 dark:text-emerald-200 focus:outline-none" aria-label="Mở menu">
+                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Navigation Drawer -->
+            <div id="mobileMenu" class="hidden md:hidden pb-4 pt-2 border-t border-emerald-500/15 space-y-1">
+                <button onclick="switchTab('home'); toggleMobileMenu()" data-tab="home" class="mobile-nav-link w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors">
+                    Trang chủ
+                </button>
+                <button onclick="switchTab('projects'); toggleMobileMenu()" data-tab="projects" class="mobile-nav-link w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors">
+                    Dự án
+                </button>
+                <button onclick="switchTab('docs'); toggleMobileMenu()" data-tab="docs" class="mobile-nav-link w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors">
+                    Tài liệu
+                </button>
+                <button onclick="switchTab('collab'); toggleMobileMenu()" data-tab="collab" class="mobile-nav-link w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors">
+                    Hợp tác
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==========================================================================
+         MAIN CONTENT AREA (Chuyển đổi mượt mà giữa 4 Tab)
+         ========================================================================== -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 min-h-[calc(100vh-140px)]">
+
+        <!-- ======================================================================
+             TAB 1: TRANG CHỦ (Mặc định mở khi vào web - Danh sách môn ôn tập)
+             ====================================================================== -->
+        <section id="tab-home" class="tab-panel active">
+            <!-- Header Banner & Search Bar gọn gàng -->
+            <div class="liquid-glass rounded-3xl p-6 sm:p-8 mb-8 sm:mb-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+                <div class="space-y-2 max-w-2xl">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 dark:bg-emerald-400/15 border border-emerald-500/25 text-emerald-700 dark:text-emerald-300 text-xs font-semibold">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        <span>Hệ thống luyện thi trắc nghiệm trực tuyến</span>
+                    </div>
+                    <h1 class="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-emerald-950 dark:text-white">
+                        Danh sách môn ôn tập
+                    </h1>
+                    <p class="text-sm sm:text-base text-emerald-800/80 dark:text-emerald-200/75">
+                        Chọn học phần bên dưới để bắt đầu làm bài trắc nghiệm trực tiếp với giao diện luyện tập nhanh chóng.
+                    </p>
+                </div>
+
+                <!-- Thanh tìm kiếm nhanh môn học -->
+                <div class="w-full lg:w-80">
+                    <div class="relative">
+                        <input type="text" id="searchInput" oninput="filterCourses()" 
+                               placeholder="Tìm kiếm môn học..." 
+                               class="w-full pl-11 pr-4 py-3 rounded-2xl bg-white/65 dark:bg-emerald-950/60 border border-emerald-500/25 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none text-sm text-emerald-950 dark:text-emerald-50 placeholder-emerald-700/50 dark:placeholder-emerald-300/40 transition-all">
+                        <svg class="w-5 h-5 text-emerald-600 dark:text-emerald-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lưới thẻ các môn học (Được render tự động từ mảng courses trong JS) -->
+            <div id="coursesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+                <!-- Các thẻ môn học sẽ được chèn vào đây bằng JavaScript -->
+            </div>
+
+            <!-- Thông báo nếu tìm kiếm không thấy kết quả -->
+            <div id="emptySearchState" class="hidden liquid-glass rounded-3xl p-12 text-center mt-6">
+                <p class="text-lg font-semibold text-emerald-900 dark:text-emerald-200">Không tìm thấy môn học phù hợp</p>
+                <p class="text-sm text-emerald-700/75 dark:text-emerald-300/60 mt-1">Thử tìm với từ khóa khác hoặc xóa bộ lọc tìm kiếm.</p>
+            </div>
+        </section>
+
+        <!-- ======================================================================
+             TAB 2: DỰ ÁN
+             ====================================================================== -->
+        <section id="tab-projects" class="tab-panel">
+            <div class="min-h-[60vh] flex items-center justify-center">
+                <div class="liquid-glass glass-shine rounded-3xl p-8 sm:p-14 max-w-lg w-full text-center border border-emerald-400/30">
+                    <div class="w-16 h-16 mx-auto mb-5 rounded-2xl bg-emerald-500/15 dark:bg-emerald-400/15 border border-emerald-500/25 flex items-center justify-center text-3xl">
+                        📣
+                    </div>
+                    <h2 class="font-display text-xl sm:text-2xl font-bold text-emerald-950 dark:text-emerald-50">
+                        📣 chưa có dự án ( ☠️dự án ma )
+                    </h2>
+                    <p class="text-sm text-emerald-800/70 dark:text-emerald-300/70 mt-3">
+                        Các dự án mới đang được ấp ủ trong bóng tối. Hãy quay lại sau nhé!
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================================================================
+             TAB 3: TÀI LIỆU
+             ====================================================================== -->
+        <section id="tab-docs" class="tab-panel">
+            <div class="min-h-[60vh] flex items-center justify-center">
+                <div class="liquid-glass glass-shine rounded-3xl p-8 sm:p-14 max-w-lg w-full text-center border border-emerald-400/30">
+                    <div class="w-16 h-16 mx-auto mb-5 rounded-2xl bg-teal-500/15 dark:bg-teal-400/15 border border-teal-500/25 flex items-center justify-center text-teal-600 dark:text-teal-300">
+                        <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                        </svg>
+                    </div>
+                    <h2 class="font-display text-xl sm:text-2xl font-bold text-emerald-950 dark:text-emerald-50">
+                        chưa cập nhật
+                    </h2>
+                    <p class="text-sm text-emerald-800/70 dark:text-emerald-300/70 mt-3">
+                        Kho tài liệu và đề cương đang được tổng hợp và sẽ sớm đăng tải tại đây.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================================================================
+             TAB 4: HỢP TÁC
+             ====================================================================== -->
+        <section id="tab-collab" class="tab-panel">
+            <div class="min-h-[60vh] flex items-center justify-center">
+                <div class="liquid-glass glass-shine rounded-3xl p-8 sm:p-14 max-w-lg w-full text-center border border-emerald-400/30">
+                    <div class="w-16 h-16 mx-auto mb-5 rounded-2xl bg-emerald-500/15 dark:bg-emerald-400/15 border border-emerald-500/25 flex items-center justify-center text-emerald-600 dark:text-emerald-300">
+                        <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+                        </svg>
+                    </div>
+                    <h2 class="font-display text-xl sm:text-2xl font-bold text-emerald-950 dark:text-emerald-50">
+                        chưa có đối tác hãy liên hệ chúng tôi
+                    </h2>
+                    <p class="text-sm text-emerald-800/70 dark:text-emerald-300/70 mt-3 mb-6">
+                        Bạn muốn đóng góp hợp tác phát triển? Kết nối ngay qua các kênh bên dưới.
+                    </p>
+                    <div class="flex flex-wrap items-center justify-center gap-3">
+                        <a href="https://guns.lol/thachkhanh" target="_blank" rel="noopener noreferrer"
+                           class="px-5 py-2.5 rounded-xl font-semibold text-sm text-white bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 shadow-md shadow-emerald-500/20 transition-all hover:scale-105">
+                            Liên hệ Admin
+                        </a>
+                        <a href="https://discord.gg/Z8TsJnN7R" target="_blank" rel="noopener noreferrer"
+                           class="px-5 py-2.5 rounded-xl font-semibold text-sm liquid-glass text-emerald-800 dark:text-emerald-200 hover:bg-emerald-500/15 transition-all hover:scale-105">
+                            Tham gia Discord
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==========================================================================
+         FOOTER NHẸ NHÀNG
+         ========================================================================== -->
+    <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 text-center text-xs text-emerald-800/65 dark:text-emerald-300/50">
+        <p>© 2026 EPUQUIZZ • By Thachkhanh x Al x Sever </p>
+    </footer>
+
+    <!-- ==========================================================================
+         JAVASCRIPT: QUẢN LÝ DỮ LIỆU MÔN HỌC, CHUYỂN TAB, SÁNG/TỐI & DROPDOWN
+         ========================================================================== -->
+    <script>
+        /**
+         * ========================================================================
+         * 1. DANH SÁCH CÁC MÔN ÔN TẬP TRẮC NGHIỆM (DỄ DÀNG THÊM MỚI TẠI ĐÂY)
+         * ------------------------------------------------------------------------
+         * Hướng dẫn thêm môn mới sau này:
+         * Chỉ cần copy một khối { ... } bên dưới, dán vào cuối mảng `courses`
+         * và thay đổi `title`, `url`, `tag`, `description`, `bannerTheme`.
+         * ========================================================================
+         */
+        const courses = [
+            {
+                id: 'lsd',
+                title: 'LỊCH SỬ ĐẢNG',
+                url: 'https://thachkhanh68.github.io/LSD.html',
+                tag: 'Lý luận chính trị',
+                subtitle: 'Ôn tập trắc nghiệm tổng hợp',
+                badge: 'Trắc nghiệm Online',
+                // Chủ đề màu banner minh họa phía trên thẻ (emerald | teal | mint)
+                bannerTheme: 'emerald',
+                iconType: 'book'
+            },
+            {
+                id: 'tacn',
+                title: 'TIẾNG ANH CHUYÊN NGÀNH',
+                url: 'https://thachkhanh68.github.io/TACN.html',
+                tag: 'Ngoại ngữ chuyên ngành',
+                subtitle: 'Từ vựng & Ngữ pháp kỹ thuật',
+                badge: 'Trắc nghiệm Online',
+                bannerTheme: 'teal',
+                iconType: 'globe'
+            },
+            {
+                id: 'dldlkd',
+                title: 'ĐẠI LƯỢNG ĐO LƯỜNG KHÔNG ĐIỆN',
+                url: 'https://thachkhanh68.github.io/DLDLKD.html',
+                tag: 'Kỹ thuật đo lường',
+                subtitle: 'Cảm biến & Đo lường công nghiệp',
+                badge: 'Trắc nghiệm Online',
+                bannerTheme: 'mint',
+                iconType: 'cpu'
+            }
+            /* VÍ DỤ KHI BẠN MUỐN THÊM MÔN MỚI SAU NÀY:
+            ,{
+                id: 'mon-moi',
+                title: 'TÊN MÔN HỌC MỚI',
+                url: 'https://thachkhanh68.github.io/TEN_FILE.html',
+                tag: 'Chuyên ngành',
+                subtitle: 'Mô tả ngắn gọn về môn học',
+                badge: 'Mới cập nhật',
+                bannerTheme: 'emerald',
+                iconType: 'book'
+            }
+            */
+        ];
+
+        /**
+         * Tạo hình minh họa SVG vector sắc nét cho banner mỗi thẻ (cảm hứng từ ảnh 3)
+         */
+        function getBannerIllustration(theme, iconType) {
+            const gradients = {
+                emerald: 'from-emerald-400/35 via-green-300/30 to-teal-300/35 dark:from-emerald-600/35 dark:via-emerald-800/40 dark:to-teal-900/45',
+                teal: 'from-teal-400/35 via-emerald-300/30 to-cyan-300/35 dark:from-teal-600/35 dark:via-emerald-800/40 dark:to-cyan-900/45',
+                mint: 'from-green-400/35 via-lime-300/25 to-emerald-300/35 dark:from-green-600/35 dark:via-emerald-800/40 dark:to-teal-900/45'
+            };
+
+            const icons = {
+                book: `
+                    <svg class="w-16 h-16 text-emerald-700 dark:text-emerald-300 drop-shadow-md transform group-hover:scale-110 group-hover:-rotate-3 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                    </svg>`,
+                globe: `
+                    <svg class="w-16 h-16 text-teal-700 dark:text-teal-300 drop-shadow-md transform group-hover:scale-110 group-hover:rotate-6 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>`,
+                cpu: `
+                    <svg class="w-16 h-16 text-emerald-700 dark:text-emerald-300 drop-shadow-md transform group-hover:scale-110 group-hover:-rotate-3 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" />
+                    </svg>`
+            };
+
+            return `
+                <div class="relative h-40 w-full bg-gradient-to-br ${gradients[theme] || gradients.emerald} flex items-center justify-center overflow-hidden border-b border-white/40 dark:border-emerald-400/15">
+                    <!-- Các vòng tròn trang trí mờ phía sau banner -->
+                    <div class="absolute -top-8 -right-8 w-28 h-28 rounded-full bg-white/35 dark:bg-emerald-400/10 blur-md"></div>
+                    <div class="absolute -bottom-8 -left-8 w-28 h-28 rounded-full bg-emerald-300/40 dark:bg-teal-400/10 blur-md"></div>
+                    
+                    <!-- Icon trung tâm -->
+                    <div class="relative z-10 p-4 rounded-2xl bg-white/45 dark:bg-emerald-950/50 backdrop-blur-md border border-white/60 dark:border-emerald-400/25 shadow-sm">
+                        ${icons[iconType] || icons.book}
+                    </div>
+                </div>
+            `;
+        }
+
+        /**
+         * Render danh sách thẻ môn học ra màn hình
+         */
+        function renderCourses(list) {
+            const grid = document.getElementById('coursesGrid');
+            const emptyState = document.getElementById('emptySearchState');
+
+            if (!list || list.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = list.map(course => `
+                <a href="${course.url}" target="_blank" rel="noopener noreferrer"
+                   class="group liquid-glass liquid-glass-card glass-shine rounded-3xl overflow-hidden flex flex-col justify-between focus:outline-none focus:ring-2 focus:ring-emerald-400">
+                    
+                    <div>
+                        <!-- Phần ảnh minh họa phía trên thẻ (giống bố cục ảnh 3) -->
+                        <div class="relative">
+                            ${getBannerIllustration(course.bannerTheme, course.iconType)}
+                            
+                            <!-- Badge góc trái dưới banner -->
+                            <span class="absolute bottom-3 left-4 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-950/75 text-emerald-200 backdrop-blur-md border border-emerald-400/30 flex items-center gap-1.5">
+                                <span class="text-amber-400">⚡</span> ${course.badge}
+                            </span>
+
+                            <!-- Nút mở liên kết góc phải trên -->
+                            <span class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/60 dark:bg-emerald-950/60 backdrop-blur-md border border-white/70 dark:border-emerald-400/25 flex items-center justify-center text-emerald-800 dark:text-emerald-200 group-hover:bg-emerald-500 group-hover:text-white transition-colors">
+                                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                                </svg>
+                            </span>
+                        </div>
+
+                        <!-- Phần nội dung tiêu đề & tag -->
+                        <div class="p-5 sm:p-6">
+                            <div class="flex items-center gap-2 mb-2.5">
+                                <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-emerald-500/15 dark:bg-emerald-400/15 text-emerald-800 dark:text-emerald-300 border border-emerald-500/20">
+                                    ${course.tag}
+                                </span>
+                            </div>
+
+                            <h3 class="font-display text-lg font-extrabold text-emerald-950 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-300 transition-colors leading-snug">
+                                ${course.title}
+                            </h3>
+
+                            <p class="text-xs sm:text-sm text-emerald-800/75 dark:text-emerald-200/70 mt-2">
+                                ${course.subtitle}
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Footer thẻ -->
+                    <div class="px-5 sm:px-6 pb-5 pt-3 border-t border-emerald-500/10 flex items-center justify-between text-xs font-semibold text-emerald-700 dark:text-emerald-300">
+                        <span class="flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                            Sẵn sàng ôn tập
+                        </span>
+                        <span class="group-hover:translate-x-1 transition-transform inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400 font-bold">
+                            Vào thi ngay →
+                        </span>
+                    </div>
+                </a>
+            `).join('');
+        }
+
+        /**
+         * Lọc danh sách môn học theo từ khóa tìm kiếm
+         */
+        function filterCourses() {
+            const keyword = document.getElementById('searchInput').value.trim().toLowerCase();
+            const filtered = courses.filter(c => 
+                c.title.toLowerCase().includes(keyword) || 
+                c.tag.toLowerCase().includes(keyword) ||
+                c.subtitle.toLowerCase().includes(keyword)
+            );
+            renderCourses(filtered);
+        }
+
+        /**
+         * ========================================================================
+         * 2. ĐIỀU HƯỚNG TAB (Trang chủ / Dự án / Tài liệu / Hợp tác)
+         * ========================================================================
+         */
+        function switchTab(tabName) {
+            // Ẩn tất cả các tab panel
+            document.querySelectorAll('.tab-panel').forEach(panel => {
+                panel.classList.remove('active');
+            });
+
+            // Hiển thị tab được chọn
+            const targetPanel = document.getElementById(`tab-${tabName}`);
+            if (targetPanel) {
+                targetPanel.classList.add('active');
+            }
+
+            // Cập nhật trạng thái active cho nút menu (Desktop & Mobile)
+            document.querySelectorAll('.nav-link, .mobile-nav-link').forEach(btn => {
+                const isTarget = btn.getAttribute('data-tab') === tabName;
+                if (isTarget) {
+                    btn.classList.add('bg-emerald-500/15', 'dark:bg-emerald-400/20', 'text-emerald-800', 'dark:text-emerald-200', 'shadow-sm');
+                    btn.classList.remove('text-emerald-900/75', 'dark:text-emerald-100/75');
+                } else {
+                    btn.classList.remove('bg-emerald-500/15', 'dark:bg-emerald-400/20', 'text-emerald-800', 'dark:text-emerald-200', 'shadow-sm');
+                    btn.classList.add('text-emerald-900/75', 'dark:text-emerald-100/75', 'hover:bg-emerald-500/10');
+                }
+            });
+
+            // Đóng popover Liên hệ nếu đang mở
+            closeContactMenu();
+        }
+
+        /**
+         * ========================================================================
+         * 3. MENU LIÊN HỆ POPOVER (2 mục: User & Discord)
+         * ========================================================================
+         */
+        function toggleContactMenu(event) {
+            event.stopPropagation();
+            const popover = document.getElementById('contactPopover');
+            const chevron = document.getElementById('contactChevron');
+            const isHidden = popover.classList.contains('hidden');
+
+            if (isHidden) {
+                popover.classList.remove('hidden');
+                chevron.classList.add('rotate-180');
+            } else {
+                closeContactMenu();
+            }
+        }
+
+        function closeContactMenu() {
+            const popover = document.getElementById('contactPopover');
+            const chevron = document.getElementById('contactChevron');
+            if (popover && !popover.classList.contains('hidden')) {
+                popover.classList.add('hidden');
+                chevron.classList.remove('rotate-180');
+            }
+        }
+
+        // Đóng dropdown khi click ra bên ngoài
+        document.addEventListener('click', (event) => {
+            const wrapper = document.getElementById('contactDropdownWrapper');
+            if (wrapper && !wrapper.contains(event.target)) {
+                closeContactMenu();
+            }
+        });
+
+        /**
+         * ========================================================================
+         * 4. CHUYỂN ĐỔI GIAO DIỆN SÁNG / TỐI (LIGHT / DARK MODE)
+         * ========================================================================
+         */
+        function initTheme() {
+            const savedTheme = localStorage.getItem('fsc-theme');
+            // Mặc định ưu tiên giao diện Tối (Dark Mode), chỉ chuyển sang Sáng nếu người dùng đã chọn trước đó
+            if (savedTheme === 'light') {
+                document.documentElement.classList.remove('dark');
+            } else {
+                document.documentElement.classList.add('dark');
+            }
+        }
+
+        function toggleTheme() {
+            const html = document.documentElement;
+            const isDark = html.classList.toggle('dark');
+            localStorage.setItem('fsc-theme', isDark ? 'dark' : 'light');
+        }
+
+        /**
+         * ========================================================================
+         * 5. MENU MOBILE (ĐÓNG/MỞ TRÊN ĐIỆN THOẠI)
+         * ========================================================================
+         */
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            if (menu) {
+                menu.classList.toggle('hidden');
+            }
+        }
+
+        // Khởi tạo giao diện và danh sách môn học ngay khi tải trang
+        document.addEventListener('DOMContentLoaded', () => {
+            initTheme();
+            renderCourses(courses);
+            switchTab('home');
+        });
+    </script>
+</body>
+</html>
