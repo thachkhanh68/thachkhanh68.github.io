@@ -1,0 +1,1689 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tiếng Anh Chuyên Ngành TĐH (EPU) - 162 Câu Trắc Nghiệm</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            emeraldMint: {
+              bg: '#081410',
+              surface: '#0e221b',
+              primary: '#2ee59d',
+              highlight: '#5ef0b8',
+              darkText: '#041710',
+              text: '#edf7f3',
+              muted: '#8cb0a2',
+              coral: '#ff6b7a',
+              coralDark: '#2f1218',
+              amber: '#fbbf24',
+              amberDark: '#2c2008',
+            }
+          },
+          boxShadow: {
+            'mint': '0 0 24px rgba(46, 229, 157, 0.28)',
+            'mint-strong': '0 0 34px rgba(46, 229, 157, 0.50)',
+            'logo-glow': '0 0 22px rgba(46, 229, 157, 0.42)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #081410;
+      color: #edf7f3;
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Ambient Deep Forest Emerald Liquid Background */
+    .ambient-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(46, 229, 157, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 84% 26%, rgba(94, 240, 184, 0.10) 0%, transparent 46%),
+        radial-gradient(circle at 50% 90%, rgba(20, 83, 62, 0.25) 0%, transparent 55%),
+        linear-gradient(180deg, #06100d 0%, #081410 50%, #050d0a 100%);
+    }
+
+    .bokeh-orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(85px);
+      opacity: 0.45;
+      animation: floatOrb 18s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      width: 380px;
+      height: 380px;
+      background: rgba(46, 229, 157, 0.18);
+      top: -80px;
+      left: -50px;
+    }
+
+    .orb-2 {
+      width: 440px;
+      height: 440px;
+      background: rgba(16, 118, 86, 0.24);
+      bottom: 5%;
+      right: -90px;
+      animation-delay: -6s;
+    }
+
+    .orb-3 {
+      width: 300px;
+      height: 300px;
+      background: rgba(94, 240, 184, 0.12);
+      top: 44%;
+      left: 36%;
+      animation-delay: -11s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(26px, -20px, 0) scale(1.06); }
+    }
+
+    /* Sticky Top Glass Navbar */
+    .liquid-navbar {
+      background: linear-gradient(180deg, rgba(14, 34, 27, 0.78) 0%, rgba(8, 20, 16, 0.72) 100%);
+      backdrop-filter: blur(22px) saturate(150%);
+      -webkit-backdrop-filter: blur(22px) saturate(150%);
+      border-bottom: 1px solid rgba(46, 229, 157, 0.16);
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.65), inset 0 1px 0 0 rgba(255, 255, 255, 0.10);
+    }
+
+    /* Liquid Glass Panels with Specular Top/Left Highlights & Radial Emerald Glow */
+    .liquid-glass {
+      position: relative;
+      background:
+        radial-gradient(120% 90% at 50% 0%, rgba(46, 229, 157, 0.11) 0%, rgba(14, 34, 27, 0.62) 55%, rgba(9, 23, 18, 0.78) 100%);
+      backdrop-filter: blur(22px) saturate(150%);
+      -webkit-backdrop-filter: blur(22px) saturate(150%);
+      border: 1px solid rgba(46, 229, 157, 0.18);
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      border-left: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow:
+        0 18px 40px -12px rgba(0, 0, 0, 0.72),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .liquid-glass-featured {
+      border-color: rgba(46, 229, 157, 0.35);
+      box-shadow:
+        0 20px 45px -12px rgba(0, 0, 0, 0.75),
+        0 0 32px -8px rgba(46, 229, 157, 0.22),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.18);
+    }
+
+    .liquid-subglass {
+      background: linear-gradient(160deg, rgba(16, 40, 32, 0.62) 0%, rgba(8, 21, 17, 0.78) 100%);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(46, 229, 157, 0.16);
+      border-top: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+    }
+
+    .liquid-pill {
+      background: rgba(14, 34, 27, 0.68);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(46, 229, 157, 0.20);
+      border-top: 1px solid rgba(255, 255, 255, 0.10);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.07);
+    }
+
+    .liquid-pill:hover {
+      background: rgba(22, 52, 42, 0.85);
+      border-color: rgba(94, 240, 184, 0.45);
+    }
+
+    .liquid-pill.active {
+      background: linear-gradient(135deg, rgba(46, 229, 157, 0.24) 0%, rgba(14, 38, 30, 0.9) 100%);
+      border-color: #2ee59d;
+      color: #5ef0b8;
+      box-shadow: 0 0 18px rgba(46, 229, 157, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+
+    /* Custom Select Styling */
+    .liquid-select {
+      background-color: rgba(10, 26, 20, 0.85);
+      color: #edf7f3;
+      border: 1px solid rgba(46, 229, 157, 0.24);
+    }
+    .liquid-select option {
+      background-color: #0b1c16;
+      color: #edf7f3;
+    }
+
+    /* Custom Scrollbar */
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: rgba(8, 20, 16, 0.65);
+      border-radius: 8px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: rgba(46, 229, 157, 0.30);
+      border-radius: 8px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #2ee59d;
+    }
+
+    /* Custom Liquid Checkbox */
+    .neon-checkbox {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 18px;
+      height: 18px;
+      border: 1.5px solid rgba(94, 240, 184, 0.45);
+      border-radius: 6px;
+      background: rgba(8, 20, 16, 0.80);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.18s ease;
+      flex-shrink: 0;
+    }
+    .neon-checkbox:checked {
+      background-color: #2ee59d;
+      border-color: #2ee59d;
+      box-shadow: 0 0 12px rgba(46, 229, 157, 0.55);
+    }
+    .neon-checkbox:checked::after {
+      content: '✓';
+      color: #041710;
+      font-weight: 800;
+      font-size: 12px;
+      line-height: 1;
+    }
+
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      opacity: 0.45;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-emeraldMint-primary selection:text-emeraldMint-darkText">
+
+  <!-- AMBIENT LIQUID BACKGROUND -->
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="bokeh-orb orb-1"></div>
+    <div class="bokeh-orb orb-2"></div>
+    <div class="bokeh-orb orb-3"></div>
+  </div>
+
+  <!-- STICKY TOP GLASS NAVBAR -->
+  <header class="liquid-navbar sticky top-0 z-40 w-full">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-col md:flex-row md:items-center justify-between gap-3.5">
+      <div class="flex items-center gap-3.5">
+        <!-- Clickable Stylized Lightning Logo -->
+        <a href="https://discord.gg/Z8TsJnN7R" target="_blank" rel="noopener noreferrer" 
+           title="Tham gia cộng đồng Discord"
+           class="group relative w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[#07130f] border border-emeraldMint-primary/60 shadow-logo-glow hover:shadow-mint-strong hover:border-emeraldMint-highlight transition-all duration-200 flex items-center justify-center overflow-hidden shrink-0">
+          <svg viewBox="0 0 140 140" class="w-full h-full group-hover:scale-105 transition-transform duration-200" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="stoneBg" cx="50%" cy="50%" r="65%">
+                <stop offset="0%" stop-color="#132e24"/>
+                <stop offset="55%" stop-color="#0b1c16"/>
+                <stop offset="100%" stop-color="#06100d"/>
+              </radialGradient>
+              <linearGradient id="neonTri" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#5ef0b8"/>
+                <stop offset="50%" stop-color="#2ee59d"/>
+                <stop offset="100%" stop-color="#10b981"/>
+              </linearGradient>
+              <filter id="glow" x="-25%" y="-25%" width="150%" height="150%">
+                <feGaussianBlur stdDeviation="3.2" result="blur"/>
+                <feMerge>
+                  <feMergeNode in="blur"/>
+                  <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+              </filter>
+            </defs>
+            <rect width="140" height="140" fill="url(#stoneBg)"/>
+            <path d="M0 30 L28 18 L45 45 L15 62 Z M140 20 L105 35 L118 70 L140 58 Z M12 115 L42 95 L58 135 L10 140 Z M92 102 L128 92 L138 135 L85 138 Z" fill="#183329" opacity="0.55"/>
+            <circle cx="24" cy="96" r="2.2" fill="#2ee59d" opacity="0.85"/>
+            <circle cx="114" cy="108" r="2.6" fill="#5ef0b8" opacity="0.9"/>
+            <circle cx="118" cy="34" r="1.8" fill="#2ee59d" opacity="0.75"/>
+            <polygon points="14,22 126,22 70,124" fill="none" stroke="#64748b" stroke-width="6" stroke-linejoin="round" opacity="0.55"/>
+            <polygon points="18,25 122,25 70,119" fill="rgba(46,229,157,0.10)" stroke="url(#neonTri)" stroke-width="3.5" stroke-linejoin="round" filter="url(#glow)"/>
+            <path d="M36 38 H62 V46 H45 V53 H59 V60 H45 V74 H36 Z" fill="none" stroke="#2ee59d" stroke-width="2.4" filter="url(#glow)"/>
+            <path d="M104 38 H78 V62 H94 V74 H76" fill="none" stroke="#2ee59d" stroke-width="2.4" filter="url(#glow)"/>
+            <path d="M74 33 L54 68 H69 L61 102 L88 62 H72 Z" fill="#2ee59d" stroke="#edf7f3" stroke-width="1.4" filter="url(#glow)"/>
+          </svg>
+        </a>
+
+        <div>
+          <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-emeraldMint-text leading-snug">
+            Tiếng Anh Chuyên Ngành TĐH <span class="text-emeraldMint-primary">(EPU)</span>
+          </h1>
+          <p class="text-xs sm:text-sm text-emeraldMint-muted mt-0.5">
+            <span id="totalHeaderCount" class="text-emeraldMint-text font-semibold">162</span> câu trắc nghiệm kèm dịch &amp; giải thích chi tiết · lưu tiến độ tự động
+          </p>
+        </div>
+      </div>
+
+      <!-- Web Audio API Sound Controls -->
+      <div class="flex items-center gap-2 self-start md:self-auto">
+        <button id="btnToggleSound" onclick="toggleSound()" 
+                class="liquid-pill flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-emeraldMint-text transition cursor-pointer">
+          <span id="soundIcon" class="text-base">🔊</span>
+          <span id="soundLabel">Âm thanh: Bật</span>
+        </button>
+
+        <div class="liquid-pill flex items-center rounded-xl overflow-hidden">
+          <button onclick="playCorrectSound(true)" title="Nghe thử âm thanh chọn Đúng"
+                  class="flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-semibold text-emeraldMint-primary hover:bg-emeraldMint-primary/15 border-r border-emeraldMint-primary/20 transition cursor-pointer">
+            <span>🎵</span>
+            <span>Đúng</span>
+          </button>
+          <button onclick="playWrongSound(true)" title="Nghe thử âm thanh chọn Sai"
+                  class="flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-semibold text-emeraldMint-coral hover:bg-emeraldMint-coral/15 transition cursor-pointer">
+            <span>🎵</span>
+            <span>Sai</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN WRAPPER -->
+  <div class="relative z-10 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 flex-1 flex flex-col">
+
+    <!-- ==================== VIEW 1: DASHBOARD (HOME VIEW) ==================== -->
+    <main id="dashboardView" class="space-y-5 flex-1">
+      
+      <!-- Status Pill Badge -->
+      <div class="flex items-center justify-between flex-wrap gap-3">
+        <div class="liquid-pill inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium text-emeraldMint-highlight">
+          <span class="w-2 h-2 rounded-full bg-emeraldMint-primary shadow-[0_0_8px_#2ee59d]"></span>
+          <span>Hệ thống luyện thi trắc nghiệm chuyên ngành Tự động hóa</span>
+        </div>
+      </div>
+
+      <!-- 3 Liquid Glass Stats Cards -->
+      <section class="liquid-glass p-4 sm:p-5 rounded-2xl">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+          <div class="liquid-subglass p-4 rounded-xl text-center">
+            <div id="statDone" class="text-2xl sm:text-3xl font-extrabold text-emeraldMint-text">0</div>
+            <div class="text-xs sm:text-sm text-emeraldMint-muted mt-1">Đã làm</div>
+          </div>
+          <div class="liquid-subglass p-4 rounded-xl text-center">
+            <div id="statAccuracy" class="text-2xl sm:text-3xl font-extrabold text-emeraldMint-primary">0%</div>
+            <div class="text-xs sm:text-sm text-emeraldMint-muted mt-1">Đúng gần nhất</div>
+          </div>
+          <div class="liquid-subglass p-4 rounded-xl text-center">
+            <div id="statWrongCount" class="text-2xl sm:text-3xl font-extrabold text-emeraldMint-coral">0</div>
+            <div class="text-xs sm:text-sm text-emeraldMint-muted mt-1">Câu sai cần ôn</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Block 1: Luyện tập (có đáp án & giải thích dịch nghĩa ngay) -->
+      <section class="liquid-glass liquid-glass-featured p-5 sm:p-6 rounded-2xl space-y-4">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <h2 class="text-base sm:text-lg font-bold text-emeraldMint-text">Luyện tập (có đáp án &amp; giải thích dịch nghĩa ngay)</h2>
+          <span class="text-xs text-emeraldMint-muted">Lọc theo 11 chuyên đề hoặc khoảng câu tùy ý</span>
+        </div>
+
+        <!-- Topic Dropdown + Quick Pills -->
+        <div class="space-y-2.5">
+          <div class="flex flex-col sm:flex-row sm:items-center gap-2.5">
+            <label for="topicSelect" class="text-sm font-medium text-emeraldMint-muted shrink-0">Chủ đề chuyên ngành:</label>
+            <select id="topicSelect" onchange="onTopicSelectChange()" 
+                    class="liquid-select w-full sm:max-w-md px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium focus:border-emeraldMint-primary focus:outline-none cursor-pointer">
+              <option value="">Tất cả chủ đề (Câu 1–162)</option>
+            </select>
+          </div>
+
+          <div id="topicPills" class="flex flex-wrap gap-2 pt-0.5">
+            <!-- Injected dynamically from all unique topics -->
+          </div>
+        </div>
+
+        <!-- Range + Dual Shuffle Checkboxes -->
+        <div class="flex flex-wrap items-center gap-4 pt-1">
+          <div class="flex items-center gap-2 text-sm text-emeraldMint-muted">
+            <span>Từ câu</span>
+            <input id="practiceFrom" type="number" min="1" max="162" value="1"
+                   class="liquid-subglass w-20 px-3 py-2 rounded-xl focus:border-emeraldMint-primary focus:outline-none text-emeraldMint-text font-semibold text-center" />
+            <span>đến</span>
+            <input id="practiceTo" type="number" min="1" max="162" value="162"
+                   class="liquid-subglass w-20 px-3 py-2 rounded-xl focus:border-emeraldMint-primary focus:outline-none text-emeraldMint-text font-semibold text-center" />
+          </div>
+
+          <label class="flex items-center gap-2 cursor-pointer select-none text-sm text-emeraldMint-text hover:text-emeraldMint-highlight">
+            <input id="practiceShuffleQ" type="checkbox" class="neon-checkbox" />
+            <span>Xáo trộn câu hỏi</span>
+          </label>
+
+          <label class="flex items-center gap-2 cursor-pointer select-none text-sm text-emeraldMint-primary font-medium">
+            <input id="practiceShuffleA" type="checkbox" checked class="neon-checkbox" />
+            <span>Xáo trộn đáp án</span>
+          </label>
+        </div>
+
+        <div>
+          <button onclick="startPractice()" 
+                  class="px-5 py-2.5 rounded-xl bg-emeraldMint-primary hover:bg-emeraldMint-highlight text-emeraldMint-darkText font-bold text-sm shadow-mint hover:shadow-mint-strong transition cursor-pointer">
+            Bắt đầu luyện tập
+          </button>
+        </div>
+      </section>
+
+      <!-- Block 2: Thi thử (chấm điểm khi nộp bài) -->
+      <section class="liquid-glass p-5 sm:p-6 rounded-2xl space-y-4">
+        <h2 class="text-base sm:text-lg font-bold text-emeraldMint-text">Thi thử (chấm điểm khi nộp bài)</h2>
+
+        <div class="flex flex-wrap items-center gap-4">
+          <div class="flex items-center gap-2 text-sm text-emeraldMint-muted">
+            <span>Số câu</span>
+            <input id="examCount" type="number" min="5" max="162" value="40"
+                   class="liquid-subglass w-20 px-3 py-2 rounded-xl focus:border-emeraldMint-primary focus:outline-none text-emeraldMint-text font-semibold text-center" />
+          </div>
+
+          <div class="flex items-center gap-2 text-sm text-emeraldMint-muted">
+            <span>Thời gian (phút)</span>
+            <input id="examMinutes" type="number" min="1" max="180" value="30"
+                   class="liquid-subglass w-20 px-3 py-2 rounded-xl focus:border-emeraldMint-primary focus:outline-none text-emeraldMint-text font-semibold text-center" />
+          </div>
+
+          <label class="flex items-center gap-2 cursor-pointer select-none text-sm text-emeraldMint-primary font-medium">
+            <input id="examShuffleA" type="checkbox" checked class="neon-checkbox" />
+            <span>Xáo trộn đáp án</span>
+          </label>
+        </div>
+
+        <div>
+          <button onclick="startExam()" 
+                  class="px-5 py-2.5 rounded-xl bg-emeraldMint-primary hover:bg-emeraldMint-highlight text-emeraldMint-darkText font-bold text-sm shadow-mint hover:shadow-mint-strong transition cursor-pointer">
+            Bắt đầu thi thử
+          </button>
+        </div>
+      </section>
+
+      <!-- Block 3: Ôn tập thông minh -->
+      <section class="liquid-glass p-5 sm:p-6 rounded-2xl space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-base sm:text-lg font-bold text-emeraldMint-text">Ôn tập thông minh</h2>
+          <label class="flex items-center gap-2 cursor-pointer select-none text-xs sm:text-sm text-emeraldMint-primary font-medium">
+            <input id="smartShuffleA" type="checkbox" checked class="neon-checkbox" />
+            <span>Xáo trộn đáp án khi ôn</span>
+          </label>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <button onclick="startWrongReview()" 
+                  class="liquid-pill flex items-center gap-2 px-4 py-2.5 rounded-xl hover:border-emeraldMint-coral/60 text-sm font-medium text-emeraldMint-text transition cursor-pointer">
+            <span>Làm lại câu sai</span>
+            <span id="badgeWrong" class="px-2 py-0.5 rounded-full text-xs font-bold bg-emeraldMint-coral/20 text-emeraldMint-coral">0</span>
+          </button>
+
+          <button onclick="startStarredReview()" 
+                  class="liquid-pill flex items-center gap-2 px-4 py-2.5 rounded-xl hover:border-emeraldMint-amber/60 text-sm font-medium text-emeraldMint-text transition cursor-pointer">
+            <span>Câu đã đánh dấu ★</span>
+            <span id="badgeStarred" class="px-2 py-0.5 rounded-full text-xs font-bold bg-emeraldMint-amber/20 text-emeraldMint-amber">0</span>
+          </button>
+
+          <button id="btnResetProgress" onclick="handleResetProgressClick()" 
+                  class="liquid-pill px-4 py-2.5 rounded-xl hover:border-emeraldMint-coral/50 text-sm font-medium text-emeraldMint-muted hover:text-emeraldMint-coral transition cursor-pointer">
+            Xóa tiến độ
+          </button>
+        </div>
+
+        <p id="homeHintText" class="text-xs text-emeraldMint-muted">
+          Nhấn <span class="text-emeraldMint-amber font-semibold">★</span> trong lúc làm bài để đánh dấu câu khó. Phím tắt <span class="text-emeraldMint-text font-mono">1–4</span> / <span class="text-emeraldMint-text font-mono">A–D</span> chọn đáp án, <span class="text-emeraldMint-text font-mono">← →</span> chuyển câu.
+        </p>
+      </section>
+    </main>
+
+    <!-- ==================== VIEW 2: QUIZ / EXAM VIEW ==================== -->
+    <main id="quizView" class="hidden space-y-4 flex-1">
+      
+      <!-- Top Quiz Action Bar -->
+      <div class="liquid-glass flex flex-wrap items-center justify-between gap-3 p-3.5 sm:px-5 rounded-2xl">
+        <div class="flex items-center gap-3 flex-wrap">
+          <button onclick="exitToDashboard()" 
+                  class="liquid-pill px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium text-emeraldMint-text transition cursor-pointer">
+            ← Trang chủ
+          </button>
+          <div class="flex items-center gap-2.5 text-sm sm:text-base">
+            <span id="quizModeTitle" class="font-bold text-emeraldMint-primary">Luyện tập (Câu 1–162)</span>
+            <span id="quizProgressText" class="text-emeraldMint-muted font-medium">Câu 1 / 162</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2.5">
+          <div id="examTimerBox" class="hidden items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-emeraldMint-primary/15 border border-emeraldMint-primary/50 text-emeraldMint-primary font-mono font-bold text-sm">
+            <span>⏱</span>
+            <span id="examTimerText">30:00</span>
+          </div>
+
+          <button id="btnStarQuestion" onclick="toggleStarCurrent()" 
+                  class="liquid-pill px-3.5 py-1.5 rounded-xl hover:border-emeraldMint-amber text-xs sm:text-sm font-semibold text-emeraldMint-text transition cursor-pointer">
+            ★ Đánh dấu
+          </button>
+
+          <button id="btnSubmitExam" onclick="handleSubmitExamClick()" 
+                  class="hidden px-4 py-1.5 rounded-xl bg-emeraldMint-primary hover:bg-emeraldMint-highlight text-emeraldMint-darkText font-bold text-xs sm:text-sm shadow-mint transition cursor-pointer">
+            Nộp bài
+          </button>
+        </div>
+      </div>
+
+      <!-- 2-Column Split Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        
+        <!-- Left Question Panel -->
+        <div class="lg:col-span-8 liquid-glass p-5 sm:p-6 rounded-2xl flex flex-col justify-between min-h-[450px]">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4 flex-wrap">
+              <span id="qPartBadge" class="px-3 py-1 rounded-xl bg-emeraldMint-primary/15 border border-emeraldMint-primary/40 text-emeraldMint-highlight text-xs font-semibold">
+                Điện trở (Resistor)
+              </span>
+              <span id="qOrigNumber" class="text-xs text-emeraldMint-muted font-medium">
+                Mã câu trong đề #1
+              </span>
+            </div>
+
+            <h3 id="qText" class="text-base sm:text-lg font-bold text-emeraldMint-text leading-relaxed mb-5 whitespace-pre-wrap">
+              Câu 1: ...
+            </h3>
+
+            <div id="optionsContainer" class="space-y-3"></div>
+
+            <!-- Instant Feedback Banner -->
+            <div id="instantFeedback" class="hidden mt-4 p-3.5 rounded-xl border text-xs sm:text-sm font-medium leading-relaxed"></div>
+
+            <!-- Detailed Vietnamese Translation & Explanation Note Box -->
+            <div id="qNoteBox" class="hidden mt-3 p-4 rounded-xl bg-emeraldMint-primary/10 border border-emeraldMint-primary/30 border-l-4 border-l-emeraldMint-primary text-emeraldMint-text text-xs sm:text-sm leading-relaxed"></div>
+          </div>
+
+          <div class="pt-5 mt-6 border-t border-emeraldMint-primary/15 flex flex-wrap items-center justify-between gap-3">
+            <button id="btnPrevQ" onclick="prevQuestion()" 
+                    class="liquid-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-emeraldMint-text disabled:opacity-40 transition cursor-pointer">
+              ← Câu trước
+            </button>
+
+            <div class="hidden sm:flex items-center gap-1.5 text-xs text-emeraldMint-muted">
+              <span>Phím tắt:</span>
+              <kbd class="px-1.5 py-0.5 rounded bg-black/35 border border-emeraldMint-primary/25 text-emeraldMint-text font-mono">1-4</kbd>
+              <span>/</span>
+              <kbd class="px-1.5 py-0.5 rounded bg-black/35 border border-emeraldMint-primary/25 text-emeraldMint-text font-mono">A-D</kbd>
+              <span>chọn,</span>
+              <kbd class="px-1.5 py-0.5 rounded bg-black/35 border border-emeraldMint-primary/25 text-emeraldMint-text font-mono">←</kbd>
+              <kbd class="px-1.5 py-0.5 rounded bg-black/35 border border-emeraldMint-primary/25 text-emeraldMint-text font-mono">→</kbd>
+              <span>chuyển câu</span>
+            </div>
+
+            <button id="btnNextQ" onclick="nextQuestion()" 
+                    class="px-5 py-2 rounded-xl bg-emeraldMint-primary hover:bg-emeraldMint-highlight text-emeraldMint-darkText font-bold text-xs sm:text-sm shadow-mint transition cursor-pointer">
+              Câu tiếp →
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Question Map -->
+        <div class="lg:col-span-4 liquid-glass p-5 rounded-2xl">
+          <div class="flex items-center justify-between mb-3.5">
+            <h4 class="text-sm sm:text-base font-bold text-emeraldMint-text">Danh sách câu hỏi</h4>
+            <span id="gridProgressCounter" class="text-xs sm:text-sm font-semibold text-emeraldMint-primary">0/162</span>
+          </div>
+
+          <div id="questionGrid" class="grid grid-cols-5 gap-2 max-h-[340px] overflow-y-auto pr-1 custom-scrollbar"></div>
+
+          <div class="grid grid-cols-2 gap-y-2 gap-x-3 pt-4 mt-4 border-t border-emeraldMint-primary/15 text-xs text-emeraldMint-muted">
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-sm border border-emeraldMint-primary bg-emeraldMint-primary/25 inline-block"></span>
+              <span>Đúng / Đã chọn</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-sm border border-emeraldMint-coral bg-emeraldMint-coralDark inline-block"></span>
+              <span>Sai</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-sm border border-emeraldMint-amber bg-emeraldMint-amberDark inline-block"></span>
+              <span>Đã đánh dấu ★</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-sm border border-emeraldMint-primary/25 bg-black/30 inline-block"></span>
+              <span>Chưa làm</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- ==================== VIEW 3: RESULT VIEW ==================== -->
+    <main id="resultView" class="hidden space-y-5 flex-1">
+      <section class="liquid-glass liquid-glass-featured p-6 sm:p-8 rounded-2xl text-center space-y-3">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emeraldMint-primary/15 border border-emeraldMint-primary/40 text-emeraldMint-highlight text-xs font-bold uppercase tracking-wider">
+          Kết quả hoàn thành
+        </div>
+        <div id="resScoreBig" class="text-4xl sm:text-5xl font-extrabold text-emeraldMint-text">34 / 40 (85%)</div>
+        <p id="resSubText" class="text-sm sm:text-base text-emeraldMint-muted">Điểm quy đổi thang 10: 8.50 · Thời gian: 12 phút 30 giây</p>
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-3">
+          <button id="btnResultRetryWrong" onclick="startWrongReview()" 
+                  class="px-5 py-2.5 rounded-xl bg-emeraldMint-primary hover:bg-emeraldMint-highlight text-emeraldMint-darkText font-bold text-sm shadow-mint transition cursor-pointer disabled:opacity-40">
+            Làm lại câu sai
+          </button>
+          <button onclick="backToHomeFromResult()" 
+                  class="liquid-pill px-5 py-2.5 rounded-xl text-sm font-semibold text-emeraldMint-text transition cursor-pointer">
+            Về trang chủ
+          </button>
+        </div>
+      </section>
+
+      <section class="liquid-glass p-5 sm:p-6 rounded-2xl space-y-4">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <h3 class="text-base sm:text-lg font-bold text-emeraldMint-text">Chi tiết bài làm</h3>
+          <span id="resDetailCount" class="text-xs text-emeraldMint-muted">Hiển thị toàn bộ câu đã làm</span>
+        </div>
+        <div id="resultDetailList" class="space-y-3"></div>
+      </section>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="liquid-glass mt-8 p-4 sm:px-6 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm">
+      <div class="text-emeraldMint-muted">
+        Liên hệ: 
+        <a href="https://guns.lol/thachkhanh" target="_blank" rel="noopener noreferrer" 
+           class="text-emeraldMint-primary hover:text-emeraldMint-highlight underline underline-offset-4 font-semibold transition">
+          https://guns.lol/thachkhanh
+        </a>
+      </div>
+
+      <a href="https://discord.gg/Z8TsJnN7R" target="_blank" rel="noopener noreferrer" 
+         class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emeraldMint-primary hover:bg-emeraldMint-highlight text-emeraldMint-darkText font-bold text-xs sm:text-sm shadow-mint hover:shadow-mint-strong transition">
+        <span>Tham gia nhóm Discord</span>
+        <span>↗</span>
+      </a>
+    </footer>
+  </div>
+
+  <!-- ==================== CUSTOM LIQUID MODAL (NO alert/confirm) ==================== -->
+  <div id="customModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="liquid-glass w-full max-w-md rounded-2xl p-6 shadow-2xl space-y-4">
+      <h3 id="modalTitle" class="text-lg font-bold text-emeraldMint-text">Xác nhận</h3>
+      <p id="modalMessage" class="text-sm text-emeraldMint-muted leading-relaxed">Nội dung thông báo</p>
+      <div class="flex items-center justify-end gap-2.5 pt-2">
+        <button id="modalCancelBtn" onclick="closeModal()" 
+                class="liquid-pill px-4 py-2 rounded-xl text-sm font-medium text-emeraldMint-text transition cursor-pointer">
+          Hủy
+        </button>
+        <button id="modalConfirmBtn" 
+                class="px-4 py-2 rounded-xl bg-emeraldMint-primary hover:bg-emeraldMint-highlight text-emeraldMint-darkText font-bold text-sm shadow-mint transition cursor-pointer">
+          Đồng ý
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. NGÂN HÀNG ĐẦY ĐỦ 162 CÂU HỎI + DỊCH NGHĨA + GIẢI THÍCH + CHỦ ĐỀ
+    // =========================================================================
+    const D = [];
+    const Q = (n, t, o, c, note, topic) => D.push({ n, t, o, c, note: note || null, topic: topic || "Tổng hợp" });
+
+    Q(1,"Fill in the blank with one suitable word or phrase: In a high-voltage circuit, attention (chú ý) must sometimes be paid to the rated (định mức) maximum working (......) of the resistor.",["voltage", "resistance", "size", "power"],0,"Dịch: Trong mạch điện áp cao, đôi khi cần chú ý đến điện áp làm việc tối đa định mức (rated maximum working voltage) của điện trở. Quá mức điện áp này có thể gây đánh thủng cách điện của điện trở.","Điện trở (Resistor)");
+    Q(2,"Fill in the blank with one suitable word or phrase: A (......) is a passive two-terminal electrical component that implements electrical resistance as a circuit element.",["capacitor", "resistor", "diode", "thyristor"],1,"Dịch: Điện trở (resistor) là linh kiện điện tử thụ động hai cực thực hiện chức năng tạo ra điện trở (electrical resistance) như một phần tử mạch (Giáo trình Chương 1, mục 1.1).","Điện trở (Resistor)");
+    Q(3,"Fill in the blank with one suitable word or phrase: The electrical functionality of a resistor is specified by its (......).",["resistance", "value", "weight", "length"],0,"Dịch: Chức năng điện của một điện trở được đặc trưng bởi giá trị điện trở (resistance, đơn vị Ohm - Ω) của nó.","Điện trở (Resistor)");
+    Q(4,"Fill in the blank with one suitable word or phrase: Resistor is a passive electrical (......) with the primary function to limit the flow of electric current.",["device", "conductor", "component", "element"],2,"Dịch: Điện trở là một linh kiện điện thụ động (passive electrical component) với chức năng chính là hạn chế dòng điện chạy qua.","Điện trở (Resistor)");
+    Q(5,"Fill in the blank with one suitable word or phrase: When specifying that resistance in an electronic design, the required (......).",["precision of the resistance", "Tolerance of the chosen resistor", "Temperature coefficient of the resistance", "All of above answers"],3,"Dịch: Khi chỉ định điện trở trong thiết kế mạch điện tử, cần quan tâm đến cả độ chính xác (precision), sai số/dung sai cho phép (tolerance) và hệ số nhiệt (temperature coefficient) → Tất cả các đáp án trên đều đúng.","Điện trở (Resistor)");
+    Q(6,"Choose the correct information below:",["A practical resistor has an inductor in series (nối tiếp) and a small capacitor in parallel (song song).", "A practical resistor has a capacitor in series and a small inductor in parallel.", "A practical resistor has a conductor in series and a small inductor in parallel.", "A practical resistor has a diode in series and a small capacitor in parallel."],0,"Dịch: Một điện trở thực tế (practical resistor) có thêm một cuộn cảm mắc nối tiếp (inductor in series) và một tụ điện nhỏ mắc song song (small capacitor in parallel) do ký sinh vật lý (Giáo trình Chương 1, trang 12).","Điện trở (Resistor)");
+    Q(7,"Choose the correct information below:",["The current through a resistor is in direct proportion to the voltage across the resistor's terminals I=U/R.", "The current through a resistor is in direct proportion of resistor's terminal and the voltage across them.", "The current through a resistor equals the voltage across two resistor's terminals."],0,"Dịch: Dòng điện chạy qua điện trở tỷ lệ thuận trực tiếp với điện áp đặt lên hai đầu điện trở theo định luật Ohm: I = U/R (Giáo trình Chương 1, trang 10).","Điện trở (Resistor)");
+    Q(8,"Choose the wrong information below:",["I is the current through the conductor in units of amperes.", "I is the potential difference measured across the conductor in units of volts.", "R Is the resistance of the conductor in units of ohms.", "The resistor across two terminals equals proportion between the current and voltage."],1,"Câu này yêu cầu chọn thông tin SAI. Theo định luật Ohm (Giáo trình trang 10), I là cường độ dòng điện (Ampe), còn V (hoặc U) mới là hiệu điện thế (Volt). Do đó phát biểu B ('I là hiệu điện thế đo bằng Volt') là SAI.","Điện trở (Resistor)");
+    Q(9,"Which answer is NOT suitable in the following sentence? Resistors may have fixed resistances or variable resistances, such as those found in (......).",["refrigerators", "varistors", "potentiometers", "thermistors"],0,"Câu này yêu cầu chọn từ KHÔNG phù hợp. Varistor (điện trở biến đổi theo áp), potentiometer (chiết áp) và thermistor (nhiệt điện trở) đều là các loại điện trở có giá trị thay đổi; còn 'refrigerators' (tủ lạnh) là thiết bị gia dụng, không liên quan.","Điện trở (Resistor)");
+    Q(10,"Put the sentence into the right order: Given conductor / the material / the resistance depends on / it is made of / of a / and / on / its dimensions",["Given conductor depends on the material and on the resistance of a it is made of its dimensions.", "It is made of the resistance of a given conductor and on the material depends on its dimensions.", "The resistance depends on it is made of the material of a given conductor and on its dimensions.", "The resistance of a given conductor depends on (phụ thuộc vào) the material it is made of and on its dimensions (kích thước)."],3,"Cấu trúc chuẩn: 'The resistance of a given conductor depends on the material it is made of and on its dimensions' (Điện trở của một vật dẫn phụ thuộc vào vật liệu làm nên nó và kích thước của nó).","Điện trở (Resistor)");
+    Q(11,"Put the sentence into the right order: Resistors / a series inductance / have / and / a small parallel capacitance / practical",["Practical resistors have a series inductance and a small parallel capacitance.", "A series inductance have practical resistors and a small parallel capacitance.", "A series inductance and a small parallel capacitance have practical resistors.", "Practical resistors have a series inductance capacitance and a small parallel."],0,"Cấu trúc chuẩn theo giáo trình (trang 12): 'Practical resistors have a series inductance and a small parallel capacitance' (Điện trở thực tế có cảm kháng nối tiếp và dung kháng ký sinh nhỏ mắc song song).","Điện trở (Resistor)");
+    Q(12,"Fill in the blank with one suitable word or phrase: Some accelerometers (gia tốc kế) use MEMS capacitors etched (khắc) on a chip to measure (Đo) the magnitude (độ lớn) and direction (hướng) of the (......) vector.",["accelerotation", "acceleration (gia tốc)", "acceler (máy gia tốc)", "accelerational (tăng tốc)"],1,"Dịch: Một số gia tốc kế sử dụng tụ điện MEMS khắc trên chip để đo độ lớn và hướng của vectơ gia tốc (acceleration vector). Các từ còn lại sai chính tả/từ loại.","Tụ điện (Capacitor)");
+    Q(13,"Fill in the blank with one suitable word or phrase: The capacitance of a capacitor is (......) to the surface area of the plates (conductors), and inversely related (tỷ lệ nghịch) to the gap (khoảng cách) between them.",["integral", "proportional (tỷ lệ)", "derivative", "general"],1,"Dịch: Điện dung của tụ điện tỷ lệ thuận (proportional) với diện tích bề mặt bản cực và tỷ lệ nghịch (inversely related) với khoảng cách giữa chúng (C = εS/d).","Tụ điện (Capacitor)");
+    Q(14,"Fill in the blank with one suitable word or phrase: Capacitors are widely (rộng rãi) used in electronic circuits for blocking direct (......) while allowing (cho phép) alternating (......) to pass.",["voltage", "power", "current", "energy"],2,"Dịch: Tụ điện được dùng rộng rãi trong mạch điện tử để chặn dòng điện một chiều (direct current - DC) và cho dòng điện xoay chiều (alternating current - AC) đi qua (Giáo trình Chương 1, trang 35).","Tụ điện (Capacitor)");
+    Q(15,"Fill in the blank with one suitable word or phrase: A (......) is a passive electronic component consisting of a pair of conductors separated by a dielectric or insulator.",["resistor", "capacitor", "thyristor", "diode"],1,"Dịch: Tụ điện (capacitor) là linh kiện điện tử thụ động gồm một cặp vật dẫn (bản cực) ngăn cách bởi lớp điện môi (dielectric) hoặc chất cách điện (Giáo trình Chương 1, trang 22).","Tụ điện (Capacitor)");
+    Q(16,"Fill in the blank with one suitable word or phrase: A (......) can store electric energy when disconnected from its charging circuit, so it can be used like a temporary battery.",["resistor", "diode", "capacitor", "thyristor"],2,"Dịch: Tụ điện (capacitor) có thể tích trữ năng lượng điện khi ngắt khỏi mạch nạp, nên có thể dùng như một nguồn pin tạm thời (temporary battery) (Giáo trình Chương 1, trang 30).","Tụ điện (Capacitor)");
+    Q(17,"Fill in the blank with one suitable word or phrase: (......) are applied together in tuned circuits (mạch cộng hưởng) to select information in particular frequency bands.",["Capacitors and diodes", "Thyristors and resistors", "Capacitors and inductors", "Resistors and inductors"],2,"Dịch: Tụ điện và cuộn cảm (capacitors and inductors) được mắc cùng nhau trong mạch cộng hưởng (tuned circuits) để chọn lọc tín hiệu ở các dải tần số nhất định (Giáo trình Chương 1, trang 38).","Tụ điện (Capacitor)");
+    Q(18,"Fill in the blank with one suitable word or phrase: Capacitors are widely used in electronic circuits for blocking (......) current.",["hard", "high", "flow", "direct (Chặn DC, AC cho qua)"],3,"Dịch: Tụ điện được dùng rộng rãi trong mạch điện tử để chặn dòng điện một chiều (direct current - DC).","Tụ điện (Capacitor)");
+    Q(19,"Fill in the blank with one suitable word or phrase: Capacitors are connected in parallel with the power circuits of most electronic (......) and larger systems.",["elements", "applications", "devices", "components"],2,"Dịch: Tụ điện được mắc song song với mạch nguồn của hầu hết các thiết bị điện tử (electronic devices) và hệ thống lớn để lọc nhiễu, ổn định nguồn.","Tụ điện (Capacitor)");
+    Q(20,"Fill in the blank with one suitable word or phrase: In electric (......), capacitors are used for power factor correction.",["power generation", "power distribution", "power transmission", "power system"],1,"Dịch: Trong phân phối điện năng (electric power distribution), tụ điện (tụ bù) được dùng để hiệu chỉnh hệ số công suất (power factor correction) (Giáo trình Chương 1, trang 33).","Tụ điện (Capacitor)");
+    Q(21,"Choose the correct information below:",["In electric power distribution, capacitors are used for power factor (hệ số) correction (hiệu chỉnh).", "In electric power distribution, capacitors are used for power object (đối tượng điện) correction.", "In electric power distribution, capacitors are used for power converter (bộ chuyển đổi) correction.", "In electric power distribution, capacitors are used for power switch correction."],0,"Dịch: Trong hệ thống phân phối điện, tụ điện được sử dụng để hiệu chỉnh hệ số công suất (power factor correction) nhằm giảm công suất phản kháng cảm kháng (Giáo trình Chương 1, trang 33).","Tụ điện (Capacitor)");
+    Q(22,"Choose the correct information below:",["The capacitors act as a local pass for the DC power source.", "The capacitors act as a local reserve for the DC power source (lưu trữ DC).", "The capacitors act as a local reserve for the AC power source.", "The capacitors act as a local reserve for both AC and DC power source."],1,"Dịch: Tụ điện hoạt động như một nguồn dự trữ cục bộ cho nguồn điện một chiều (local reserve for the DC power source) và dẫn tắt dòng xoay chiều (Giáo trình Chương 1, trang 32).","Tụ điện (Capacitor)");
+    Q(23,"Choose the wrong information below:",["Early capacitors were also known as condensers.", "Capacitors cannot be used in a DC electric circuit.", "Capacitance is normally measured in farads.", "Capacitors are commonly used in electronic devices to maintain power supply while batteries are being changed."],1,"Câu này yêu cầu chọn thông tin SAI. Phương án B nói 'Tụ điện không thể dùng trong mạch điện một chiều (DC)' là SAI — thực tế tụ điện được dùng rất nhiều trong mạch DC để lọc nguồn, tích trữ năng lượng và duy trì nguồn khi thay pin.","Tụ điện (Capacitor)");
+    Q(24,"Put the sentence into the right order: Power / the / capacitors / as a local / act / reserve / for / source / the / DC, and / AC / bypass / currents / from / power / the / supply",["The capacitors act as a local reserve for the DC power supply, and bypass AC currents from the power source.", "The capacitors act as a local reserve for the AC power source, and bypass DC currents from the power supply.", "The capacitors act as (hoạt động như) a local reserve (nguồn dự trữ) for the DC power source, and bypass AC currents from the power supply.", "The capacitors act as a local reserve for the AC power supply, and bypass AC currents from the power source."],2,"Cấu trúc chuẩn theo giáo trình (trang 32): 'The capacitors act as a local reserve for the DC power source, and bypass AC currents from the power supply' (Tụ điện đóng vai trò nguồn dự trữ cục bộ cho nguồn DC và rẽ mạch dòng AC).","Tụ điện (Capacitor)");
+    Q(25,"Put the sentence into the right order: Are / being / used / in / maintain / electronic / devices / commonly / to / power / while are changed capacitors / supply / batteries",["Capacitors are commonly used in electronic devices to maintain power supply while batteries are being changed.", "Capacitors are being commonly used in electronic devices to maintain power supply while batteries are being changed.", "Capacitors are commonly used in batteries to maintain power supply while electronic devices are being changed.", "Capacitors are commonly changed in electronic devices to maintain power supply while batteries are being used."],0,"Cấu trúc chuẩn theo giáo trình (trang 30): 'Capacitors are commonly used in electronic devices to maintain power supply while batteries are being changed' (Tụ điện thường dùng để duy trì nguồn khi đang thay pin).","Tụ điện (Capacitor)");
+    Q(26,"Put the sentence into the right order: A / a / electrical / component / stores / energy passive / that / field / two-terminal / is / capacitor / potential / in / an / electric",["A potential energy is capacitor that stores in an electric field a passive component two- terminal electrical.", "A two-terminal component electrical in an electric field that stores potential energy is a passive capacitor.", "A passive two-terminal is a capacitor that stores energy potential in an field electric component electrical.", "A capacitor is a passive two-terminal electrical component that stores potential energy in an electric field."],3,"Cấu trúc chuẩn: 'A capacitor is a passive two-terminal electrical component that stores potential energy in an electric field' (Tụ điện là linh kiện thụ động 2 cực tích trữ thế năng trong điện trường).","Tụ điện (Capacitor)");
+    Q(27,"Choose the best answer: Why are capacitors used in power circuits?",["To generate voltage", "To increase resistance", "To reduce inductance", "To store energy and stabilize power supply"],3,"Dịch: Tại sao tụ điện được sử dụng trong các mạch nguồn? Đáp án D: Để tích trữ năng lượng và ổn định nguồn cấp (store energy and stabilize power supply) (Giáo trình Chương 1, trang 30-32).","Tụ điện (Capacitor)");
+    Q(28,"Fill in the blank with one suitable phrase: Capacitors are used in power supplies to (......).",["reduce capacitance", "increase resistance", "generate current", "smooth output voltage"],3,"Dịch: Tụ điện được sử dụng trong các bộ nguồn để làm phẳng/mượt điện áp đầu ra (smooth output voltage) sau bộ chỉnh lưu (Giáo trình Chương 1, trang 32: \"smooth the output of a full or half wave rectifier\").","Tụ điện (Capacitor)");
+    Q(29,"Fill in the blank with one suitable word or phrase: Capacitors typically consist of two conductive plates separated by a (......).",["conductor", "farads", "dielectric", "consisting"],2,"Dịch: Tụ điện thường gồm hai bản cực dẫn điện ngăn cách bởi một lớp điện môi (dielectric) (Giáo trình Chương 1, trang 22).","Tụ điện (Capacitor)");
+    Q(30,"Fill in the blank with one suitable word or phrase: Capacitors are also used in electronic (......) such as mobile phones, computers, televisions and other household appliances.",["dielectric", "magnitude", "breakdown voltage", "device"],3,"Dịch: Tụ điện cũng được sử dụng trong các thiết bị điện tử (electronic device/devices) như điện thoại di động, máy tính, tivi và các thiết bị gia dụng khác.","Tụ điện (Capacitor)");
+    Q(31,"Fill in the blank with one suitable word or phrase: Electrical conductor is a material that offers little (......) to the flow of an electric current.",["resistor", "resistance", "conductivity", "force"],1,"Dịch: Vật dẫn điện là vật liệu có trở kháng (resistance) nhỏ đối với dòng điện chạy qua (Giáo trình Chương 1, trang 43).","Vật dẫn điện và nguồn điện (Conductor, Source)");
+    Q(32,"Fill in the blank with one suitable word or phrase: The source can be any device which (......) electrical energy, such as a battery or a generator.",["Is supplied", "supplies", "supply", "force"],1,"Dịch: Nguồn điện có thể là bất kỳ thiết bị nào cung cấp (supplies) năng lượng điện, chẳng hạn như pin hoặc máy phát điện. Chủ ngữ 'any device' số ít nên động từ chia 'supplies'.","Vật dẫn điện và nguồn điện (Conductor, Source)");
+    Q(33,"Put the sentence into the right order: Metal / of made / materials / are / common / electrical conductors",["Metal made of materials are common electrical conductors.", "Electrical conductors are common made of metal materials.", "Common metal materials are made of electrical conductors.", "Materials made of metal are common (phổ biến) electrical conductors."],3,"Cấu trúc chuẩn theo giáo trình (trang 43): 'Materials made of metal are common electrical conductors' (Các vật liệu làm từ kim loại là những chất dẫn điện phổ biến).","Vật dẫn điện và nguồn điện (Conductor, Source)");
+    Q(34,"Fill in the blank with one suitable word or phrase: Some of the properties (thuộc tính) of (......) materials were observed throughout the mid-19th and first decades of the 20th century.",["conductor", "inductive", "induction", "semiconductor"],3,"Dịch: Một số tính chất của vật liệu bán dẫn (semiconductor materials) đã được quan sát từ giữa thế kỷ 19 và những thập kỷ đầu thế kỷ 20 (Giáo trình Chương 2, trang 58).","Chất bán dẫn (Semiconductor)");
+    Q(35,"Fill in the blank with one suitable word or phrase: A (......) is a material which has electrical conductivity between that of a conductor such as copper and that of an insulator such as glass.",["resistor", "semiconductor", "capacitor", "metal"],1,"Dịch: Chất bán dẫn (semiconductor) là vật liệu có độ dẫn điện nằm giữa chất dẫn điện (như đồng) và chất cách điện (như thủy tinh) (Giáo trình Chương 2, trang 57).","Chất bán dẫn (Semiconductor)");
+    Q(36,"Fill in the blank with one suitable word or phrase: The electrical conductivity of a (an) (......) increases with increasing temperature, which is behaviour opposite to that of a metal.",["conductor material", "semiconductor material", "dielectric material", "insulator material"],1,"Dịch: Độ dẫn điện của vật liệu bán dẫn (semiconductor material) tăng khi nhiệt độ tăng — hành vi trái ngược với kim loại (Giáo trình Chương 2, trang 60).","Chất bán dẫn (Semiconductor)");
+    Q(37,"Fill in the blank with one suitable word or phrase: Semiconductors are the foundation of modern (......), including transistors, solar cells, light-emitting diodes.",["electric", "electronics (Điện tử)", "electrical", "system"],1,"Dịch: Chất bán dẫn là nền tảng của ngành điện tử hiện đại (modern electronics), bao gồm transistor, pin mặt trời, đèn LED (Giáo trình Chương 2, trang 65).","Chất bán dẫn (Semiconductor)");
+    Q(38,"Fill in the blank with one suitable word or phrase: Electrons can be excited across the (......) band gap of a semiconductor by various means.",["load", "power", "material", "energy (energy band gap = vùng cấm năng lượng trong chất bán dẫn)"],3,"Dịch: Các electron có thể được kích thích nhảy qua vùng cấm năng lượng (energy band gap) của chất bán dẫn bằng nhiều cách khác nhau (Giáo trình Chương 2, trang 70).","Chất bán dẫn (Semiconductor)");
+    Q(39,"Fill in the blank with one suitable word or phrase: Organic semiconductors, that is, organic materials with properties resembling semiconductors, are also known.",["convenient", "convention", "convent", "conventional"],3,"Dịch: Chất bán dẫn hữu cơ, tức vật liệu hữu cơ có tính chất giống chất bán dẫn thông thường/truyền thống (conventional semiconductors), cũng được biết đến. Cần tính từ 'conventional' bổ nghĩa cho 'semiconductors'.","Chất bán dẫn (Semiconductor)");
+    Q(40,"Complete the sentence with the most suitable part given below: The modern understanding of the properties of a semiconductor relies on quantum physics to explain (......).",["the movement of electrons and holes inside a lattice", "the movement of a lattice and holes inside electrons", "the holes inside electrons and movement of a lattice", "the holes lattice and the electrons inside a movement"],0,"Dịch: Sự hiểu biết hiện đại về tính chất chất bán dẫn dựa trên vật lý lượng tử để giải thích sự chuyển động của electron và lỗ trống bên trong mạng tinh thể (the movement of electrons and holes inside a lattice) (Giáo trình trang 57).","Chất bán dẫn (Semiconductor)");
+    Q(41,"Which answer is NOT suitable in the following sentence? A large number of elements and compounds have semiconducting properties, including:",["Silicon", "Germanium", "Gallium arsenide", "Plastic"],3,"Câu này yêu cầu chọn đáp án KHÔNG phù hợp. Silicon, Germanium và Gallium arsenide đều là vật liệu bán dẫn; còn Plastic (nhựa) là chất cách điện (insulator).","Chất bán dẫn (Semiconductor)");
+    Q(42,"Fill in the blank with one suitable word or phrase: A large number of elements and compounds have semiconducting properties, including (......).",["Silicon and crystalline", "Germanium and selenium", "Gallium and silicon", "Silicon and germanium"],3,"Dịch: Một số lượng lớn các nguyên tố và hợp chất có tính chất bán dẫn, bao gồm silic và germani (Silicon and germanium) (Giáo trình Chương 2, trang 79).","Chất bán dẫn (Semiconductor)");
+    Q(43,"Fill in the blank with one suitable word or phrase: The electrical conductivity of a semiconductor material increases with (......) temperature.",["fluctuating", "decreasing", "stable", "increasing"],3,"Dịch: Độ dẫn điện của vật liệu bán dẫn tăng lên khi nhiệt độ tăng (increasing temperature) — ngược lại với kim loại (Giáo trình Chương 2, trang 60).","Chất bán dẫn (Semiconductor)");
+    Q(44,"Fill in the blank with one suitable phrase: Semiconductor devices can display useful properties such as (......) more easily in one direction than the other.",["storing energy", "passing current", "blocking voltage", "increasing resistance"],1,"Dịch: Các linh kiện bán dẫn có thể thể hiện những tính chất hữu ích như cho dòng điện đi qua (passing current) theo một chiều dễ dàng hơn chiều còn lại (đặc tính chỉnh lưu của mối nối p-n).","Chất bán dẫn (Semiconductor)");
+    Q(45,"Fill in the blank with one suitable word or phrase: Semiconductors have a band (......), which is the energy difference between the valence band (where electrons are bound) and the conduction band (where electrons can move freely).",["producing heat", "gap", "excess", "energetic"],1,"Dịch: Chất bán dẫn có một vùng cấm năng lượng (band gap), là độ chênh lệch năng lượng giữa vùng hóa trị (nơi electron bị liên kết) và vùng dẫn (nơi electron có thể di chuyển tự do) (Giáo trình Chương 2, trang 70).","Chất bán dẫn (Semiconductor)");
+    Q(46,"Fill in the blank with one suitable word or phrase: A (......) is a material with conductivity between a conductor and an insulator.",["capacitor", "diode", "resistor", "semiconductor"],3,"Dịch: Chất bán dẫn (semiconductor) là vật liệu có độ dẫn điện nằm giữa chất dẫn điện và chất cách điện (Giáo trình Chương 2, trang 57).","Chất bán dẫn (Semiconductor)");
+    Q(47,"Choose the correct Vietnamese translation for \"integrated circuit\":",["Mạch rời rạc", "Mạch in", "Mạch xoay chiều", "Mạch tích hợp"],3,"Thuật ngữ \"integrated circuit\" (viết tắt: IC) nghĩa là Mạch tích hợp / vi mạch (Giáo trình Chương 1, trang 13).","Chất bán dẫn (Semiconductor)");
+    Q(48,"Fill in the blank with one suitable word or phrase: Diodes and thyristors are commonly used in a (an) (......) to convert an alternating current into a direct current.",["rectifier (bộ chỉnh lưu)", "DC circuit", "chopper", "AC circuit"],0,"Dịch: Diode và thyristor thường được dùng trong bộ chỉnh lưu (rectifier) để biến đổi dòng điện xoay chiều (AC) thành dòng điện một chiều (DC) (Giáo trình Chương 2, trang 80).","Diode, Thyristor và Triac");
+    Q(49,"Fill in the blank with one suitable word or phrase: As such, the diode can be viewed as an (......) version of a check valve (van 1 chiều).",["electric", "electronic", "semiconductor", "reference"],1,"Dịch: Như vậy, diode có thể được xem như phiên bản điện tử (electronic version) của một chiếc van một chiều (check valve) (Giáo trình Chương 2, trang 80).","Diode, Thyristor và Triac");
+    Q(50,"Fill in the blank with one suitable word or phrase: Triac, from triode for (......), is a generic trademark for a three terminal electronic component that conducts current in either direction when triggered.",["alternating voltage", "direct current", "alternating current", "direct voltage"],2,"Dịch: Triac (viết tắt của Triode for Alternating Current - triode dùng cho dòng điện xoay chiều) là linh kiện 3 cực dẫn dòng theo cả hai chiều khi được kích.","Diode, Thyristor và Triac");
+    Q(51,"Fill in the blank with one suitable word or phrase: The voltage drop across a forward-biased diode (......) only a little with the current, and is a function of temperature.",["varying", "vary", "varies (thay đổi)", "varied"],2,"Dịch: Điện áp rơi trên diode phân cực thuận chỉ thay đổi (varies) rất ít theo dòng điện và là một hàm của nhiệt độ. Chủ ngữ 'The voltage drop' số ít nên chia 'varies'.","Diode, Thyristor và Triac");
+    Q(52,"Fill in the blank with one suitable word or phrase: A slice cut from the specimen at the p-n (......) developed a voltage when exposed to light.",["boundary (mối nối p-n)", "bouned", "bounder", "boundless"],0,"Dịch: Một lát cắt từ mẫu vật tại ranh giới/mối nối p-n (p-n boundary) tạo ra điện áp khi tiếp xúc với ánh sáng (lịch sử phát hiện hiệu ứng quang điện; trong giáo trình thường gọi là p-n junction).","Diode, Thyristor và Triac");
+    Q(53,"Fill in the blank with one suitable word or phrase: This behavior is called rectification and is used to convert current to direct to (......) direct current.",["curectinal", "incurection", "unidirectional (1 chiều)", "direction"],2,"Dịch: Đặc tính này gọi là chỉnh lưu (rectification) và dùng để biến đổi dòng xoay chiều thành dòng một chiều đơn hướng (unidirectional direct current) (Giáo trình Chương 2, trang 80).","Diode, Thyristor và Triac");
+    Q(54,"Fill in the blank with one suitable word or phrase: The most common function of a diode is to allow an electric current to pass in one direction called the diode's (......) direction, while blocking current in the opposite direction, or the (......) direction.",["forward / reverse", "reverse / forward", "one / two", "two / one"],0,"Dịch: Chức năng phổ biến nhất của diode là cho dòng điện đi qua theo một chiều gọi là chiều thuận (forward direction) và chặn dòng theo chiều ngược lại gọi là chiều ngược (reverse direction) (Giáo trình trang 80).","Diode, Thyristor và Triac");
+    Q(55,"Fill in the blank with one suitable word or phrase: In electronics, a (......) is a two terminal electronic component with asymmetric conductance (độ dẫn không đối xứng).",["diode", "thyristor", "resistor", "conductor"],0,"Dịch: Trong điện tử học, diode là linh kiện điện tử hai cực có độ dẫn không đối xứng (asymmetric conductance) (Giáo trình Chương 2, trang 77).","Diode, Thyristor và Triac");
+    Q(56,"Choose the correct information below:",["Rectifiers constructed (xây dựng) from diodes convert alternating current electricity into direct current one.", "Rectifiers constructed from diodes convert direct current electricity into alternating current one.", "A diode cannot be used as a temperature measuring device.", "Diodes always allow currents in unintended directions."],0,"Dịch: Các bộ chỉnh lưu cấu tạo từ diode biến đổi điện xoay chiều (AC) thành điện một chiều (DC) (Giáo trình Chương 2, trang 80). Các câu B, C, D đều sai ngược nguyên lý.","Diode, Thyristor và Triac");
+    Q(57,"Choose the correct information below:",["A semiconductor diode, the common type today, is a most crystalline piece or semiconductor with a p-n junction material connected to two electrical terminals.", "A semiconductor diode, the most common type today, is a crystalline piece of semiconductor material with a p-n junction connected to two electrical terminals.", "A semiconductor diode, the most common type today, is a crystalline piece of semiconductor with a p-n material junction connected to two electrical.", "A semiconductor diode, the common type today. is a crystalline piece of most semiconductor material with a p-n junction connected to two electrical terminals."],1,"Cấu trúc chuẩn theo giáo trình (trang 79): 'A semiconductor diode, the most common type today, is a crystalline piece of semiconductor material with a p-n junction connected to two electrical terminals.'","Diode, Thyristor và Triac");
+    Q(58,"Put the sentence into the right order: Most / today / semiconductors / diodes / are / made / of / silicon / but / other / such / as / germanium / are / sometimes / used",["Most today diodes are made of silicon, but other semiconductors such as germanium are sometimes used.", "Today most silicon are made of diodes, but other semiconductors such as germanium are used sometimes.", "Today most diodes are made of silicon, but other semiconductors such as germanium are used sometimes.", "Today most diodes are made of silicon, but other semiconductors such as germanium are sometimes used."],3,"Cấu trúc chuẩn: 'Today most diodes are made of silicon, but other semiconductors such as germanium are used sometimes' (Ngày nay hầu hết diode làm từ silic, nhưng đôi khi các bán dẫn khác như germani cũng được dùng).","Diode, Thyristor và Triac");
+    Q(59,"Put the sentence into the right order: Common / the / function / most / diode / of / a / is / to / electric / allow / current / an / to / pass / one / in / direction",["The most common function of a diode is to allow an electric current to pass in one direction.", "The most common function to allow an electric current to pass in one direction is of a diode.", "The most common diode is a function of to allow an electric current to pass in one direction.", "The most common function of an electric current is to allow to pass in one direction a diode."],0,"Cấu trúc chuẩn theo giáo trình (trang 80): 'The most common function of a diode is to allow an electric current to pass in one direction' (Chức năng phổ biến nhất của diode là cho phép dòng điện đi qua theo một chiều).","Diode, Thyristor và Triac");
+    Q(60,"Put the sentence into the right order: If / an / voltage / external / is / placed / across / the / diode / with / the / polarity / same / as / the / built-in / the / depletion / potential / zone / continues / to / act / as / an / insulator",["If an voltage external is placed across the diode with the same polarity as the built-in potential, the depletion zone continues to act as an insulator.", "If an external voltage is placed the diode across with the same polarity as the built-in potential, the depletion zone continues to act as an insulator.", "If an external voltage is placed across the diode with the same polarity as the built-in potential, the depletion zone continues to act as an insulator.", "If an external voltage is placed across the diode with the same polarity as the built-in potential, the depletion continues zone to act as an insulator."],2,"Cấu trúc chuẩn: 'If an external voltage is placed across the diode with the same polarity as the built-in potential, the depletion zone continues to act as an insulator' (Nếu đặt điện áp ngoài cùng cực tính với điện thế tiếp xúc, vùng nghèo tiếp tục đóng vai trò chất cách điện).","Diode, Thyristor và Triac");
+    Q(61,"Put the sentence into the correct order: diode / current / allows / one / direction / in / flow / to / a",["A diode allows current to flow in one direction.", "A current allows diode to flow in one direction.", "A diode current allows to flow in one direction.", "One direction allows a diode to flow current."],0,"Cấu trúc chuẩn: \"A diode allows current to flow in one direction\" (Diode cho phép dòng điện chạy qua theo một chiều duy nhất) (Giáo trình Chương 2, trang 80).","Diode, Thyristor và Triac");
+    Q(62,"Choose the incorrect information below:",["Diodes allow equal current in both directions", "Diodes allow current in one direction", "Diodes are used for rectification", "Diodes are semiconductor devices"],0,"Câu này yêu cầu chọn phát biểu SAI. Diode chỉ cho dòng điện đi qua theo một chiều duy nhất, không phải cho dòng điện bằng nhau đi qua theo cả hai chiều (Giáo trình Chương 2, trang 77 & 80).","Diode, Thyristor và Triac");
+    Q(63,"Put the sentence into the right order: The / main / labelled / terminals / anode / and / cathode / are / across / the / four / full / layers / and / the / terminal / control / called / the / gate / is / attached / to / p-type / material / near / to / the / cathode",["The main terminals, labelled anode and cathode, are across the full four layers, and the terminal control, called the gate, is attached to p-type material near to the cathode.", "The main terminals, labelled anode and cathode, are across the four full layers, and the terminal control, called the gate, is attached to p-type material near to the cathode.", "The terminals main, labelled anode and cathode, are across the full four layers, and the control terminal, called the gate, is attached to p-type material to the near cathode.", "The main terminals, labelled anode and cathode, are across the full four layers, and the control terminal, called the gate, is attached to p-type material near to the cathode."],3,"Cấu trúc chuẩn (mô tả cấu tạo Thyristor/SCR): \"The main terminals, labelled anode and cathode, are across the full four layers, and the control terminal, called the gate, is attached to p-type material near to the cathode.\" (Hai cực chính là anode và cathode nằm xuyên qua đủ 4 lớp bán dẫn, còn cực điều khiển gọi là cổng gate được gắn vào lớp bán dẫn loại p gần cathode).","Diode, Thyristor và Triac");
+    Q(64,"Fill in the blank with one suitable word or phrase: There are (......) types of transistors, which have slight (nhỏ) differences in how they are used in a circuit.",["three", "two", "many", "much"],1,"Dịch: Có hai (two) loại transistor chính (BJT - lưỡng cực và FET - trường), có những khác biệt nhỏ trong cách sử dụng trong mạch (Giáo trình Chương 2, trang 88-89).","Transistor");
+    Q(65,"Fill in the blank with one suitable word or phrase: Most transistors are made from very pure (tinh khiết) (......) or germanium.",["vacuum", "tube", "field", "silicon"],3,"Dịch: Hầu hết các transistor được chế tạo từ silic (silicon) hoặc germani (germanium) rất tinh khiết.","Transistor");
+    Q(66,"Fill in the blank with one suitable word or phrase: The transistor is the fundamental building (......) of modern electronic devices.",["block", "box", "system", "high"],0,"Dịch: Transistor là khối xây dựng cơ bản (fundamental building block) của các thiết bị điện tử hiện đại (Giáo trình Chương 2, trang 87).","Transistor");
+    Q(67,"Fill in the blank with one suitable word or phrase: Transistors are commonly used as electronic (......).",["locks", "elements", "switches", "brakes"],2,"Dịch: Transistor thường được sử dụng như các khóa/công tắc điện tử (electronic switches) trong mạch nguồn xung và cổng logic (Giáo trình Chương 2, trang 90).","Transistor");
+    Q(68,"Fill in the blank with one suitable word or phrase: In any switching circuit, values of (......) would be chosen such that the output is either completely off, or completely on.",["input frequency", "input voltage", "input resistor", "input current"],1,"Dịch: Trong bất kỳ mạch chuyển mạch nào, các giá trị điện áp đầu vào (input voltage) được chọn sao cho đầu ra hoàn toàn tắt (off) hoặc hoàn toàn dẫn (on) (Giáo trình Chương 2, trang 91).","Transistor");
+    Q(69,"Fill in the blank with one suitable word or phrase: A (......) is a semiconductor device used to amplify and switch electronic signals and electrical power.",["diode", "thyristor", "triac", "transistor"],3,"Dịch: Transistor là một linh kiện bán dẫn được dùng để khuếch đại và đóng cắt tín hiệu điện tử cũng như công suất điện (Giáo trình Chương 2, trang 85).","Transistor");
+    Q(70,"Choose the correct information below:",["The collector voltage increases because of reduced resistance from collector to emitter.", "The collector voltage drops because of reduced (giảm) resistance from collector to emitter.", "The collector voltage drops because of increased resistance from collector to emitter.", "The collector voltage drops because of reduced current from collector to emitter."],1,"Dịch: Điện áp cực thu (collector voltage) giảm xuống do điện trở từ cực thu sang cực phát giảm (reduced resistance from collector to emitter) khi transistor dẫn bão hòa.","Transistor");
+    Q(71,"Put the sentence into the right order: A / amplify / is / or / switch / to / and / power / signals / a / device / transistor / semiconductor / used / electrical / electronic",["A semiconductor device used to amplify electrical power or switch electronic signals and is a transistor.", "A transistor device to amplify and switch electronic signals or electrical power used is a semiconductor.", "A semiconductor device used to amplify or switch electronic signals and electrical power is a transistor.", "A transistor is a semiconductor device used to amplify or switch electronic signals and electrical power."],3,"Cấu trúc chuẩn theo giáo trình (trang 85): 'A transistor is a semiconductor device used to amplify or switch electronic signals and electrical power.'","Transistor");
+    Q(72,"Put the sentence into the right order: Modern / hundred / audio / transistor / amplifiers / few / inexpensive / of / to / a / watts / up / are / common / relatively / and",["Modern transistor audio amplifiers of up to a few hundred watts are common (phổ biến) and relatively inexpensive (tương đối rẻ).", "Modern transistor amplifiers audio of up to a few hundred watts are common and relatively inexpensive.", "Modern audio amplifiers transistor of up to a few hundred watts are common and relatively inexpensive.", "Modera relatively inexpensive transistor and audio amplifiers of up to a few hundred watts are common."],0,"Cấu trúc chuẩn: 'Modern transistor audio amplifiers of up to a few hundred watts are common and relatively inexpensive' (Các bộ khuếch đại âm thanh dùng transistor hiện đại công suất tới vài trăm watt rất phổ biến và tương đối rẻ).","Transistor");
+    Q(73,"Fill in the blank with one suitable word or phrase: When the secondary (......) is placed at an angle with respect to the primary winding, a rotating electric field is created.",["wind", "core", "sheet", "winding (cuộn)"],3,"Dịch: Khi cuộn dây thứ cấp (secondary winding) được đặt nghiêng một góc so với cuộn sơ cấp, một từ trường quay sẽ được tạo ra.","Máy biến áp (Transformer)");
+    Q(74,"Fill in the blank with one suitable word or phrase: In a transformer, changing the current in the (......) changes the magnetic flux (từ thông) that is developed.",["secondary coil", "transformer core", "external circuit", "primary coil"],3,"Dịch: Trong máy biến áp, việc thay đổi dòng điện trong cuộn sơ cấp (primary coil) làm thay đổi từ thông được sinh ra (Giáo trình Chương 3, trang 117, 155).","Máy biến áp (Transformer)");
+    Q(75,"Fill in the blank with one suitable word or phrase: Models of an ideal transformer typically assume a (......) of negligible reluctance with two windings of zero resistance.",["coil", "primary coil", "number of windings", "core"],3,"Dịch: Mô hình máy biến áp lý tưởng thường giả định một lõi từ (core) có từ trở không đáng kể với hai cuộn dây có điện trở bằng 0 (Giáo trình Chương 3, trang 158).","Máy biến áp (Transformer)");
+    Q(76,"Fill in the blank with one suitable word or phrase: A transformer is a (......) device that converts alternating current from one voltage level to another level (higher or lower), or to the same level, without changing the frequency.",["static (tĩnh)", "generator", "power", "source"],0,"Dịch: Máy biến áp là thiết bị tĩnh (static device) biến đổi dòng xoay chiều từ cấp điện áp này sang cấp khác mà không làm thay đổi tần số (Giáo trình Chương 3, trang 117).","Máy biến áp (Transformer)");
+    Q(77,"Fill in the blank with one suitable word or phrase: A varying electric current in the first or (......) winding creates a varying magnetic flux in the transformer's core and thus a varying magnetic field through the (......) winding.",["primary / secondary", "AC / DC", "secondary / primary", "first / second"],0,"Dịch: Dòng điện biến thiên trong cuộn dây thứ nhất hay cuộn sơ cấp (primary) tạo ra từ thông biến thiên trong lõi và từ trường biến thiên xuyên qua cuộn thứ cấp (secondary) (Giáo trình trang 117).","Máy biến áp (Transformer)");
+    Q(78,"Fill in the blank with one suitable word or phrase: There are 2 types of transformer: step-(......) transformer and step-(......) transformer.",["up / down", "increase / decrease", "down / up", "decrease / increase"],0,"Dịch: Có 2 loại máy biến áp: máy biến áp tăng áp (step-up transformer) và máy biến áp hạ áp (step-down transformer) (Giáo trình Chương 3, trang 117).","Máy biến áp (Transformer)");
+    Q(79,"Fill in the blank with one suitable word or phrase: A transformer is a device that (......) electrical energy from one circuit to another through inductively coupled conductors - the transformer's coils.",["converts", "transfers", "alters", "changes"],1,"Dịch: Máy biến áp là thiết bị truyền tải (transfers) năng lượng điện từ mạch này sang mạch khác thông qua các dây dẫn ghép cảm ứng — các cuộn dây máy biến áp (Giáo trình trang 154).","Máy biến áp (Transformer)");
+    Q(80,"Put the sentence into the right order: A major / application of / wires / is to increase / electricity / before carrying / voltage / over long distances / through / transformers",["A major application of transformers is to increase electricity voltage before carrying wires through over long distances.", "A major application of transformers is to increase voltage before carrying electricity over long distances through wires.", "A major application of wires is to increase electricity voltage before carrying over long distances through transformers.", "A major transformers application of wires is to increase voltage before carrying electricity through over long distances."],1,"Cấu trúc chuẩn: 'A major application of transformers is to increase voltage before carrying electricity over long distances through wires' (Ứng dụng chính của máy biến áp là tăng điện áp trước khi truyền tải điện đi xa qua đường dây).","Máy biến áp (Transformer)");
+    Q(81,"Put the sentence into the right order: A transformer / it / that / an electrical device / changes / is / takes / and / electricity of one voltage / into another voltage",["It is that an electrical device takes electricity of one voltage and it changes another voltage into a transformer.", "A transformer is an electrical device that takes electricity of one voltage and changes it into another voltage.", "A transformer takes electricity of one voltage is that an electrical device and changes it into another voltage.", "It is a transformer that an electrical device takes electricity of one voltage and it changes another voltage into."],1,"Cấu trúc chuẩn: 'A transformer is an electrical device that takes electricity of one voltage and changes it into another voltage' (Máy biến áp là thiết bị điện nhận điện ở một mức áp và biến đổi sang mức áp khác).","Máy biến áp (Transformer)");
+    Q(82,"Fill in the blank with one suitable word or phrase: The two main parts (bộ phận) of an electrical machine can be described (mô tả) in either (......) or electrical terms.",["mechanic", "mechanical (cơ)", "mechatronics", "mechanics"],1,"Dịch: Hai bộ phận chính của máy điện có thể được mô tả theo thuật ngữ cơ khí (mechanical - rotor/stator) hoặc thuật ngữ điện (electrical - phần ứng/phần cảm). Cần tính từ 'mechanical' song song với 'electrical'.","Động cơ điện (Electric Motor)");
+    Q(83,"Fill in the blank with one suitable word or phrase: Motors and (......) have many similarities and many types of electric motors can be run as generators.",["resistors", "thyristors", "transformers", "generators (máy phát)"],3,"Dịch: Động cơ điện và máy phát điện (generators) có nhiều điểm tương đồng và nhiều loại động cơ điện có thể chạy như máy phát điện (Giáo trình Chương 3, trang 116).","Động cơ điện (Electric Motor)");
+    Q(84,"Fill in the blank with one suitable word or phrase: Synchronous DC motors, such as the brushless DC motor and the stepper motor, require external (......) to generate torque (momen quay).",["conduction", "induction", "commutation (sự chuyển mạch)", "rectification"],2,"Dịch: Động cơ đồng bộ một chiều (như BLDC và động cơ bước) cần sự chuyển mạch bên ngoài (external commutation) để tạo ra mô-men quay (Giáo trình Chương 3, trang 125).","Động cơ điện (Electric Motor)");
+    Q(85,"Fill in the blank with one suitable word or phrase: A DC motor is any of class of rotary electrical machines that converts direct (......) electrical energy into mechanical energy.",["voltage", "current", "power", "system"],1,"Dịch: Động cơ một chiều (DC motor) là loại máy điện quay biến đổi điện năng một chiều (direct current - DC) thành cơ năng (Giáo trình Chương 3, trang 122).","Động cơ điện (Electric Motor)");
+    Q(86,"Fill in the blank with one suitable word or phrase: An electric motor converts (......) energy into (......) energy.",["mechanical / electrical", "electrical / mechanical", "power / electrical", "mechanical / generators"],1,"Dịch: Động cơ điện biến đổi điện năng (electrical energy) thành cơ năng (mechanical energy) — ngược lại với máy phát điện (Giáo trình Chương 3, trang 116).","Động cơ điện (Electric Motor)");
+    Q(87,"Fill in the blank with one suitable word or phrase: The brushed DC motor generates torque directly from DC power supplied to the motor by using an internal (......), stationary permanent (......), and rotating electrical (......).",["commutation / magnets / magnets", "commutation / magnets / coils", "magnets / commutation / magnets", "commutation / coils / magnets"],0,"Dịch: Động cơ DC có chổi than tạo mô-men trực tiếp từ nguồn DC nhờ bộ chuyển mạch bên trong (internal commutation), nam châm vĩnh cửu tĩnh (permanent magnets) và nam châm điện quay (rotating electrical magnets / electromagnets - Giáo trình trang 123).","Động cơ điện (Electric Motor)");
+    Q(88,"Fill in the blank with one suitable word or phrase: A servomotor is composed (......) a motor coupled to a sensor for position feedback, through a reduction gearbox.",["in", "with", "of", "on"],2,"Cấu trúc cố định: 'be composed of' (bao gồm / được cấu tạo từ). Dịch: Động cơ servo bao gồm một động cơ ghép nối với cảm biến phản hồi vị trí qua hộp giảm tốc.","Động cơ điện (Electric Motor)");
+    Q(89,"Fill in the blank with one suitable word or phrase: A DC motor is an electric motor that runs on direct (......) electricity.",["voltage", "power", "system", "current"],3,"Dịch: Động cơ DC là động cơ điện chạy bằng điện một chiều (direct current electricity) (Giáo trình Chương 3, trang 122).","Động cơ điện (Electric Motor)");
+    Q(90,"Fill in the blank with one suitable word or phrase: The two main (......) of AC motors are distinguished by the type of rotor used, namely, induction motors, and synchronous motors.",["ways", "classifies", "types", "categories"],2,"Dịch: Hai loại chính (two main types) của động cơ xoay chiều (AC) được phân biệt dựa trên loại rotor sử dụng, đó là động cơ không đồng bộ (induction) và động cơ đồng bộ (synchronous).","Động cơ điện (Electric Motor)");
+    Q(91,"Complete the sentence with the most suitable part given below: The sequence of turning a particular coil on or off dictates what (......).",["the electromagnetic effective field direction are pointed", "the direction electromagnetic effective field are pointed", "the electromagnetic field effective direction are pointed", "direction the effective electromagnetic field are pointed"],3,"Cấu trúc mệnh đề danh ngữ: 'dictates what direction the effective electromagnetic field are pointed' (quyết định hướng mà từ trường điện từ hiệu dụng hướng tới).","Động cơ điện (Electric Motor)");
+    Q(92,"Choose the correct information below:",["Synchronous motors are not easy starting motors.", "Synchronous motors are self-starting motors.", "Synchronous motors are not self-starting motors. (Động cơ đồng bộ không phải động cơ tự khởi động).", "Synchronous motors are not self-starter motors."],2,"Dịch: Động cơ đồng bộ không phải là động cơ tự khởi động (Synchronous motors are not self-starting motors) do quán tính của rotor (Giáo trình Chương 3, trang 143).","Động cơ điện (Electric Motor)");
+    Q(93,"Choose the correct information below:",["Induction motors are now preferred choice for industrial motors (Động cơ không đồng bộ được sử dụng nhiều trong công nghiệp).", "A synchronous motor always runs at a speed with a small slip ratio of synchronous speed (Động cơ đồng bộ không có slip ratio, nó = 0).", "Induction motors only use squirrel - cage rotors (Động cơ không đồng bộ có 2 loại: lồng sóc vs dây quấn).", "There is only one type of synchronous motors, namely non-excited motors (Nhiều loại, không phải có mỗi loại)."],0,"Đáp án A đúng: Động cơ không đồng bộ (induction motors) hiện là lựa chọn ưu tiên trong công nghiệp (Giáo trình trang 128). B sai vì động cơ đồng bộ có độ trượt = 0; C sai vì rotor động cơ KĐB có 3 loại; D sai vì động cơ đồng bộ có 2 loại chính.","Động cơ điện (Electric Motor)");
+    Q(94,"Which answer is NOT suitable in the following sentence? Electric motors are found in applications as diversely as:",["machine tools", "pumps", "disk drives", "plastics"],3,"Câu này yêu cầu chọn từ KHÔNG phù hợp. Machine tools (máy công cụ), pumps (máy bơm), disk drives (ổ đĩa) đều là ứng dụng của động cơ điện; còn 'plastics' (nhựa) là vật liệu, không phải ứng dụng.","Động cơ điện (Electric Motor)");
+    Q(95,"Put the sentence into the right order: Brushless DC motors / use / permanent / a / magnet / rotating / in / rotor / the, and stationary / magnets / electrical on / the housing motor",["Brushless DC motors use a permanent magnet rotating in the rotor, and stationary magnets electrical on the motor housing.", "Brushless DC motors use a rotating permanent (vĩnh cửu) magnet in the rotor, and stationary (tĩnh) electrical magnets (nam châm) on the motor housing.", "Brushless permanent DC motors use a rotating magnet in the rotor, and stationary electrical magnets housing on the motor.", "Brushless DC motors use a magnet rotating permanent in the rotor, and stationary magnets electrical on the motor housing."],1,"Cấu trúc chuẩn theo giáo trình (trang 126): 'Brushless DC motors use a rotating permanent magnet in the rotor, and stationary electrical magnets on the motor housing' (Động cơ BLDC dùng nam châm vĩnh cửu quay ở rotor và nam châm điện tĩnh ở vỏ máy).","Động cơ điện (Electric Motor)");
+    Q(96,"Put the sentence into the right order: A / coil / of / center / with / a / running / it / coil / the / field / generates / wire / electromagnetic / an / aligned / with / through / the / off current",["A current running through it generates an electromagnetic field aligned with the center of the coil with a wire of a coil.", "A coil aligned with a current with the center of the coil an electromagnetic field generates running through it of wire.", "A coil of wire with a current running through it generates an electromagnetic field aligned with the center of the coil.", "A coil of wire aligned with the center of the coil generates an electromagnetic field running through it with a current."],2,"Cấu trúc chuẩn: 'A coil of wire with a current running through it generates an electromagnetic field aligned with the center of the coil' (Một cuộn dây có dòng điện chạy qua sinh ra từ trường hướng dọc theo tâm cuộn dây).","Động cơ điện (Electric Motor)");
+    Q(97,"Fill in the blank with one suitable word or phrase: (......) are widely used because of their low maintenance, reliability and cost effectiveness.",["Reluctance motors", "Induction motors", "DC machines", "Synchronous machines"],1,"Dịch: Động cơ không đồng bộ (Induction motors) được sử dụng rộng rãi nhờ ít phải bảo trì, độ tin cậy cao và hiệu quả về chi phí.","Động cơ điện (Electric Motor)");
+    Q(98,"Fill in the blank with one suitable word or phrase: With the integration of modern power electronics, it is now possible to precisely control motor speed and performance, making (......) even more versatile and efficient in both industrial and commercial applications.",["Stepper motors", "Synchronous machines", "Induction motors", "DC machines"],2,"Dịch: Với sự tích hợp của điện tử công suất hiện đại (như biến tần), ngày nay có thể điều khiển chính xác tốc độ và hiệu suất động cơ, giúp động cơ không đồng bộ (Induction motors) trở nên linh hoạt và hiệu quả hơn.","Động cơ điện (Electric Motor)");
+    Q(99,"Fill in the blank with one suitable word or phrase: In the induction motor, the interaction between the rotor current and the stator's magnetic field produces a (......).",["electrical", "polyphaser", "mechanical", "torque"],3,"Dịch: Trong động cơ không đồng bộ, sự tương tác giữa dòng điện rotor và từ trường quay của stator tạo ra một mô-men quay (torque) làm rotor quay (Giáo trình Chương 3, trang 128).","Động cơ điện (Electric Motor)");
+    Q(100,"Fill in the blank with one suitable word or phrase: Automation raises several (......) social issues.",["importance", "important (tính từ)", "unimportant", "generally"],1,"Dịch: Tự động hóa đặt ra một số vấn đề xã hội quan trọng (important social issues), chẳng hạn tác động đến việc làm (Giáo trình Chương 4, trang 177). Cần tính từ 'important' bổ nghĩa cho danh từ 'social issues'.","Tự động hóa (Automation)");
+    Q(101,"Fill in the blank with one suitable word or phrase: In open loop control, the control action from the (......) is independent (không phụ thuộc) of the \"process output\" (or \"controlled process variable\").",["temperature", "building", "process", "controller"],3,"Dịch: Trong điều khiển vòng hở (open loop control), tác động điều khiển từ bộ điều khiển (controller) không phụ thuộc vào đầu ra của quá trình.","Tự động hóa (Automation)");
+    Q(102,"Fill in the blank with one suitable word or phrase: Industrial robots are automated, programmable and capable of movement on two or more (......).",["axes", "joints (khớp)", "wheels (bánh xe)", "circles"],0,"Dịch: Robot công nghiệp được tự động hóa, có thể lập trình và có khả năng chuyển động theo hai hoặc nhiều trục (two or more axes).","Tự động hóa (Automation)");
+    Q(103,"Fill in the blank with one suitable word or phrase: Nowadays, automation is often applied primarily (chủ yếu) to increase (......) in the manufacturing processes.",["assistance", "intelligence", "lines", "quality (chất lượng)"],3,"Dịch: Ngày nay, tự động hóa thường được áp dụng chủ yếu để nâng cao chất lượng (increase quality) trong các quy trình sản xuất (Giáo trình Chương 4, trang 191).","Tự động hóa (Automation)");
+    Q(104,"Fill in the blank with one suitable word or phrase: Automation covers applications ranging from a household thermostat controlling boiler, to a large industrial control system with tens of thousands of (......) measurements and output control signals.",["variable", "output", "input", "algorithm"],2,"Dịch: Tự động hóa bao gồm từ bộ điều nhiệt gia đình đến hệ thống điều khiển công nghiệp lớn với hàng chục nghìn phép đo đầu vào (input measurements) và tín hiệu điều khiển đầu ra.","Tự động hóa (Automation)");
+    Q(105,"Fill in the blank with one suitable word or phrase: It was thought that the displacement of human workers by (......) systems would lead to severe unemployment.",["computerized", "computing", "computer", "computers"],0,"Dịch: Người ta từng cho rằng việc thay thế công nhân bằng các hệ thống máy tính hóa (computerized systems) sẽ dẫn đến thất nghiệp nghiêm trọng. Cần tính từ 'computerized' đứng trước 'systems'.","Tự động hóa (Automation)");
+    Q(106,"Fill in the blank with one suitable word or phrase: The old (......) on using automation simply to increase (tăng) productivity (năng suất) and reduce costs.",["resistor", "diode", "value", "focus"],3,"Dịch: Trọng tâm cũ (the old focus) trong việc sử dụng tự động hóa chỉ đơn thuần là tăng năng suất và giảm chi phí (Giáo trình Chương 4, trang 190).","Tự động hóa (Automation)");
+    Q(107,"Fill in the blank with one suitable word or phrase: Automation is the technology by which a process or procedure is performed without (......) assistance.",["machine", "human", "aircraft", "equipment"],1,"Dịch: Tự động hóa là công nghệ mà qua đó một quy trình hoặc thủ tục được thực hiện mà không cần sự trợ giúp của con người (without human assistance).","Tự động hóa (Automation)");
+    Q(108,"Fill in the blank with one suitable word or phrase: Today automation is quite (......) and continues to advance more rapidly throughout the world.",["advance", "development", "advantages", "advanced"],3,"Dịch: Ngày nay tự động hóa đã khá tiên tiến/phát triển (quite advanced) và tiếp tục tiến bộ nhanh chóng trên toàn thế giới. Sau 'is quite' cần một tính từ ('advanced').","Tự động hóa (Automation)");
+    Q(109,"Complete the sentence with the most suitable part given below: The benefit of automation include labor saving, savings in electricity costs, saving in material costs and (......).",["precision improvements to accuracy, and quality", "accuracy improvements to quality, and precision", "improvements precision, accuracy to and quality", "improvements (cải tiến) to quality, accuracy and precision"],3,"Cấu trúc song song: '...labor saving, savings in electricity costs, saving in material costs and improvements to quality, accuracy and precision' (cải thiện về chất lượng, độ chính xác và độ chụm).","Tự động hóa (Automation)");
+    Q(110,"Choose the correct information below:",["Another major shift in automation is the decreased emphasis on flexibility and convertibility in the manufacturing process.", "Another major shift (sự thay đổi) in automation is the increased emphasis (tăng cường chú ý) on flexibility (tính linh hoạt) and convertibility in the manufacturing process (quy trình sản xuất).", "Another major shift in automation is the reduced emphasis on flexibility and convertibility in the manufacturing process.", "Another major shift in automation is the increased emphasis on flexibility and convertibility in the quality."],1,"Dịch: Một sự chuyển dịch lớn khác trong tự động hóa là sự chú trọng ngày càng tăng vào tính linh hoạt và khả năng chuyển đổi (increased emphasis on flexibility and convertibility) trong quy trình sản xuất (Giáo trình trang 192).","Tự động hóa (Automation)");
+    Q(111,"Choose the correct information below:",["Automation plays an increasingly important role in only the global economy.", "Automation plays an increasingly important role in the global economy and in daily life.", "Automation plays an increasingly unimportant role in the global economy and in daily life.", "Automation plays the most important role in the global economy and in daily life."],1,"Dịch: Tự động hóa đóng một vai trò ngày càng quan trọng trong nền kinh tế toàn cầu và trong đời sống hằng ngày (in the global economy and in daily life) (Giáo trình Chương 4, trang 167).","Tự động hóa (Automation)");
+    Q(112,"Choose the wrong information below:",["Millions of human telephone operator and answerers throughout the world have been replaced wholly by automated telephone switchboards and answering machines.", "Another major shift in automation is the increased emphasis on flexibility and convertibility in the manufacturing process.", "Automation raises several important social issues, such as automation's impact on employment.", "Automation always increases values on labor through its replacement with less expensive machines."],3,"Câu này yêu cầu chọn thông tin SAI. Phương án D ('Tự động hóa luôn làm tăng giá trị sức lao động thông qua việc thay thế bằng máy móc rẻ hơn') là SAI so với nội dung thảo luận trong giáo trình (trang 178).","Tự động hóa (Automation)");
+    Q(113,"Put the sentence into the right order: Automation / quality / is / manufacturing / now / often / increase / applied / primarily / to / in / the / process",["Automation is now often applied to increase quality in the primarily manufacturing process.", "Automation is now often applied in the manufacturing process to increase primarily quality.", "Automation is now often applied primarily to increase quality in the manufacturing process.", "Automation is now often applied primarily to increase in the manufacturing process quality."],2,"Cấu trúc chuẩn theo giáo trình (trang 191): 'Automation is now often applied primarily to increase quality in the manufacturing process.'","Tự động hóa (Automation)");
+    Q(114,"Put the sentence into the right order: Automation / dramatically / is / same / on / ever / more / jobs / skilled / yet / during / well-being / the / period / the / general / the / encroaching / of / people / in / the / world / has / increased / most",["Automation is encroaching on ever more skilled jobs, yet during the same period the general well-being of most people in the world has increased dramatically.", "Automation is encroaching the general the well-being of most people on ever more skilled jobs, yet during the same period in the world has increased dramatically.", "Automation in the world has increased dramatically is encroaching on ever more skilled jobs, yet during the same period the general the well-being of most people.", "Automation is encroaching yet during the same period the general the well-being of most people in the world has increased dramatically, on ever more skilled jobs."],0,"Cấu trúc chuẩn: 'Automation is encroaching on ever more skilled jobs, yet during the same period the general well-being of most people in the world has increased dramatically' (Tự động hóa đang lấn sân sang nhiều việc làm có tay nghề cao hơn, nhưng phúc lợi chung vẫn tăng mạnh).","Tự động hóa (Automation)");
+    Q(115,"Choose the correct answer below: Who were the Luddites?",["Government officials", "Engineers supporting automation", "Scientists developing robots", "Workers opposing textile machines"],3,"Dịch: Những người Luddite là ai? Đáp án D: Những công nhân dệt may (ở Anh đầu thế kỷ 19) phản đối máy dệt cơ khí vì lo ngại mất việc làm (Giáo trình Chương 4, trang 177).","Tự động hóa (Automation)");
+    Q(116,"Choose the correct answer below: What is the current emphasis of automation in manufacturing?",["Increasing workforce", "Increasing quality and flexibility", "Eliminating machines", "Only reducing cost"],1,"Dịch: Trọng tâm hiện nay của tự động hóa trong sản xuất là gì? Đáp án B: Nâng cao chất lượng và tính linh hoạt (Increasing quality and flexibility) (Giáo trình Chương 4, trang 189).","Tự động hóa (Automation)");
+    Q(117,"Fill in the blank with one suitable word: In the scope of industrialization, automation is a step beyond (......).",["mechanization", "organization", "engineering", "production"],0,"Dịch: Trong phạm vi công nghiệp hóa, tự động hóa là một bước tiến vượt ra ngoài cơ khí hóa (mechanization) (Giáo trình Chương 4, trang 166).","Tự động hóa (Automation)");
+    Q(118,"Fill in the blank with one suitable word: Human pattern (......), language recognition, and language production are still well beyond current automation capabilities.",["production", "precision", "recognition", "transition"],2,"Dịch: Khả năng nhận dạng mẫu hình (pattern recognition), nhận dạng ngôn ngữ và tạo ngôn ngữ của con người vẫn vượt xa khả năng tự động hóa hiện nay (Giáo trình Chương 4, trang 168).","Tự động hóa (Automation)");
+    Q(119,"What was a primary problem during the Three Mile Island nuclear event regarding automated systems?",["The system was not automated enough to handle the reactor", "The human operators were replaced by unskilled foreign workers.", "Designers hadn't anticipated the actual failure mode, resulting in an inundation of irrelevant information.", "The safety mechanism was too simple and foolproof for the experts"],2,"Dịch: Vấn đề chính trong sự cố hạt nhân Three Mile Island liên quan đến hệ thống tự động là gì? Đáp án C: Các nhà thiết kế đã không lường trước được dạng sự cố thực tế, dẫn đến việc tràn ngập thông tin không liên quan làm quá tải cả hệ thống lẫn người giám sát (Giáo trình Chương 4, trang 199).","Tự động hóa (Automation)");
+    Q(120,"Fill in the blank with one suitable word: Automation plays an increasingly important role in the (......) economy and in daily life.",["global", "internal", "local", "traditional"],0,"Dịch: Tự động hóa đóng vai trò ngày càng quan trọng trong nền kinh tế toàn cầu (global economy) và trong đời sống hằng ngày (Giáo trình Chương 4, trang 167).","Tự động hóa (Automation)");
+    Q(121,"Fill in the blank with one suitable word or phrase: An early development of (......) control was relay logic, by which electrical relays engage (tham gia) electrical contacts which either start or interrupt power to a device.",["sequential (tuần tự)", "logical", "computer", "discrete (rời rạc)"],0,"Dịch: Một bước phát triển sớm của điều khiển tuần tự (sequential control) là logic rơ-le, trong đó các rơ-le điện đóng ngắt tiếp điểm để cấp hoặc ngắt nguồn cho thiết bị.","Bộ điều khiển logic khả trình (PLC)");
+    Q(122,"Fill in the blank with one suitable word or phrase: PLCs are well adapted to a range of (......) tasks.",["automation", "production", "system", "control"],0,"Dịch: PLC thích nghi tốt với nhiều nhiệm vụ tự động hóa (automation tasks) khác nhau (Giáo trình Chương 5, trang 208).","Bộ điều khiển logic khả trình (PLC)");
+    Q(123,"Fill in the blank with one suitable word or phrase: PLCs have similar functionality as remote terminal (......).",["hardware", "relays", "units", "algorithms"],2,"Dịch: PLC có chức năng tương tự như các thiết bị đầu cuối từ xa (remote terminal units - RTU).","Bộ điều khiển logic khả trình (PLC)");
+    Q(124,"Fill in the blank with one suitable word or phrase: PLCs may include logic for single-variable feedback analog control loop, a proportional, integral, derivative (PID) (......).",["algorithm", "controller", "temperature", "loop"],1,"Dịch: PLC có thể tích hợp logic cho vòng điều khiển phản hồi tương tự đơn biến, một bộ điều khiển (controller) tỷ lệ - tích phân - vi phân (PID).","Bộ điều khiển logic khả trình (PLC)");
+    Q(125,"Fill in the blank with one suitable word or phrase: The earliest PLCs mostly expressed all decision making logics in simple ladder logic which appeared similar to (......).",["power systems", "computer programs", "a digital circuits", "electrical diagrams"],3,"Dịch: Các PLC đời đầu chủ yếu biểu diễn toàn bộ logic ra quyết định bằng ngôn ngữ bậc thang (ladder logic) đơn giản trông giống như sơ đồ điện (electrical diagrams) (Giáo trình Chương 5, trang 224).","Bộ điều khiển logic khả trình (PLC)");
+    Q(126,"Fill in the blank with one suitable word or phrase: A small PLC of Siemens, such as S7-200, has a fixed number of (......).",["CPUs", "racks", "power sources", "inputs and outputs"],3,"Dịch: Một PLC cỡ nhỏ của Siemens, chẳng hạn S7-200, có số lượng đầu vào và đầu ra (inputs and outputs) cố định (Giáo trình Chương 5, trang 244).","Bộ điều khiển logic khả trình (PLC)");
+    Q(127,"Fill in the blank with one suitable word or phrase: The 1980s also witnessed the first PLCs (......) into the DCS infrastructure.",["implemented", "introduced", "achieved", "integrated"],3,"Dịch: Thập niên 1980 cũng chứng kiến những chiếc PLC đầu tiên được tích hợp (integrated) vào hạ tầng của hệ thống DCS (Giáo trình Chương 6, trang 315).","Bộ điều khiển logic khả trình (PLC)");
+    Q(128,"Fill in the blank with one suitable word or phrase: An early development of sequential (......) was relay logic, by which electrical relays engage contacts which either start or interrupt power to a device.",["control (đk tuần tự)", "action", "door", "state"],0,"Dịch: Một sự phát triển ban đầu của điều khiển tuần tự (sequential control) là logic rơ-le (relay logic).","Bộ điều khiển logic khả trình (PLC)");
+    Q(129,"Fill in the blank with one suitable word or phrase: What is the PLC?",["Programable Logic Control", "Programe Logic Control", "Programable Logic Controller", "Programer Logic Controlle"],2,"PLC là viết tắt của Programmable Logic Controller (Bộ điều khiển logic khả trình - Giáo trình Chương 5, trang 208; lưu ý đề gốc gõ thiếu 1 chữ 'm' ở 'Programable').","Bộ điều khiển logic khả trình (PLC)");
+    Q(130,"Fill in the blank with one suitable word or phrase: PLCs can range from small \"building bricks\" devices with ten of inputs and outputs (I/O), in a housing integral with the processor, to large rack-mounted modular devices with a (......) of thousands of I/O.",["count", "industry", "network", "system"],0,"Dịch: PLC trải dài từ loại nhỏ gọn với vài chục I/O đến các thiết bị dạng mô-đun lắp trên giá (rack-mounted) với số lượng (a count of) lên tới hàng nghìn I/O.","Bộ điều khiển logic khả trình (PLC)");
+    Q(131,"Fill in the blank with one suitable word or phrase: Programmable controllers were initially adopted by the (......) manufacturing industry.",["automotive", "automation", "mobile", "automated"],0,"Dịch: Các bộ điều khiển khả trình ban đầu được áp dụng bởi ngành công nghiệp sản xuất ô tô (automotive manufacturing industry) (Giáo trình Chương 5, trang 223, 260).","Bộ điều khiển logic khả trình (PLC)");
+    Q(132,"Fill in the blank with one suitable word or phrase: Input modules read signal from the (......) of instruments in the process and output modules transmit instructions to the inputs of instruments in the field.",["inputs", "outputs", "settings", "maintenances"],1,"Dịch: Các mô-đun đầu vào đọc tín hiệu từ đầu ra (outputs) của các thiết bị đo trong quá trình và các mô-đun đầu ra truyền lệnh tới đầu vào của thiết bị chấp hành ngoài hiện trường (Giáo trình Chương 6, trang 282).","Bộ điều khiển logic khả trình (PLC)");
+    Q(133,"Fill in the blank with one suitable word or phrase: The processor receives information from (......) modules and sends information to output modules.",["protocol", "communication", "output", "input"],3,"Dịch: Bộ xử lý nhận thông tin từ các mô-đun đầu vào (input modules) và gửi thông tin tới các mô-đun đầu ra (output modules) (Giáo trình Chương 6, trang 282).","Bộ điều khiển logic khả trình (PLC)");
+    Q(134,"Fill in the blank with one suitable word or phrase: A programmable logic controller, PLC, or programmable controller is an industrial digital computer which has been ruggedized and adapted for the control of (......) processes, such as assembly lines, or robotic devices.",["environment", "automobile", "automation", "manufacturing"],3,"Dịch: PLC là máy tính số công nghiệp được gia cố để thích nghi với việc điều khiển các quy trình sản xuất (manufacturing processes), như dây chuyền lắp ráp hay thiết bị robot.","Bộ điều khiển logic khả trình (PLC)");
+    Q(135,"Complete the sentence with the most suitable part given below: Very complex process control, such as used in the chemical industry, may require algorithms and performance (......).",["even high performance of PLCs beyond the capability", "beyond the capability of even high-performance PLCs", "beyond of PLCs even high-performance the capability", "the capability beyond of even PLCs high-performance"],1,"Cấu trúc chuẩn: 'Very complex process control, such as used in the chemical industry, may require algorithms and performance beyond the capability of even high-performance PLCs' (vượt quá khả năng của ngay cả các PLC hiệu năng cao).","Bộ điều khiển logic khả trình (PLC)");
+    Q(136,"Complete the sentence with the most suitable part given below: PLCs were invented as replacements for automated systems that (......).",["would use of relays, timers, and sequencers hundreds or thousands", "relays, timers and sequencers hundreds or thousands would use", "would use hundreds or thousands of relays, timers, and sequencers", "hundreds or thousands would use relays, timers, and sequencers"],2,"Cấu trúc chuẩn theo giáo trình (trang 223): 'PLCs were invented as replacements for automated systems that would use hundreds or thousands of relays, timers, and sequencers.'","Bộ điều khiển logic khả trình (PLC)");
+    Q(137,"Complete the sentence with the most suitable part given below: When digital computers became available, being general-purpose programmable devices, PLCs (......).",["combinatorial logic to control sequential and were soon applied in industrial processes", "were soon applied to control sequential and combinatorial logic in industrial processes", "in industrial processes were soon applied and combinatorial logic to control sequential", "to control sequential were soon applied in industrial processes and logic combinatorial"],1,"Cấu trúc chuẩn: 'When digital computers became available, being general-purpose programmable devices, PLCs were soon applied to control sequential and combinatorial logic in industrial processes' (điều khiển logic tuần tự và tổ hợp).","Bộ điều khiển logic khả trình (PLC)");
+    Q(138,"Choose the correct information below:",["A small PLC has only a small number of inputs.", "A small PLC has a variable number of inputs and outputs.", "A small PLC has a large number of inputs and outputs.", "A small PLC has a fixed number of inputs and outputs."],3,"Dịch: Một PLC cỡ nhỏ có số lượng đầu vào và đầu ra cố định (A small PLC has a fixed number of inputs and outputs) — khớp nguyên văn với Giáo trình Chương 5, trang 244.","Bộ điều khiển logic khả trình (PLC)");
+    Q(139,"Put the sentence into the right order: PLCs / designed / replace / logic / systems / Early / were / to",["Early PLCs to replace logic systems were designed.", "Early logic systems were designed to replace PLCs.", "Early PLCs were designed to replace logic systems.", "Early logic systems to replace PLCs were designed."],2,"Cấu trúc chuẩn: 'Early PLCs were designed to replace logic systems' (Các PLC đời đầu được thiết kế để thay thế các hệ thống logic rơ-le).","Bộ điều khiển logic khả trình (PLC)");
+    Q(140,"Choose the correct Vietnamese translation for the term \"Assembly line\":",["Hệ thống điều khiển", "Dây chuyền sản xuất", "Dây chuyền lắp ráp", "Mạch điện tử"],2,"Thuật ngữ \"Assembly line\" nghĩa là Dây chuyền lắp ráp (Giáo trình Chương 5, trang 208 & 210).","Bộ điều khiển logic khả trình (PLC)");
+    Q(141,"Choose the correct answer: PLCs operate devices such as:",["computers", "motors", "software", "sensors"],1,"Dịch: PLC điều khiển vận hành các thiết bị chấp hành như: Đáp án B. motors (động cơ). Còn sensors (cảm biến) là thiết bị đầu vào PLC đọc tín hiệu (Giáo trình Chương 5, trang 222).","Bộ điều khiển logic khả trình (PLC)");
+    Q(142,"Fill in the blank with one suitable word: PLCs are resistant to vibration and (......).",["impact", "light", "heat only", "sound"],0,"Dịch: PLC có khả năng chống chịu rung động và va đập mạnh (vibration and impact) trong môi trường công nghiệp khắc nghiệt (Giáo trình Chương 5, trang 208).","Bộ điều khiển logic khả trình (PLC)");
+    Q(143,"Fill in the blank with one suitable word or phrase: Process control of large industrial plants has evolved through many (......).",["arrangements", "networks", "parts", "stages"],3,"Dịch: Điều khiển quá trình của các nhà máy công nghiệp lớn đã phát triển qua nhiều giai đoạn (stages).","Hệ điều khiển phân tán (DCS)");
+    Q(144,"Fill in the blank with one suitable word or phrase: Central to the DCS model was the inclusion of control (......) blocks.",["component", "function", "concept", "method"],1,"Dịch: Trọng tâm của mô hình DCS là việc đưa vào các khối chức năng điều khiển (control function blocks) do hãng Foxboro giới thiệu (Giáo trình Chương 6, trang 311).","Hệ điều khiển phân tán (DCS)");
+    Q(145,"Fill in the blank with one suitable word or phrase: A distributed control system (DCS) is a computerized control system for a process or plant usually with a large number of control loops, in which autonomous controllers are (......) throughout the system, but there is central operator supervisory control.",["integrated", "distributed", "supplied", "located"],1,"Dịch: Hệ điều khiển phân tán (DCS) là hệ thống điều khiển máy tính hóa cho một quá trình hoặc nhà máy, trong đó các bộ điều khiển tự trị được phân bố (distributed) khắp hệ thống nhưng có sự giám sát tập trung của người vận hành (Giáo trình trang 281).","Hệ điều khiển phân tán (DCS)");
+    Q(146,"Fill in the blank with one suitable word or phrase: Distributed control (......) first emerged in large, high value, safety critical process industries.",["manufacturer", "packages", "supervisors", "systems"],3,"Dịch: Các hệ thống điều khiển phân tán (Distributed control systems) lần đầu tiên xuất hiện trong các ngành công nghiệp quá trình quy mô lớn, giá trị cao và đòi hỏi an toàn nghiêm ngặt.","Hệ điều khiển phân tán (DCS)");
+    Q(147,"Fill in the blank with one suitable word or phrase: The distribution of computing power local to the field Input / output (I/O) field connection racks also ensures fast controller processing times by (......)",["processing central delays and possible removing network", "removing possible network and central processing delays", "removing processing delays and central network possible", "processing network and removing central possible delays"],1,"Cấu trúc chuẩn: '...ensures fast controller processing times by removing possible network and central processing delays' (loại bỏ các độ trễ mạng và độ trễ xử lý trung tâm có thể xảy ra).","Hệ điều khiển phân tán (DCS)");
+    Q(148,"Fill in the blank with one suitable word or phrase: Distributed control (......) (DCSs) are used in industrial, electrical, computer and instrumentation and control engineering applications to monitor and control distributed equipment with or without remote human intervention, the nomenclature for the former 'manual control' and the latter 'automated control'.",["terms", "options", "industries", "systems"],3,"Dịch: Các hệ thống điều khiển phân tán (Distributed control systems - DCSs) được dùng trong kỹ thuật công nghiệp, điện, máy tính và đo lường điều khiển để giám sát và điều khiển thiết bị phân tán (Giáo trình trang 283).","Hệ điều khiển phân tán (DCS)");
+    Q(149,"Fill in the blank with one suitable word or phrase: The continuing evolution of systems engineering comprises the development and identification of new methods and modeling (......).",["technician", "technology", "technological", "techniques"],3,"Dịch: Sự phát triển liên tục của kỹ thuật hệ thống bao gồm việc phát triển và xác định các phương pháp và kỹ thuật mô hình hóa (modeling techniques) mới.","Hệ điều khiển phân tán (DCS)");
+    Q(150,"Complete the sentence with the most suitable part given below: A DCS typically uses computers as controllers and use both proprietary interconnections (......).",["communication and protocols for", "for and protocols communication", "protocols and communication for", "and protocols for communication"],3,"Cấu trúc chuẩn theo giáo trình (trang 282): 'A DCS typically uses computers as controllers and use both proprietary interconnections and protocols for communication' (cả kết nối và giao thức độc quyền để truyền thông).","Hệ điều khiển phân tán (DCS)");
+    Q(151,"Choose the correct information below:",["A DCS typically uses controllers computers (usually custom designed processors) as and use both proprietary interconnections and protocols for communication.", "A DCS typically uses (usually custom designed processors) as controllers computers and use both proprietary interconnections and protocols for communication.", "A DCS communication typically uses computers (usually custom designed processors) as controllers and use both proprietary interconnections and protocols for.", "A DCS typically uses computers (usually custom designed processors) as controllers and use both proprietary interconnections and protocols for communication."],3,"Cấu trúc chuẩn theo giáo trình (trang 282): 'A DCS typically uses computers (usually custom designed processors) as controllers and use both proprietary interconnections and protocols for communication.'","Hệ điều khiển phân tán (DCS)");
+    Q(152,"Put the sentence into the right order: Large / chemical plants / and / very / thousand and / have / employ / large / refineries / points / I/O / DCS / several / oil",["Large chemical plants have several thousand I/O points oil refineries and very large DCS and employ.", "Large employ chemical plants and very large DCS thousand I/O points have several and oil refineries.", "Large oil refineries and DCS very large employ several thousand I/O points and have chemical plants.", "Large oil refineries and chemical plants have several thousand I/O points and employ very large DCS."],3,"Cấu trúc chuẩn theo giáo trình (trang 285): 'Large oil refineries and chemical plants have several thousand I/O points and employ very large DCS' (Các nhà máy lọc dầu và hóa chất lớn có hàng nghìn điểm I/O và dùng hệ DCS rất lớn).","Hệ điều khiển phân tán (DCS)");
+    Q(153,"Put the sentence into the right order: Distributed / continuous / systems / batch-oriented / processes / are / control / systems / used / manufacturing / dedicated / are / in / that / or",["Distributed control systems are dedicated systems used in manufacturing processes that are continuous or batch-oriented.", "Distributed systems control used in manufacturing processes that are continuous or batch-oriented are systems dedicated.", "Distributed control systems are systems dedicated that are continuous or batch-oriented used in manufacturing processes.", "Distributed systems control used in manufacturing processes that are continuous or batch-oriented are systems dedicated."],0,"Cấu trúc chuẩn theo giáo trình (trang 284): 'Distributed control systems are dedicated systems used in manufacturing processes that are continuous or batch-oriented' (Hệ DCS là hệ thống chuyên dụng dùng trong các quy trình sản xuất liên tục hoặc theo mẻ).","Hệ điều khiển phân tán (DCS)");
+    Q(154,"Choose the incorrect answer: Output modules in DCS (......).",["control actuators", "send instructions", "move data", "read signals"],3,"Câu này yêu cầu chọn phát biểu SAI. Trong hệ DCS, các mô-đun đầu ra (output modules) truyền lệnh điều khiển tới thiết bị chấp hành; còn chức năng đọc tín hiệu (read signals) từ thiết bị đo là của mô-đun đầu vào (input modules) (Giáo trình Chương 6, trang 282).","Hệ điều khiển phân tán (DCS)");
+    Q(155,"Fill the blank with a suitable word or phrase: Local communication is handled by an industrial network with transmission over twisted pair, coaxial, or (......).",["integral", "processing facilities", "mining operations", "fiber optic"],3,"Dịch: Truyền thông cục bộ được xử lý bởi một mạng công nghiệp với đường truyền qua cáp xoắn đôi, cáp đồng trục hoặc cáp quang (fiber optic cable) (Giáo trình Chương 6, trang 286).","Hệ điều khiển phân tán (DCS)");
+    Q(156,"Choose the correct answer: What did the \"Fieldbus Wars\" of the 1990s result in?",["The return to 4-20 milliamp analog communications.", "The consolidation of the market around Foundation Fieldbus and Profibus PA.", "The dominance of UNIX over Windows.", "The elimination of all digital communication standards."],1,"Dịch: Cuộc \"chiến tranh Fieldbus\" thập niên 1990 dẫn đến kết quả gì? Đáp án B: Sự hợp nhất thị trường xoay quanh hai chuẩn Foundation Fieldbus và Profibus PA (Giáo trình Chương 6, trang 317).","Hệ điều khiển phân tán (DCS)");
+    Q(157,"Fill in the blank with one suitable word: DCS systems are usually (......) for communication.",["isolated", "manual", "disconnected", "networked"],3,"Dịch: Các hệ thống DCS thường được kết nối mạng (networked) để truyền thông và giám sát (Giáo trình Chương 6, trang 281: \"The entire system may be networked for communication and monitoring\").","Hệ điều khiển phân tán (DCS)");
+    Q(158,"Choose the correct answer below: In a DCS, control loops are used to:",["Monitor and regulate processes", "Replace sensors", "Store information", "Increase power consumption"],0,"Dịch: Trong hệ thống DCS, các vòng điều khiển được dùng để: Đáp án A. Giám sát và điều chỉnh quá trình (Monitor and regulate processes) (Giáo trình Chương 6, trang 283 & 286).","Hệ điều khiển phân tán (DCS)");
+    Q(159,"Fill in the blank with one suitable word: In a DCS, controller elements are (......) throughout the system.",["simplified", "distributed", "centralized", "isolated"],1,"Dịch: Trong hệ thống DCS, các phần tử điều khiển được phân bố (distributed) khắp hệ thống chứ không tập trung một chỗ (Giáo trình Chương 6, trang 281).","Hệ điều khiển phân tán (DCS)");
+    Q(160,"Choose the best answer: What is the primary reason automation engineers write codes?",["To train operators on how to use standard computers.", "To replace all mechanical components with software.", "To run a machine or an entire production line.", "To develop new programming languages."],2,"Dịch: Lý do chính khiến các kỹ sư tự động hóa viết mã lập trình là gì? Đáp án C: Để vận hành một cỗ máy hoặc toàn bộ dây chuyền sản xuất (To run a machine or an entire production line) (Giáo trình Chương 7, trang 371).","Kỹ thuật viên và Kỹ sư tự động hóa (Automation Technician)");
+    Q(161,"Based on the text, which statement best distinguishes the primary focus of an Automation Technician from that of an Automation Engineer?",["Technicians focus on repairing and maintaining existing systems, whereas Engineers focus on designing and developing new systems.", "Technicians are responsible for warehouse automation, whereas Engineers handle only mechanical gears.", "Technicians write the initial programming codes, while Engineers perform routine diagnostic checks.", "Technicians only work in food processing, while Engineers only work in car manufacturing."],0,"Dịch: Phát biểu nào phân biệt đúng nhất trọng tâm chính của Kỹ thuật viên tự động hóa so với Kỹ sư tự động hóa? Đáp án A: Kỹ thuật viên tập trung sửa chữa và bảo trì các hệ thống hiện có, trong khi Kỹ sư tập trung thiết kế và phát triển các hệ thống mới (Giáo trình Chương 7, trang 375).","Kỹ thuật viên và Kỹ sư tự động hóa (Automation Technician)");
+    Q(162,"Fill in the blank with one suitable word or phrase: Automation Technicians repair and (......) the computer-controlled systems and robotic devices used within industrial and commercial facilities.",["design", "invent", "simulate", "maintain"],3,"Dịch: Kỹ thuật viên tự động hóa sửa chữa và bảo trì (repair and maintain) các hệ thống điều khiển bằng máy tính và thiết bị robot được sử dụng trong các cơ sở công nghiệp và thương mại (Giáo trình Chương 7, trang 357 & 375).","Kỹ thuật viên và Kỹ sư tự động hóa (Automation Technician)");
+
+    // =========================================================================
+    // 2. HỆ THỐNG ÂM THANH WEB AUDIO API (2 ÂM THANH KHÁC NHAU ĐÚNG / SAI)
+    // =========================================================================
+    const STORAGE_KEY = 'epu_tacn_tdh_162_liquid_v1';
+    let audioCtx = null;
+
+    let userProgress = {
+      soundEnabled: true,
+      doneIds: [],
+      wrongIds: [],
+      starredIds: [],
+      lastAccuracy: 0
+    };
+
+    function loadProgress() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          userProgress = { ...userProgress, ...parsed };
+        }
+      } catch (e) {
+        console.warn("Storage load failed:", e);
+      }
+      document.getElementById('totalHeaderCount').textContent = D.length;
+      initTopicsUI();
+      updateSoundUI();
+      updateDashboardStats();
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(userProgress));
+      } catch (e) {
+        console.warn("Storage save failed:", e);
+      }
+      updateDashboardStats();
+    }
+
+    function getAudioContext() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContextClass();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function toggleSound() {
+      userProgress.soundEnabled = !userProgress.soundEnabled;
+      updateSoundUI();
+      saveProgress();
+      if (userProgress.soundEnabled) {
+        playCorrectSound(true);
+      }
+    }
+
+    function updateSoundUI() {
+      const icon = document.getElementById('soundIcon');
+      const label = document.getElementById('soundLabel');
+      if (userProgress.soundEnabled) {
+        icon.textContent = '🔊';
+        label.textContent = 'Âm thanh: Bật';
+      } else {
+        icon.textContent = '🔇';
+        label.textContent = 'Âm thanh: Tắt';
+      }
+    }
+
+    // Âm thanh 1: CHỌN ĐÚNG - Chuỗi hợp âm tươi sáng đi lên (C5 -> E5 -> G5 -> C6)
+    function playCorrectSound(forcePreview = false) {
+      if (!userProgress.soundEnabled && !forcePreview) return;
+      try {
+        const ctx = getAudioContext();
+        const now = ctx.currentTime;
+        const notes = [523.25, 659.25, 783.99, 1046.50];
+
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+
+          osc.type = idx % 2 === 0 ? 'sine' : 'triangle';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.065);
+
+          gain.gain.setValueAtTime(0.001, now + idx * 0.065);
+          gain.gain.exponentialRampToValueAtTime(0.18, now + idx * 0.065 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.065 + 0.34);
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+
+          osc.start(now + idx * 0.065);
+          osc.stop(now + idx * 0.065 + 0.36);
+        });
+      } catch (e) {
+        console.warn("Audio error:", e);
+      }
+    }
+
+    // Âm thanh 2: CHỌN SAI - Âm báo trầm cảnh báo đi xuống (F3 -> C#3) qua bộ lọc low-pass
+    function playWrongSound(forcePreview = false) {
+      if (!userProgress.soundEnabled && !forcePreview) return;
+      try {
+        const ctx = getAudioContext();
+        const now = ctx.currentTime;
+        const notes = [174.61, 138.59];
+
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const filter = ctx.createBiquadFilter();
+          const gain = ctx.createGain();
+
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.14);
+          osc.frequency.linearRampToValueAtTime(freq * 0.94, now + idx * 0.14 + 0.18);
+
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(520, now + idx * 0.14);
+
+          gain.gain.setValueAtTime(0.001, now + idx * 0.14);
+          gain.gain.exponentialRampToValueAtTime(0.22, now + idx * 0.14 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.14 + 0.24);
+
+          osc.connect(filter);
+          filter.connect(gain);
+          gain.connect(ctx.destination);
+
+          osc.start(now + idx * 0.14);
+          osc.stop(now + idx * 0.14 + 0.26);
+        });
+      } catch (e) {
+        console.warn("Audio error:", e);
+      }
+    }
+
+    // =========================================================================
+    // 3. KHỞI TẠO CHỦ ĐỀ & QUẢN LÝ PHIÊN LÀM BÀI
+    // =========================================================================
+    function initTopicsUI() {
+      const sel = document.getElementById('topicSelect');
+      const pillsBox = document.getElementById('topicPills');
+      sel.innerHTML = `<option value="">Tất cả chủ đề (Câu 1–${D.length})</option>`;
+      pillsBox.innerHTML = '';
+
+      // Pill "Tất cả"
+      const allBtn = document.createElement('button');
+      allBtn.type = 'button';
+      allBtn.dataset.topic = '';
+      allBtn.dataset.from = '1';
+      allBtn.dataset.to = String(D.length);
+      allBtn.className = 'topic-pill liquid-pill active px-3 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer';
+      allBtn.textContent = `Tất cả (${D.length})`;
+      allBtn.onclick = () => applyTopicSelection('', 1, D.length);
+      pillsBox.appendChild(allBtn);
+
+      const topics = [...new Set(D.map(q => q.topic).filter(Boolean))];
+      topics.forEach(tp => {
+        const nums = D.filter(q => q.topic === tp).map(q => q.n);
+        const minN = Math.min(...nums);
+        const maxN = Math.max(...nums);
+        const shortLabel = tp.replace(/\s*\(.*?\)/g, '');
+
+        const opt = document.createElement('option');
+        opt.value = tp;
+        opt.textContent = `${tp} (Câu ${minN}–${maxN})`;
+        sel.appendChild(opt);
+
+        const pill = document.createElement('button');
+        pill.type = 'button';
+        pill.dataset.topic = tp;
+        pill.dataset.from = String(minN);
+        pill.dataset.to = String(maxN);
+        pill.className = 'topic-pill liquid-pill px-3 py-1.5 rounded-xl text-xs font-medium text-emeraldMint-text transition cursor-pointer';
+        pill.textContent = `${shortLabel} (${minN}–${maxN})`;
+        pill.onclick = () => applyTopicSelection(tp, minN, maxN);
+        pillsBox.appendChild(pill);
+      });
+    }
+
+    function applyTopicSelection(topicValue, fromNum, toNum) {
+      document.getElementById('topicSelect').value = topicValue;
+      document.getElementById('practiceFrom').value = fromNum;
+      document.getElementById('practiceTo').value = toNum;
+
+      document.querySelectorAll('.topic-pill').forEach(btn => {
+        const isMatch = btn.dataset.topic === topicValue;
+        btn.classList.toggle('active', isMatch);
+        btn.classList.toggle('font-semibold', isMatch);
+        btn.classList.toggle('text-emeraldMint-text', !isMatch);
+      });
+    }
+
+    function onTopicSelectChange() {
+      const sel = document.getElementById('topicSelect');
+      const tp = sel.value;
+      if (!tp) {
+        applyTopicSelection('', 1, D.length);
+        return;
+      }
+      const nums = D.filter(q => q.topic === tp).map(q => q.n);
+      applyTopicSelection(tp, Math.min(...nums), Math.max(...nums));
+    }
+
+    let session = {
+      mode: 'practice',
+      title: '',
+      questions: [],
+      currentIndex: 0,
+      submitted: false,
+      timerInterval: null,
+      secondsLeft: 0,
+      totalSeconds: 0
+    };
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function prepareQuestionSet(rawList, shuffleQ, shuffleA) {
+      let list = shuffleQ ? shuffleArray(rawList) : [...rawList];
+      return list.map(item => {
+        let mappedOptions = item.options.map((optText, idx) => ({
+          text: optText,
+          isCorrect: idx === item.c
+        }));
+        if (shuffleA) {
+          mappedOptions = shuffleArray(mappedOptions);
+        }
+        return {
+          id: item.n,
+          topic: item.topic,
+          q: item.t,
+          note: item.note,
+          options: mappedOptions,
+          userSelected: null
+        };
+      });
+    }
+
+    function switchView(viewId) {
+      ['dashboardView', 'quizView', 'resultView'].forEach(id => {
+        document.getElementById(id).classList.toggle('hidden', id !== viewId);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateDashboardStats() {
+      document.getElementById('statDone').textContent = userProgress.doneIds.length;
+      document.getElementById('statAccuracy').textContent = `${userProgress.lastAccuracy}%`;
+      document.getElementById('statWrongCount').textContent = userProgress.wrongIds.length;
+      document.getElementById('badgeWrong').textContent = userProgress.wrongIds.length;
+      document.getElementById('badgeStarred').textContent = userProgress.starredIds.length;
+    }
+
+    function startPractice() {
+      const maxLen = D.length;
+      let from = parseInt(document.getElementById('practiceFrom').value, 10) || 1;
+      let to = parseInt(document.getElementById('practiceTo').value, 10) || maxLen;
+      from = Math.max(1, Math.min(maxLen, from));
+      to = Math.max(from, Math.min(maxLen, to));
+
+      document.getElementById('practiceFrom').value = from;
+      document.getElementById('practiceTo').value = to;
+
+      const selectedTopic = document.getElementById('topicSelect').value;
+      const shuffleQ = document.getElementById('practiceShuffleQ').checked;
+      const shuffleA = document.getElementById('practiceShuffleA').checked;
+
+      const filtered = D.filter(q => q.n >= from && q.n <= to && (!selectedTopic || q.topic === selectedTopic));
+      if (filtered.length === 0) {
+        showAlertModal("Không có câu hỏi phù hợp", "Khoảng câu hoặc chủ đề bạn chọn không có câu hỏi nào. Hãy điều chỉnh lại nhé!");
+        return;
+      }
+
+      const labelTitle = selectedTopic
+        ? `Luyện tập · ${selectedTopic.replace(/\s*\(.*?\)/g, '')} (${filtered.length} câu)`
+        : `Luyện tập (Câu ${from}–${to})`;
+
+      launchSession({
+        mode: 'practice',
+        title: labelTitle,
+        questions: prepareQuestionSet(filtered, shuffleQ, shuffleA),
+        minutes: 0
+      });
+    }
+
+    function startExam() {
+      const maxLen = D.length;
+      let count = parseInt(document.getElementById('examCount').value, 10) || 40;
+      let minutes = parseInt(document.getElementById('examMinutes').value, 10) || 30;
+      count = Math.max(5, Math.min(maxLen, count));
+      minutes = Math.max(1, Math.min(180, minutes));
+
+      document.getElementById('examCount').value = count;
+      document.getElementById('examMinutes').value = minutes;
+
+      const shuffleA = document.getElementById('examShuffleA').checked;
+      const picked = shuffleArray(D).slice(0, count);
+
+      launchSession({
+        mode: 'exam',
+        title: `Thi thử (${count} câu)`,
+        questions: prepareQuestionSet(picked, false, shuffleA),
+        minutes: minutes
+      });
+    }
+
+    function startWrongReview() {
+      if (userProgress.wrongIds.length === 0) {
+        showAlertModal("Chưa có câu sai", "Tuyệt vời! Bạn hiện không có câu sai nào trong danh sách cần ôn.");
+        return;
+      }
+      const shuffleA = document.getElementById('smartShuffleA').checked;
+      const filtered = D.filter(q => userProgress.wrongIds.includes(q.n));
+      launchSession({
+        mode: 'practice',
+        title: `Ôn tập câu sai (${filtered.length} câu)`,
+        questions: prepareQuestionSet(filtered, true, shuffleA),
+        minutes: 0
+      });
+    }
+
+    function startStarredReview() {
+      if (userProgress.starredIds.length === 0) {
+        showAlertModal("Chưa có câu đánh dấu", "Bạn chưa đánh dấu câu nào. Hãy nhấn nút ★ Đánh dấu trong lúc làm bài để lưu câu khó nhé!");
+        return;
+      }
+      const shuffleA = document.getElementById('smartShuffleA').checked;
+      const filtered = D.filter(q => userProgress.starredIds.includes(q.n));
+      launchSession({
+        mode: 'practice',
+        title: `Câu đã đánh dấu ★ (${filtered.length} câu)`,
+        questions: prepareQuestionSet(filtered, false, shuffleA),
+        minutes: 0
+      });
+    }
+
+    function launchSession({ mode, title, questions, minutes }) {
+      if (session.timerInterval) clearInterval(session.timerInterval);
+
+      session = {
+        mode,
+        title,
+        questions,
+        currentIndex: 0,
+        submitted: false,
+        timerInterval: null,
+        secondsLeft: minutes * 60,
+        totalSeconds: minutes * 60
+      };
+
+      // Reset confirm state on submit button
+      const submitBtn = document.getElementById('btnSubmitExam');
+      submitBtn.dataset.confirm = '';
+      submitBtn.textContent = 'Nộp bài';
+
+      switchView('quizView');
+      document.getElementById('quizModeTitle').textContent = title;
+
+      const timerBox = document.getElementById('examTimerBox');
+
+      if (mode === 'exam') {
+        timerBox.classList.remove('hidden');
+        timerBox.classList.add('flex');
+        submitBtn.classList.remove('hidden');
+        updateTimerDisplay();
+        session.timerInterval = setInterval(() => {
+          session.secondsLeft--;
+          updateTimerDisplay();
+          if (session.secondsLeft <= 0) {
+            clearInterval(session.timerInterval);
+            showResultScreen(true);
+          }
+        }, 1000);
+      } else {
+        timerBox.classList.add('hidden');
+        timerBox.classList.remove('flex');
+        submitBtn.classList.add('hidden');
+      }
+
+      renderQuestion();
+      renderGrid();
+    }
+
+    function updateTimerDisplay() {
+      const m = Math.floor(Math.max(0, session.secondsLeft) / 60);
+      const s = Math.max(0, session.secondsLeft) % 60;
+      const timerBox = document.getElementById('examTimerBox');
+      document.getElementById('examTimerText').textContent = 
+        `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+
+      if (session.secondsLeft <= 60) {
+        timerBox.classList.remove('bg-emeraldMint-primary/15', 'border-emeraldMint-primary/50', 'text-emeraldMint-primary');
+        timerBox.classList.add('bg-emeraldMint-coralDark', 'border-emeraldMint-coral', 'text-emeraldMint-coral');
+      } else {
+        timerBox.classList.add('bg-emeraldMint-primary/15', 'border-emeraldMint-primary/50', 'text-emeraldMint-primary');
+        timerBox.classList.remove('bg-emeraldMint-coralDark', 'border-emeraldMint-coral', 'text-emeraldMint-coral');
+      }
+    }
+
+    function exitToDashboard() {
+      if (session.mode === 'exam' && !session.submitted) {
+        showConfirmModal(
+          "Thoát bài thi thử?",
+          "Bài thi thử hiện tại chưa được nộp. Bạn có chắc chắn muốn quay về trang chủ?",
+          () => {
+            if (session.timerInterval) clearInterval(session.timerInterval);
+            switchView('dashboardView');
+            updateDashboardStats();
+          }
+        );
+        return;
+      }
+      if (session.timerInterval) clearInterval(session.timerInterval);
+      switchView('dashboardView');
+      updateDashboardStats();
+    }
+
+    function backToHomeFromResult() {
+      switchView('dashboardView');
+      updateDashboardStats();
+    }
+
+    // =========================================================================
+    // 4. HIỂN THỊ CÂU HỎI, PHẢN HỒI & DỊCH NGHĨA GIẢI THÍCH
+    // =========================================================================
+    function renderQuestion() {
+      const total = session.questions.length;
+      const idx = session.currentIndex;
+      const item = session.questions[idx];
+
+      document.getElementById('quizProgressText').textContent = `Câu ${idx + 1} / ${total}`;
+      document.getElementById('qPartBadge').textContent = item.topic;
+      document.getElementById('qOrigNumber').textContent = `Mã câu trong đề #${item.id}`;
+      document.getElementById('qText').textContent = `Câu ${idx + 1}: ${item.q}`;
+
+      const isStarred = userProgress.starredIds.includes(item.id);
+      const starBtn = document.getElementById('btnStarQuestion');
+      if (isStarred) {
+        starBtn.className = "px-3.5 py-1.5 rounded-xl bg-emeraldMint-amberDark/90 border border-emeraldMint-amber text-xs sm:text-sm font-bold text-emeraldMint-amber transition cursor-pointer";
+        starBtn.textContent = "★ Đã đánh dấu";
+      } else {
+        starBtn.className = "liquid-pill px-3.5 py-1.5 rounded-xl hover:border-emeraldMint-amber text-xs sm:text-sm font-semibold text-emeraldMint-text transition cursor-pointer";
+        starBtn.textContent = "★ Đánh dấu";
+      }
+
+      const container = document.getElementById('optionsContainer');
+      container.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+      const revealAnswer = (session.mode === 'practice' && item.userSelected !== null) || (session.mode === 'exam' && session.submitted);
+
+      item.options.forEach((opt, optIdx) => {
+        const isSelected = item.userSelected === optIdx;
+        let cardClass = "liquid-subglass hover:border-emeraldMint-primary/55 text-emeraldMint-text";
+        let badgeClass = "bg-black/35 border-emeraldMint-primary/30 text-emeraldMint-muted";
+
+        if (revealAnswer) {
+          if (opt.isCorrect) {
+            cardClass = "border-emeraldMint-primary bg-emeraldMint-primary/18 text-emeraldMint-text shadow-[0_0_20px_rgba(46,229,157,0.20)]";
+            badgeClass = "bg-emeraldMint-primary border-emeraldMint-primary text-emeraldMint-darkText font-extrabold";
+          } else if (isSelected && !opt.isCorrect) {
+            cardClass = "border-emeraldMint-coral bg-emeraldMint-coralDark/90 text-emeraldMint-text";
+            badgeClass = "bg-emeraldMint-coral border-emeraldMint-coral text-white font-extrabold";
+          } else {
+            cardClass = "border-emeraldMint-primary/10 bg-black/25 text-emeraldMint-muted opacity-65";
+          }
+        } else if (session.mode === 'exam' && isSelected) {
+          cardClass = "border-emeraldMint-primary bg-emeraldMint-primary/15 text-emeraldMint-text shadow-[0_0_16px_rgba(46,229,157,0.16)]";
+          badgeClass = "bg-emeraldMint-primary border-emeraldMint-primary text-emeraldMint-darkText font-extrabold";
+        }
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.disabled = (session.mode === 'practice' && item.userSelected !== null) || session.submitted;
+        btn.onclick = () => selectAnswer(optIdx);
+        btn.className = `w-full text-left p-3.5 sm:p-4 rounded-xl border transition flex items-start gap-3.5 ${cardClass}`;
+
+        btn.innerHTML = `
+          <span class="w-7 h-7 rounded-lg border flex items-center justify-center text-xs sm:text-sm font-bold shrink-0 mt-0.5 ${badgeClass}">
+            ${letters[optIdx]}
+          </span>
+          <span class="text-sm sm:text-base leading-relaxed flex-1">${escapeHtml(opt.text)}</span>
+        `;
+        container.appendChild(btn);
+      });
+
+      // Instant Feedback + Vietnamese Translation/Explanation Note
+      const fbBox = document.getElementById('instantFeedback');
+      const noteBox = document.getElementById('qNoteBox');
+      if (revealAnswer) {
+        const correctIdx = item.options.findIndex(o => o.isCorrect);
+        const isUserRight = item.userSelected !== null && item.options[item.userSelected].isCorrect;
+        fbBox.classList.remove('hidden');
+        if (isUserRight) {
+          fbBox.className = "mt-4 p-3.5 rounded-xl border border-emeraldMint-primary/50 bg-emeraldMint-primary/12 text-emeraldMint-highlight text-xs sm:text-sm font-medium";
+          fbBox.textContent = `✓ Chính xác! Đáp án đúng là ${letters[correctIdx]}.`;
+        } else {
+          fbBox.className = "mt-4 p-3.5 rounded-xl border border-emeraldMint-coral/50 bg-emeraldMint-coralDark/85 text-rose-200 text-xs sm:text-sm font-medium";
+          fbBox.textContent = `✕ Chưa chính xác. Đáp án đúng là ${letters[correctIdx]}. ${item.options[correctIdx].text}`;
+        }
+
+        if (item.note) {
+          noteBox.textContent = `💡 ${item.note}`;
+          noteBox.classList.remove('hidden');
+        } else {
+          noteBox.classList.add('hidden');
+        }
+      } else {
+        fbBox.classList.add('hidden');
+        noteBox.classList.add('hidden');
+      }
+
+      document.getElementById('btnPrevQ').disabled = idx === 0;
+      const nextBtn = document.getElementById('btnNextQ');
+      if (idx === total - 1) {
+        nextBtn.textContent = session.mode === 'exam' && !session.submitted ? 'Kiểm tra lại' : 'Xem kết quả ✓';
+      } else {
+        nextBtn.textContent = 'Câu tiếp →';
+      }
+    }
+
+    function selectAnswer(optIdx) {
+      const item = session.questions[session.currentIndex];
+      if (optIdx >= item.options.length) return;
+
+      if (session.mode === 'practice') {
+        if (item.userSelected !== null) return;
+        item.userSelected = optIdx;
+        const chosenOpt = item.options[optIdx];
+
+        if (chosenOpt.isCorrect) {
+          playCorrectSound();
+          userProgress.wrongIds = userProgress.wrongIds.filter(id => id !== item.id);
+        } else {
+          playWrongSound();
+          if (!userProgress.wrongIds.includes(item.id)) {
+            userProgress.wrongIds.push(item.id);
+          }
+        }
+
+        if (!userProgress.doneIds.includes(item.id)) {
+          userProgress.doneIds.push(item.id);
+        }
+
+        const answered = session.questions.filter(q => q.userSelected !== null);
+        const correctCount = answered.filter(q => q.options[q.userSelected].isCorrect).length;
+        if (answered.length > 0) {
+          userProgress.lastAccuracy = Math.round((correctCount / answered.length) * 100);
+        }
+
+        saveProgress();
+        renderQuestion();
+        renderGrid();
+      } else if (session.mode === 'exam') {
+        if (session.submitted) return;
+        item.userSelected = optIdx;
+        renderQuestion();
+        renderGrid();
+      }
+    }
+
+    function renderGrid() {
+      const grid = document.getElementById('questionGrid');
+      grid.innerHTML = '';
+
+      const answeredCount = session.questions.filter(q => q.userSelected !== null).length;
+      document.getElementById('gridProgressCounter').textContent = `${answeredCount}/${session.questions.length}`;
+
+      session.questions.forEach((item, idx) => {
+        const isCurrent = idx === session.currentIndex;
+        const isStarred = userProgress.starredIds.includes(item.id);
+        const hasAnswered = item.userSelected !== null;
+
+        let cellStyle = "bg-black/30 border-emeraldMint-primary/20 text-emeraldMint-muted hover:border-emeraldMint-primary/60";
+
+        if (session.mode === 'practice' && hasAnswered) {
+          const isRight = item.options[item.userSelected].isCorrect;
+          cellStyle = isRight
+            ? "bg-emeraldMint-primary/20 border-emeraldMint-primary text-emeraldMint-highlight font-bold"
+            : "bg-emeraldMint-coralDark border-emeraldMint-coral text-emeraldMint-coral font-bold";
+        } else if (session.mode === 'exam') {
+          if (session.submitted) {
+            if (hasAnswered && item.options[item.userSelected].isCorrect) {
+              cellStyle = "bg-emeraldMint-primary/20 border-emeraldMint-primary text-emeraldMint-highlight font-bold";
+            } else {
+              cellStyle = "bg-emeraldMint-coralDark border-emeraldMint-coral text-emeraldMint-coral font-bold";
+            }
+          } else if (hasAnswered) {
+            cellStyle = "bg-emeraldMint-primary/20 border-emeraldMint-primary text-emeraldMint-highlight font-bold";
+          }
+        }
+
+        if (isStarred && !hasAnswered && !session.submitted) {
+          cellStyle = "bg-emeraldMint-amberDark border-emeraldMint-amber text-emeraldMint-amber font-bold";
+        }
+
+        if (isCurrent) {
+          cellStyle += " ring-2 ring-emeraldMint-text border-emeraldMint-text";
+        }
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => {
+          session.currentIndex = idx;
+          renderQuestion();
+          renderGrid();
+        };
+        btn.className = `relative h-9 rounded-lg border text-xs font-semibold flex items-center justify-center transition cursor-pointer ${cellStyle}`;
+        btn.innerHTML = `
+          <span>${idx + 1}</span>
+          ${isStarred ? '<span class="absolute -top-1 -right-1 text-[9px] text-emeraldMint-amber">★</span>' : ''}
+        `;
+        grid.appendChild(btn);
+      });
+
+      const activeCell = grid.children[session.currentIndex];
+      if (activeCell) {
+        activeCell.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      }
+    }
+
+    function prevQuestion() {
+      if (session.currentIndex > 0) {
+        session.currentIndex--;
+        renderQuestion();
+        renderGrid();
+      }
+    }
+
+    function nextQuestion() {
+      if (session.currentIndex < session.questions.length - 1) {
+        session.currentIndex++;
+        renderQuestion();
+        renderGrid();
+      } else if (session.mode === 'practice') {
+        showResultScreen(false);
+      }
+    }
+
+    function toggleStarCurrent() {
+      const item = session.questions[session.currentIndex];
+      const exists = userProgress.starredIds.includes(item.id);
+      if (exists) {
+        userProgress.starredIds = userProgress.starredIds.filter(id => id !== item.id);
+      } else {
+        userProgress.starredIds.push(item.id);
+      }
+      saveProgress();
+      renderQuestion();
+      renderGrid();
+    }
+
+    // Two-click confirmation on "Nộp bài" (matching original behavior)
+    let submitResetTimeout = null;
+    function handleSubmitExamClick() {
+      const btn = document.getElementById('btnSubmitExam');
+      if (btn.dataset.confirm !== '1') {
+        btn.dataset.confirm = '1';
+        const unanswered = session.questions.filter(q => q.userSelected === null).length;
+        btn.textContent = unanswered > 0 ? `Còn ${unanswered} câu trống · Bấm lần nữa để nộp` : 'Bấm lần nữa để nộp bài';
+        if (submitResetTimeout) clearTimeout(submitResetTimeout);
+        submitResetTimeout = setTimeout(() => {
+          btn.dataset.confirm = '';
+          btn.textContent = 'Nộp bài';
+        }, 4000);
+        return;
+      }
+      if (submitResetTimeout) clearTimeout(submitResetTimeout);
+      btn.dataset.confirm = '';
+      btn.textContent = 'Nộp bài';
+      showResultScreen(false);
+    }
+
+    // Two-click confirmation on "Xóa tiến độ" (matching original behavior)
+    let resetProgressTimeout = null;
+    function handleResetProgressClick() {
+      const btn = document.getElementById('btnResetProgress');
+      if (btn.dataset.confirm !== '1') {
+        btn.dataset.confirm = '1';
+        btn.textContent = 'Bấm lần nữa để xác nhận xóa';
+        btn.classList.add('border-emeraldMint-coral', 'text-emeraldMint-coral');
+        if (resetProgressTimeout) clearTimeout(resetProgressTimeout);
+        resetProgressTimeout = setTimeout(() => {
+          btn.dataset.confirm = '';
+          btn.textContent = 'Xóa tiến độ';
+          btn.classList.remove('border-emeraldMint-coral', 'text-emeraldMint-coral');
+        }, 4000);
+        return;
+      }
+      if (resetProgressTimeout) clearTimeout(resetProgressTimeout);
+      btn.dataset.confirm = '';
+      btn.textContent = 'Xóa tiến độ';
+      btn.classList.remove('border-emeraldMint-coral', 'text-emeraldMint-coral');
+
+      userProgress.doneIds = [];
+      userProgress.wrongIds = [];
+      userProgress.starredIds = [];
+      userProgress.lastAccuracy = 0;
+      saveProgress();
+    }
+
+    // =========================================================================
+    // 5. MÀN HÌNH KẾT QUẢ TỔNG HỢP & CHI TIẾT
+    // =========================================================================
+    function showResultScreen(isTimeUp = false) {
+      if (session.timerInterval) clearInterval(session.timerInterval);
+
+      if (session.mode === 'exam' && !session.submitted) {
+        session.submitted = true;
+        session.questions.forEach(item => {
+          const isCorrect = item.userSelected !== null && item.options[item.userSelected].isCorrect;
+          if (isCorrect) {
+            userProgress.wrongIds = userProgress.wrongIds.filter(id => id !== item.id);
+          } else if (!userProgress.wrongIds.includes(item.id)) {
+            userProgress.wrongIds.push(item.id);
+          }
+          if (!userProgress.doneIds.includes(item.id)) {
+            userProgress.doneIds.push(item.id);
+          }
+        });
+      }
+
+      const evaluatedItems = session.mode === 'exam'
+        ? session.questions
+        : session.questions.filter(q => q.userSelected !== null);
+
+      const total = evaluatedItems.length;
+      const correctCount = evaluatedItems.filter(q => q.userSelected !== null && q.options[q.userSelected].isCorrect).length;
+      const accuracy = total > 0 ? Math.round((correctCount / total) * 100) : 0;
+      const score10 = total > 0 ? ((correctCount / total) * 10).toFixed(2) : "0.00";
+
+      if (total > 0) {
+        userProgress.lastAccuracy = accuracy;
+      }
+      saveProgress();
+
+      if (accuracy >= 50) {
+        playCorrectSound();
+      } else {
+        playWrongSound();
+      }
+
+      document.getElementById('resScoreBig').textContent = `${correctCount} / ${total} (${accuracy}%)`;
+
+      if (session.mode === 'exam') {
+        const elapsed = session.totalSeconds - Math.max(0, session.secondsLeft);
+        const mins = Math.floor(elapsed / 60);
+        const secs = elapsed % 60;
+        document.getElementById('resSubText').textContent =
+          `${isTimeUp ? 'Hết giờ làm bài! ' : ''}Điểm quy đổi thang 10: ${score10} · Thời gian hoàn thành: ${mins} phút ${secs} giây`;
+      } else {
+        document.getElementById('resSubText').textContent =
+          `Điểm quy đổi thang 10: ${score10} · Tính trên ${total} câu bạn đã trả lời trong phiên luyện tập`;
+      }
+
+      document.getElementById('btnResultRetryWrong').disabled = userProgress.wrongIds.length === 0;
+      document.getElementById('resDetailCount').textContent = `${total} câu đã chấm`;
+
+      const listEl = document.getElementById('resultDetailList');
+      listEl.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+
+      if (evaluatedItems.length === 0) {
+        listEl.innerHTML = `<div class="liquid-subglass p-4 rounded-xl text-sm text-emeraldMint-muted text-center">Chưa có câu nào được trả lời trong phiên này.</div>`;
+      } else {
+        evaluatedItems.forEach((item, idx) => {
+          const correctIdx = item.options.findIndex(o => o.isCorrect);
+          const isRight = item.userSelected !== null && item.options[item.userSelected].isCorrect;
+          const userText = item.userSelected !== null
+            ? `${letters[item.userSelected]}. ${item.options[item.userSelected].text}`
+            : "(Bỏ trống)";
+          const correctText = `${letters[correctIdx]}. ${item.options[correctIdx].text}`;
+
+          const card = document.createElement('div');
+          card.className = `liquid-subglass p-4 rounded-xl border ${isRight ? 'border-emeraldMint-primary/35' : 'border-emeraldMint-coral/40'} space-y-2`;
+          card.innerHTML = `
+            <div class="flex items-center justify-between gap-2 text-xs text-emeraldMint-muted flex-wrap">
+              <span>${escapeHtml(item.topic)} · Mã câu #${item.id}</span>
+              <span class="font-bold ${isRight ? 'text-emeraldMint-primary' : 'text-emeraldMint-coral'}">${isRight ? '✓ Đúng' : '✕ Sai'}</span>
+            </div>
+            <div class="text-sm sm:text-base font-semibold text-emeraldMint-text">Câu ${idx + 1}: ${escapeHtml(item.q)}</div>
+            <div class="text-xs sm:text-sm ${isRight ? 'text-emeraldMint-highlight' : 'text-emeraldMint-coral'}">
+              Bạn chọn: ${escapeHtml(userText)}
+            </div>
+            ${!isRight ? `<div class="text-xs sm:text-sm text-emeraldMint-primary font-semibold">Đáp án đúng: ${escapeHtml(correctText)}</div>` : ''}
+            ${item.note ? `<div class="p-3 rounded-lg bg-emeraldMint-primary/10 border-l-3 border-emeraldMint-primary text-xs sm:text-sm text-emeraldMint-text leading-relaxed">💡 ${escapeHtml(item.note)}</div>` : ''}
+          `;
+          listEl.appendChild(card);
+        });
+      }
+
+      switchView('resultView');
+    }
+
+    // =========================================================================
+    // 6. MODAL & PHÍM TẮT
+    // =========================================================================
+    function showConfirmModal(title, message, onConfirm) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalMessage').textContent = message;
+      const cancelBtn = document.getElementById('modalCancelBtn');
+      const confirmBtn = document.getElementById('modalConfirmBtn');
+      cancelBtn.classList.remove('hidden');
+      confirmBtn.textContent = 'Đồng ý';
+      confirmBtn.onclick = () => {
+        closeModal();
+        if (onConfirm) onConfirm();
+      };
+      document.getElementById('customModal').classList.remove('hidden');
+    }
+
+    function showAlertModal(title, message) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalMessage').textContent = message;
+      const cancelBtn = document.getElementById('modalCancelBtn');
+      const confirmBtn = document.getElementById('modalConfirmBtn');
+      cancelBtn.classList.add('hidden');
+      confirmBtn.textContent = 'Đóng';
+      confirmBtn.onclick = () => closeModal();
+      document.getElementById('customModal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('customModal').classList.add('hidden');
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (!document.getElementById('customModal').classList.contains('hidden')) {
+        if (e.key === 'Escape') closeModal();
+        return;
+      }
+      if (document.getElementById('quizView').classList.contains('hidden')) return;
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+
+      const key = e.key.toUpperCase();
+      if (key === '1' || key === 'A') selectAnswer(0);
+      else if (key === '2' || key === 'B') selectAnswer(1);
+      else if (key === '3' || key === 'C') selectAnswer(2);
+      else if (key === '4' || key === 'D') selectAnswer(3);
+      else if (e.key === 'ArrowLeft') prevQuestion();
+      else if (e.key === 'ArrowRight') nextQuestion();
+    });
+
+    window.addEventListener('DOMContentLoaded', loadProgress);
+  </script>
+</body>
+</html>
