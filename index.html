@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nguyễn Văn A - Frontend Developer</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 dark:bg-gray-900 dark:text-gray-100 transition-colors duration-300">
+
+    <!-- Header Navigation -->
+    <header class="fixed w-full top-0 z-50 bg-white/80 dark:bg-gray-900/80 backdrop-blur-md border-b border-gray-100 dark:border-gray-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex-shrink-0 font-bold text-xl tracking-wider text-brand-700 dark:text-brand-600">
+                    K-Tech
+                </div>
+
+                <!-- Desktop Navigation Menu -->
+                <nav class="hidden md:flex space-x-8 text-sm font-medium">
+                    <a href="#about" class="hover:text-brand-600 dark:hover:text-brand-500 transition-colors">Giới thiệu</a>
+                    <a href="#skills" class="hover:text-brand-600 dark:hover:text-brand-500 transition-colors">Kỹ năng</a>
+                    <a href="#projects" class="hover:text-brand-600 dark:hover:text-brand-500 transition-colors">Dự án</a>
+                    <a href="#contact" class="hover:text-brand-600 dark:hover:text-brand-500 transition-colors">Liên hệ</a>
+                </nav>
+
+                <!-- Actions: Dark Mode Toggle & Mobile Menu Button -->
+                <div class="flex items-center space-x-4">
+                    <button id="theme-toggle" aria-label="Toggle Theme" class="p-2 text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg text-sm transition-colors">
+                        <i id="theme-toggle-dark-icon" class="fas fa-moon hidden text-lg"></i>
+                        <i id="theme-toggle-light-icon" class="fas fa-sun hidden text-lg text-amber-400"></i>
+                    </button>
+
+                    <button id="mobile-menu-btn" aria-label="Open Menu" class="md:hidden p-2 text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-gray-900 border-b border-gray-100 dark:border-gray-800 px-4 pt-2 pb-4 space-y-3">
+            <a href="#about" class="block text-gray-600 dark:text-gray-300 hover:text-brand-600 dark:hover:text-brand-500 py-1">Giới thiệu</a>
+            <a href="#skills" class="block text-gray-600 dark:text-gray-300 hover:text-brand-600 dark:hover:text-brand-500 py-1">Kỹ năng</a>
+            <a href="#projects" class="block text-gray-600 dark:text-gray-300 hover:text-brand-600 dark:hover:text-brand-500 py-1">Dự án</a>
+            <a href="#contact" class="block text-gray-600 dark:text-gray-300 hover:text-brand-600 dark:hover:text-brand-500 py-1">Liên hệ</a>
+        </div>
+    </header>
+
+    <!-- Hero / About Section -->
+    <section id="about" class="pt-32 pb-20 md:pt-40 md:pb-28">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-12">
+                <div class="flex-1 text-center md:text-left space-y-6">
+                    <span class="px-3 py-1 bg-brand-50 dark:bg-brand-700/20 text-brand-600 dark:text-brand-500 rounded-full text-xs font-semibold tracking-wide uppercase">
+                        Xin chào, tôi là
+                    </span>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight whitespace-nowrap">
+                        Nguyễn Thạch Khánh
+                    </h1>
+                    <p class="text-xl font-medium text-brand-600 dark:text-brand-500">
+                        Sinh viên EPU / Khoa điều khiển và tự động hóa
+                    </p>
+                    <p class="text-gray-600 dark:text-gray-400 text-lg max-w-2xl leading-relaxed">
+                        Tôi tập trung vào việc tạo ra các trải nghiệm giao diện người dùng trực quan, hiện đại và tối ưu hóa hiệu suất ứng dụng web.
+                    </p>
+                    <div class="flex flex-wrap justify-center md:justify-start gap-4 pt-4">
+                        <a href="#contact" class="px-6 py-3 bg-brand-600 hover:bg-brand-700 text-white font-medium rounded-lg shadow-lg shadow-brand-500/30 transition-all duration-200 transform hover:-translate-y-0.5">
+                            Liên hệ ngay
+                        </a>
+                        <a href="#projects" class="px-6 py-3 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-200 border border-gray-200 dark:border-gray-700 font-medium rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+                            Xem dự án
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Avatar Container -->
+                <div class="flex-1 flex justify-center">
+                    <div class="relative w-64 h-64 sm:w-80 sm:h-80 rounded-full p-2 bg-gradient-to-tr from-brand-500 to-purple-500 shadow-2xl">
+                        <img src="https://i.postimg.cc/QCSkppYc/IMG-E0173-cropped.jpg" 
+                             alt="Avatar Profile" 
+                             class="w-full h-full object-cover rounded-full border-4 border-white dark:border-gray-900">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 bg-white dark:bg-gray-800/50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <h2 class="text-3xl font-bold tracking-tight sm:text-4xl">Kỹ năng chuyên môn</h2>
+                <p class="mt-4 text-gray-600 dark:text-gray-400">Công nghệ và công cụ tôi sử dụng hàng ngày để xây dựng sản phẩm.</p>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <!-- Skill 1 -->
+                <div class="p-6 bg-gray-50 dark:bg-gray-800 rounded-xl border border-gray-100 dark:border-gray-700/50 text-center hover:border-brand-500 transition-all duration-300 hover:shadow-lg group">
+                    <i class="fab fa-html5 text-4xl text-orange-500 mb-3 group-hover:scale-110 transition-transform"></i>
+                    <h3 class="font-semibold text-lg">HTML5</h3>
+                    <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Cấu trúc ngữ nghĩa</p>
+                </div>
+
+                <!-- Skill 2 -->
+                <div class="p-6 bg-gray-50 dark:bg-gray-800 rounded-xl border border-gray-100 dark:border-gray-700/50 text-center hover:border-brand-500 transition-all duration-300 hover:shadow-lg group">
+                    <i class="fab fa-css3-alt text-4xl text-blue-500 mb-3 group-hover:scale-110 transition-transform"></i>
+                    <h3 class="font-semibold text-lg">CSS3 / Tailwind</h3>
+                    <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Giao diện Responsive</p>
+                </div>
+
+                <!-- Skill 3 -->
+                <div class="p-6 bg-gray-50 dark:bg-gray-800 rounded-xl border border-gray-100 dark:border-gray-700/50 text-center hover:border-brand-500 transition-all duration-300 hover:shadow-lg group">
+                    <i class="fab fa-js text-4xl text-yellow-400 mb-3 group-hover:scale-110 transition-transform"></i>
+                    <h3 class="font-semibold text-lg">JavaScript</h3>
+                    <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">ES6+ & Xử lý sự kiện</p>
+                </div>
+
+                <!-- Skill 4 -->
+                <div class="p-6 bg-gray-50 dark:bg-gray-800 rounded-xl border border-gray-100 dark:border-gray-700/50 text-center hover:border-brand-500 transition-all duration-300 hover:shadow-lg group">
+                    <i class="fab fa-react text-4xl text-cyan-400 mb-3 group-hover:scale-110 transition-transform"></i>
+                    <h3 class="font-semibold text-lg">React</h3>
+                    <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Xây dựng Component</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <h2 class="text-3xl font-bold tracking-tight sm:text-4xl">Các dự án ma</h2>
+                <p class="mt-4 text-gray-600 dark:text-gray-400">Một số sản phẩm thực tế tôi đã thiết kế và lập trình.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project 1 -->
+                <div class="bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-md border border-gray-100 dark:border-gray-700 flex flex-col">
+                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=500" alt="Dashboard App" class="w-full h-48 object-cover">
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs font-semibold text-brand-600 dark:text-brand-500 uppercase tracking-wider">Web Application</span>
+                            <h3 class="text-xl font-bold mt-1">Analytics Dashboard</h3>
+                            <p class="text-gray-600 dark:text-gray-400 text-sm mt-2">Bảng điều khiển quản lý và phân tích dữ liệu bán hàng thời gian thực.</p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-gray-100 dark:border-gray-700/50 flex justify-between items-center">
+                            <span class="text-xs text-gray-500 dark:text-gray-400">React • Tailwind</span>
+                            <a href="#" class="text-brand-600 dark:text-brand-500 hover:underline text-sm font-medium">Chi tiết &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-md border border-gray-100 dark:border-gray-700 flex flex-col">
+                    <img src="https://images.unsplash.com/photo-1557821552-17105176677c?auto=format&fit=crop&q=80&w=500" alt="E-commerce Store" class="w-full h-48 object-cover">
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs font-semibold text-brand-600 dark:text-brand-500 uppercase tracking-wider">E-Commerce</span>
+                            <h3 class="text-xl font-bold mt-1">Fashion Store</h3>
+                            <p class="text-gray-600 dark:text-gray-400 text-sm mt-2">Website thương mại điện tử mua sắm quần áo chuẩn SEO và tối ưu UI/UX.</p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-gray-100 dark:border-gray-700/50 flex justify-between items-center">
+                            <span class="text-xs text-gray-500 dark:text-gray-400">HTML • CSS • JS</span>
+                            <a href="#" class="text-brand-600 dark:text-brand-500 hover:underline text-sm font-medium">Chi tiết &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-md border border-gray-100 dark:border-gray-700 flex flex-col">
+                    <img src="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&q=80&w=500" alt="Portfolio Website" class="w-full h-48 object-cover">
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs font-semibold text-brand-600 dark:text-brand-500 uppercase tracking-wider">Landing Page</span>
+                            <h3 class="text-xl font-bold mt-1">SaaS Product Landing</h3>
+                            <p class="text-gray-600 dark:text-gray-400 text-sm mt-2">Trang giới thiệu sản phẩm công nghệ với chuyển động hiệu ứng mượt mà.</p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-gray-100 dark:border-gray-700/50 flex justify-between items-center">
+                            <span class="text-xs text-gray-500 dark:text-gray-400">Tailwind • JS</span>
+                            <a href="#" class="text-brand-600 dark:text-brand-500 hover:underline text-sm font-medium">Chi tiết &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-white dark:bg-gray-800/50">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold tracking-tight sm:text-4xl">Liên hệ với tôi</h2>
+                <p class="mt-4 text-gray-600 dark:text-gray-400">Bạn có ý tưởng dự án mới? Hãy gửi tin nhắn cho tôi ngay nhé.</p>
+            </div>
+
+            <form class="space-y-6 bg-gray-50 dark:bg-gray-800 p-8 rounded-2xl border border-gray-100 dark:border-gray-700" onsubmit="event.preventDefault(); alert('Cảm ơn bạn đã gửi tin nhắn!');">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Họ và tên</label>
+                        <input type="text" required placeholder="Nguyễn Văn A" class="w-full px-4 py-3 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 focus:ring-2 focus:ring-brand-500 outline-none transition-all">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Email</label>
+                        <input type="email" required placeholder="email@example.com" class="w-full px-4 py-3 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 focus:ring-2 focus:ring-brand-500 outline-none transition-all">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-2">Nội dung tin nhắn</label>
+                    <textarea rows="4" required placeholder="Tôi muốn trao đổi về dự án..." class="w-full px-4 py-3 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 focus:ring-2 focus:ring-brand-500 outline-none transition-all"></textarea>
+                </div>
+                <button type="submit" class="w-full py-3 bg-brand-600 hover:bg-brand-700 text-white font-medium rounded-lg shadow-lg shadow-brand-500/30 transition-all">
+                    Gửi tin nhắn
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer mẫu mới -->
+    <footer class="bg-gray-950 text-gray-400 py-12 border-t border-gray-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-8">
+                <div>
+                    <h3 class="text-white text-xl font-bold">Nguyễn Thạch Khánh</h3>
+                    <p class="text-sm mt-1 text-gray-400">Thiết kế & Lập trình ứng dụng web. </p>
+                </div>
+                <div class="text-sm">
+                    <span class="text-gray-400 mr-2">Gửi lời nhắn cho tôi tại:</span>
+                    <a href="mailto:khanhnguyenthach8@gmail.com" class="text-sky-400 hover:underline font-medium">nguyenthachkhanh8@email.com</a>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800/80 pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-gray-500 gap-4">
+                <p>&copy; 2026 Nguyễn Thạch Khánh. Bảo lưu mọi quyền .</p>
+                <div class="flex space-x-6">
+                    <a href="#" class="hover:text-gray-300 transition-colors">Quyền riêng tư</a>
+                    <a href="#" class="hover:text-gray-300 transition-colors">Điều khoản</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript logic cho Dark/Light Mode và Mobile Menu -->
+    <script>
+        // Dark Mode Logic
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const darkIcon = document.getElementById('theme-toggle-dark-icon');
+        const lightIcon = document.getElementById('theme-toggle-light-icon');
+
+        if (localStorage.getItem('color-theme') === 'dark' || (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+            lightIcon.classList.remove('hidden');
+        } else {
+            document.documentElement.classList.remove('dark');
+            darkIcon.classList.remove('hidden');
+        }
+
+        themeToggleBtn.addEventListener('click', function() {
+            darkIcon.classList.toggle('hidden');
+            lightIcon.classList.toggle('hidden');
+
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.setItem('color-theme', 'light');
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.setItem('color-theme', 'dark');
+            }
+        });
+
+        // Mobile Menu Logic
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+    </script>
+</body>
+</html>
