@@ -3,16 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NTK</title>
+    <title>NTK • iOS 26 Liquid Glass</title>
     
     <meta name="apple-mobile-web-app-title" content="NTK">
     <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
     <!-- Icon cho màn hình chính iPhone -->
     <link rel="apple-touch-icon" href="logobannhubanfc.png">
     <link rel="apple-touch-icon" sizes="180x180" href="logobannhubanfc.png">
-
-    <!-- Icon cho trình duyệt / tab web -->
     <link rel="icon" type="image/png" href="logobannhubanfc.png">
     
     <!-- Google Fonts: Inter & Plus Jakarta Sans -->
@@ -20,6 +19,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
     
+    <!-- GSAP Animation Library (Hiệu ứng mượt chuẩn vật lý iOS) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -28,8 +30,8 @@
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', '-apple-system', 'sans-serif'],
                     },
                     colors: {
                         emeraldGlow: {
@@ -44,30 +46,12 @@
                             800: '#065f46',
                             900: '#064e3b',
                         }
-                    },
-                    animation: {
-                        'blob': 'blob 12s infinite alternate',
-                        'blob-reverse': 'blobReverse 15s infinite alternate',
-                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-                    },
-                    keyframes: {
-                        blob: {
-                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
-                            '33%': { transform: 'translate(35px, -45px) scale(1.08)' },
-                            '66%': { transform: 'translate(-25px, 25px) scale(0.95)' },
-                            '100%': { transform: 'translate(15px, -15px) scale(1.03)' },
-                        },
-                        blobReverse: {
-                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
-                            '50%': { transform: 'translate(-40px, 30px) scale(1.1)' },
-                            '100%': { transform: 'translate(30px, -20px) scale(0.95)' },
-                        }
                     }
                 }
             }
         }
 
-        // Khai báo sớm hàm xử lý lỗi ảnh đại diện trước khi trình duyệt phân tích thẻ <img>
+        // Xử lý fallback ảnh đại diện an toàn
         window.handleAvatarError = function(imgEl) {
             const fallbackPaths = [
                 './20240506_012900000_iOS_4.jpg',
@@ -90,72 +74,131 @@
 
     <style>
         /* ==========================================================================
-           APPLE LIQUID GLASS DESIGN SYSTEM & CUSTOM STYLES
+           1. iOS 26 LIQUID GLASS DESIGN SYSTEM (Trong suốt + Mờ + Phản chiếu động)
            ========================================================================== */
         :root {
             /* Light Mode: Pastel Mint & Fresh Emerald */
-            --bg-gradient: linear-gradient(135deg, #e8f8f0 0%, #f0fdf6 45%, #dff5ea 100%);
-            --glass-bg: rgba(255, 255, 255, 0.58);
-            --glass-bg-hover: rgba(255, 255, 255, 0.78);
-            --glass-border: rgba(255, 255, 255, 0.85);
-            --glass-border-accent: rgba(16, 185, 129, 0.35);
-            --glass-shadow: 0 10px 35px -5px rgba(6, 78, 59, 0.08), inset 0 1px 1px rgba(255, 255, 255, 0.9);
-            --glass-shadow-hover: 0 20px 45px -10px rgba(16, 185, 129, 0.2), inset 0 1px 1px rgba(255, 255, 255, 1);
-            --nav-bg: rgba(244, 252, 248, 0.72);
+            --bg-gradient: radial-gradient(circle at 15% 15%, #e6fbf0 0%, #f3fdf8 48%, #daf4e8 100%);
+            --glass-bg: rgba(255, 255, 255, 0.56);
+            --glass-bg-elevated: rgba(255, 255, 255, 0.78);
+            --glass-border: rgba(255, 255, 255, 0.88);
+            --glass-border-accent: rgba(16, 185, 129, 0.42);
+            --glass-shadow: 
+                0 12px 36px -6px rgba(6, 78, 59, 0.09),
+                inset 0 1.5px 1.5px rgba(255, 255, 255, 0.95),
+                inset 0 -1px 2px rgba(16, 185, 129, 0.12);
+            --glass-shadow-hover: 
+                0 24px 52px -12px rgba(16, 185, 129, 0.24),
+                inset 0 1.5px 2px rgba(255, 255, 255, 1);
+            --nav-bg: rgba(245, 253, 249, 0.68);
             --text-primary: #063729;
             --text-secondary: #3b6356;
             --logo-glow: drop-shadow(0 0 8px rgba(16, 185, 129, 0.45));
+            --specular-color: rgba(255, 255, 255, 0.65);
+            --ios-ease: cubic-bezier(0.32, 0.72, 0, 1);
+            --ios-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
         }
 
         html.dark {
             /* Dark Mode: Deep Obsidian Forest & Neon Emerald */
-            --bg-gradient: linear-gradient(135deg, #040d0a 0%, #071611 50%, #030a07 100%);
-            --glass-bg: rgba(13, 31, 25, 0.52);
-            --glass-bg-hover: rgba(20, 46, 37, 0.68);
-            --glass-border: rgba(52, 211, 153, 0.18);
-            --glass-border-accent: rgba(52, 211, 153, 0.45);
-            --glass-shadow: 0 12px 40px -8px rgba(0, 0, 0, 0.65), inset 0 1px 1px rgba(110, 231, 183, 0.15);
-            --glass-shadow-hover: 0 22px 50px -10px rgba(16, 185, 129, 0.25), inset 0 1px 1px rgba(110, 231, 183, 0.3);
-            --nav-bg: rgba(7, 20, 15, 0.72);
+            --bg-gradient: radial-gradient(circle at 20% 10%, #071d16 0%, #04100c 52%, #020806 100%);
+            --glass-bg: rgba(13, 33, 26, 0.48);
+            --glass-bg-elevated: rgba(18, 44, 35, 0.72);
+            --glass-border: rgba(110, 231, 183, 0.2);
+            --glass-border-accent: rgba(52, 211, 153, 0.5);
+            --glass-shadow: 
+                0 16px 44px -8px rgba(0, 0, 0, 0.7),
+                inset 0 1px 1.5px rgba(167, 243, 208, 0.22),
+                inset 0 -1px 2px rgba(0, 0, 0, 0.45);
+            --glass-shadow-hover: 
+                0 26px 58px -10px rgba(16, 185, 129, 0.28),
+                inset 0 1.5px 2px rgba(167, 243, 208, 0.38);
+            --nav-bg: rgba(6, 19, 14, 0.68);
             --text-primary: #ecfdf5;
             --text-secondary: #94b8ab;
-            --logo-glow: drop-shadow(0 0 12px rgba(52, 211, 153, 0.8));
+            --logo-glow: drop-shadow(0 0 14px rgba(52, 211, 153, 0.85));
+            --specular-color: rgba(110, 231, 183, 0.18);
         }
 
         body {
             background: var(--bg-gradient);
             color: var(--text-primary);
             min-height: 100vh;
-            transition: background 0.45s ease, color 0.3s ease;
+            transition: background 0.5s var(--ios-ease), color 0.35s ease;
             overflow-x: hidden;
         }
 
-        /* Hiệu ứng kính lỏng cốt lõi (Apple Liquid Glass) */
+        /* Chất liệu Liquid Glass cốt lõi với tán xạ ánh sáng & viền kính lỏng */
         .liquid-glass {
+            position: relative;
             background: var(--glass-bg);
-            backdrop-filter: blur(22px) saturate(185%);
-            -webkit-backdrop-filter: blur(22px) saturate(185%);
+            backdrop-filter: blur(26px) saturate(195%) brightness(1.03);
+            -webkit-backdrop-filter: blur(26px) saturate(195%) brightness(1.03);
             border: 1px solid var(--glass-border);
             box-shadow: var(--glass-shadow);
-            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: 
+                background 0.4s var(--ios-ease),
+                border-color 0.4s var(--ios-ease),
+                box-shadow 0.4s var(--ios-ease),
+                transform 0.45s var(--ios-spring);
         }
 
+        /* Hiệu ứng ánh sáng lỏng bám theo con trỏ chuột (Dynamic Specular Glow) */
+        .liquid-spotlight {
+            --mouse-x: 50%;
+            --mouse-y: 50%;
+        }
+        .liquid-spotlight::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background: radial-gradient(
+                360px circle at var(--mouse-x) var(--mouse-y),
+                var(--specular-color),
+                transparent 65%
+            );
+            opacity: 0;
+            transition: opacity 0.35s ease;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .liquid-spotlight:hover::after {
+            opacity: 1;
+        }
+
+        /* Thẻ tương tác kiểu iOS App Card */
+        .liquid-glass-card {
+            cursor: pointer;
+            transform-style: preserve-3d;
+            will-change: transform;
+        }
         .liquid-glass-card:hover {
-            background: var(--glass-bg-hover);
+            background: var(--glass-bg-elevated);
             border-color: var(--glass-border-accent);
             box-shadow: var(--glass-shadow-hover);
-            transform: translateY(-5px);
+            transform: translateY(-6px) scale(1.015);
+        }
+        .liquid-glass-card:active {
+            transform: scale(0.965) !important;
+            transition-duration: 0.15s;
         }
 
+        /* Thanh điều hướng nổi kiểu iOS 26 Floating Glass */
         .liquid-nav {
             background: var(--nav-bg);
-            backdrop-filter: blur(24px) saturate(190%);
-            -webkit-backdrop-filter: blur(24px) saturate(190%);
+            backdrop-filter: blur(28px) saturate(200%);
+            -webkit-backdrop-filter: blur(28px) saturate(200%);
             border-bottom: 1px solid var(--glass-border);
-            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.04);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
         }
 
-        /* Điểm sáng viền kính (Specular highlight) */
+        /* Viên thuốc trượt mượt mà dưới thanh menu (Sliding Glass Pill) */
+        #navSlidingPill {
+            transition: transform 0.45s var(--ios-spring), width 0.4s var(--ios-ease), opacity 0.25s ease;
+        }
+
+        /* Điểm sáng lướt qua bề mặt kính */
         .glass-shine {
             position: relative;
             overflow: hidden;
@@ -164,78 +207,191 @@
             content: '';
             position: absolute;
             top: 0;
-            left: -100%;
-            width: 60%;
+            left: -120%;
+            width: 55%;
             height: 100%;
             background: linear-gradient(
                 90deg,
                 transparent,
-                rgba(255, 255, 255, 0.25),
+                rgba(255, 255, 255, 0.32),
                 transparent
             );
             transform: skewX(-25deg);
-            transition: left 0.7s ease;
+            transition: left 0.75s var(--ios-ease);
             pointer-events: none;
+            z-index: 2;
         }
         .glass-shine:hover::before {
-            left: 150%;
+            left: 160%;
         }
 
         /* Logo Neon Glow */
         .logo-svg-glow {
             filter: var(--logo-glow);
-            transition: transform 0.3s ease, filter 0.3s ease;
+            transition: transform 0.4s var(--ios-spring), filter 0.3s ease;
         }
         .logo-trigger:hover .logo-svg-glow {
-            transform: scale(1.06);
-        }
-
-        /* Tab Transition Animation */
-        .tab-panel {
-            display: none;
-            animation: fadeSlideUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-        .tab-panel.active {
-            display: block;
-        }
-
-        @keyframes fadeSlideUp {
-            from {
-                opacity: 0;
-                transform: translateY(14px) scale(0.99);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0) scale(1);
-            }
-        }
-
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: transparent;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: rgba(16, 185, 129, 0.3);
-            border-radius: 9999px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: rgba(16, 185, 129, 0.55);
+            transform: scale(1.08) rotate(-3deg);
         }
 
         /* ==========================================================================
-           TỰ ĐỘNG THU NHỎ TỶ LỆ 85% TRÊN ĐIỆN THOẠI (IPHONE & ANDROID)
+           2. HIỆU ỨNG MỞ APP KIỂU ZOOM GIỐNG iOS (App-Open Zoom + Spring)
            ========================================================================== */
+        .tab-panel {
+            display: none;
+        }
+        .tab-panel.active {
+            display: block;
+            animation: iosAppZoomIn 0.52s var(--ios-ease) forwards;
+        }
+
+        @keyframes iosAppZoomIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.92) translateY(18px);
+                filter: blur(8px);
+            }
+            65% {
+                opacity: 1;
+                filter: blur(0px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+                filter: blur(0px);
+            }
+        }
+
+        /* Modal App Launch Zoom (Khi mở thẻ môn học / trò chơi / thông báo) */
+        .ios-modal-backdrop {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.35s var(--ios-ease);
+        }
+        .ios-modal-backdrop.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .ios-modal-window {
+            opacity: 0;
+            transform: scale(0.78) translateY(28px);
+            transition: transform 0.48s var(--ios-spring), opacity 0.32s var(--ios-ease);
+        }
+        .ios-modal-backdrop.open .ios-modal-window {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+
+        /* ==========================================================================
+           3. HIỆU ỨNG PARALLAX 3D ĐA LỚP (Theo chuột & nghiêng điện thoại)
+           ========================================================================== */
+        .parallax-stage {
+            perspective: 1200px;
+        }
+        .parallax-card-3d {
+            transform-style: preserve-3d;
+            transition: transform 0.25s ease-out;
+            will-change: transform;
+        }
+        .parallax-layer-front {
+            transform: translateZ(28px);
+        }
+        .parallax-layer-mid {
+            transform: translateZ(14px);
+        }
+        .ambient-orb {
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: transform;
+        }
+
+        /* ==========================================================================
+           4. HIỆU ỨNG BONG BÓNG MESSAGES (iMessage Keyframes & Đuôi bong bóng)
+           ========================================================================== */
+        @keyframes imessagePopLeft {
+            0% {
+                opacity: 0;
+                transform: scale(0.65) translate(-16px, 14px);
+            }
+            70% {
+                opacity: 1;
+                transform: scale(1.03) translate(0, 0);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translate(0, 0);
+            }
+        }
+
+        @keyframes imessagePopRight {
+            0% {
+                opacity: 0;
+                transform: scale(0.65) translate(16px, 14px);
+            }
+            70% {
+                opacity: 1;
+                transform: scale(1.03) translate(0, 0);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translate(0, 0);
+            }
+        }
+
+        .imessage-bubble-in {
+            position: relative;
+            border-radius: 20px 20px 20px 6px;
+            animation: imessagePopLeft 0.44s var(--ios-spring) forwards;
+            transform-origin: bottom left;
+        }
+
+        .imessage-bubble-out {
+            position: relative;
+            border-radius: 20px 20px 6px 20px;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: #ffffff;
+            box-shadow: 0 6px 18px -4px rgba(16, 185, 129, 0.45);
+            animation: imessagePopRight 0.44s var(--ios-spring) forwards;
+            transform-origin: bottom right;
+        }
+
+        /* Dấu 3 chấm đang gõ tin nhắn kiểu iOS */
+        @keyframes typingBounce {
+            0%, 60%, 100% { transform: translateY(0); opacity: 0.45; }
+            30% { transform: translateY(-5px); opacity: 1; }
+        }
+        .typing-dot {
+            animation: typingBounce 1.2s infinite ease-in-out;
+        }
+        .typing-dot:nth-child(2) { animation-delay: 0.16s; }
+        .typing-dot:nth-child(3) { animation-delay: 0.32s; }
+
+        /* Nhấn nút đàn hồi kiểu iOS Tactile */
+        .ios-press {
+            transition: transform 0.35s var(--ios-spring), box-shadow 0.3s ease, background 0.3s ease;
+        }
+        .ios-press:active {
+            transform: scale(0.93) !important;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 7px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(16, 185, 129, 0.32);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(16, 185, 129, 0.58);
+        }
+
+        /* Thu tỷ lệ gọn gàng trên màn hình điện thoại */
         @media screen and (max-width: 767px) {
             html {
-                zoom: 0.85;
-                -webkit-text-size-adjust: 85%;
+                zoom: 0.88;
+                -webkit-text-size-adjust: 88%;
             }
-            /* Đảm bảo chiều cao nền vẫn phủ kín 100% màn hình sau khi thu 85% */
             body {
-                min-height: calc(100vh / 0.85);
+                min-height: calc(100vh / 0.88);
             }
         }
     </style>
@@ -243,30 +399,28 @@
 <body class="antialiased selection:bg-emerald-500/30 selection:text-emerald-900 dark:selection:text-emerald-200">
 
     <!-- ==========================================================================
-         AMBIENT LIQUID BLOBS (Đốm sáng xanh lá di chuyển tạo chiều sâu sau lớp kính)
+         AMBIENT LIQUID BLOBS (Tầng nền chuyển động Parallax đa lớp)
          ========================================================================== -->
-    <div class="fixed inset-0 pointer-events-none overflow-hidden -z-10">
-        <!-- Blob 1: Top Left Mint -->
-        <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-emerald-300/40 dark:bg-emerald-500/20 blur-[95px] animate-blob"></div>
-        <!-- Blob 2: Top Right Neon Green -->
-        <div class="absolute top-1/4 -right-20 w-[28rem] h-[28rem] rounded-full bg-teal-300/35 dark:bg-emerald-400/15 blur-[110px] animate-blob-reverse"></div>
-        <!-- Blob 3: Bottom Center Soft Green -->
-        <div class="absolute -bottom-32 left-1/3 w-[32rem] h-[32rem] rounded-full bg-green-300/40 dark:bg-teal-600/20 blur-[120px] animate-blob"></div>
+    <div id="ambientParallaxLayer" class="fixed inset-0 pointer-events-none overflow-hidden -z-10">
+        <!-- Orb 1: Top Left Mint -->
+        <div data-parallax-depth="0.035" class="ambient-orb absolute -top-24 -left-24 w-[26rem] h-[26rem] rounded-full bg-emerald-300/45 dark:bg-emerald-500/22 blur-[95px]"></div>
+        <!-- Orb 2: Top Right Neon Green -->
+        <div data-parallax-depth="-0.05" class="ambient-orb absolute top-1/4 -right-24 w-[30rem] h-[30rem] rounded-full bg-teal-300/40 dark:bg-emerald-400/18 blur-[115px]"></div>
+        <!-- Orb 3: Bottom Center Soft Green -->
+        <div data-parallax-depth="0.025" class="ambient-orb absolute -bottom-32 left-1/3 w-[34rem] h-[34rem] rounded-full bg-green-300/40 dark:bg-teal-600/20 blur-[125px]"></div>
     </div>
 
     <!-- ==========================================================================
-         TOP NAVIGATION BAR (Phỏng theo bố cục ảnh 1 với chất liệu Liquid Glass)
+         TOP NAVIGATION BAR (Liquid Glass + Sliding Pill Indicator)
          ========================================================================== -->
     <header class="sticky top-0 z-50 liquid-nav transition-colors duration-300">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-16 sm:h-[72px]">
+            <div class="flex items-center justify-between h-16 sm:h-[74px]">
                 
-                <!-- LEFT: Custom SVG Logo (Mô phỏng logo tam giác ngược tia sét ảnh 2) + Menu Links -->
-                <div class="flex items-center gap-6 lg:gap-9">
-                    <!-- Logo Button -> Quay về Trang chủ -->
-                    <button onclick="switchTab('home')" class="logo-trigger flex items-center gap-2 sm:gap-2.5 focus:outline-none group shrink-0" title="Về Trang chủ">
-                        <!-- Custom SVG phỏng theo logo tam giác ngược xanh phát sáng có tia sét ở giữa -->
-                        <div class="relative w-9 h-9 sm:w-11 sm:h-11 flex items-center justify-center rounded-xl bg-emerald-950/90 dark:bg-black/70 border border-emerald-400/50 shadow-inner">
+                <!-- LEFT: Logo NTK + Desktop Navigation với viên thuốc trượt iOS -->
+                <div class="flex items-center gap-5 lg:gap-8">
+                    <button onclick="switchTab('home')" class="logo-trigger ios-press flex items-center gap-2.5 focus:outline-none group shrink-0" title="Về Trang chủ">
+                        <div class="relative w-9 h-9 sm:w-11 sm:h-11 flex items-center justify-center rounded-2xl bg-emerald-950/90 dark:bg-black/75 border border-emerald-400/50 shadow-inner">
                             <svg class="w-7 h-7 sm:w-8 sm:h-8 logo-svg-glow" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
                                 <defs>
                                     <linearGradient id="neonGreenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -280,15 +434,12 @@
                                         <stop offset="100%" stop-color="#10b981" />
                                     </linearGradient>
                                 </defs>
-                                <!-- Khung tam giác ngược cách điệu bên ngoài -->
                                 <path d="M12 18 H38 L43 13 H57 L62 18 H88 L50 86 L12 18 Z" 
-                                      stroke="url(#neonGreenGrad)" stroke-width="4.5" stroke-linejoin="round" fill="rgba(16, 185, 129, 0.12)"/>
-                                <!-- Các nét chữ góc cạnh bên trong (F - C) -->
+                                      stroke="url(#neonGreenGrad)" stroke-width="4.5" stroke-linejoin="round" fill="rgba(16, 185, 129, 0.14)"/>
                                 <path d="M25 27 H44 M29 36 H41 M25 27 L37 49" 
                                       stroke="#34d399" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
                                 <path d="M75 27 H58 L53 38 H68 L61 49" 
                                       stroke="#34d399" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-                                <!-- Tia sét phát sáng ở trung tâm -->
                                 <path d="M54 21 L41 44 H51 L45 66 L61 41 H50 L54 21 Z" 
                                       fill="url(#boltGrad)" stroke="#ecfdf5" stroke-width="1" stroke-linejoin="round"/>
                             </svg>
@@ -297,75 +448,86 @@
                             <span class="font-display font-extrabold text-base sm:text-xl tracking-tight bg-gradient-to-r from-emerald-600 via-teal-600 to-green-600 dark:from-emerald-300 dark:via-green-300 dark:to-teal-200 bg-clip-text text-transparent">
                                 NTK
                             </span>
-                            <span class="text-[10px] font-medium tracking-wider uppercase text-emerald-700/75 dark:text-emerald-300/70 -mt-1 hidden sm:block">
-                                NTK x AI x FC
+                            <span class="text-[10px] font-semibold tracking-wider uppercase text-emerald-700/75 dark:text-emerald-300/70 -mt-1 hidden sm:block">
+                                iOS 26 Liquid Glass
                             </span>
                         </div>
                     </button>
 
-                    <!-- Desktop Navigation Links -->
-                    <nav class="hidden md:flex items-center gap-1 lg:gap-2" aria-label="Menu chính">
-                        <button onclick="switchTab('home')" data-tab="home" class="nav-link active-nav px-3.5 py-2 rounded-xl text-sm font-semibold transition-all duration-200 flex items-center gap-1.5">
-                            <span>Trang chủ</span>
+                    <!-- Desktop Navigation Bar với Sliding Glass Pill -->
+                    <nav id="desktopNavContainer" class="hidden md:flex items-center relative p-1 rounded-2xl bg-emerald-950/5 dark:bg-white/[0.04] border border-emerald-500/15" aria-label="Menu chính">
+                        <!-- Viên thuốc kính trượt tự động theo tab đang chọn -->
+                        <div id="navSlidingPill" class="absolute top-1 left-0 h-[calc(100%-8px)] rounded-xl bg-white/80 dark:bg-emerald-400/20 border border-emerald-400/35 shadow-sm pointer-events-none opacity-0"></div>
+
+                        <button onclick="switchTab('home')" data-tab="home" class="nav-link relative z-10 px-3.5 py-2 rounded-xl text-sm font-semibold transition-colors duration-200">
+                            Trang chủ
                         </button>
-                        <button onclick="switchTab('review')" data-tab="review" class="nav-link px-3.5 py-2 rounded-xl text-sm font-semibold transition-all duration-200 flex items-center gap-1.5">
-                            <span>Ôn tập</span>
+                        <button onclick="switchTab('review')" data-tab="review" class="nav-link relative z-10 px-3.5 py-2 rounded-xl text-sm font-semibold transition-colors duration-200">
+                            Ôn tập
                         </button>
-                        <button onclick="switchTab('projects')" data-tab="projects" class="nav-link px-3.5 py-2 rounded-xl text-sm font-semibold transition-all duration-200 flex items-center gap-1.5">
-                            <span>Dự án</span>
+                        <button onclick="switchTab('projects')" data-tab="projects" class="nav-link relative z-10 px-3.5 py-2 rounded-xl text-sm font-semibold transition-colors duration-200">
+                            Dự án
                         </button>
-                        <button onclick="switchTab('docs')" data-tab="docs" class="nav-link px-3.5 py-2 rounded-xl text-sm font-semibold transition-all duration-200 flex items-center gap-1.5">
-                            <span>Tài liệu</span>
+                        <button onclick="switchTab('docs')" data-tab="docs" class="nav-link relative z-10 px-3.5 py-2 rounded-xl text-sm font-semibold transition-colors duration-200">
+                            Tài liệu
                         </button>
-                        <button onclick="switchTab('collab')" data-tab="collab" class="nav-link px-3.5 py-2 rounded-xl text-sm font-semibold transition-all duration-200 flex items-center gap-1.5">
-                            <span>Hợp tác</span>
+                        <button onclick="switchTab('collab')" data-tab="collab" class="nav-link relative z-10 px-3.5 py-2 rounded-xl text-sm font-semibold transition-colors duration-200">
+                            Hợp tác
                         </button>
-                        <button onclick="switchTab('games')" data-tab="games" class="nav-link px-3.5 py-2 rounded-xl text-sm font-semibold transition-all duration-200 flex items-center gap-1.5">
-                            <span>Trò chơi</span>
+                        <button onclick="switchTab('games')" data-tab="games" class="nav-link relative z-10 px-3.5 py-2 rounded-xl text-sm font-semibold transition-colors duration-200">
+                            Trò chơi
                         </button>
                     </nav>
                 </div>
 
-                <!-- RIGHT: Theme Toggle + Nút "Liên Hệ" (Dropdown 2 mục) + Avatar tròn cuối -->
-                <div class="flex items-center gap-1.5 sm:gap-3">
+                <!-- RIGHT: Theme Toggle + Nút iMessage Chat + Liên Hệ + Avatar -->
+                <div class="flex items-center gap-1.5 sm:gap-2.5">
                     
-                    <!-- Nút chuyển đổi Sáng / Tối (Mặt trời / Mặt trăng) -->
+                    <!-- Nút bật/tắt Bong bóng iMessage nhanh -->
+                    <button onclick="toggleIMessageWidget()" 
+                            class="ios-press relative w-9 h-9 sm:w-10 sm:h-10 rounded-xl liquid-glass flex items-center justify-center text-emerald-700 dark:text-emerald-300 hover:border-emerald-400/50 focus:outline-none shrink-0"
+                            title="Mở tin nhắn nhanh iMessage" aria-label="Tin nhắn nhanh">
+                        <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 3C6.48 3 2 6.58 2 11c0 2.13 1.05 4.06 2.76 5.49-.16 1.25-.67 2.58-1.45 3.42-.24.26-.06.69.29.66 1.78-.16 3.55-.83 4.82-1.69 1.13.34 2.34.52 3.58.52 5.52 0 10-3.58 10-8s-4.48-8-10-8z"/>
+                        </svg>
+                        <span id="imessageUnreadBadge" class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-emerald-500 text-[10px] font-bold text-white flex items-center justify-center shadow-md animate-bounce">
+                            1
+                        </span>
+                    </button>
+
+                    <!-- Nút chuyển đổi Sáng / Tối -->
                     <button id="themeToggleBtn" onclick="toggleTheme()" 
-                            class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl liquid-glass flex items-center justify-center text-amber-500 dark:text-emerald-300 hover:scale-105 active:scale-95 transition-transform focus:outline-none shrink-0"
+                            class="ios-press w-9 h-9 sm:w-10 sm:h-10 rounded-xl liquid-glass flex items-center justify-center text-amber-500 dark:text-emerald-300 focus:outline-none shrink-0"
                             title="Chuyển chế độ Sáng / Tối" aria-label="Chuyển giao diện Sáng Tối">
-                        <!-- Sun Icon (Hiển thị ở Dark mode để bấm sang Light mode, hoặc ngược lại) -->
-                        <svg id="sunIcon" class="w-4 h-4 sm:w-5 sm:h-5 hidden dark:block text-amber-400 drop-shadow-[0_0_6px_rgba(251,191,36,0.6)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <svg id="sunIcon" class="w-4 h-4 sm:w-5 sm:h-5 hidden dark:block text-amber-400 drop-shadow-[0_0_8px_rgba(251,191,36,0.7)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                             <circle cx="12" cy="12" r="4" fill="currentColor" fill-opacity="0.25"/>
                             <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2m0 14v2m9-9h-2M5 12H3m15.364-6.364l-1.414 1.414M7.05 16.95l-1.414 1.414m12.728 0l-1.414-1.414M7.05 7.05L5.636 5.636"/>
                         </svg>
-                        <!-- Moon Icon (Hiển thị ở Light mode) -->
                         <svg id="moonIcon" class="w-4 h-4 sm:w-5 sm:h-5 block dark:hidden text-emerald-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
                         </svg>
                     </button>
 
-                    <!-- Nút "Liên Hệ" (Thay thế cho "Vào ứng dụng") + Popover Liquid Glass 2 mục -->
+                    <!-- Nút "Liên Hệ" + Popover Liquid Glass -->
                     <div class="relative" id="contactDropdownWrapper">
                         <button id="contactBtn" onclick="toggleContactMenu(event)"
-                                class="glass-shine px-3 sm:px-5 py-2 sm:py-2.5 rounded-xl font-semibold text-xs sm:text-sm text-white bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 shadow-lg shadow-emerald-500/25 dark:shadow-emerald-500/20 border border-emerald-300/40 flex items-center gap-1.5 sm:gap-2 transition-all active:scale-95 whitespace-nowrap">
+                                class="glass-shine ios-press px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-xl font-semibold text-xs sm:text-sm text-white bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 shadow-lg shadow-emerald-500/25 border border-emerald-300/40 flex items-center gap-1.5 sm:gap-2 whitespace-nowrap">
                             <span>Liên Hệ</span>
-                            <svg id="contactChevron" class="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                            <svg id="contactChevron" class="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
                             </svg>
                         </button>
 
-                        <!-- Dropdown Popover Liquid Glass hiển thị 2 mục theo yêu cầu -->
+                        <!-- Dropdown Popover Liquid Glass -->
                         <div id="contactPopover" 
-                             class="hidden absolute -right-10 sm:right-0 mt-3 w-64 rounded-2xl liquid-glass p-2 shadow-2xl border border-emerald-400/30 z-50 origin-top-right transition-all duration-200">
+                             class="hidden absolute -right-10 sm:right-0 mt-3 w-64 rounded-2xl liquid-glass p-2 shadow-2xl border border-emerald-400/35 z-50 origin-top-right">
                             <div class="px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300/80">
                                 Kết nối trực tiếp
                             </div>
                             
-                            <!-- Mục 1: Logo hình người -> https://guns.lol/thachkhanh -->
                             <a href="https://guns.lol/thachkhanh" target="_blank" rel="noopener noreferrer"
                                class="flex items-center gap-3.5 p-3 rounded-xl hover:bg-emerald-500/15 dark:hover:bg-emerald-400/15 transition-colors group">
                                 <div class="w-10 h-10 rounded-xl bg-emerald-500/20 dark:bg-emerald-400/20 border border-emerald-500/30 flex items-center justify-center text-emerald-700 dark:text-emerald-300 group-hover:scale-105 transition-transform">
-                                    <!-- Icon hình người (User) -->
                                     <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
                                     </svg>
@@ -379,11 +541,9 @@
                                 </svg>
                             </a>
 
-                            <!-- Mục 2: Logo nhiều người -> https://discord.gg/Z8TsJnN7R -->
                             <a href="https://discord.gg/Z8TsJnN7R" target="_blank" rel="noopener noreferrer"
                                class="flex items-center gap-3.5 p-3 mt-1 rounded-xl hover:bg-emerald-500/15 dark:hover:bg-emerald-400/15 transition-colors group">
                                 <div class="w-10 h-10 rounded-xl bg-teal-500/20 dark:bg-teal-400/20 border border-teal-500/30 flex items-center justify-center text-teal-700 dark:text-teal-300 group-hover:scale-105 transition-transform">
-                                    <!-- Icon nhiều người (Users / Community) -->
                                     <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
                                     </svg>
@@ -399,19 +559,18 @@
                         </div>
                     </div>
 
-                    <!-- Nút Avatar tròn ở cuối bên phải -> Chuyển sang https://guns.lol/thachkhanh -->
+                    <!-- Avatar tròn cuối bên phải -->
                     <a href="https://guns.lol/thachkhanh" target="_blank" rel="noopener noreferrer"
-                       class="relative group flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full liquid-glass border-2 border-emerald-400/60 hover:border-emerald-400 transition-transform hover:scale-105 active:scale-95 shrink-0"
+                       class="ios-press relative group flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full liquid-glass border-2 border-emerald-400/60 hover:border-emerald-400 shrink-0"
                        title="Trang cá nhân Thạch Khánh (guns.lol/thachkhanh)">
                         <span class="font-display font-bold text-xs sm:text-sm text-emerald-800 dark:text-emerald-200">K</span>
-                        <!-- Huy hiệu nhỏ góc dưới giống ảnh 1 -->
                         <span class="absolute -bottom-0.5 -right-0.5 w-3 h-3 sm:w-3.5 sm:h-3.5 rounded-full bg-emerald-500 border-2 border-white dark:border-emerald-950 flex items-center justify-center">
                             <span class="w-1.5 h-1.5 rounded-full bg-white animate-ping"></span>
                         </span>
                     </a>
 
                     <!-- Mobile Hamburger Button -->
-                    <button id="mobileMenuBtn" onclick="toggleMobileMenu()" class="md:hidden w-9 h-9 rounded-xl liquid-glass flex items-center justify-center text-emerald-800 dark:text-emerald-200 focus:outline-none shrink-0" aria-label="Mở menu">
+                    <button id="mobileMenuBtn" onclick="toggleMobileMenu()" class="ios-press md:hidden w-9 h-9 rounded-xl liquid-glass flex items-center justify-center text-emerald-800 dark:text-emerald-200 focus:outline-none shrink-0" aria-label="Mở menu">
                         <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
                         </svg>
@@ -444,72 +603,71 @@
     </header>
 
     <!-- ==========================================================================
-         MAIN CONTENT AREA (Chứa 5 Tab: Trang chủ Portfolio, Ôn tập, Dự án, Tài liệu, Hợp tác)
+         MAIN CONTENT AREA (6 Tabs với chuyển cảnh App-Open Zoom kiểu iOS)
          ========================================================================== -->
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-16 min-h-[calc(100vh-140px)]">
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-20 min-h-[calc(100vh-140px)]">
         
-        <!-- ==================== TAB 1: TRANG CHỦ (PORTFOLIO LIQUID GLASS) ==================== -->
+        <!-- ==================== TAB 1: TRANG CHỦ ==================== -->
         <section id="tab-home" class="tab-panel active space-y-20 sm:space-y-24">
             
-            <!-- 1. HERO SECTION: Giới thiệu Nguyễn Thạch Khánh -->
-            <div class="liquid-glass rounded-[2rem] p-7 sm:p-12 lg:p-14 border border-emerald-400/25 relative overflow-hidden">
-                <div class="flex flex-col-reverse lg:flex-row items-center justify-between gap-10 lg:gap-12">
-                    
-                    <!-- Cột trái: Thông tin cá nhân & Nút hành động -->
-                    <div class="flex-1 text-center lg:text-left space-y-5">
-                        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-500/15 dark:bg-emerald-400/15 border border-emerald-400/30 text-[11px] font-bold uppercase tracking-widest text-emerald-700 dark:text-emerald-300">
-                            XIN CHÀO, TÔI LÀ
-                        </div>
-
-                        <h1 class="font-display text-3xl sm:text-5xl lg:text-[3.4rem] font-extrabold tracking-tight text-emerald-950 dark:text-white leading-[1.12]">
-                            Nguyễn Thạch Khánh
-                        </h1>
-
-                        <p class="font-display text-base sm:text-xl font-bold text-emerald-600 dark:text-emerald-400">
-                            Sinh viên EPU / Khoa điều khiển và tự động hóa
-                        </p>
-
-                        <p class="text-sm sm:text-base text-emerald-800/80 dark:text-emerald-100/75 max-w-xl mx-auto lg:mx-0 leading-relaxed">
-                            Tôi tập trung vào việc tạo ra các trải nghiệm giao diện người dùng trực quan, hiện đại và tối ưu hóa hiệu suất ứng dụng web.
-                        </p>
-
-                        <!-- Hai nút CTA: Liên hệ ngay & Xem dự án -->
-                        <div class="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-3.5">
-                            <a href="#home-contact-section"
-                               class="glass-shine px-6 py-3 rounded-xl font-semibold text-sm text-white bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 shadow-lg shadow-emerald-500/25 border border-emerald-300/40 transition-all active:scale-95">
-                                Liên hệ ngay
-                            </a>
-                            <button onclick="switchTab('projects')"
-                               class="px-6 py-3 rounded-xl font-semibold text-sm liquid-glass text-emerald-900 dark:text-emerald-100 hover:border-emerald-400/50 transition-all active:scale-95">
-                                Xem dự án
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Cột phải: Khung Avatar tròn viền phát sáng xanh ngọc -->
-                    <div class="shrink-0 relative group">
-                        <!-- Hào quang mờ phía sau -->
-                        <div class="absolute -inset-2 rounded-full bg-gradient-to-tr from-emerald-400 via-teal-400 to-green-300 opacity-55 dark:opacity-70 blur-lg group-hover:opacity-90 transition-opacity duration-500"></div>
+            <!-- 1. HERO SECTION PARALLAX 3D ĐA LỚP -->
+            <div class="parallax-stage">
+                <div id="heroParallaxCard" class="parallax-card-3d liquid-glass liquid-spotlight rounded-[2.2rem] p-7 sm:p-12 lg:p-14 border border-emerald-400/25 relative overflow-hidden">
+                    <div class="flex flex-col-reverse lg:flex-row items-center justify-between gap-10 lg:gap-12 relative z-10">
                         
-                        <!-- Vòng viền gradient sắc nét -->
-                        <div class="relative w-52 h-52 sm:w-64 sm:h-64 lg:w-72 lg:h-72 rounded-full p-1.5 bg-gradient-to-tr from-emerald-400 via-teal-300 to-emerald-500 shadow-2xl">
-                            <div class="w-full h-full rounded-full overflow-hidden bg-emerald-950/80 relative flex items-center justify-center">
-                                <!-- Ảnh chân dung mặc định của Nguyễn Thạch Khánh -->
-                                <img id="profileAvatarImg"
-                                     src="https://thachkhanh68.github.io/20240506_012900000_iOS.jpg"
-                                     data-fallback-step="0"
-                                     alt="Nguyễn Thạch Khánh"
-                                     onerror="handleAvatarError(this)"
-                                     class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
-                                <!-- Chỉ hiện khi toàn bộ đường dẫn ảnh không tồn tại -->
-                                <div id="profileAvatarFallback" class="hidden w-full h-full flex flex-col items-center justify-center bg-gradient-to-b from-emerald-800 to-emerald-950 text-emerald-200">
-                                    <span class="font-display font-extrabold text-5xl tracking-wider">NTK</span>
-                                    <span class="text-xs mt-1 opacity-75">EPU Automation</span>
+                        <!-- Cột trái: Thông tin cá nhân (Parallax Mid Layer) -->
+                        <div class="parallax-layer-mid flex-1 text-center lg:text-left space-y-5">
+                            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/15 dark:bg-emerald-400/15 border border-emerald-400/35 text-[11px] font-bold uppercase tracking-widest text-emerald-700 dark:text-emerald-300 shadow-sm">
+                                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                                XIN CHÀO, TÔI LÀ
+                            </div>
+
+                            <h1 class="hero-stagger font-display text-3xl sm:text-5xl lg:text-[3.5rem] font-extrabold tracking-tight text-emerald-950 dark:text-white leading-[1.12]">
+                                Nguyễn Thạch Khánh
+                            </h1>
+
+                            <p class="hero-stagger font-display text-base sm:text-xl font-bold text-emerald-600 dark:text-emerald-400">
+                                Sinh viên EPU / Khoa điều khiển và tự động hóa
+                            </p>
+
+                            <p class="hero-stagger text-sm sm:text-base text-emerald-800/80 dark:text-emerald-100/75 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                                Tôi tập trung vào việc tạo ra các trải nghiệm giao diện người dùng trực quan, hiện đại với hiệu ứng kính lỏng iOS 26 và tối ưu hóa hiệu suất ứng dụng web.
+                            </p>
+
+                            <!-- Hai nút CTA với hiệu ứng đàn hồi iOS -->
+                            <div class="hero-stagger pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-3.5">
+                                <a href="#home-contact-section"
+                                   class="glass-shine ios-press px-6 py-3.5 rounded-2xl font-semibold text-sm text-white bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 shadow-lg shadow-emerald-500/25 border border-emerald-300/40">
+                                    Liên hệ ngay
+                                </a>
+                                <button onclick="switchTab('review')"
+                                   class="ios-press px-6 py-3.5 rounded-2xl font-semibold text-sm liquid-glass text-emerald-900 dark:text-emerald-100 hover:border-emerald-400/60">
+                                    Vào kho ôn tập →
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Cột phải: Khung Avatar nổi khối 3D (Parallax Front Layer) -->
+                        <div class="parallax-layer-front shrink-0 relative group">
+                            <div class="absolute -inset-3 rounded-full bg-gradient-to-tr from-emerald-400 via-teal-400 to-green-300 opacity-55 dark:opacity-75 blur-xl group-hover:opacity-95 transition-opacity duration-500"></div>
+                            
+                            <div class="relative w-52 h-52 sm:w-64 sm:h-64 lg:w-72 lg:h-72 rounded-full p-1.5 bg-gradient-to-tr from-emerald-400 via-teal-300 to-emerald-500 shadow-2xl">
+                                <div class="w-full h-full rounded-full overflow-hidden bg-emerald-950/85 relative flex items-center justify-center">
+                                    <img id="profileAvatarImg"
+                                         src="https://thachkhanh68.github.io/20240506_012900000_iOS.jpg"
+                                         data-fallback-step="0"
+                                         alt="Nguyễn Thạch Khánh"
+                                         onerror="handleAvatarError(this)"
+                                         class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+                                    <div id="profileAvatarFallback" class="hidden w-full h-full flex flex-col items-center justify-center bg-gradient-to-b from-emerald-800 to-emerald-950 text-emerald-200">
+                                        <span class="font-display font-extrabold text-5xl tracking-wider">NTK</span>
+                                        <span class="text-xs mt-1 opacity-75">EPU Automation</span>
+                                    </div>
                                 </div>
                             </div>
                         </div>
-                    </div>
 
+                    </div>
                 </div>
             </div>
 
@@ -525,9 +683,8 @@
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                    <!-- Skill 1: HTML -->
-                    <div class="liquid-glass liquid-glass-card glass-shine rounded-2xl p-6 text-center flex flex-col items-center justify-center">
-                        <div class="w-12 h-12 rounded-xl bg-orange-500/15 border border-orange-400/30 flex items-center justify-center text-orange-500 mb-3.5">
+                    <div class="skill-card liquid-glass liquid-spotlight liquid-glass-card glass-shine rounded-3xl p-6 text-center flex flex-col items-center justify-center">
+                        <div class="w-12 h-12 rounded-2xl bg-orange-500/15 border border-orange-400/30 flex items-center justify-center text-orange-500 mb-3.5">
                             <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
                                 <path d="M4 3l1.45 16.26L12 21l6.55-1.74L20 3H4zm12.66 5.29H9.12l.18 2.05h7.18l-.55 6.13-3.93 1.09-3.93-1.09-.27-3.02h1.95l.14 1.54 2.11.57 2.11-.57.22-2.46H7.45l-.49-5.48h10.08l-.38 1.24z"/>
                             </svg>
@@ -536,9 +693,8 @@
                         <p class="text-xs text-emerald-800/70 dark:text-emerald-200/65 mt-1">Cấu trúc ngữ nghĩa</p>
                     </div>
 
-                    <!-- Skill 2: AI -->
-                    <div class="liquid-glass liquid-glass-card glass-shine rounded-2xl p-6 text-center flex flex-col items-center justify-center">
-                        <div class="w-12 h-12 rounded-xl bg-purple-500/15 border border-purple-400/30 flex items-center justify-center text-purple-400 mb-3.5">
+                    <div class="skill-card liquid-glass liquid-spotlight liquid-glass-card glass-shine rounded-3xl p-6 text-center flex flex-col items-center justify-center">
+                        <div class="w-12 h-12 rounded-2xl bg-purple-500/15 border border-purple-400/30 flex items-center justify-center text-purple-400 mb-3.5">
                             <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456zM16.894 20.567L16.5 21.75l-.394-1.183a2.25 2.25 0 00-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 001.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 001.423 1.423l1.183.394-1.183.394a2.25 2.25 0 00-1.423 1.423z" />
                             </svg>
@@ -547,9 +703,8 @@
                         <p class="text-xs text-emerald-800/70 dark:text-emerald-200/65 mt-1">Prompt & Công cụ AI</p>
                     </div>
 
-                    <!-- Skill 3: JavaScript -->
-                    <div class="liquid-glass liquid-glass-card glass-shine rounded-2xl p-6 text-center flex flex-col items-center justify-center">
-                        <div class="w-12 h-12 rounded-xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-amber-400 mb-3.5">
+                    <div class="skill-card liquid-glass liquid-spotlight liquid-glass-card glass-shine rounded-3xl p-6 text-center flex flex-col items-center justify-center">
+                        <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-amber-400 mb-3.5">
                             <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
                                 <path d="M3 3h18v18H3V3zm10.52 14.27c.42.73 1.08 1.27 2.26 1.27 1.32 0 2.17-.66 2.17-1.77 0-1.06-.64-1.56-1.91-2.1l-.44-.19c-.76-.33-1.09-.54-1.09-1.07 0-.44.34-.78.87-.78.52 0 .86.22 1.17.78l1.41-.9c-.6-1.05-1.43-1.45-2.58-1.45-1.48 0-2.43.94-2.43 2.18 0 1.21.72 1.78 2.01 2.33l.44.19c.81.35 1.18.58 1.18 1.17 0 .51-.47.88-1.15.88-.78 0-1.23-.39-1.57-1.02l-1.34.81zm-5.41.15c.39.69 1.01 1.12 2.01 1.12 1.24 0 2.04-.69 2.04-2.01V11.2h-1.72v5.3c0 .65-.27.91-.72.91-.43 0-.65-.27-.87-.67l-1.74.68z"/>
                             </svg>
@@ -558,9 +713,8 @@
                         <p class="text-xs text-emerald-800/70 dark:text-emerald-200/65 mt-1">ES6+ & Xử lý sự kiện</p>
                     </div>
 
-                    <!-- Skill 4: React -->
-                    <div class="liquid-glass liquid-glass-card glass-shine rounded-2xl p-6 text-center flex flex-col items-center justify-center">
-                        <div class="w-12 h-12 rounded-xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-emerald-400 mb-3.5">
+                    <div class="skill-card liquid-glass liquid-spotlight liquid-glass-card glass-shine rounded-3xl p-6 text-center flex flex-col items-center justify-center">
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-emerald-400 mb-3.5">
                             <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                                 <circle cx="12" cy="12" r="2.2" fill="currentColor"/>
                                 <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(30 12 12)"/>
@@ -574,51 +728,60 @@
                 </div>
             </div>
 
-            <!-- 3. LIÊN HỆ VỚI TÔI -->
+            <!-- 3. LIÊN HỆ VỚI TÔI (Tích hợp luồng bong bóng iMessage khi gửi tin) -->
             <div id="home-contact-section" class="space-y-8 scroll-mt-24">
                 <div class="text-center max-w-2xl mx-auto">
                     <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-emerald-950 dark:text-white tracking-tight">
                         Liên hệ với tôi
                     </h2>
                     <p class="text-xs sm:text-sm text-emerald-800/75 dark:text-emerald-200/70 mt-2">
-                        Bạn có ý tưởng dự án mới? Hãy gửi tin nhắn cho tôi ngay nhé.
+                        Gửi tin nhắn trực tiếp qua Web3Forms — thông tin sẽ được chuyển thẳng về email của Thạch Khánh.
                     </p>
                 </div>
 
-                <form onsubmit="handleHomeContactSubmit(event)" class="liquid-glass rounded-3xl p-6 sm:p-10 max-w-2xl mx-auto border border-emerald-400/25 space-y-5">
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <form id="homeContactForm" action="https://api.web3forms.com/submit" method="POST" onsubmit="handleHomeContactSubmit(event)" class="liquid-glass liquid-spotlight rounded-[2rem] p-6 sm:p-10 max-w-2xl mx-auto border border-emerald-400/25 space-y-5">
+                    <!-- Cấu hình Web3Forms Access Key & Chống Spam -->
+                    <input type="hidden" name="access_key" value="d0f99cab-3406-4461-a942-a43d5dec9889">
+                    <input type="hidden" name="subject" value="Tin nhắn liên hệ mới từ Website NTK">
+                    <input type="hidden" name="from_name" value="NTK Portfolio • iOS 26 Liquid Glass">
+                    <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 relative z-10">
                         <div>
                             <label for="contactName" class="block text-xs font-semibold text-emerald-900 dark:text-emerald-200 mb-2">
                                 Họ và tên
                             </label>
-                            <input type="text" id="contactName" required placeholder="Nguyễn Văn A"
-                                   class="w-full px-4 py-3 rounded-xl bg-white/50 dark:bg-emerald-950/50 border border-emerald-500/25 text-sm text-emerald-950 dark:text-white placeholder-emerald-700/45 dark:placeholder-emerald-300/40 focus:outline-none focus:ring-2 focus:ring-emerald-400">
+                            <input type="text" id="contactName" name="name" required placeholder="Nguyễn Văn A"
+                                   class="w-full px-4 py-3 rounded-2xl bg-white/55 dark:bg-emerald-950/55 border border-emerald-500/25 text-sm text-emerald-950 dark:text-white placeholder-emerald-700/45 dark:placeholder-emerald-300/40 focus:outline-none focus:ring-2 focus:ring-emerald-400 transition-all">
                         </div>
                         <div>
                             <label for="contactEmail" class="block text-xs font-semibold text-emerald-900 dark:text-emerald-200 mb-2">
                                 Email
                             </label>
-                            <input type="email" id="contactEmail" required placeholder="email@example.com"
-                                   class="w-full px-4 py-3 rounded-xl bg-white/50 dark:bg-emerald-950/50 border border-emerald-500/25 text-sm text-emerald-950 dark:text-white placeholder-emerald-700/45 dark:placeholder-emerald-300/40 focus:outline-none focus:ring-2 focus:ring-emerald-400">
+                            <input type="email" id="contactEmail" name="email" required placeholder="email@example.com"
+                                   class="w-full px-4 py-3 rounded-2xl bg-white/55 dark:bg-emerald-950/55 border border-emerald-500/25 text-sm text-emerald-950 dark:text-white placeholder-emerald-700/45 dark:placeholder-emerald-300/40 focus:outline-none focus:ring-2 focus:ring-emerald-400 transition-all">
                         </div>
                     </div>
 
-                    <div>
+                    <div class="relative z-10">
                         <label for="contactMessage" class="block text-xs font-semibold text-emerald-900 dark:text-emerald-200 mb-2">
                             Nội dung tin nhắn
                         </label>
-                        <textarea id="contactMessage" rows="4" required placeholder="Tôi muốn trao đổi về dự án..."
-                                  class="w-full px-4 py-3 rounded-xl bg-white/50 dark:bg-emerald-950/50 border border-emerald-500/25 text-sm text-emerald-950 dark:text-white placeholder-emerald-700/45 dark:placeholder-emerald-300/40 focus:outline-none focus:ring-2 focus:ring-emerald-400 resize-y"></textarea>
+                        <textarea id="contactMessage" name="message" rows="4" required placeholder="Tôi muốn trao đổi về dự án..."
+                                  class="w-full px-4 py-3 rounded-2xl bg-white/55 dark:bg-emerald-950/55 border border-emerald-500/25 text-sm text-emerald-950 dark:text-white placeholder-emerald-700/45 dark:placeholder-emerald-300/40 focus:outline-none focus:ring-2 focus:ring-emerald-400 resize-y transition-all"></textarea>
                     </div>
 
-                    <!-- Hàng 2 nút: Gửi tin nhắn & Liên hệ trực tiếp -->
-                    <div class="flex flex-col sm:flex-row items-center gap-3.5">
-                        <button type="submit"
-                                class="glass-shine w-full sm:flex-1 py-3.5 px-6 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 shadow-lg shadow-emerald-500/25 border border-emerald-300/40 transition-all active:scale-[0.99]">
-                            Gửi tin nhắn
+                    <div class="relative z-10 flex flex-col sm:flex-row items-center gap-3.5">
+                        <button id="homeContactSubmitBtn" type="submit"
+                                class="glass-shine ios-press w-full sm:flex-1 py-3.5 px-6 rounded-2xl font-bold text-sm text-white bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 shadow-lg shadow-emerald-500/25 border border-emerald-300/40 inline-flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed">
+                            <span id="homeContactBtnText">Gửi tin nhắn iMessage</span>
+                            <svg id="homeContactSpinner" class="hidden w-4 h-4 animate-spin text-white" fill="none" viewBox="0 0 24 24">
+                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+                            </svg>
                         </button>
                         <a href="https://guns.lol/thachkhanh" target="_blank" rel="noopener noreferrer"
-                           class="glass-shine w-full sm:w-auto py-3.5 px-7 rounded-xl font-bold text-sm text-center liquid-glass text-emerald-900 dark:text-emerald-200 hover:border-emerald-400/60 hover:bg-emerald-500/15 transition-all active:scale-[0.99] inline-flex items-center justify-center gap-2">
+                           class="glass-shine ios-press w-full sm:w-auto py-3.5 px-7 rounded-2xl font-bold text-sm text-center liquid-glass text-emerald-900 dark:text-emerald-200 hover:border-emerald-400/60 hover:bg-emerald-500/15 inline-flex items-center justify-center gap-2">
                             <span>Liên hệ</span>
                             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
@@ -626,10 +789,11 @@
                         </a>
                     </div>
 
-                    <!-- Thông báo phản hồi mượt mà thay cho alert() -->
-                    <div id="contactFormFeedback" class="hidden p-3.5 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-center text-xs sm:text-sm font-semibold text-emerald-800 dark:text-emerald-200">
-                        ✅ Cảm ơn bạn! Tin nhắn đã được ghi nhận, Thạch Khánh sẽ phản hồi sớm nhất.
-                    </div>
+                    <!-- Thông báo trạng thái Web3Forms -->
+                    <div id="contactFormStatus" class="hidden relative z-10 p-3.5 rounded-2xl text-center text-xs sm:text-sm font-semibold transition-all"></div>
+
+                    <!-- Luồng bong bóng iMessage hiển thị ngay dưới form sau khi gửi -->
+                    <div id="contactIMessageThread" class="hidden relative z-10 pt-2 space-y-2.5"></div>
                 </form>
 
                 <!-- Thanh thông tin chân trang Portfolio -->
@@ -649,12 +813,11 @@
 
         </section>
 
-        <!-- ==================== TAB 2: ÔN TẬP (Danh sách môn học trắc nghiệm) ==================== -->
+        <!-- ==================== TAB 2: ÔN TẬP ==================== -->
         <section id="tab-review" class="tab-panel">
-            <!-- Header & Thanh tìm kiếm nhanh -->
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
                 <div>
-                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full liquid-glass text-xs font-semibold text-emerald-700 dark:text-emerald-300 mb-3">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full liquid-glass text-xs font-semibold text-emerald-700 dark:text-emerald-300 mb-3">
                         <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
                         <span>Hệ thống luyện thi trắc nghiệm trực tuyến</span>
                     </div>
@@ -662,11 +825,10 @@
                         Danh Sách Học Phần Ôn Tập
                     </h1>
                     <p class="text-sm sm:text-base text-emerald-800/80 dark:text-emerald-200/75 mt-1.5 max-w-2xl">
-                        Chọn môn học bên dưới để bắt đầu làm bài trắc nghiệm trực tiếp với giao diện tối ưu tốc độ.
+                        Chạm vào thẻ môn học để mở cửa sổ xem nhanh kiểu iOS hoặc vào thi trực tiếp.
                     </p>
                 </div>
 
-                <!-- Ô tìm kiếm môn học -->
                 <div class="relative w-full md:w-72">
                     <input type="text" id="searchInput" oninput="filterCourses()" placeholder="Tìm kiếm môn học..."
                            class="w-full pl-10 pr-4 py-2.5 rounded-2xl liquid-glass text-sm text-emerald-950 dark:text-emerald-50 placeholder-emerald-700/50 dark:placeholder-emerald-300/45 focus:outline-none focus:ring-2 focus:ring-emerald-400/60">
@@ -676,12 +838,8 @@
                 </div>
             </div>
 
-            <!-- Lưới hiển thị các thẻ môn học -->
-            <div id="coursesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- Các thẻ môn học được render tự động từ mảng `courses` trong JavaScript -->
-            </div>
+            <div id="coursesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
 
-            <!-- Thông báo khi không tìm thấy kết quả lọc -->
             <div id="emptySearchState" class="hidden liquid-glass rounded-3xl p-10 text-center max-w-md mx-auto mt-8">
                 <p class="text-base font-semibold text-emerald-900 dark:text-emerald-100">Không tìm thấy môn học phù hợp</p>
                 <p class="text-xs text-emerald-700/75 dark:text-emerald-300/70 mt-1">Thử tìm với từ khóa khác nhé!</p>
@@ -691,7 +849,7 @@
         <!-- ==================== TAB 3: DỰ ÁN ==================== -->
         <section id="tab-projects" class="tab-panel">
             <div class="min-h-[55vh] flex items-center justify-center">
-                <div class="liquid-glass glass-shine rounded-3xl p-8 sm:p-12 max-w-lg w-full text-center border border-emerald-400/30">
+                <div class="liquid-glass liquid-spotlight glass-shine rounded-[2rem] p-8 sm:p-12 max-w-lg w-full text-center border border-emerald-400/30">
                     <div class="w-16 h-16 mx-auto mb-5 rounded-2xl bg-emerald-500/15 dark:bg-emerald-400/15 border border-emerald-400/30 flex items-center justify-center text-3xl shadow-inner">
                         📣
                     </div>
@@ -701,7 +859,7 @@
                     <p class="text-xs sm:text-sm text-emerald-700/80 dark:text-emerald-300/70 mt-3">
                         Các dự án mới đang được ấp ủ trong bóng tối và sẽ sớm xuất hiện tại đây.
                     </p>
-                    <button onclick="switchTab('home')" class="mt-6 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-900 dark:text-emerald-200 border border-emerald-400/30 transition-all">
+                    <button onclick="switchTab('home')" class="ios-press mt-6 px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-900 dark:text-emerald-200 border border-emerald-400/30">
                         ← Quay lại Trang chủ
                     </button>
                 </div>
@@ -711,7 +869,7 @@
         <!-- ==================== TAB 4: TÀI LIỆU ==================== -->
         <section id="tab-docs" class="tab-panel">
             <div class="min-h-[55vh] flex items-center justify-center">
-                <div class="liquid-glass glass-shine rounded-3xl p-8 sm:p-12 max-w-lg w-full text-center border border-emerald-400/30">
+                <div class="liquid-glass liquid-spotlight glass-shine rounded-[2rem] p-8 sm:p-12 max-w-lg w-full text-center border border-emerald-400/30">
                     <div class="w-16 h-16 mx-auto mb-5 rounded-2xl bg-teal-500/15 dark:bg-teal-400/15 border border-teal-400/30 flex items-center justify-center text-emerald-600 dark:text-emerald-300">
                         <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
@@ -723,7 +881,7 @@
                     <p class="text-xs sm:text-sm text-emerald-700/80 dark:text-emerald-300/70 mt-3">
                         Kho giáo trình, đề cương và tài liệu PDF đang được tổng hợp.
                     </p>
-                    <button onclick="switchTab('home')" class="mt-6 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-900 dark:text-emerald-200 border border-emerald-400/30 transition-all">
+                    <button onclick="switchTab('home')" class="ios-press mt-6 px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-900 dark:text-emerald-200 border border-emerald-400/30">
                         ← Quay lại Trang chủ
                     </button>
                 </div>
@@ -733,7 +891,7 @@
         <!-- ==================== TAB 5: HỢP TÁC ==================== -->
         <section id="tab-collab" class="tab-panel">
             <div class="min-h-[55vh] flex items-center justify-center">
-                <div class="liquid-glass glass-shine rounded-3xl p-8 sm:p-12 max-w-lg w-full text-center border border-emerald-400/30">
+                <div class="liquid-glass liquid-spotlight glass-shine rounded-[2rem] p-8 sm:p-12 max-w-lg w-full text-center border border-emerald-400/30">
                     <div class="w-16 h-16 mx-auto mb-5 rounded-2xl bg-emerald-500/15 dark:bg-emerald-400/15 border border-emerald-400/30 flex items-center justify-center text-emerald-600 dark:text-emerald-300">
                         <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
@@ -747,22 +905,23 @@
                     </p>
                     <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
                         <a href="https://guns.lol/thachkhanh" target="_blank" rel="noopener noreferrer"
-                           class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-white bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 shadow-lg shadow-emerald-500/25 transition-all">
+                           class="ios-press px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold text-white bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 shadow-lg shadow-emerald-500/25">
                             Liên hệ Admin
                         </a>
                         <a href="https://discord.gg/Z8TsJnN7R" target="_blank" rel="noopener noreferrer"
-                           class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold liquid-glass text-emerald-900 dark:text-emerald-200 hover:border-emerald-400/50 transition-all">
+                           class="ios-press px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold liquid-glass text-emerald-900 dark:text-emerald-200 hover:border-emerald-400/50">
                             Tham gia Discord
                         </a>
                     </div>
                 </div>
             </div>
         </section>
-        <!-- ==================== TAB 6: TRÒ CHƠI (Danh sách game giải trí) ==================== -->
+
+        <!-- ==================== TAB 6: TRÒ CHƠI ==================== -->
         <section id="tab-games" class="tab-panel">
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
                 <div>
-                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full liquid-glass text-xs font-semibold text-emerald-700 dark:text-emerald-300 mb-3">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full liquid-glass text-xs font-semibold text-emerald-700 dark:text-emerald-300 mb-3">
                         <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
                         <span>Khu vực giải trí & Thử thách tương tác</span>
                     </div>
@@ -794,54 +953,192 @@
     </main>
 
     <!-- ==========================================================================
-         FOOTER NHẸ NHÀNG & NÚT MÔ PHỎNG XEM TRƯỚC TRÊN ĐIỆN THOẠI
+         4. FLOATING iMESSAGE WIDGET (Cửa sổ bong bóng tin nhắn iOS tương tác trực tiếp)
+         ========================================================================== -->
+    <div id="imessageWidget" class="fixed bottom-5 right-5 z-50 w-[340px] sm:w-[370px] max-w-[calc(100vw-2.5rem)] rounded-[28px] liquid-glass border border-emerald-400/35 shadow-2xl overflow-hidden hidden origin-bottom-right">
+        <!-- Header iMessage -->
+        <div class="px-4 py-3.5 bg-emerald-500/15 dark:bg-emerald-950/75 border-b border-emerald-400/20 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="relative w-9 h-9 rounded-full bg-gradient-to-tr from-emerald-500 to-teal-400 flex items-center justify-center text-white font-display font-extrabold text-sm shadow">
+                    K
+                    <span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-emerald-950"></span>
+                </div>
+                <div>
+                    <p class="text-xs font-bold text-emerald-950 dark:text-white flex items-center gap-1">
+                        Thạch Khánh <span class="text-[10px] text-emerald-600 dark:text-emerald-400">iMessage</span>
+                    </p>
+                    <p class="text-[11px] text-emerald-700/80 dark:text-emerald-300/70">Đang hoạt động • EPU</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-1.5">
+                <!-- Nút bật/tắt âm thanh iMessage -->
+                <button id="imessageSoundToggleBtn" onclick="toggleIMessageSound()" 
+                        class="ios-press w-7 h-7 rounded-full bg-emerald-500/15 hover:bg-emerald-500/25 flex items-center justify-center text-emerald-800 dark:text-emerald-200 transition-colors" 
+                        title="Bật/Tắt âm thanh iMessage" aria-label="Bật tắt âm thanh">
+                    <svg id="imessageSoundOnIcon" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+                    </svg>
+                    <svg id="imessageSoundOffIcon" class="w-3.5 h-3.5 hidden text-rose-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
+                    </svg>
+                </button>
+                <button onclick="toggleIMessageWidget()" class="ios-press w-7 h-7 rounded-full bg-black/10 dark:bg-white/10 flex items-center justify-center text-xs text-emerald-900 dark:text-emerald-200 hover:bg-red-500/20">
+                    ✕
+                </button>
+            </div>
+        </div>
+
+        <!-- Vùng hiển thị bong bóng chat -->
+        <div id="imessageChatBody" class="p-4 h-56 overflow-y-auto space-y-3 flex flex-col text-xs sm:text-[13px]">
+            <div class="text-center text-[10px] font-medium text-emerald-700/60 dark:text-emerald-300/50">
+                Hôm nay • iMessage × Web3Forms
+            </div>
+            <div class="imessage-bubble-in self-start max-w-[85%] px-3.5 py-2.5 bg-white/80 dark:bg-emerald-900/60 text-emerald-950 dark:text-emerald-50 border border-emerald-400/20 shadow-sm">
+                Chào bạn! 👋 Mình là <b>Thạch Khánh</b>. Tin nhắn bạn gửi tại đây sẽ được chuyển trực tiếp về email của mình qua Web3Forms!
+            </div>
+        </div>
+
+        <!-- Thông tin người gửi nhanh (Tùy chọn để Khánh phản hồi lại qua Email) -->
+        <div class="px-3 pt-2 pb-1.5 border-t border-emerald-400/15 bg-emerald-500/5 grid grid-cols-2 gap-1.5">
+            <input id="imessageSenderName" oninput="handleIMessageKeypress(event)" type="text" placeholder="Tên của bạn..."
+                   class="px-2.5 py-1.5 rounded-xl bg-white/70 dark:bg-emerald-950/65 border border-emerald-400/25 text-[11px] text-emerald-950 dark:text-white placeholder-emerald-700/50 dark:placeholder-emerald-300/45 focus:outline-none focus:ring-1 focus:ring-emerald-400">
+            <input id="imessageSenderEmail" oninput="handleIMessageKeypress(event)" type="email" placeholder="Email nhận phản hồi..."
+                   class="px-2.5 py-1.5 rounded-xl bg-white/70 dark:bg-emerald-950/65 border border-emerald-400/25 text-[11px] text-emerald-950 dark:text-white placeholder-emerald-700/50 dark:placeholder-emerald-300/45 focus:outline-none focus:ring-1 focus:ring-emerald-400">
+        </div>
+
+        <!-- Gợi ý nhanh (Quick Replies) -->
+        <div class="px-3 py-1.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+            <button onclick="sendQuickIMessage('Cho mình xin link ôn tập!')" class="ios-press shrink-0 px-2.5 py-1 rounded-full text-[11px] font-medium bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-800 dark:text-emerald-200 border border-emerald-400/25">
+                📚 Link ôn tập
+            </button>
+            <button onclick="sendQuickIMessage('Mình muốn hợp tác dự án cùng bạn!')" class="ios-press shrink-0 px-2.5 py-1 rounded-full text-[11px] font-medium bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-800 dark:text-emerald-200 border border-emerald-400/25">
+                🤝 Hợp tác dự án
+            </button>
+            <button onclick="sendQuickIMessage('Discord cộng đồng ở đâu?')" class="ios-press shrink-0 px-2.5 py-1 rounded-full text-[11px] font-medium bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-800 dark:text-emerald-200 border border-emerald-400/25">
+                💬 Vào Discord
+            </button>
+        </div>
+
+        <!-- Thanh nhập tin nhắn kiểu iOS -->
+        <form onsubmit="handleIMessageSend(event)" class="p-2.5 border-t border-emerald-400/20 flex items-center gap-2 bg-white/30 dark:bg-black/25">
+            <input id="imessageInput" oninput="handleIMessageKeypress(event)" type="text" placeholder="Nhắn trực tiếp cho Khánh..." autocomplete="off"
+                   class="flex-1 px-3.5 py-2 rounded-full bg-white/75 dark:bg-emerald-950/70 border border-emerald-400/30 text-xs text-emerald-950 dark:text-white placeholder-emerald-700/50 dark:placeholder-emerald-300/45 focus:outline-none focus:ring-2 focus:ring-emerald-400">
+            <button id="imessageSendBtn" type="submit" class="ios-press w-8 h-8 rounded-full bg-emerald-500 hover:bg-emerald-400 text-white flex items-center justify-center shadow-md shrink-0 disabled:opacity-50" aria-label="Gửi">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18" />
+                </svg>
+            </button>
+        </form>
+    </div>
+
+    <!-- ==========================================================================
+         2B. iOS APP QUICK-LAUNCH MODAL (Hiệu ứng mở app phóng to Zoom khi bấm thẻ)
+         ========================================================================== -->
+    <div id="iosAppLaunchModal" onclick="closeAppLaunchModal(event)" class="ios-modal-backdrop fixed inset-0 z-[90] bg-black/65 backdrop-blur-xl flex items-center justify-center p-4">
+        <div onclick="event.stopPropagation()" class="ios-modal-window w-full max-w-2xl rounded-[2.2rem] liquid-glass border border-emerald-400/35 shadow-2xl overflow-hidden">
+            <!-- Thanh tiêu đề cửa sổ kiểu iOS -->
+            <div class="px-6 py-4 bg-emerald-500/10 border-b border-emerald-400/20 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <button onclick="closeAppLaunchModal()" class="w-3.5 h-3.5 rounded-full bg-rose-500 hover:brightness-110 transition"></button>
+                    <span class="w-3.5 h-3.5 rounded-full bg-amber-400"></span>
+                    <span class="w-3.5 h-3.5 rounded-full bg-emerald-500"></span>
+                    <span id="appModalBadge" class="ml-2 text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
+                        Ứng dụng ôn tập
+                    </span>
+                </div>
+                <button onclick="closeAppLaunchModal()" class="ios-press px-3 py-1 rounded-full text-xs font-semibold bg-white/20 dark:bg-white/10 text-emerald-950 dark:text-emerald-100 hover:bg-emerald-500/20">
+                    Đóng ✕
+                </button>
+            </div>
+
+            <!-- Nội dung App Launch -->
+            <div class="p-6 sm:p-8 space-y-6">
+                <div class="flex flex-col sm:flex-row items-start sm:items-center gap-5">
+                    <div id="appModalIconBox" class="w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center text-white text-2xl shadow-lg shadow-emerald-500/30 shrink-0">
+                        ⚡
+                    </div>
+                    <div class="space-y-1">
+                        <span id="appModalTag" class="inline-block px-2.5 py-0.5 rounded-md text-xs font-semibold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-400/25">
+                            Chuyên ngành
+                        </span>
+                        <h3 id="appModalTitle" class="font-display text-xl sm:text-2xl font-extrabold text-emerald-950 dark:text-white">
+                            Tiêu đề ứng dụng
+                        </h3>
+                        <p id="appModalSubtitle" class="text-xs sm:text-sm text-emerald-800/80 dark:text-emerald-200/75">
+                            Mô tả chi tiết nội dung học phần hoặc trò chơi.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Khung xem trước nhúng trực tiếp hoặc mở tab mới -->
+                <div class="rounded-2xl overflow-hidden border border-emerald-400/25 bg-emerald-950/30 relative">
+                    <div class="px-4 py-2 bg-black/25 text-[11px] text-emerald-200/80 flex items-center justify-between">
+                        <span id="appModalUrlText" class="truncate max-w-[70%]">https://thachkhanh68.github.io/</span>
+                        <span class="text-emerald-400 font-semibold">● Sẵn sàng</span>
+                    </div>
+                    <div class="p-5 text-center space-y-3 bg-gradient-to-b from-emerald-500/5 to-teal-500/10">
+                        <p class="text-xs sm:text-sm text-emerald-900 dark:text-emerald-100">
+                            Nhấn nút bên dưới để mở toàn màn hình với tốc độ phản hồi tối đa trên thiết bị của bạn.
+                        </p>
+                        <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+                            <a id="appModalDirectLink" href="#" target="_blank" rel="noopener noreferrer" onclick="closeAppLaunchModal()"
+                               class="glass-shine ios-press px-6 py-3 rounded-2xl font-bold text-sm text-white bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 shadow-lg shadow-emerald-500/30 inline-flex items-center gap-2">
+                                <span>Mở ứng dụng ngay</span>
+                                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                                </svg>
+                            </a>
+                            <button onclick="closeAppLaunchModal()" class="ios-press px-5 py-3 rounded-2xl font-semibold text-sm liquid-glass text-emerald-900 dark:text-emerald-200">
+                                Quay lại
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+         FOOTER & NÚT XEM TRƯỚC TRÊN ĐIỆN THOẠI
          ========================================================================== -->
     <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 text-center text-xs text-emerald-800/65 dark:text-emerald-300/50 space-y-3">
-        <p>© 2026 NTK • By Thachkhanh x AI x FC</p>
+        <p>© 2026 NTK • By Thachkhanh x AI x FC • iOS 26 Liquid Glass</p>
         <div class="hidden md:flex justify-center">
-            <button onclick="openMobilePreview()" class="inline-flex items-center gap-2 px-4 py-2 rounded-full liquid-glass text-emerald-700 dark:text-emerald-300 hover:border-emerald-400/50 transition-all text-xs font-semibold">
+            <button onclick="openMobilePreview()" class="ios-press inline-flex items-center gap-2 px-4 py-2 rounded-full liquid-glass text-emerald-700 dark:text-emerald-300 hover:border-emerald-400/50 text-xs font-semibold">
                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
                 </svg>
-                <span>Xem thử giao diện trên điện thoại</span>
+                <span>Xem thử giao diện trên iPhone</span>
             </button>
         </div>
     </footer>
 
-    <!-- Modal Mô Phỏng Khung Điện Thoại (Chỉ hiện khi bấm nút Xem thử trên máy tính) -->
-    <div id="mobilePreviewModal" class="hidden fixed inset-0 z-[100] bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
-        <div class="relative flex flex-col items-center">
-            <!-- Thanh điều khiển phía trên khung điện thoại -->
+    <!-- Modal Mô Phỏng Khung Điện Thoại (iPhone Preview với App-Open Zoom) -->
+    <div id="mobilePreviewModal" onclick="closeMobilePreview()" class="ios-modal-backdrop fixed inset-0 z-[100] bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+        <div onclick="event.stopPropagation()" class="ios-modal-window relative flex flex-col items-center">
             <div class="flex items-center justify-between w-[375px] mb-3 px-2 text-white">
                 <span class="text-xs font-semibold text-emerald-300 flex items-center gap-1.5">
                     <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                    Khung xem trước iPhone (375 × 740px)
+                    Bản xem trước iPhone (375 × 740px)
                 </span>
-                <button onclick="closeMobilePreview()" class="px-3 py-1 rounded-lg bg-white/15 hover:bg-red-500/80 text-xs font-semibold transition-colors">
+                <button onclick="closeMobilePreview()" class="ios-press px-3 py-1 rounded-lg bg-white/15 hover:bg-red-500/80 text-xs font-semibold transition-colors">
                     Đóng ✕
                 </button>
             </div>
-            <!-- Khung viền điện thoại bo tròn -->
-            <div class="w-[375px] h-[740px] max-h-[82vh] rounded-[42px] border-[10px] border-neutral-800 bg-black shadow-2xl overflow-hidden relative ring-2 ring-emerald-400/40">
-                <!-- Tai thỏ / Dynamic Island -->
-                <div class="absolute top-2 left-1/2 -translate-x-1/2 w-24 h-5 bg-black rounded-full z-20 pointer-events-none"></div>
+            <div class="w-[375px] h-[740px] max-h-[82vh] rounded-[44px] border-[10px] border-neutral-800 bg-black shadow-2xl overflow-hidden relative ring-2 ring-emerald-400/45">
+                <div class="absolute top-2.5 left-1/2 -translate-x-1/2 w-24 h-5 bg-black rounded-full z-20 pointer-events-none"></div>
                 <iframe id="mobilePreviewFrame" class="w-full h-full border-0 bg-emerald-950" title="Mobile Preview"></iframe>
             </div>
         </div>
     </div>
 
     <!-- ==========================================================================
-         JAVASCRIPT: QUẢN LÝ DỮ LIỆU MÔN HỌC, CHUYỂN TAB, SÁNG/TỐI & DROPDOWN
+         JAVASCRIPT ENGINE: LIQUID GLASS, PARALLAX, iMESSAGE & GSAP ANIMATIONS
          ========================================================================== -->
     <script>
         /**
-         * ========================================================================
-         * 1. DANH SÁCH CÁC MÔN ÔN TẬP TRẮC NGHIỆM (DỄ DÀNG THÊM MỚI TẠI ĐÂY)
-         * ------------------------------------------------------------------------
-         * Hướng dẫn thêm môn mới sau này:
-         * Chỉ cần copy một khối { ... } bên dưới, dán vào cuối mảng `courses`
-         * và thay đổi `title`, `url`, `tag`, `description`, `bannerTheme`.
-         * ========================================================================
+         * 1. DỮ LIỆU MÔN HỌC & TRÒ CHƠI
          */
         const courses = [
             {
@@ -904,19 +1201,8 @@
                 bannerTheme: 'mint',
                 iconType: 'computer'
             }
-            /* VÍ DỤ KHI BẠN MUỐN THÊM MÔN MỚI SAU NÀY:
-            ,{
-                id: 'mon-moi',
-                title: 'TÊN MÔN HỌC MỚI',
-                url: 'https://thachkhanh68.github.io/TEN_FILE.html',
-                tag: 'Chuyên ngành',
-                subtitle: 'Mô tả ngắn gọn về môn học',
-                badge: 'Mới cập nhật',
-                bannerTheme: 'emerald',
-                iconType: 'book'
-            }
-            */
         ];
+
         const games = [
             {
                 id: 'volt-prism',
@@ -930,9 +1216,6 @@
             }
         ];
 
-        /**
-         * Tạo hình minh họa SVG vector sắc nét cho banner mỗi thẻ (cảm hứng từ ảnh 3)
-         */
         function getBannerIllustration(theme, iconType) {
             const gradients = {
                 emerald: 'from-emerald-400/35 via-green-300/30 to-teal-300/35 dark:from-emerald-600/35 dark:via-emerald-800/40 dark:to-teal-900/45',
@@ -941,44 +1224,17 @@
             };
 
             const icons = {
-                book: `
-                    <svg class="w-16 h-16 text-emerald-700 dark:text-emerald-300 drop-shadow-md transform group-hover:scale-110 group-hover:-rotate-3 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-                    </svg>`,
-                globe: `
-                    <svg class="w-16 h-16 text-teal-700 dark:text-teal-300 drop-shadow-md transform group-hover:scale-110 group-hover:rotate-6 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                    </svg>`,
-                cpu: `
-                    <svg class="w-16 h-16 text-emerald-700 dark:text-emerald-300 drop-shadow-md transform group-hover:scale-110 group-hover:-rotate-3 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" />
-                    </svg>` ,
-                computer: `
-                    <svg class="w-16 h-16 text-emerald-700 dark:text-emerald-300 drop-shadow-md transform group-hover:scale-110 group-hover:-rotate-3 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                    </svg>` ,
-                prism: `
-                    <svg class="w-16 h-16 drop-shadow-[0_0_14px_rgba(52,211,153,0.75)] transform group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300" viewBox="0 0 64 64" fill="none">
-                        <defs>
-                            <linearGradient id="prismGrad" x1="10" y1="8" x2="54" y2="56" gradientUnits="userSpaceOnUse">
-                                <stop offset="0%" stop-color="#6ee7b7"/>
-                                <stop offset="50%" stop-color="#10b981"/>
-                                <stop offset="100%" stop-color="#06b6d4"/>
-                            </linearGradient>
-                        </defs>
-                        <polygon points="32,8 56,50 8,50" fill="url(#prismGrad)" fill-opacity="0.22" stroke="url(#prismGrad)" stroke-width="2.5" stroke-linejoin="round"/>
-                        <path d="M4 34 L22 30 M42 26 L60 18 M44 33 L60 33 M42 40 L60 48" stroke="#6ee7b7" stroke-width="2" stroke-linecap="round" opacity="0.85"/>
-                        <path d="M34 20 L26 34 H33 L29 45 L40 31 H33 L34 20 Z" fill="#ecfdf5" stroke="#10b981" stroke-width="1" stroke-linejoin="round"/>
-                    </svg>`    
+                book: `<svg class="w-16 h-16 text-emerald-700 dark:text-emerald-300 drop-shadow-md transform group-hover:scale-110 group-hover:-rotate-3 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>`,
+                globe: `<svg class="w-16 h-16 text-teal-700 dark:text-teal-300 drop-shadow-md transform group-hover:scale-110 group-hover:rotate-6 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6"><path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>`,
+                cpu: `<svg class="w-16 h-16 text-emerald-700 dark:text-emerald-300 drop-shadow-md transform group-hover:scale-110 group-hover:-rotate-3 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6"><path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" /></svg>`,
+                computer: `<svg class="w-16 h-16 text-emerald-700 dark:text-emerald-300 drop-shadow-md transform group-hover:scale-110 group-hover:-rotate-3 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>`,
+                prism: `<svg class="w-16 h-16 drop-shadow-[0_0_14px_rgba(52,211,153,0.75)] transform group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300" viewBox="0 0 64 64" fill="none"><defs><linearGradient id="prismGrad" x1="10" y1="8" x2="54" y2="56" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#6ee7b7"/><stop offset="50%" stop-color="#10b981"/><stop offset="100%" stop-color="#06b6d4"/></linearGradient></defs><polygon points="32,8 56,50 8,50" fill="url(#prismGrad)" fill-opacity="0.22" stroke="url(#prismGrad)" stroke-width="2.5" stroke-linejoin="round"/><path d="M4 34 L22 30 M42 26 L60 18 M44 33 L60 33 M42 40 L60 48" stroke="#6ee7b7" stroke-width="2" stroke-linecap="round" opacity="0.85"/><path d="M34 20 L26 34 H33 L29 45 L40 31 H33 L34 20 Z" fill="#ecfdf5" stroke="#10b981" stroke-width="1" stroke-linejoin="round"/></svg>`
             };
 
             return `
                 <div class="relative h-40 w-full bg-gradient-to-br ${gradients[theme] || gradients.emerald} flex items-center justify-center overflow-hidden border-b border-white/40 dark:border-emerald-400/15">
-                    <!-- Các vòng tròn trang trí mờ phía sau banner -->
                     <div class="absolute -top-8 -right-8 w-28 h-28 rounded-full bg-white/35 dark:bg-emerald-400/10 blur-md"></div>
                     <div class="absolute -bottom-8 -left-8 w-28 h-28 rounded-full bg-emerald-300/40 dark:bg-teal-400/10 blur-md"></div>
-                    
-                    <!-- Icon trung tâm -->
                     <div class="relative z-10 p-4 rounded-2xl bg-white/45 dark:bg-emerald-950/50 backdrop-blur-md border border-white/60 dark:border-emerald-400/25 shadow-sm">
                         ${icons[iconType] || icons.book}
                     </div>
@@ -986,9 +1242,6 @@
             `;
         }
 
-        /**
-         * Render danh sách thẻ môn học ra màn hình
-         */
         function renderCourses(list) {
             const grid = document.getElementById('coursesGrid');
             const emptyState = document.getElementById('emptySearchState');
@@ -1000,21 +1253,15 @@
             }
 
             emptyState.classList.add('hidden');
-            grid.innerHTML = list.map(course => `
-                <a href="${course.url}" target="_blank" rel="noopener noreferrer"
-                   class="group liquid-glass liquid-glass-card glass-shine rounded-3xl overflow-hidden flex flex-col justify-between focus:outline-none focus:ring-2 focus:ring-emerald-400">
-                    
+            grid.innerHTML = list.map((course, idx) => `
+                <div onclick="openAppLaunchModal('course', '${course.id}')" role="button" tabindex="0"
+                     class="stagger-card group liquid-glass liquid-spotlight liquid-glass-card glass-shine rounded-3xl overflow-hidden flex flex-col justify-between focus:outline-none focus:ring-2 focus:ring-emerald-400">
                     <div>
-                        <!-- Phần ảnh minh họa phía trên thẻ (giống bố cục ảnh 3) -->
                         <div class="relative">
                             ${getBannerIllustration(course.bannerTheme, course.iconType)}
-                            
-                            <!-- Badge góc trái dưới banner -->
                             <span class="absolute bottom-3 left-4 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-950/75 text-emerald-200 backdrop-blur-md border border-emerald-400/30 flex items-center gap-1.5">
                                 <span class="text-amber-400">⚡</span> ${course.badge}
                             </span>
-
-                            <!-- Nút mở liên kết góc phải trên -->
                             <span class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/60 dark:bg-emerald-950/60 backdrop-blur-md border border-white/70 dark:border-emerald-400/25 flex items-center justify-center text-emerald-800 dark:text-emerald-200 group-hover:bg-emerald-500 group-hover:text-white transition-colors">
                                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
@@ -1022,7 +1269,6 @@
                             </span>
                         </div>
 
-                        <!-- Phần nội dung tiêu đề & tag -->
                         <div class="p-5 sm:p-6">
                             <div class="flex items-center gap-2 mb-2.5">
                                 <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-emerald-500/15 dark:bg-emerald-400/15 text-emerald-800 dark:text-emerald-300 border border-emerald-500/20">
@@ -1040,23 +1286,21 @@
                         </div>
                     </div>
 
-                    <!-- Footer thẻ -->
                     <div class="px-5 sm:px-6 pb-5 pt-3 border-t border-emerald-500/10 flex items-center justify-between text-xs font-semibold text-emerald-700 dark:text-emerald-300">
                         <span class="flex items-center gap-1.5">
                             <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
                             Sẵn sàng ôn tập
                         </span>
                         <span class="group-hover:translate-x-1 transition-transform inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400 font-bold">
-                            Vào thi ngay →
+                            Mở ứng dụng →
                         </span>
                     </div>
-                </a>
+                </div>
             `).join('');
+
+            bindLiquidSpotlights();
         }
 
-        /**
-         * Lọc danh sách môn học theo từ khóa tìm kiếm
-         */
         function filterCourses() {
             const keyword = document.getElementById('searchInput').value.trim().toLowerCase();
             const filtered = courses.filter(c => 
@@ -1065,7 +1309,9 @@
                 c.subtitle.toLowerCase().includes(keyword)
             );
             renderCourses(filtered);
+            animateCardsStagger('#coursesGrid .stagger-card');
         }
+
         function renderGames(list) {
             const grid = document.getElementById('gamesGrid');
             const emptyState = document.getElementById('emptyGameSearchState');
@@ -1079,8 +1325,8 @@
 
             emptyState.classList.add('hidden');
             grid.innerHTML = list.map(game => `
-                <a href="${game.url}" target="_blank" rel="noopener noreferrer"
-                   class="group liquid-glass liquid-glass-card glass-shine rounded-3xl overflow-hidden flex flex-col justify-between focus:outline-none focus:ring-2 focus:ring-emerald-400">
+                <div onclick="openAppLaunchModal('game', '${game.id}')" role="button" tabindex="0"
+                     class="stagger-card group liquid-glass liquid-spotlight liquid-glass-card glass-shine rounded-3xl overflow-hidden flex flex-col justify-between focus:outline-none focus:ring-2 focus:ring-emerald-400">
                     <div>
                         <div class="relative">
                             ${getBannerIllustration(game.bannerTheme, game.iconType)}
@@ -1113,11 +1359,13 @@
                             Sẵn sàng trải nghiệm
                         </span>
                         <span class="group-hover:translate-x-1 transition-transform inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400 font-bold">
-                            Chơi ngay →
+                            Mở game →
                         </span>
                     </div>
-                </a>
+                </div>
             `).join('');
+
+            bindLiquidSpotlights();
         }
 
         function filterGames() {
@@ -1128,45 +1376,536 @@
                 g.subtitle.toLowerCase().includes(keyword)
             );
             renderGames(filtered);
+            animateCardsStagger('#gamesGrid .stagger-card');
         }
 
         /**
-         * ========================================================================
-         * 2. ĐIỀU HƯỚNG TAB (Trang chủ / Dự án / Tài liệu / Hợp tác)
-         * ========================================================================
+         * 2. HIỆU ỨNG MỞ APP ZOOM KIỂU iOS (Modal App Launcher)
          */
+        function openAppLaunchModal(type, id) {
+            const item = type === 'course' 
+                ? courses.find(c => c.id === id) 
+                : games.find(g => g.id === id);
+            if (!item) return;
+
+            document.getElementById('appModalBadge').textContent = type === 'course' ? 'Ôn tập trắc nghiệm' : 'Trò chơi giải trí';
+            document.getElementById('appModalTag').textContent = item.tag;
+            document.getElementById('appModalTitle').textContent = item.title;
+            document.getElementById('appModalSubtitle').textContent = item.subtitle;
+            document.getElementById('appModalUrlText').textContent = item.url;
+            document.getElementById('appModalDirectLink').href = item.url;
+            document.getElementById('appModalIconBox').textContent = type === 'course' ? '📚' : '🎮';
+
+            const modal = document.getElementById('iosAppLaunchModal');
+            modal.classList.add('open');
+        }
+
+        function closeAppLaunchModal(event) {
+            const modal = document.getElementById('iosAppLaunchModal');
+            if (modal) modal.classList.remove('open');
+        }
+
+        /**
+         * 3. ĐIỀU HƯỚNG TAB + SLIDING GLASS PILL + GSAP STAGGER
+         */
+        function updateSlidingPill(activeBtn) {
+            const pill = document.getElementById('navSlidingPill');
+            const container = document.getElementById('desktopNavContainer');
+            if (!pill || !container || !activeBtn || activeBtn.offsetWidth === 0) return;
+
+            const offsetLeft = activeBtn.offsetLeft;
+            const width = activeBtn.offsetWidth;
+            pill.style.width = `${width}px`;
+            pill.style.transform = `translateX(${offsetLeft}px)`;
+            pill.style.opacity = '1';
+        }
+
+        function animateCardsStagger(selector) {
+            if (typeof gsap === 'undefined') return;
+            const els = document.querySelectorAll(selector);
+            if (!els.length) return;
+            gsap.fromTo(els, 
+                { opacity: 0, y: 24, scale: 0.94 },
+                { opacity: 1, y: 0, scale: 1, duration: 0.55, stagger: 0.06, ease: 'back.out(1.35)', clearProps: 'transform' }
+            );
+        }
+
         function switchTab(tabName) {
-            // Ẩn tất cả các tab panel
+            if (typeof iosSound !== 'undefined') iosSound.playHaptic();
             document.querySelectorAll('.tab-panel').forEach(panel => {
                 panel.classList.remove('active');
             });
 
-            // Hiển thị tab được chọn
             const targetPanel = document.getElementById(`tab-${tabName}`);
             if (targetPanel) {
                 targetPanel.classList.add('active');
             }
 
-            // Cập nhật trạng thái active cho nút menu (Desktop & Mobile)
-            document.querySelectorAll('.nav-link, .mobile-nav-link').forEach(btn => {
+            let activeDesktopBtn = null;
+            document.querySelectorAll('.nav-link').forEach(btn => {
                 const isTarget = btn.getAttribute('data-tab') === tabName;
                 if (isTarget) {
-                    btn.classList.add('bg-emerald-500/15', 'dark:bg-emerald-400/20', 'text-emerald-800', 'dark:text-emerald-200', 'shadow-sm');
-                    btn.classList.remove('text-emerald-900/75', 'dark:text-emerald-100/75');
+                    activeDesktopBtn = btn;
+                    btn.classList.add('text-emerald-900', 'dark:text-emerald-200');
+                    btn.classList.remove('text-emerald-900/70', 'dark:text-emerald-100/70');
                 } else {
-                    btn.classList.remove('bg-emerald-500/15', 'dark:bg-emerald-400/20', 'text-emerald-800', 'dark:text-emerald-200', 'shadow-sm');
-                    btn.classList.add('text-emerald-900/75', 'dark:text-emerald-100/75', 'hover:bg-emerald-500/10');
+                    btn.classList.remove('text-emerald-900', 'dark:text-emerald-200');
+                    btn.classList.add('text-emerald-900/70', 'dark:text-emerald-100/70');
                 }
             });
 
-            // Đóng popover Liên hệ nếu đang mở
+            document.querySelectorAll('.mobile-nav-link').forEach(btn => {
+                const isTarget = btn.getAttribute('data-tab') === tabName;
+                if (isTarget) {
+                    btn.classList.add('bg-emerald-500/15', 'dark:bg-emerald-400/20', 'text-emerald-800', 'dark:text-emerald-200');
+                } else {
+                    btn.classList.remove('bg-emerald-500/15', 'dark:bg-emerald-400/20', 'text-emerald-800', 'dark:text-emerald-200');
+                }
+            });
+
+            requestAnimationFrame(() => updateSlidingPill(activeDesktopBtn));
+
+            if (tabName === 'review') animateCardsStagger('#coursesGrid .stagger-card');
+            if (tabName === 'games') animateCardsStagger('#gamesGrid .stagger-card');
+            if (tabName === 'home') animateCardsStagger('#tab-home .skill-card');
+
             closeContactMenu();
         }
 
         /**
-         * ========================================================================
-         * 3. MENU LIÊN HỆ POPOVER (2 mục: User & Discord)
-         * ========================================================================
+         * 4. HIỆU ỨNG LIQUID GLASS SPOTLIGHT & 3D PARALLAX (Chuột + Nghiêng điện thoại)
+         */
+        function bindLiquidSpotlights() {
+            document.querySelectorAll('.liquid-spotlight').forEach(el => {
+                if (el.dataset.spotlightBound) return;
+                el.dataset.spotlightBound = 'true';
+                el.addEventListener('mousemove', (e) => {
+                    const rect = el.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    el.style.setProperty('--mouse-x', `${x}px`);
+                    el.style.setProperty('--mouse-y', `${y}px`);
+                });
+            });
+        }
+
+        function initParallaxEngine() {
+            const heroCard = document.getElementById('heroParallaxCard');
+            const orbs = document.querySelectorAll('.ambient-orb');
+
+            // Parallax theo di chuyển chuột trên máy tính
+            window.addEventListener('mousemove', (e) => {
+                const normX = (e.clientX / window.innerWidth) - 0.5;
+                const normY = (e.clientY / window.innerHeight) - 0.5;
+
+                if (heroCard && window.innerWidth >= 1024) {
+                    const rotateY = normX * 7;
+                    const rotateX = -normY * 7;
+                    heroCard.style.transform = `rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`;
+                }
+
+                orbs.forEach(orb => {
+                    const depth = parseFloat(orb.getAttribute('data-parallax-depth') || '0.03');
+                    const moveX = normX * window.innerWidth * depth * -1.4;
+                    const moveY = normY * window.innerHeight * depth * -1.4;
+                    orb.style.transform = `translate3d(${moveX.toFixed(1)}px, ${moveY.toFixed(1)}px, 0)`;
+                });
+            });
+
+            if (heroCard) {
+                heroCard.addEventListener('mouseleave', () => {
+                    heroCard.style.transform = 'rotateX(0deg) rotateY(0deg)';
+                });
+            }
+
+            // Parallax cảm biến nghiêng máy trên điện thoại (iPhone / Android)
+            window.addEventListener('deviceorientation', (e) => {
+                if (e.gamma === null || e.beta === null) return;
+                const tiltX = Math.max(-25, Math.min(25, e.gamma)) / 50;
+                const tiltY = Math.max(-25, Math.min(25, e.beta - 45)) / 50;
+
+                if (heroCard) {
+                    heroCard.style.transform = `rotateX(${(-tiltY * 8).toFixed(2)}deg) rotateY(${(tiltX * 8).toFixed(2)}deg)`;
+                }
+                orbs.forEach(orb => {
+                    const depth = parseFloat(orb.getAttribute('data-parallax-depth') || '0.03');
+                    const moveX = tiltX * 260 * depth * -1.5;
+                    const moveY = tiltY * 260 * depth * -1.5;
+                    orb.style.transform = `translate3d(${moveX.toFixed(1)}px, ${moveY.toFixed(1)}px, 0)`;
+                });
+            });
+        }
+
+        /**
+         * 5. BỘ TỔNG HỢP ÂM THANH iMESSAGE (Web Audio API) & WEB3FORMS API
+         */
+        class IMessageSoundEngine {
+            constructor() {
+                this.ctx = null;
+                this.enabled = localStorage.getItem('ntk-imessage-sound') !== 'false';
+                this.lastTapTime = 0;
+            }
+
+            ensureContext() {
+                if (!this.ctx) {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    if (AudioCtx) this.ctx = new AudioCtx();
+                }
+                if (this.ctx && this.ctx.state === 'suspended') {
+                    this.ctx.resume().catch(() => {});
+                }
+                return this.ctx;
+            }
+
+            playSend() {
+                if (!this.enabled) return;
+                const ctx = this.ensureContext();
+                if (!ctx) return;
+                const now = ctx.currentTime;
+
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(340, now);
+                osc.frequency.exponentialRampToValueAtTime(880, now + 0.095);
+                osc.frequency.exponentialRampToValueAtTime(620, now + 0.16);
+
+                gain.gain.setValueAtTime(0.001, now);
+                gain.gain.linearRampToValueAtTime(0.14, now + 0.02);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.17);
+
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(now);
+                osc.stop(now + 0.18);
+            }
+
+            playReceive() {
+                if (!this.enabled) return;
+                const ctx = this.ensureContext();
+                if (!ctx) return;
+                const now = ctx.currentTime;
+
+                const notes = [987.77, 1318.51];
+                notes.forEach((freq, idx) => {
+                    const start = now + idx * 0.075;
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(freq, start);
+
+                    gain.gain.setValueAtTime(0.001, start);
+                    gain.gain.linearRampToValueAtTime(0.13, start + 0.015);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.28);
+
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(start);
+                    osc.stop(start + 0.3);
+                });
+            }
+
+            playKeyTap() {
+                if (!this.enabled) return;
+                const nowMs = performance.now();
+                if (nowMs - this.lastTapTime < 45) return;
+                this.lastTapTime = nowMs;
+
+                const ctx = this.ensureContext();
+                if (!ctx) return;
+                const now = ctx.currentTime;
+
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(520 + Math.random() * 90, now);
+                osc.frequency.exponentialRampToValueAtTime(180, now + 0.028);
+
+                gain.gain.setValueAtTime(0.045, now);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.03);
+
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(now);
+                osc.stop(now + 0.032);
+            }
+
+            playHaptic() {
+                if (!this.enabled) return;
+                const ctx = this.ensureContext();
+                if (!ctx) return;
+                const now = ctx.currentTime;
+
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(240, now);
+                osc.frequency.exponentialRampToValueAtTime(120, now + 0.04);
+
+                gain.gain.setValueAtTime(0.06, now);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.045);
+
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(now);
+                osc.stop(now + 0.05);
+            }
+        }
+
+        const iosSound = new IMessageSoundEngine();
+        const WEB3FORMS_ACCESS_KEY = 'd0f99cab-3406-4461-a942-a43d5dec9889';
+        const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
+
+        async function submitToWeb3Forms({ name, email, message, source }) {
+            const payload = {
+                access_key: WEB3FORMS_ACCESS_KEY,
+                subject: `[NTK Website - ${source}] Tin nhắn mới từ ${name || 'Khách truy cập'}`,
+                from_name: 'NTK Portfolio • iOS 26 Liquid Glass',
+                name: name || 'Khách truy cập (iMessage)',
+                email: email || 'no-reply@ntk-portfolio.local',
+                message: message
+            };
+
+            const response = await fetch(WEB3FORMS_ENDPOINT, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify(payload)
+            });
+
+            const result = await response.json();
+            if (!response.ok || !result.success) {
+                throw new Error(result.message || 'Không thể gửi tin nhắn qua Web3Forms.');
+            }
+            return result;
+        }
+
+        function escapeHTML(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function updateIMessageSoundUI() {
+            const onIcon = document.getElementById('imessageSoundOnIcon');
+            const offIcon = document.getElementById('imessageSoundOffIcon');
+            if (!onIcon || !offIcon) return;
+            if (iosSound.enabled) {
+                onIcon.classList.remove('hidden');
+                offIcon.classList.add('hidden');
+            } else {
+                onIcon.classList.add('hidden');
+                offIcon.classList.remove('hidden');
+            }
+        }
+
+        function toggleIMessageSound() {
+            iosSound.enabled = !iosSound.enabled;
+            localStorage.setItem('ntk-imessage-sound', iosSound.enabled ? 'true' : 'false');
+            updateIMessageSoundUI();
+            if (iosSound.enabled) {
+                iosSound.playHaptic();
+            }
+        }
+
+        function handleIMessageKeypress(event) {
+            if (event && event.target && event.target.value.length > 0) {
+                iosSound.playKeyTap();
+            }
+        }
+
+        function toggleIMessageWidget() {
+            const widget = document.getElementById('imessageWidget');
+            const badge = document.getElementById('imessageUnreadBadge');
+            if (!widget) return;
+
+            iosSound.playHaptic();
+            const isHidden = widget.classList.contains('hidden');
+            if (isHidden) {
+                widget.classList.remove('hidden');
+                if (badge) badge.classList.add('hidden');
+                if (typeof gsap !== 'undefined') {
+                    gsap.fromTo(widget, 
+                        { opacity: 0, scale: 0.72, y: 24 },
+                        { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: 'back.out(1.4)' }
+                    );
+                }
+                document.getElementById('imessageInput')?.focus();
+            } else {
+                widget.classList.add('hidden');
+            }
+        }
+
+        function appendIMessageBubble(container, text, sender = 'out', playSound = true) {
+            const bubble = document.createElement('div');
+            if (sender === 'out') {
+                bubble.className = 'imessage-bubble-out self-end max-w-[82%] px-3.5 py-2.5 shadow-sm';
+                if (playSound) iosSound.playSend();
+            } else {
+                bubble.className = 'imessage-bubble-in self-start max-w-[82%] px-3.5 py-2.5 bg-white/85 dark:bg-emerald-900/65 text-emerald-950 dark:text-emerald-50 border border-emerald-400/25 shadow-sm';
+                if (playSound) iosSound.playReceive();
+            }
+            bubble.innerHTML = text;
+            container.appendChild(bubble);
+            container.scrollTop = container.scrollHeight;
+            return bubble;
+        }
+
+        function appendTypingIndicator(container) {
+            const typing = document.createElement('div');
+            typing.className = 'imessage-bubble-in self-start px-4 py-3 bg-white/80 dark:bg-emerald-900/60 border border-emerald-400/20 flex items-center gap-1';
+            typing.innerHTML = `
+                <span class="typing-dot w-1.5 h-1.5 rounded-full bg-emerald-600 dark:bg-emerald-300"></span>
+                <span class="typing-dot w-1.5 h-1.5 rounded-full bg-emerald-600 dark:bg-emerald-300"></span>
+                <span class="typing-dot w-1.5 h-1.5 rounded-full bg-emerald-600 dark:bg-emerald-300"></span>
+            `;
+            container.appendChild(typing);
+            container.scrollTop = container.scrollHeight;
+            iosSound.playKeyTap();
+            return typing;
+        }
+
+        function getAutoReplyText(msg, sentViaEmail) {
+            const lower = msg.toLowerCase();
+            const deliveryNote = sentViaEmail
+                ? '<div class="mt-1.5 pt-1.5 border-t border-emerald-500/20 text-[11px] text-emerald-700 dark:text-emerald-300 font-semibold">✓ Đã chuyển tiếp vào Email của Khánh</div>'
+                : '';
+
+            if (lower.includes('ôn tập') || lower.includes('đề') || lower.includes('môn')) {
+                return `Bạn mở tab <b>Ôn tập</b> ở thanh menu trên để làm trắc nghiệm 6 học phần EPU nhé! 📚${deliveryNote}`;
+            }
+            if (lower.includes('discord')) {
+                return `Link Discord cộng đồng đây ạ: <a href="https://discord.gg/Z8TsJnN7R" target="_blank" class="underline font-bold text-emerald-600 dark:text-emerald-300">discord.gg/Z8TsJnN7R</a> 🚀${deliveryNote}`;
+            }
+            if (lower.includes('game') || lower.includes('volt') || lower.includes('chơi')) {
+                return `Chuyển sang tab <b>Trò chơi</b> để trải nghiệm <b>Volt Prism</b> ngay nhé! 🎮${deliveryNote}`;
+            }
+            return `Cảm ơn bạn đã nhắn tin! Mình đã nhận được nội dung và sẽ phản hồi sớm nhất. Kết nối nhanh: <a href="https://guns.lol/thachkhanh" target="_blank" class="underline font-bold text-emerald-600 dark:text-emerald-300">guns.lol/thachkhanh</a> ✨${deliveryNote}`;
+        }
+
+        async function sendQuickIMessage(text) {
+            const body = document.getElementById('imessageChatBody');
+            const sendBtn = document.getElementById('imessageSendBtn');
+            if (!body) return;
+
+            const senderName = document.getElementById('imessageSenderName')?.value.trim() || '';
+            const senderEmail = document.getElementById('imessageSenderEmail')?.value.trim() || '';
+
+            appendIMessageBubble(body, escapeHTML(text), 'out');
+            const typing = appendTypingIndicator(body);
+            if (sendBtn) sendBtn.disabled = true;
+
+            try {
+                await submitToWeb3Forms({
+                    name: senderName || 'Khách iMessage',
+                    email: senderEmail || 'imessage-quick@ntk.local',
+                    message: `${text}${senderEmail ? `\n\n(Email phản hồi: ${senderEmail})` : ''}`,
+                    source: 'Khung chat nổi iMessage'
+                });
+                typing.remove();
+                appendIMessageBubble(body, getAutoReplyText(text, true), 'in');
+            } catch (err) {
+                typing.remove();
+                appendIMessageBubble(
+                    body,
+                    `⚠️ Kết nối Web3Forms tạm gián đoạn (${escapeHTML(err.message)}). Bạn có thể liên hệ trực tiếp qua <a href="https://guns.lol/thachkhanh" target="_blank" class="underline font-bold">guns.lol/thachkhanh</a> nhé!`,
+                    'in'
+                );
+            } finally {
+                if (sendBtn) sendBtn.disabled = false;
+            }
+        }
+
+        function handleIMessageSend(event) {
+            event.preventDefault();
+            const input = document.getElementById('imessageInput');
+            const text = input.value.trim();
+            if (!text) return;
+            input.value = '';
+            sendQuickIMessage(text);
+        }
+
+        async function handleHomeContactSubmit(event) {
+            event.preventDefault();
+            const form = event.target;
+            const nameInput = document.getElementById('contactName');
+            const emailInput = document.getElementById('contactEmail');
+            const msgInput = document.getElementById('contactMessage');
+            const submitBtn = document.getElementById('homeContactSubmitBtn');
+            const btnText = document.getElementById('homeContactBtnText');
+            const spinner = document.getElementById('homeContactSpinner');
+            const statusBox = document.getElementById('contactFormStatus');
+            const thread = document.getElementById('contactIMessageThread');
+
+            const name = nameInput.value.trim();
+            const email = emailInput.value.trim();
+            const msg = msgInput.value.trim();
+
+            if (!name || !email || !msg) return;
+
+            submitBtn.disabled = true;
+            btnText.textContent = 'Đang gửi tới Email Khánh...';
+            spinner.classList.remove('hidden');
+            statusBox.classList.add('hidden');
+
+            thread.classList.remove('hidden');
+            thread.innerHTML = '';
+            const flexBox = document.createElement('div');
+            flexBox.className = 'flex flex-col space-y-2.5 text-xs sm:text-sm';
+            thread.appendChild(flexBox);
+
+            appendIMessageBubble(flexBox, `<b>${escapeHTML(name)}</b> (${escapeHTML(email)}):<br>${escapeHTML(msg)}`, 'out');
+            const typing = appendTypingIndicator(flexBox);
+
+            try {
+                await submitToWeb3Forms({
+                    name,
+                    email,
+                    message: msg,
+                    source: 'Form Liên Hệ Trang Chủ'
+                });
+
+                typing.remove();
+                appendIMessageBubble(
+                    flexBox,
+                    `✅ Chào <b>${escapeHTML(name)}</b>! Tin nhắn đã được gửi thành công tới email của <b>Thạch Khánh</b> qua Web3Forms. Mình sẽ phản hồi lại qua <b>${escapeHTML(email)}</b> sớm nhất nhé! 💚`,
+                    'in'
+                );
+
+                const widgetBody = document.getElementById('imessageChatBody');
+                if (widgetBody) {
+                    appendIMessageBubble(widgetBody, `📩 <b>${escapeHTML(name)}</b> vừa gửi liên hệ qua Form trang chủ.`, 'in', false);
+                }
+
+                statusBox.className = 'relative z-10 p-3.5 rounded-2xl text-center text-xs sm:text-sm font-semibold bg-emerald-500/20 border border-emerald-400/40 text-emerald-900 dark:text-emerald-200';
+                statusBox.textContent = '✅ Gửi thành công! Thông tin liên lạc đã được chuyển về hộp thư của Nguyễn Thạch Khánh.';
+                statusBox.classList.remove('hidden');
+
+                form.reset();
+            } catch (error) {
+                typing.remove();
+                appendIMessageBubble(
+                    flexBox,
+                    `❌ Rất tiếc, chưa thể gửi tin nhắn lúc này (${escapeHTML(error.message)}). Bạn vui lòng thử lại hoặc nhắn trực tiếp tại <a href="https://guns.lol/thachkhanh" target="_blank" class="underline font-bold">guns.lol/thachkhanh</a>.`,
+                    'in'
+                );
+
+                statusBox.className = 'relative z-10 p-3.5 rounded-2xl text-center text-xs sm:text-sm font-semibold bg-rose-500/20 border border-rose-400/40 text-rose-900 dark:text-rose-200';
+                statusBox.textContent = `❌ Lỗi gửi tin: ${error.message}`;
+                statusBox.classList.remove('hidden');
+            } finally {
+                submitBtn.disabled = false;
+                btnText.textContent = 'Gửi tin nhắn iMessage';
+                spinner.classList.add('hidden');
+            }
+        }
+
+        /**
+         * 6. MENU LIÊN HỆ, THEME & MOBILE PREVIEW
          */
         function toggleContactMenu(event) {
             event.stopPropagation();
@@ -1177,6 +1916,9 @@
             if (isHidden) {
                 popover.classList.remove('hidden');
                 chevron.classList.add('rotate-180');
+                if (typeof gsap !== 'undefined') {
+                    gsap.fromTo(popover, { opacity: 0, scale: 0.88, y: -8 }, { opacity: 1, scale: 1, y: 0, duration: 0.3, ease: 'back.out(1.6)' });
+                }
             } else {
                 closeContactMenu();
             }
@@ -1191,7 +1933,6 @@
             }
         }
 
-        // Đóng dropdown khi click ra bên ngoài
         document.addEventListener('click', (event) => {
             const wrapper = document.getElementById('contactDropdownWrapper');
             if (wrapper && !wrapper.contains(event.target)) {
@@ -1199,14 +1940,8 @@
             }
         });
 
-        /**
-         * ========================================================================
-         * 4. CHUYỂN ĐỔI GIAO DIỆN SÁNG / TỐI (LIGHT / DARK MODE)
-         * ========================================================================
-         */
         function initTheme() {
             const savedTheme = localStorage.getItem('fsc-theme');
-            // Mặc định ưu tiên giao diện Tối (Dark Mode), chỉ chuyển sang Sáng nếu người dùng đã chọn trước đó
             if (savedTheme === 'light') {
                 document.documentElement.classList.remove('dark');
             } else {
@@ -1220,83 +1955,17 @@
             localStorage.setItem('fsc-theme', isDark ? 'dark' : 'light');
         }
 
-        /**
-         * ========================================================================
-         * 5. MENU MOBILE (ĐÓNG/MỞ TRÊN ĐIỆN THOẠI)
-         * ========================================================================
-         */
         function toggleMobileMenu() {
             const menu = document.getElementById('mobileMenu');
-            if (menu) {
-                menu.classList.toggle('hidden');
-            }
+            if (menu) menu.classList.toggle('hidden');
         }
 
-        /**
-         * ========================================================================
-         * 6. XỬ LÝ ẢNH ĐẠI DIỆN MẶC ĐỊNH & FORM LIÊN HỆ TRÊN TRANG CHỦ
-         * ========================================================================
-         */
-        function handleAvatarError(imgEl) {
-            const fallbackPaths = [
-                './20240506_012900000_iOS_4.jpg',
-                './20240506_012900000_iOS.jpg',
-                '20240506_012900000_iOS.jpg'
-            ];
-            const step = parseInt(imgEl.getAttribute('data-fallback-step') || '0', 10);
-
-            if (step < fallbackPaths.length) {
-                imgEl.setAttribute('data-fallback-step', String(step + 1));
-                imgEl.src = fallbackPaths[step];
-                return;
-            }
-
-            imgEl.style.display = 'none';
-            const fallback = document.getElementById('profileAvatarFallback');
-            if (fallback) fallback.classList.remove('hidden');
-        }
-
-        function handleHomeContactSubmit(event) {
-            event.preventDefault();
-            const feedback = document.getElementById('contactFormFeedback');
-            if (feedback) {
-                feedback.classList.remove('hidden');
-                event.target.reset();
-                setTimeout(() => {
-                    feedback.classList.add('hidden');
-                }, 5000);
-            }
-        }
-
-        /**
-         * ========================================================================
-         * 6. FORM LIÊN HỆ TRÊN TRANG CHỦ
-         * ========================================================================
-         */
-        function handleHomeContactSubmit(event) {
-            event.preventDefault();
-            const feedback = document.getElementById('contactFormFeedback');
-            if (feedback) {
-                feedback.classList.remove('hidden');
-                event.target.reset();
-                setTimeout(() => {
-                    feedback.classList.add('hidden');
-                }, 5000);
-            }
-        }
-
-        /**
-         * ========================================================================
-         * 7. MÔ PHỎNG XEM TRƯỚC TRÊN ĐIỆN THOẠI (MOBILE PREVIEW MODAL)
-         * ========================================================================
-         */
         function openMobilePreview() {
             const modal = document.getElementById('mobilePreviewModal');
             const frame = document.getElementById('mobilePreviewFrame');
             if (modal && frame) {
-                // Nạp chính mã nguồn hiện tại vào khung iframe kích thước 375px
                 frame.srcdoc = document.documentElement.outerHTML;
-                modal.classList.remove('hidden');
+                modal.classList.add('open');
             }
         }
 
@@ -1304,25 +1973,37 @@
             const modal = document.getElementById('mobilePreviewModal');
             const frame = document.getElementById('mobilePreviewFrame');
             if (modal && frame) {
-                modal.classList.add('hidden');
-                frame.srcdoc = '';
+                modal.classList.remove('open');
+                setTimeout(() => { frame.srcdoc = ''; }, 350);
             }
         }
 
-        // Khởi tạo giao diện và danh sách môn học ngay khi tải trang
-        document.addEventListener('DOMContentLoaded', () => {
-            // Dự phòng cho các trình duyệt mobile đời cũ không hỗ trợ CSS zoom
-            if (window.innerWidth < 768 && !CSS.supports('zoom', '0.85')) {
-                const viewport = document.querySelector('meta[name="viewport"]');
-                if (viewport) {
-                    viewport.setAttribute('content', 'width=device-width, initial-scale=0.85, maximum-scale=1.0');
-                }
-            }
+        window.addEventListener('resize', () => {
+            const activeBtn = document.querySelector('.nav-link.text-emerald-900, .nav-link.dark\\:text-emerald-200');
+            if (activeBtn) updateSlidingPill(activeBtn);
+        });
 
+        document.addEventListener('DOMContentLoaded', () => {
             initTheme();
+            updateIMessageSoundUI();
             renderCourses(courses);
             renderGames(games);
+            bindLiquidSpotlights();
+            initParallaxEngine();
             switchTab('home');
+
+            // Tự động mở khóa AudioContext trên iOS/Safari ở lần chạm đầu tiên
+            ['pointerdown', 'keydown'].forEach(evt => {
+                window.addEventListener(evt, () => iosSound.ensureContext(), { once: true });
+            });
+
+            // Hiệu ứng xuất hiện Hero mượt mà kiểu GSAP Spring
+            if (typeof gsap !== 'undefined') {
+                gsap.fromTo('.hero-stagger',
+                    { opacity: 0, y: 20 },
+                    { opacity: 1, y: 0, duration: 0.65, stagger: 0.08, ease: 'power3.out' }
+                );
+            }
         });
     </script>
 </body>
