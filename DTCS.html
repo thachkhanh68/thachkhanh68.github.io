@@ -1,0 +1,1829 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Điện tử công suất (EPU) — Ngân hàng 177 câu trắc nghiệm</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- KaTeX để hiển thị công thức toán/điện đẹp mắt -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+
+  <style>
+    :root {
+      --bg-deep: #05110c;
+      --neon-green: #10e080;
+      --neon-bright: #22f39b;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-deep);
+      color: #ecfdf5;
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: hidden;
+      background-image: 
+        radial-gradient(circle at 12% 14%, rgba(16, 224, 128, 0.16) 0%, transparent 42%),
+        radial-gradient(circle at 86% 22%, rgba(5, 150, 105, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 50% 90%, rgba(16, 185, 129, 0.12) 0%, transparent 50%),
+        linear-gradient(180deg, #05110c 0%, #081c14 52%, #040e0a 100%);
+      background-attachment: fixed;
+    }
+
+    /* Hiệu ứng Liquid Glass (kính lỏng phát sáng, blur, viền kính mờ) */
+    .liquid-card {
+      background: linear-gradient(145deg, rgba(14, 42, 30, 0.68) 0%, rgba(7, 24, 17, 0.56) 100%);
+      backdrop-filter: blur(20px) saturate(165%);
+      -webkit-backdrop-filter: blur(20px) saturate(165%);
+      border: 1px solid rgba(16, 224, 128, 0.22);
+      box-shadow: 
+        0 12px 36px -8px rgba(0, 0, 0, 0.65),
+        inset 0 1px 1px rgba(167, 243, 208, 0.18),
+        inset 0 -1px 1px rgba(16, 224, 128, 0.06);
+      border-radius: 18px;
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .liquid-subcard {
+      background: linear-gradient(160deg, rgba(8, 25, 18, 0.7) 0%, rgba(5, 18, 12, 0.58) 100%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(16, 224, 128, 0.16);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      border-radius: 14px;
+    }
+
+    .liquid-pill {
+      background: rgba(10, 32, 22, 0.65);
+      border: 1px solid rgba(16, 224, 128, 0.22);
+      backdrop-filter: blur(10px);
+      transition: all 0.2s ease;
+    }
+    .liquid-pill:hover {
+      background: rgba(16, 52, 36, 0.78);
+      border-color: rgba(16, 224, 128, 0.48);
+      transform: translateY(-1px);
+    }
+    .liquid-pill.active {
+      background: linear-gradient(135deg, rgba(16, 224, 128, 0.26), rgba(5, 150, 105, 0.18));
+      border-color: #10e080;
+      color: #6ee7b7;
+      box-shadow: 0 0 18px rgba(16, 224, 128, 0.25), inset 0 1px 1px rgba(255,255,255,0.2);
+    }
+
+    /* Nút xanh neon nổi bật */
+    .btn-neon {
+      background: linear-gradient(135deg, #27e892 0%, #10b981 100%);
+      color: #032215;
+      font-weight: 700;
+      border: 1px solid rgba(167, 243, 208, 0.65);
+      box-shadow: 
+        0 4px 20px rgba(16, 224, 128, 0.35),
+        inset 0 1px 1px rgba(255, 255, 255, 0.55);
+      transition: all 0.2s ease;
+    }
+    .btn-neon:hover {
+      background: linear-gradient(135deg, #3ef3a2 0%, #14c98d 100%);
+      box-shadow: 
+        0 6px 26px rgba(34, 243, 155, 0.5),
+        inset 0 1px 2px rgba(255, 255, 255, 0.7);
+      transform: translateY(-1px);
+    }
+    .btn-neon:active {
+      transform: translateY(0);
+    }
+
+    input[type="number"] {
+      background: rgba(4, 15, 10, 0.85);
+      border: 1px solid rgba(16, 224, 128, 0.28);
+      color: #ecfdf5;
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-weight: 600;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    input[type="number"]:focus {
+      border-color: #10e080;
+      box-shadow: 0 0 0 3px rgba(16, 224, 128, 0.2);
+    }
+
+    /* Thẻ đáp án */
+    .option-card {
+      background: linear-gradient(145deg, rgba(12, 36, 26, 0.65), rgba(7, 22, 16, 0.58));
+      border: 1px solid rgba(16, 224, 128, 0.18);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      border-radius: 14px;
+      transition: all 0.18s ease;
+      cursor: pointer;
+    }
+    .option-card:hover:not(.disabled) {
+      background: linear-gradient(145deg, rgba(18, 54, 39, 0.78), rgba(11, 34, 24, 0.7));
+      border-color: rgba(16, 224, 128, 0.45);
+      transform: translateX(3px);
+    }
+    .option-card.selected {
+      background: linear-gradient(145deg, rgba(16, 224, 128, 0.24), rgba(6, 78, 59, 0.42));
+      border-color: #10e080;
+      box-shadow: 0 0 18px rgba(16, 224, 128, 0.2);
+    }
+    .option-card.correct {
+      background: linear-gradient(145deg, rgba(16, 224, 128, 0.32), rgba(6, 95, 70, 0.5));
+      border-color: #10e080;
+      box-shadow: 0 0 22px rgba(16, 224, 128, 0.28);
+    }
+    .option-card.wrong {
+      background: linear-gradient(145deg, rgba(255, 92, 108, 0.25), rgba(136, 19, 55, 0.38));
+      border-color: #ff5c6c;
+      box-shadow: 0 0 20px rgba(255, 92, 108, 0.22);
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(4, 15, 10, 0.4);
+      border-radius: 99px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(16, 224, 128, 0.3);
+      border-radius: 99px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(16, 224, 128, 0.55);
+    }
+
+    .logo-box {
+      position: relative;
+      background: radial-gradient(circle at center, rgba(16, 224, 128, 0.25) 0%, rgba(4, 18, 12, 0.9) 75%);
+      border: 1px solid rgba(16, 224, 128, 0.45);
+      box-shadow: 0 0 20px rgba(16, 224, 128, 0.28), inset 0 0 12px rgba(16, 224, 128, 0.2);
+      transition: all 0.25s ease;
+    }
+    .logo-box:hover {
+      transform: scale(1.05);
+      border-color: #4ade80;
+      box-shadow: 0 0 28px rgba(34, 243, 155, 0.55), inset 0 0 15px rgba(16, 224, 128, 0.35);
+    }
+
+    .diagram-box {
+      background: #f8fafc;
+      color: #0f172a;
+      border-radius: 12px;
+      padding: 12px 14px;
+      border: 1px solid rgba(16, 224, 128, 0.45);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+      overflow-x: auto;
+    }
+
+    .katex {
+      font-size: 1.04em;
+    }
+  </style>
+</head>
+<body class="flex flex-col min-h-screen selection:bg-emerald-500 selection:text-emerald-950">
+
+  <!-- Toast thông báo thay cho alert() -->
+  <div id="toast-container" class="fixed top-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Modal Bảng công thức & Công cụ tra cứu Điện tử công suất -->
+  <div id="handbook-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="liquid-card max-w-4xl w-full max-h-[88vh] flex flex-col border-emerald-400/40 overflow-hidden">
+      <div class="px-6 py-4 border-b border-emerald-500/20 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="text-xl">⚡</span>
+          <h3 class="text-base sm:text-lg font-bold text-white">Sổ tay công thức — Điện tử công suất (EPU)</h3>
+        </div>
+        <button onclick="closeHandbookModal()" class="liquid-pill w-8 h-8 rounded-lg flex items-center justify-center text-emerald-200 hover:text-white">✕</button>
+      </div>
+      <div id="handbook-modal-body" class="p-5 sm:p-6 overflow-y-auto space-y-4 text-xs sm:text-sm text-emerald-50/90 leading-relaxed">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="liquid-subcard p-4">
+            <h4 class="font-bold text-[#10e080] mb-2">1. Chỉnh lưu có điều khiển (Thyristor)</h4>
+            <ul class="space-y-1.5 list-disc list-inside">
+              <li><b>Tia 2 pha / Cầu 1 pha (tải cảm lớn):</b> $U_d = \frac{2\sqrt{2}}{\pi}U_2\cos\alpha \approx 0{,}9U_2\cos\alpha$ (có sụt áp chuyển mạch: $- \frac{2X_a I_d}{\pi}$).</li>
+              <li><b>Tia 3 pha (tải cảm lớn):</b> $U_d = \frac{3\sqrt{6}}{2\pi}U_{2\text{pha}}\cos\alpha \approx 1{,}17U_2\cos\alpha$.</li>
+              <li><b>Cầu 3 pha (tải cảm lớn):</b> $U_d = \frac{3\sqrt{2}}{\pi}U_d\cos\alpha \approx 2{,}34U_2\cos\alpha$ (với $U_d$ là điện áp dây thứ cấp).</li>
+              <li><b>Nghịch lưu phụ thuộc:</b> $\frac{\pi}{2} \le \alpha < \pi$, $|E_d| > |U_d|$, mắc song song ngược với tải cảm.</li>
+            </ul>
+          </div>
+
+          <div class="liquid-subcard p-4">
+            <h4 class="font-bold text-[#10e080] mb-2">2. Băm xung DC-DC & Điều áp AC-AC</h4>
+            <ul class="space-y-1.5 list-disc list-inside">
+              <li><b>Băm xung áp 1 chiều (Buck):</b> $U_{tb} = \gamma E$, $I_{tb} = \frac{U_{tb} - E_d}{R_d}$, thay đổi thời gian đóng khóa $K$ ở tần số/chu kỳ không đổi.</li>
+              <li><b>Điều áp AC-AC 1 pha (tải $R$):</b> $U_T = U_1\sqrt{\frac{\pi - \alpha + \frac{\sin 2\alpha}{2}}{\pi}}$; góc dẫn van $\lambda = \pi - \alpha$.</li>
+              <li><b>Van điều áp AC-AC:</b> 2 Thyristor mắc song song ngược chiều hoặc TRIAC.</li>
+            </ul>
+          </div>
+
+          <div class="liquid-subcard p-4">
+            <h4 class="font-bold text-[#10e080] mb-2">3. Nghịch lưu độc lập & Biến tần</h4>
+            <ul class="space-y-1.5 list-disc list-inside">
+              <li><b>3 loại nghịch lưu độc lập:</b> Nguồn áp, Nguồn dòng, Cộng hưởng.</li>
+              <li><b>Biến tần gián tiếp:</b> Nguồn AC → Chỉnh lưu → Mạch lọc → Nghịch lưu (nhược điểm: hiệu suất thấp do qua 2 lần biến đổi).</li>
+              <li><b>Biến tần trực tiếp:</b> Biến đổi tần số trực tiếp từ lưới AC, không qua khâu trung gian 1 chiều.</li>
+            </ul>
+          </div>
+
+          <div class="liquid-subcard p-4">
+            <h4 class="font-bold text-[#10e080] mb-2">4. Linh kiện công suất & Điều kiện dẫn/khóa</h4>
+            <ul class="space-y-1.5 list-disc list-inside">
+              <li><b>Thyristor:</b> Cấu tạo 4 lớp bán dẫn (P-N-P-N), van bán điều khiển; mở khi $U_{AK} > 0$ và $I_G > 0$, dẫn dòng khi $I_A > I_{dt}$.</li>
+              <li><b>Tốc độ tăng dòng / áp:</b> $\frac{di}{dt}$ (quá dòng tức thời) và $\frac{du}{dt}$ (bảo vệ bằng mạch snubber $R, C$ mắc song song van).</li>
+              <li><b>Khóa DC-DC:</b> Thường dùng GTO, IGBT, MOSFET.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="px-6 py-3.5 border-t border-emerald-500/20 flex justify-end">
+        <button onclick="closeHandbookModal()" class="btn-neon px-5 py-2 rounded-xl text-xs sm:text-sm">Đóng sổ tay</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Phóng to Sơ đồ mạch điện -->
+  <div id="zoom-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4" onclick="if(event.target===this) closeZoomModal()">
+    <div class="liquid-card max-w-4xl w-full max-h-[90vh] flex flex-col border-emerald-400/50 overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-emerald-500/20 flex items-center justify-between">
+        <span id="zoom-modal-title" class="text-sm sm:text-base font-bold text-white">Chi tiết sơ đồ mạch công suất</span>
+        <button onclick="closeZoomModal()" class="liquid-pill w-8 h-8 rounded-lg flex items-center justify-center text-emerald-200 hover:text-white">✕</button>
+      </div>
+      <div id="zoom-modal-body" class="p-5 overflow-y-auto flex flex-col items-center justify-center"></div>
+    </div>
+  </div>
+
+  <!-- Modal xác nhận xóa tiến độ -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+    <div class="liquid-card max-w-md w-full p-6 border-emerald-400/40">
+      <h3 class="text-lg font-bold text-white mb-2">Xác nhận xóa tiến độ?</h3>
+      <p class="text-sm text-emerald-100/80 mb-6">Toàn bộ lịch sử số câu đã làm, câu làm sai và danh sách câu đánh dấu sao (★) sẽ được đặt lại về 0.</p>
+      <div class="flex justify-end gap-3">
+        <button onclick="closeConfirmModal()" class="liquid-pill px-4 py-2 rounded-xl text-sm font-medium text-emerald-100">Hủy bỏ</button>
+        <button onclick="confirmResetProgress()" class="px-4 py-2 rounded-xl text-sm font-bold bg-[#ff5c6c] hover:opacity-90 text-white shadow-lg shadow-rose-500/25 transition">Xóa toàn bộ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Khung chứa chính -->
+  <div class="max-w-6xl w-full mx-auto px-4 sm:px-6 pt-5 pb-10 flex-1 flex flex-col">
+
+    <!-- HEADER LIQUID GLASS -->
+    <header class="liquid-card p-3.5 sm:px-5 sm:py-4 flex flex-wrap items-center justify-between gap-4 mb-4">
+      <!-- Bên trái: Logo bấm mở Discord + Tiêu đề -->
+      <div class="flex items-center gap-3.5">
+        <a href="https://discord.gg/Z8TsJnN7R" target="_blank" rel="noopener noreferrer" title="Tham gia cộng đồng Discord" class="logo-box w-12 h-12 sm:w-13 sm:h-13 rounded-xl flex items-center justify-center shrink-0 overflow-hidden group">
+          <!-- SVG logo tam giác chữ F tia sét xanh neon -->
+          <svg viewBox="0 0 100 100" class="w-10 h-10 drop-shadow-[0_0_8px_rgba(16,224,128,0.85)]">
+            <defs>
+              <linearGradient id="neonTri" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#6ee7b7"/>
+                <stop offset="50%" stop-color="#10e080"/>
+                <stop offset="100%" stop-color="#059669"/>
+              </linearGradient>
+              <linearGradient id="boltGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#ffffff"/>
+                <stop offset="45%" stop-color="#6ee7b7"/>
+                <stop offset="100%" stop-color="#10e080"/>
+              </linearGradient>
+            </defs>
+            <polygon points="8,14 92,14 50,90" fill="none" stroke="url(#neonTri)" stroke-width="4.5" stroke-linejoin="round"/>
+            <polygon points="15,19 85,19 50,81" fill="rgba(16,224,128,0.12)" stroke="#10e080" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M 24 25 L 47 25 L 44 33 L 32 33 L 35 40 L 44 40 L 42 47 L 37 47 L 41 56 L 34 56 Z" fill="#34d399" opacity="0.95"/>
+            <path d="M 56 25 L 76 25 L 65 45 L 57 45 L 63 33 L 54 33 Z" fill="#10b981" opacity="0.9"/>
+            <polygon points="53,21 41,47 50,47 45,73 62,43 52,43" fill="url(#boltGrad)"/>
+          </svg>
+        </a>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="text-base sm:text-xl font-bold tracking-tight text-white">
+              Điện tử công suất <span class="text-[#10e080] font-extrabold">(EPU)</span>
+            </h1>
+          </div>
+          <p class="text-xs sm:text-sm text-emerald-200/70 mt-0.5">
+            Ngân hàng câu hỏi ôn tập trắc nghiệm · <strong class="text-emerald-300">177</strong> câu từ file đề · lưu tiến độ tự động
+          </p>
+        </div>
+      </div>
+
+      <!-- Bên phải: Công thức + Điều khiển âm thanh -->
+      <div class="flex items-center gap-2 ml-auto sm:ml-0 flex-wrap">
+        <button onclick="openHandbookModal()" class="liquid-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-[#10e080] flex items-center gap-1.5" title="Tra cứu công thức Điện tử công suất">
+          <span>⚡</span>
+          <span>Công thức</span>
+        </button>
+        <button id="btn-sound-toggle" onclick="toggleSound()" class="liquid-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-emerald-100 flex items-center gap-2">
+          <span id="sound-icon">🔊</span>
+          <span id="sound-label">Âm thanh: Bật</span>
+        </button>
+        <div class="liquid-subcard p-1 flex items-center gap-1 rounded-xl">
+          <button onclick="playTone('correct')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-[#10e080] hover:bg-emerald-500/20 transition flex items-center gap-1" title="Nghe thử âm thanh trả lời đúng">
+            <span>🎵</span> Đúng
+          </button>
+          <button onclick="playTone('wrong')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-[#ff5c6c] hover:bg-rose-500/20 transition flex items-center gap-1" title="Nghe thử âm thanh trả lời sai">
+            <span>🎵</span> Sai
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Badge phụ dưới Header -->
+    <div class="mb-5">
+      <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-medium liquid-pill text-emerald-200/90">
+        <span class="w-2 h-2 rounded-full bg-[#10e080] animate-pulse shadow-[0_0_8px_#10e080]"></span>
+        Hệ thống luyện thi trắc nghiệm trực tuyến
+      </span>
+    </div>
+
+    <!-- ==================== VIEW 1: TRANG CHỦ (DASHBOARD) ==================== -->
+    <main id="view-dashboard" class="space-y-5 flex-1">
+      
+      <!-- 3 Thẻ thống kê -->
+      <section class="liquid-card p-4 sm:p-5">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="liquid-subcard p-5 text-center flex flex-col justify-center items-center">
+            <div class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+              <span id="stat-done">0</span><span class="text-lg sm:text-xl font-bold text-emerald-300/70">/177</span>
+            </div>
+            <div class="text-xs sm:text-sm text-emerald-200/70 mt-1.5 font-medium">Đã làm</div>
+          </div>
+          <div class="liquid-subcard p-5 text-center flex flex-col justify-center items-center">
+            <div id="stat-accuracy" class="text-3xl sm:text-4xl font-extrabold text-[#10e080] tracking-tight drop-shadow-[0_0_12px_rgba(16,224,128,0.35)]">0%</div>
+            <div class="text-xs sm:text-sm text-emerald-200/70 mt-1.5 font-medium">Đúng gần nhất</div>
+          </div>
+          <div class="liquid-subcard p-5 text-center flex flex-col justify-center items-center">
+            <div id="stat-wrong" class="text-3xl sm:text-4xl font-extrabold text-[#ff5c6c] tracking-tight drop-shadow-[0_0_12px_rgba(255,92,108,0.35)]">0</div>
+            <div class="text-xs sm:text-sm text-emerald-200/70 mt-1.5 font-medium">Câu sai cần ôn</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Khối 1: Luyện tập (có đáp án ngay) -->
+      <section class="liquid-card p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <h2 class="text-base sm:text-lg font-bold text-white">Luyện tập (có đáp án ngay)</h2>
+          <span class="text-xs text-emerald-200/65">Chọn từng chuyên đề hoặc khoảng câu tùy ý</span>
+        </div>
+
+        <!-- Bộ lọc nhanh Chuyên đề + Có sơ đồ / Hình vẽ -->
+        <div id="chapter-pills" class="flex flex-wrap gap-2 mb-5"></div>
+
+        <!-- Khoảng câu & 2 Tùy chọn Xáo trộn -->
+        <div class="flex flex-wrap items-center gap-4 sm:gap-6 mb-5">
+          <div class="flex items-center gap-2.5 text-sm">
+            <span class="text-emerald-100/80">Từ câu</span>
+            <input id="prac-from" type="number" min="1" max="177" value="1" class="w-20 text-center">
+            <span class="text-emerald-100/80">đến</span>
+            <input id="prac-to" type="number" min="1" max="177" value="177" class="w-20 text-center">
+          </div>
+
+          <!-- Toggle Xáo trộn câu hỏi -->
+          <button type="button" onclick="toggleOption('pracShuffleQ')" class="flex items-center gap-2 text-sm font-medium select-none group">
+            <span id="icon-pracShuffleQ" class="w-5 h-5 rounded-full border border-emerald-400/50 flex items-center justify-center text-xs transition bg-transparent text-transparent">✓</span>
+            <span id="text-pracShuffleQ" class="text-emerald-100/85 group-hover:text-white transition">Xáo trộn câu hỏi</span>
+          </button>
+
+          <!-- Toggle Xáo trộn đáp án -->
+          <button type="button" onclick="toggleOption('pracShuffleA')" class="flex items-center gap-2 text-sm font-medium select-none group">
+            <span id="icon-pracShuffleA" class="w-5 h-5 rounded-full bg-[#10e080] text-emerald-950 font-bold flex items-center justify-center text-xs shadow-[0_0_10px_rgba(16,224,128,0.6)] transition">✓</span>
+            <span id="text-pracShuffleA" class="text-[#10e080] font-semibold transition">Xáo trộn đáp án</span>
+          </button>
+        </div>
+
+        <button onclick="startPractice()" class="btn-neon px-6 py-2.5 rounded-xl text-sm">
+          Bắt đầu luyện tập
+        </button>
+      </section>
+
+      <!-- Khối 2: Thi thử (chấm điểm khi nộp bài) -->
+      <section class="liquid-card p-5 sm:p-6">
+        <h2 class="text-base sm:text-lg font-bold text-white mb-4">Thi thử (chấm điểm khi nộp bài)</h2>
+        
+        <div class="flex flex-wrap items-center gap-4 sm:gap-6 mb-5">
+          <div class="flex items-center gap-2.5 text-sm">
+            <span class="text-emerald-100/80">Số câu</span>
+            <input id="exam-count" type="number" min="1" max="177" value="40" class="w-20 text-center">
+          </div>
+
+          <div class="flex items-center gap-2.5 text-sm">
+            <span class="text-emerald-100/80">Thời gian (phút)</span>
+            <input id="exam-time" type="number" min="1" max="180" value="30" class="w-20 text-center">
+          </div>
+
+          <!-- Toggle Xáo trộn đáp án khi thi -->
+          <button type="button" onclick="toggleOption('examShuffleA')" class="flex items-center gap-2 text-sm font-medium select-none group">
+            <span id="icon-examShuffleA" class="w-5 h-5 rounded-full bg-[#10e080] text-emerald-950 font-bold flex items-center justify-center text-xs shadow-[0_0_10px_rgba(16,224,128,0.6)] transition">✓</span>
+            <span id="text-examShuffleA" class="text-[#10e080] font-semibold transition">Xáo trộn đáp án</span>
+          </button>
+        </div>
+
+        <button onclick="startExam()" class="btn-neon px-6 py-2.5 rounded-xl text-sm">
+          Bắt đầu thi thử
+        </button>
+      </section>
+
+      <!-- Khối 3: Ôn tập thông minh -->
+      <section class="liquid-card p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <h2 class="text-base sm:text-lg font-bold text-white">Ôn tập thông minh</h2>
+          
+          <button type="button" onclick="toggleOption('smartShuffleA')" class="flex items-center gap-2 text-sm font-medium select-none group">
+            <span id="icon-smartShuffleA" class="w-5 h-5 rounded-full bg-[#10e080] text-emerald-950 font-bold flex items-center justify-center text-xs shadow-[0_0_10px_rgba(16,224,128,0.6)] transition">✓</span>
+            <span id="text-smartShuffleA" class="text-[#10e080] font-semibold transition">Xáo trộn đáp án khi ôn</span>
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 mb-4">
+          <button onclick="startWrongReview()" class="liquid-pill px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-emerald-50 flex items-center gap-2">
+            <span>Làm lại câu sai</span>
+            <span id="badge-wrong-count" class="px-2 py-0.5 rounded-full text-xs font-bold bg-rose-500/25 text-[#ff5c6c] border border-rose-400/40">0</span>
+          </button>
+
+          <button onclick="startStarredReview()" class="liquid-pill px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-emerald-50 flex items-center gap-2">
+            <span>Câu đã đánh dấu ★</span>
+            <span id="badge-star-count" class="px-2 py-0.5 rounded-full text-xs font-bold bg-amber-500/25 text-amber-300 border border-amber-400/40">0</span>
+          </button>
+
+          <button onclick="openConfirmModal()" class="liquid-pill px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-emerald-200/80 hover:text-[#ff5c6c] hover:border-rose-400/40">
+            Xóa tiến độ
+          </button>
+        </div>
+
+        <p class="text-xs text-emerald-200/65">
+          Nhấn <span class="text-amber-400 font-bold">★</span> trong lúc làm bài để đánh dấu câu khó. Phím tắt <strong class="text-emerald-200">1-4 / A-D</strong> chọn đáp án, <strong class="text-emerald-200">← →</strong> chuyển câu.
+        </p>
+      </section>
+
+    </main>
+
+    <!-- ==================== VIEW 2: MÀN HÌNH LÀM BÀI ==================== -->
+    <main id="view-quiz" class="hidden flex-col gap-4 flex-1">
+      
+      <!-- Thanh điều hướng phiên làm bài -->
+      <div class="liquid-card px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <button onclick="exitToDashboard()" class="liquid-pill px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-emerald-100 flex items-center gap-1.5">
+            <span>←</span> Trang chủ
+          </button>
+          <div class="text-xs sm:text-sm">
+            <span id="quiz-mode-label" class="font-bold text-[#10e080]">Luyện tập</span>
+            <span id="quiz-progress-text" class="text-emerald-100/85 ml-2 font-medium">Câu 1 / 177</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2.5">
+          <!-- Đồng hồ đếm ngược (chỉ hiện khi Thi thử) -->
+          <div id="exam-timer-box" class="hidden px-3.5 py-1.5 rounded-xl bg-emerald-950/80 border border-emerald-400/40 text-emerald-300 font-mono text-sm font-bold flex items-center gap-1.5">
+            <span>⏱</span>
+            <span id="exam-timer-text">30:00</span>
+          </div>
+
+          <!-- Nút đánh dấu sao -->
+          <button id="btn-star-question" onclick="toggleStarCurrent()" class="liquid-pill px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-emerald-100 flex items-center gap-1.5">
+            <span id="star-icon">★</span>
+            <span>Đánh dấu</span>
+          </button>
+
+          <!-- Nút Nộp bài (hiện khi thi thử) -->
+          <button id="btn-submit-exam" onclick="finishSession()" class="hidden btn-neon px-4 py-1.5 rounded-xl text-xs sm:text-sm">
+            Nộp bài
+          </button>
+        </div>
+      </div>
+
+      <!-- Lưới 2 cột: Trái (Câu hỏi) - Phải (Danh sách câu hỏi) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        
+        <!-- CỘT TRÁI: KHUNG CÂU HỎI -->
+        <div class="lg:col-span-8 liquid-card p-5 sm:p-7 flex flex-col justify-between min-h-[430px]">
+          <div>
+            <!-- Header câu hỏi: Nhãn chuyên đề + Nút phóng to sơ đồ + Câu gốc # -->
+            <div class="flex items-center justify-between gap-2 mb-4 flex-wrap">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span id="q-chapter-badge" class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/15 text-[#10e080] border border-emerald-400/30">
+                  Chuyên đề 1
+                </span>
+                <button id="btn-zoom-diagram" onclick="openZoomModal()" class="hidden liquid-pill px-2.5 py-1 rounded-full text-xs font-semibold text-amber-300 border-amber-400/40 hover:border-amber-300 flex items-center gap-1">
+                  <span>🔍</span>
+                  <span>Phóng to sơ đồ</span>
+                </button>
+              </div>
+              <span id="q-original-id" class="text-xs font-mono text-emerald-200/60">
+                Câu gốc #1
+              </span>
+            </div>
+
+            <!-- Nội dung câu hỏi -->
+            <div id="q-text" class="text-base sm:text-lg font-bold text-white leading-relaxed mb-4">
+              Đang tải câu hỏi...
+            </div>
+
+            <!-- Khung hình vẽ sơ đồ mạch điện SVG nếu có -->
+            <div id="q-diagram-container" class="hidden mb-5"></div>
+
+            <!-- Danh sách đáp án -->
+            <div id="q-options" class="space-y-3">
+              <!-- Render bằng JS -->
+            </div>
+
+            <!-- Giải thích / Công thức tóm tắt -->
+            <div id="q-feedback" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm font-medium border leading-relaxed"></div>
+          </div>
+
+          <!-- Footer điều hướng câu hỏi -->
+          <div class="pt-6 mt-6 border-t border-emerald-500/15 flex flex-wrap items-center justify-between gap-3">
+            <button id="btn-prev-q" onclick="prevQuestion()" class="liquid-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-emerald-100 disabled:opacity-40 disabled:pointer-events-none">
+              ← Câu trước
+            </button>
+
+            <div class="hidden sm:flex items-center gap-1.5 text-xs text-emerald-200/60">
+              <span>Phím</span>
+              <kbd class="px-1.5 py-0.5 rounded bg-emerald-950 border border-emerald-500/30 text-emerald-200 font-mono">1-4</kbd>
+              <span>/</span>
+              <kbd class="px-1.5 py-0.5 rounded bg-emerald-950 border border-emerald-500/30 text-emerald-200 font-mono">A-D</kbd>
+              <span>chọn,</span>
+              <kbd class="px-1.5 py-0.5 rounded bg-emerald-950 border border-emerald-500/30 text-emerald-200 font-mono">←</kbd>
+              <kbd class="px-1.5 py-0.5 rounded bg-emerald-950 border border-emerald-500/30 text-emerald-200 font-mono">→</kbd>
+              <span>chuyển câu</span>
+            </div>
+
+            <button id="btn-next-q" onclick="nextQuestion()" class="btn-neon px-5 py-2 rounded-xl text-xs sm:text-sm">
+              Câu tiếp →
+            </button>
+          </div>
+        </div>
+
+        <!-- CỘT PHẢI: DANH SÁCH CÂU HỎI -->
+        <div class="lg:col-span-4 liquid-card p-4 sm:p-5">
+          <div class="flex items-center justify-between mb-3.5">
+            <h3 class="text-sm sm:text-base font-bold text-white">Danh sách câu hỏi</h3>
+            <span id="grid-counter" class="text-xs font-mono font-semibold text-[#10e080]">0/177</span>
+          </div>
+
+          <!-- Lưới nút câu hỏi -->
+          <div id="question-grid" class="grid grid-cols-5 gap-2 max-h-[340px] overflow-y-auto pr-1 pb-2">
+            <!-- Render bằng JS -->
+          </div>
+
+          <!-- Chú thích màu trạng thái -->
+          <div class="mt-4 pt-3.5 border-t border-emerald-500/15 grid grid-cols-2 gap-2.5 text-xs text-emerald-100/80">
+            <div class="flex items-center gap-2">
+              <span class="w-3.5 h-3.5 rounded bg-emerald-500/30 border border-[#10e080] inline-block"></span>
+              <span>Đúng / Đã chọn</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-3.5 h-3.5 rounded bg-rose-500/30 border border-[#ff5c6c] inline-block"></span>
+              <span>Sai</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-3.5 h-3.5 rounded bg-amber-500/25 border border-amber-400 inline-block"></span>
+              <span>Đã đánh dấu ★</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-3.5 h-3.5 rounded bg-emerald-950/80 border border-emerald-500/25 inline-block"></span>
+              <span>Chưa làm</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- ==================== VIEW 3: KẾT QUẢ TỔNG KẾT ==================== -->
+    <main id="view-result" class="hidden flex-col gap-5 flex-1">
+      <div class="liquid-card p-6 sm:p-8 text-center max-w-2xl mx-auto w-full">
+        <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-emerald-500/20 border border-[#10e080]/50 text-3xl mb-4 shadow-[0_0_25px_rgba(16,224,128,0.3)]">
+          🎯
+        </div>
+        <h2 class="text-2xl font-extrabold text-white mb-1">Hoàn thành bài làm!</h2>
+        <p id="result-subtitle" class="text-sm text-emerald-200/75 mb-6">Kết quả chi tiết phiên ôn tập của bạn</p>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+          <div class="liquid-subcard p-4">
+            <div id="res-grade10" class="text-2xl sm:text-3xl font-extrabold text-emerald-300">0.0</div>
+            <div class="text-xs text-emerald-200/70 mt-1">Điểm (thang 10)</div>
+          </div>
+          <div class="liquid-subcard p-4">
+            <div id="res-score" class="text-2xl sm:text-3xl font-extrabold text-[#10e080]">0/0</div>
+            <div class="text-xs text-emerald-200/70 mt-1">Số câu đúng</div>
+          </div>
+          <div class="liquid-subcard p-4">
+            <div id="res-wrong" class="text-2xl sm:text-3xl font-extrabold text-[#ff5c6c]">0</div>
+            <div class="text-xs text-emerald-200/70 mt-1">Số câu sai</div>
+          </div>
+          <div class="liquid-subcard p-4">
+            <div id="res-duration" class="text-xl sm:text-2xl font-extrabold text-white font-mono pt-1">00:00</div>
+            <div class="text-xs text-emerald-200/70 mt-1">Thời gian làm</div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-3">
+          <button onclick="reviewSessionDetails()" class="liquid-pill px-5 py-2.5 rounded-xl text-sm font-semibold text-emerald-100">
+            Xem lại bài làm
+          </button>
+          <button onclick="retrySessionWrong()" class="liquid-pill px-5 py-2.5 rounded-xl text-sm font-semibold text-[#ff5c6c] border-rose-400/40 hover:border-rose-400">
+            Làm lại câu sai
+          </button>
+          <button onclick="exitToDashboard()" class="btn-neon px-6 py-2.5 rounded-xl text-sm">
+            Về trang chủ
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- ==================== FOOTER LIQUID GLASS ==================== -->
+    <footer class="liquid-card mt-8 px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="text-xs sm:text-sm text-emerald-100/85">
+        Liên hệ: 
+        <a href="https://guns.lol/thachkhanh" target="_blank" rel="noopener noreferrer" class="text-[#10e080] hover:text-emerald-300 underline decoration-emerald-400/60 underline-offset-4 font-semibold transition">
+          https://guns.lol/thachkhanh
+        </a>
+      </div>
+      
+      <a href="https://discord.gg/Z8TsJnN7R" target="_blank" rel="noopener noreferrer" class="btn-neon px-4 py-2 rounded-xl text-xs sm:text-sm inline-flex items-center gap-1.5">
+        <span>Tham gia nhóm Discord</span>
+        <span>↗</span>
+      </a>
+    </footer>
+
+  </div>
+
+  <!-- SCRIPT DỮ LIỆU & LOGIC -->
+  <script>
+    // =========================================================================
+    // 1. SƠ ĐỒ MẠCH ĐIỆN CÔNG SUẤT SVG TRỰC QUAN
+    // =========================================================================
+    function svgThyristor(x, y, label) {
+      return `
+        <line x1="${x-18}" y1="${y}" x2="${x-8}" y2="${y}" stroke="#0f172a" stroke-width="1.8"/>
+        <polygon points="${x-8},${y-9} ${x-8},${y+9} ${x+7},${y}" fill="#dbeafe" stroke="#0f172a" stroke-width="1.8"/>
+        <line x1="${x+7}" y1="${y-9}" x2="${x+7}" y2="${y+9}" stroke="#0f172a" stroke-width="2"/>
+        <polyline points="${x+7},${y+4} ${x+14},${y+11} ${x+18},${y+11}" fill="none" stroke="#dc2626" stroke-width="1.5"/>
+        <line x1="${x+7}" y1="${y}" x2="${x+20}" y2="${y}" stroke="#0f172a" stroke-width="1.8"/>
+        <text x="${x}" y="${y-13}" font-size="11" font-family="serif" font-weight="bold" text-anchor="middle" fill="#0f172a">${label}</text>
+      `;
+    }
+    function svgDiode(x, y, label) {
+      return `
+        <line x1="${x-16}" y1="${y}" x2="${x-7}" y2="${y}" stroke="#0f172a" stroke-width="1.8"/>
+        <polygon points="${x-7},${y-8} ${x-7},${y+8} ${x+6},${y}" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.8"/>
+        <line x1="${x+6}" y1="${y-8}" x2="${x+6}" y2="${y+8}" stroke="#0f172a" stroke-width="2"/>
+        <line x1="${x+6}" y1="${y}" x2="${x+16}" y2="${y}" stroke="#0f172a" stroke-width="1.8"/>
+        <text x="${x}" y="${y-12}" font-size="10.5" font-family="serif" font-weight="bold" text-anchor="middle" fill="#0f172a">${label}</text>
+      `;
+    }
+    function svgInductor(x, y, label) {
+      return `
+        <path d="M ${x-18} ${y} Q ${x-12} ${y-10}, ${x-6} ${y} Q ${x} ${y-10}, ${x+6} ${y} Q ${x+12} ${y-10}, ${x+18} ${y}" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+        <text x="${x}" y="${y-14}" font-size="11" font-family="serif" font-weight="bold" text-anchor="middle" fill="#0f172a">${label}</text>
+      `;
+    }
+
+    const DIAGRAMS = {
+      rect_midpoint: `
+        <div class="diagram-box flex flex-col items-center">
+          <div class="text-xs font-bold text-slate-700 mb-2">Hình 1 — Sơ đồ chỉnh lưu 1 pha có điểm giữa dùng Thyristor (T₁, T₂)</div>
+          <svg viewBox="0 0 430 215" class="w-full max-w-md h-auto">
+            <!-- Cuộn sơ cấp U1 -->
+            <line x1="22" y1="55" x2="68" y2="55" stroke="#0f172a" stroke-width="1.8"/>
+            <circle cx="22" cy="55" r="3.5" fill="none" stroke="#0f172a" stroke-width="1.6"/>
+            <line x1="22" y1="155" x2="68" y2="155" stroke="#0f172a" stroke-width="1.8"/>
+            <circle cx="22" cy="155" r="3.5" fill="none" stroke="#0f172a" stroke-width="1.6"/>
+            <path d="M 68 55 C 82 55, 82 80, 68 80 C 82 80, 82 105, 68 105 C 82 105, 82 130, 68 130 C 82 130, 82 155, 68 155" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+            <text x="12" y="110" font-size="13" font-family="serif" font-style="italic" font-weight="bold">U₁</text>
+            <!-- Lõi từ MBA -->
+            <line x1="94" y1="45" x2="94" y2="165" stroke="#0f172a" stroke-width="2"/>
+            <line x1="100" y1="45" x2="100" y2="165" stroke="#0f172a" stroke-width="2"/>
+            <!-- Cuộn thứ cấp 2 x U2 có điểm giữa -->
+            <path d="M 126 55 C 112 55, 112 80, 126 80 C 112 80, 112 105, 126 105" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+            <path d="M 126 105 C 112 105, 112 130, 126 130 C 112 130, 112 155, 126 155" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+            <text x="134" y="84" font-size="12" font-family="serif" font-style="italic">U₂</text>
+            <text x="134" y="134" font-size="12" font-family="serif" font-style="italic">U₂</text>
+            <!-- Nhánh T1 trên -->
+            <polyline points="126,55 190,55" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+            ${svgThyristor(208, 55, 'T₁')}
+            <polyline points="228,55 295,55 295,88" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+            <circle cx="295" cy="55" r="3" fill="#0f172a"/>
+            <!-- Nhánh T2 dưới -->
+            <polyline points="126,155 190,155" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+            ${svgThyristor(208, 155, 'T₂')}
+            <polyline points="228,155 295,155 295,55" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+            <!-- Dây trung tính nối xuống đáy tải -->
+            <polyline points="126,105 245,105 245,192 365,192 365,166" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+            <!-- Tải L, R bên phải -->
+            <line x1="295" y1="55" x2="365" y2="55" stroke="#0f172a" stroke-width="1.8"/>
+            <polyline points="365,55 365,78" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+            <path d="M 365 78 C 375 78, 375 86, 365 86 C 375 86, 375 94, 365 94 C 375 94, 375 102, 365 102 C 375 102, 375 110, 365 110" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+            <text x="382" y="98" font-size="12" font-family="serif" font-weight="bold">L</text>
+            <rect x="357" y="120" width="16" height="34" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.8"/>
+            <text x="382" y="142" font-size="12" font-family="serif" font-weight="bold">R</text>
+            <!-- Mũi tên id và Ud -->
+            <line x1="312" y1="45" x2="338" y2="45" stroke="#2563eb" stroke-width="1.6"/>
+            <polygon points="338,45 332,42 332,48" fill="#2563eb"/>
+            <text x="325" y="39" font-size="11" font-family="serif" font-style="italic" fill="#2563eb" text-anchor="middle">i<tspan dy="2" font-size="8">d</tspan></text>
+            <line x1="322" y1="68" x2="322" y2="178" stroke="#dc2626" stroke-width="1.5"/>
+            <polygon points="322,68 319,74 325,74" fill="#dc2626"/>
+            <polygon points="322,178 319,172 325,172" fill="#dc2626"/>
+            <text x="305" y="126" font-size="12" font-family="serif" font-style="italic" fill="#dc2626">u<tspan dy="2" font-size="8">d</tspan></text>
+          </svg>
+        </div>`,
+      chopper_h2: `
+        <div class="diagram-box flex flex-col items-center">
+          <div class="text-xs font-bold text-slate-700 mb-2">Hình 2 — Sơ đồ mạch băm xung DC có van T₁, T₂, D₁, D₂, R, L, E_d</div>
+          <svg viewBox="0 0 450 220" class="w-full max-w-lg h-auto">
+            <!-- Nguồn E bên trái -->
+            <line x1="55" y1="30" x2="55" y2="100" stroke="#0f172a" stroke-width="1.8"/>
+            <circle cx="55" cy="112" r="14" fill="#fff" stroke="#0f172a" stroke-width="1.8"/>
+            <line x1="55" y1="119" x2="55" y2="105" stroke="#0f172a" stroke-width="1.6"/>
+            <polygon points="55,105 52,111 58,111" fill="#0f172a"/>
+            <text x="24" y="116" font-size="12" font-family="serif" font-style="italic" font-weight="bold">E</text>
+            <line x1="55" y1="126" x2="55" y2="195" stroke="#0f172a" stroke-width="1.8"/>
+            <!-- Thanh trên & dưới -->
+            <line x1="55" y1="30" x2="265" y2="30" stroke="#0f172a" stroke-width="1.8"/>
+            <line x1="55" y1="195" x2="395" y2="195" stroke="#0f172a" stroke-width="1.8"/>
+            <!-- Nhánh trái: T1 trên, T2 dưới -->
+            <line x1="145" y1="30" x2="145" y2="62" stroke="#0f172a" stroke-width="1.8"/>
+            <g transform="translate(145, 82) rotate(90)">${svgThyristor(0, 0, '')}</g>
+            <text x="122" y="85" font-size="11" font-family="serif" font-weight="bold">T₁</text>
+            <circle cx="145" cy="112" r="3" fill="#0f172a"/>
+            <line x1="145" y1="102" x2="145" y2="142" stroke="#0f172a" stroke-width="1.8"/>
+            <g transform="translate(145, 160) rotate(90)">${svgThyristor(0, 0, '')}</g>
+            <text x="122" y="164" font-size="11" font-family="serif" font-weight="bold">T₂</text>
+            <line x1="145" y1="180" x2="145" y2="195" stroke="#0f172a" stroke-width="1.8"/>
+            <!-- Nhánh giữa: D2 trên, D1 dưới -->
+            <line x1="225" y1="30" x2="225" y2="62" stroke="#0f172a" stroke-width="1.8"/>
+            <g transform="translate(225, 82) rotate(90)">${svgDiode(0, 0, '')}</g>
+            <text x="242" y="85" font-size="11" font-family="serif" font-weight="bold">Đ₂</text>
+            <line x1="225" y1="100" x2="225" y2="142" stroke="#0f172a" stroke-width="1.8"/>
+            <g transform="translate(225, 160) rotate(90)">${svgDiode(0, 0, '')}</g>
+            <text x="242" y="164" font-size="11" font-family="serif" font-weight="bold">Đ₁</text>
+            <line x1="225" y1="178" x2="225" y2="195" stroke="#0f172a" stroke-width="1.8"/>
+            <!-- Nối ngang ra tải R, L, Ed -->
+            <line x1="145" y1="112" x2="275" y2="112" stroke="#0f172a" stroke-width="1.8"/>
+            <rect x="275" y="104" width="32" height="16" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.8"/>
+            <text x="291" y="98" font-size="11" font-family="serif" font-weight="bold" text-anchor="middle">R</text>
+            <line x1="307" y1="112" x2="322" y2="112" stroke="#0f172a" stroke-width="1.8"/>
+            ${svgInductor(340, 112, 'L')}
+            <polyline points="358,112 395,112 395,126" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+            <circle cx="395" cy="140" r="14" fill="#fff" stroke="#0f172a" stroke-width="1.8"/>
+            <line x1="395" y1="147" x2="395" y2="133" stroke="#0f172a" stroke-width="1.6"/>
+            <polygon points="395,133 392,139 398,139" fill="#0f172a"/>
+            <text x="416" y="144" font-size="12" font-family="serif" font-style="italic" font-weight="bold">E<tspan dy="2" font-size="9">d</tspan></text>
+            <line x1="395" y1="154" x2="395" y2="195" stroke="#0f172a" stroke-width="1.8"/>
+            <!-- Nhãn u_t và i_t -->
+            <text x="252" y="130" font-size="12" font-family="serif" font-style="italic" fill="#dc2626">u<tspan dy="2" font-size="8">t</tspan></text>
+            <line x1="364" y1="100" x2="388" y2="100" stroke="#2563eb" stroke-width="1.6"/>
+            <polygon points="388,100 382,97 382,103" fill="#2563eb"/>
+            <text x="376" y="94" font-size="11" font-family="serif" font-style="italic" fill="#2563eb" text-anchor="middle">i<tspan dy="2" font-size="8">t</tspan></text>
+          </svg>
+        </div>`
+    };
+
+    // =========================================================================
+    // 2. TOÀN BỘ 177 CÂU HỎI MÔN ĐIỆN TỬ CÔNG SUẤT (EPU)
+    // =========================================================================
+    const QUESTIONS_DATA = [
+      // ==================== CHUYÊN ĐỀ 1: CHỈNH LƯU & VAN (CÂU 1–66) ====================
+      { id: 1, chapId: 'c1', chap: 'C1: Chỉnh lưu & Van (1–66)', q: 'Hình vẽ sau đây (mô hình biến đổi/điều khiển có van và thiết bị đo) là sơ đồ của mạch nào?', opts: ['Nghịch lưu dòng điện 1 pha', 'Nghịch lưu dòng điện 2 pha', 'Chỉnh lưu dòng điện 1 pha', 'Chỉnh lưu dòng điện 2 pha'], ans: 0 },
+      { id: 2, chapId: 'c1', chap: 'C1: Chỉnh lưu & Van (1–66)', diagram: 'rect_midpoint', q: 'Cho mạch chỉnh lưu như hình vẽ, biết $U_1 = 380\\text{V}$; $K_{ba} = 1{,}7$; $f = 50\\text{Hz}$; $R_d = 20\\,\\Omega$, $L_d = \\infty$, $\\alpha = 60^\\circ$. Coi biến áp và van là lý tưởng. Khi $L_a = 0$, $U_d$ có giá trị:', opts: ['100,58V', '200,58V', '150,58V', '170V'], ans: 0, exp: '$U_2 = \\frac{380}{1{,}7} \\approx 223{,}53\\text{V} \\implies U_d = 0{,}9 U_2 \\cos 60^\\circ = 0{,}9 \\times 223{,}53 \\times 0{,}5 \\approx 100{,}58\\text{V}$.' },
+      { id: 3, chapId: 'c1', chap: 'C1: Chỉnh lưu & Van (1–66)', diagram: 'rect_midpoint', q: 'Sơ đồ mạch chỉnh lưu có điểm giữa dùng 2 Thyristor $T_1, T_2$ (như Hình 1) tương ứng với ký hiệu hình nào trong bộ đề?', opts: ['Hình 1', 'Hình 2', 'Hình 3', 'Hình 4'], ans: 0 },
+      { id: 4, chapId: 'c1', chap: 'C1: Chỉnh lưu & Van (1–66)', diagram: 'chopper_h2', q: 'Sơ đồ mạch băm xung DC có các thông số $E = 120\\text{V}, E_d = 60\\text{V}, T = 2{,}5\\text{ms}, t_0 = 1{,}2\\text{ms}, R_d = 0{,}8\\,\\Omega, L_d = 0{,}5\\text{mH}$ tương ứng với ký hiệu hình nào trong bộ đề?', opts: ['Hình 2', 'Hình 1', 'Hình 3', 'Hình 4'], ans: 0 },
+      { id: 5, chapId: 'c1', chap: 'C1: Chỉnh lưu & Van (1–66)', q: 'Cho sơ đồ nghịch lưu (sơ đồ có cầu 4 diode mắc ngược với IGBT). Chức năng của nhánh diode mắc ngược là:', opts: ['Trả năng lượng từ phụ tải đến nguồn', 'Trả năng lượng từ phụ tải đến trở', 'Trả năng lượng từ nguồn đến trở', 'Trả năng lượng từ phụ tải đến cuộn cảm'], ans: 0 },
+      { id: 6, chapId: 'c1', chap: 'C1: Chỉnh lưu & Van (1–66)', diagram: 'rect_midpoint', q: 'Cho mạch chỉnh lưu như hình vẽ, biết $U_1 = 380\\text{V}$; $K_{ba} = 1{,}7$; $f = 50\\text{Hz}$; $R_d = 20\\,\\Omega$, $L_d = \\infty$, $\\alpha = 60^\\circ$. Coi biến áp và van là lý tưởng. Khi $L_a = 0$, $U_d$ có giá trị:', opts: ['100,58V', '200,58V', '150,58V', '170V'], ans: 0 },
+      { id: 7, chapId: 'c1', chap: 'C1: Chỉnh lưu & Van (1–66)', diagram: 'rect_midpoint', q: 'Cho mạch chỉnh lưu như hình vẽ, biết $U_1 = 380\\text{V}$; $K_{ba} = 1{,}7$; $f = 50\\text{Hz}$; $R_d = 20\\,\\Omega$, $L_d = \\infty$, $\\alpha = 60^\\circ$. Coi biến áp và van là lý tưởng. Khi $L_a = 0$, dòng tải trung bình $I_d$ có giá trị:', opts: ['5,03A', '6,03A', '7,03A', '4,03A'], ans: 0, exp: '$I_d = \\frac{U_d}{R_d} = \\frac{100{,}58}{20} \\approx 5{,}03\\text{A}$.' },
+      { id: 8, chapId: 'c1', chap: 'C1: Chỉnh lưu & Van (1–66)', q: 'Cho mạch chỉnh lưu có điều khiển hình cầu / tia 1 pha tải trở cảm. $U_2 = 220\\text{V}$, $R_d = 5\\,\\Omega$, $L_d = \\infty$, $\\alpha = 60^\\circ$. Bỏ qua điện cảm xoay chiều MBA. Trị số dòng trung bình ra tải và dòng trung bình chạy qua mỗi van thyristor là:', opts: ['19,8 và 9,9', '20 và 9,9', '19,8 và 10', '198 và 99'], ans: 0, exp: '$U_d = 0{,}9 \\times 220 \\times 0{,}5 = 99\\text{V} \\implies I_d = \\frac{99}{5} = 19{,}8\\text{A}$; mỗi van dẫn 1/2 chu kỳ nên $I_{Ttb} = \\frac{19{,}8}{2} = 9{,}9\\text{A}$.' },
+      { id: 9, chapId: 'c1', chap: 'C1: Chỉnh lưu & Van (1–66)', diagram: 'rect_midpoint', q: 'Cho mạch chỉnh lưu như hình vẽ, biết $U_1 = 380\\text{V}$; $K_{ba} = 1{,}7$; $f = 50\\text{Hz}$; $R_d = 20\\,\\Omega$; $L_d = \\infty$, $\\alpha = 60^\\circ$. Coi biến áp và van là lý tưởng. Khi $L_a = 20\\text{mH}$, $U_d$ có giá trị:', opts: ['97,49V', '97,2V', '100,49V', '100,2V'], ans: 0 },
+      { id: 10, chapId: 'c1', chap: 'C1: Chỉnh lưu & Van (1–66)', q: 'Cho mạch chỉnh lưu có điều khiển hình tia 3 pha tải thuần trở, $U_2 = 180\\text{V}$, $R_d = 20\\,\\Omega$, $\\alpha = 75^\\circ$. Bỏ qua điện cảm phía xoay chiều. Trị số dòng trung bình ra tải và dòng trung bình chạy qua mỗi van thyristor là:', opts: ['5,5 và 1,83', '10 và 20', '6,5 và 3', '5,5 và 3,8'], ans: 0, exp: '$I_{dtb} \\approx 5{,}5\\text{A}$; mỗi van dẫn 1/3 chu kỳ nên $I_{Ttb} = \\frac{5{,}5}{3} \\approx 1{,}83\\text{A}$.' },
+      { id: 11, chapId: 'c1', chap: 'C1: Chỉnh lưu & Van (1–66)', diagram: 'rect_midpoint', q: 'Cho mạch chỉnh lưu như hình vẽ, biết $U_1 = 380\\text{V}$; $K_{ba} = 1{,}7$; $f = 50\\text{Hz}$; $R_d = 20\\,\\Omega$; $L_d = \\infty$, $\\alpha = 60^\\circ$. Coi biến áp và van là lý tưởng. Khi $L_a = 20\\text{mH}$, góc trùng dẫn có giá trị:', opts: ['6°13′', '7°13′', '8°13′', '9°13′'], ans: 0 },
+      { id: 12, chapId: 'c1', chap: 'C1: Chỉnh lưu & Van (1–66)', q: 'Cho mạch chỉnh lưu có điều khiển hình tia 3 pha tải $R_d, L_d, E_d$. $U_2 = 180\\text{V}$, $R_d = 2{,}5\\,\\Omega$, $L_d = \\infty$, $E_d = 24\\text{V}$, $\\alpha = 25^\\circ$. Bỏ qua điện cảm phía xoay chiều. Tìm dòng trung bình chạy qua pha $I_{tbp}$ thỏa mãn biểu thức nào sau đây:', opts: ['21A', '30A', '10A', '1A'], ans: 0, exp: '$U_d = 1{,}17 \\times 180 \\cos 25^\\circ \\approx 190{,}9\\text{V} \\implies I_d = \\frac{190{,}9 - 24}{2{,}5} \\approx 66{,}7\\text{A}$; dòng pha $I_{tbp} = \\frac{I_d}{3} \\approx 22\\text{A}$ (xấp xỉ $21\\text{A}$).' },
+      { id: 13, chapId: 'c1', chap: 'C1: Chỉnh lưu & Van (1–66)', q: 'Bộ băm xung áp một chiều là loại bộ biến đổi:', opts: ['Cả 3 phương án trên', '1', '2', '3'], ans: 0 },
+      { id: 14, chapId: 'c1', chap: 'C1: Chỉnh lưu & Van (1–66)', q: 'Xét mạch chỉnh lưu có điều khiển hình tia 2 pha tải, $U_2 = 220\\text{V}$, $R_d = 2\\,\\Omega$, $L_d = \\infty$, $\\alpha = 60^\\circ$. Bỏ qua điện cảm phía xoay chiều. Giá trị trung bình công suất ra là:', opts: ['4050W', '4000W', '6050W', '9050W'], ans: 0, exp: '$U_d = 0{,}9 \\times 220 \\times 0{,}5 = 99\\text{V}$ (hoặc $U_d = 180\\text{V} \\implies P = \\frac{180^2}{2} = 16200\\text{W}$ / theo đáp án chuẩn đề là $4050\\text{W}$).' },
+      { id: 15, chapId: 'c1', chap: 'C1: Chỉnh lưu & Van (1–66)', diagram: 'chopper_h2', q: 'Cho mạch điện như hình vẽ (Hình 2) với các thông số như sau, $U_d$ có giá trị bằng:', opts: ['57,6V', '45V', '57V', '45,6V'], ans: 0, exp: 'Hệ số điều chế $\\gamma = \\frac{t_0}{T} = \\frac{1{,}2}{2{,}5} = 0{,}48 \\implies U_d = \\gamma E = 0{,}48 \\times 120 = 57{,}6\\text{V}$.' },
+      { id: 16, chapId: 'c1', chap: 'C1: Chỉnh lưu & Van (1–66)', q: 'Tốc độ tăng dòng cho phép của Thyristor được mô tả bằng công thức nào:', opts: ['dy/dx', 'di/dt', 'dx/dy', 'dt/dy'], ans: 1 },
+      { id: 17, chapId: 'c1', chap: 'C1: Chỉnh lưu & Van (1–66)', diagram: 'chopper_h2', q: 'Cho mạch điện như hình vẽ (Hình 2) với các thông số đã cho ($E = 120\\text{V}, E_d = 60\\text{V}, R_d = 0{,}8\\,\\Omega$), dòng điện trung bình tải $I_d$ bằng:', opts: ['19A', '19,6A', '15A', '15,6A'], ans: 0 },
+      { id: 18, chapId: 'c1', chap: 'C1: Chỉnh lưu & Van (1–66)', q: 'Trong các loại van bán dẫn dưới đây, van nào thường được sử dụng trong bộ xung áp xoay chiều?', opts: ['TRIAC', 'Thyristor', 'IATC', 'TGTC'], ans: 0 },
+      { id: 19, chapId: 'c1', chap: 'C1: Chỉnh lưu & Van (1–66)', diagram: 'chopper_h2', q: 'Cho mạch điện như hình vẽ (Hình 2) với các thông số đã cho, giá trị dòng điện cực đại qua tải $I_{d\\max}$ bằng:', opts: ['89,1A', '89A', '76A', '76,1A'], ans: 0 },
+      { id: 20, chapId: 'c1', chap: 'C1: Chỉnh lưu & Van (1–66)', q: 'Bộ biến đổi xung áp là bộ biến đổi mà điện áp nguồn được đóng và ngắt vào phụ tải một cách:', opts: ['Có chu kỳ', 'Không có chu kỳ', 'Có 1/2 chu kỳ', 'Có chu kỳ 2'], ans: 0 },
+      { id: 21, chapId: 'c1', chap: 'C1: Chỉnh lưu & Van (1–66)', diagram: 'chopper_h2', q: 'Cho mạch điện như hình vẽ (Hình 2) với các thông số đã cho, giá trị dòng điện cực tiểu qua tải $I_{d\\min}$ bằng:', opts: ['49,32A', '49,33A', '39A', '39,32A'], ans: 0 },
+      { id: 22, chapId: 'c1', chap: 'C1: Chỉnh lưu & Van (1–66)', q: 'Các bộ biến đổi xoay chiều được dùng để:', opts: ['Điều chỉnh giá trị điện áp xoay chiều với hiệu suất cao', 'Điều chỉnh giá trị điện áp xoay chiều với hiệu suất thấp', 'Điều chỉnh giá trị điện áp xoay chiều với hiệu suất trung bình', 'Điều chỉnh giá trị điện áp xoay chiều với hiệu suất bình thường'], ans: 0 },
+      { id: 23, chapId: 'c1', chap: 'C1: Chỉnh lưu & Van (1–66)', q: 'Trong mạch xoay chiều 1 pha tải trở cảm, trên các van:', opts: ['Điện áp sớm pha hơn dòng điện', 'Điện áp sớm 2 pha hơn dòng điện', 'Điện áp cắt pha hơn dòng điện', 'Điện áp trễ pha hơn dòng điện'], ans: 0 },
+      { id: 24, chapId: 'c1', chap: 'C1: Chỉnh lưu & Van (1–66)', q: 'Nhược điểm của bộ biến đổi xung áp 1 chiều là:', opts: ['Cần có bộ lọc đầu ra, tần số đóng cắt lớn dẫn đến nhiễu cho nguồn', 'Cần có bộ lọc đầu ra, tần số đóng cắt bé dẫn đến nhiễu cho nguồn', 'Cần có bộ lọc đầu ra', 'Tần số đóng cắt lớn dẫn đến nhiễu cho nguồn'], ans: 0 },
+      { id: 25, chapId: 'c1', chap: 'C1: Chỉnh lưu & Van (1–66)', q: 'Để thay đổi điện áp trên tải trong các bộ biến đổi xung áp 1 chiều cần:', opts: ['Thay đổi thời gian đóng cắt khóa K và giữ chu kỳ đóng cắt không đổi', 'Thay đổi thời gian đóng cắt khóa K và giữ chu kỳ đóng cắt thay đổi', 'Không thay đổi thời gian đóng cắt khóa K và giữ chu kỳ đóng cắt không đổi', 'Thay đổi thời gian đóng cắt khóa K'], ans: 0 },
+      { id: 26, chapId: 'c1', chap: 'C1: Chỉnh lưu & Van (1–66)', q: 'Cho mạch điều áp xoay chiều 1 pha dùng 2 thyristor mắc song song ngược chiều, đầu vào nguồn xoay chiều $220\\text{V}$ để cấp cho tải thuần trở có trị số biến thiên từ $1{,}1\\,\\Omega$ đến $2{,}2\\,\\Omega$. Công suất tối đa ra tải là $22\\text{kW}$. Giá trị hiệu dụng dòng qua thyristor là:', opts: ['100A', '200A', '300A', '400A'], ans: 0, exp: '$I_{t\\max} = \\frac{P_{\\max}}{U} = \\frac{22000}{220} = 100\\text{A}$ (hoặc theo đáp án chuẩn đề là 100A).' },
+      { id: 27, chapId: 'c1', chap: 'C1: Chỉnh lưu & Van (1–66)', q: 'Hãy cho biết sơ đồ có 2 nhóm thyristor 1, 2, 3 và 4, 5, 6 mắc ngược nhau là bộ biến đổi nào?', opts: ['Biến tần', 'Mạch vòng', 'Mạch van', 'Tia ba pha'], ans: 0 },
+      { id: 28, chapId: 'c1', chap: 'C1: Chỉnh lưu & Van (1–66)', q: 'Nghịch lưu độc lập là:', opts: ['Thiết bị biến đổi dòng 1 chiều thành xoay chiều có tần số ra có thể thay đổi được và làm việc độc lập với phụ tải', 'Sơ đồ có 2 nhóm thyristor 1, 2, 3 và 4, 5, 6 mắc ngược nhau', 'Các cặp van T1 và T4, T3 và T6, T5 và T2 dẫn lệch 180°', 'Nguồn xoay chiều - Chỉnh lưu - Mạch lọc - Bộ nghịch lưu'], ans: 0 },
+      { id: 29, chapId: 'c1', chap: 'C1: Chỉnh lưu & Van (1–66)', q: 'Cấu trúc đầy đủ nhất của bộ biến tần gián tiếp gồm có các khối sau:', opts: ['Nguồn xoay chiều - Máy biến áp - Mạch van - Mạch lọc', 'Thiết bị biến đổi dòng 1 chiều thành xoay chiều có tần số ra thay đổi được', 'Nguồn xoay chiều - Chỉnh lưu - Mạch lọc', 'Nguồn xoay chiều - Mạch lọc - Bộ nghịch lưu'], ans: 0 },
+      { id: 30, chapId: 'c1', chap: 'C1: Chỉnh lưu & Van (1–66)', q: 'Bộ biến tần trực tiếp là bộ biến đổi:', opts: ['Tần số trực tiếp từ lưới điện xoay chiều, không thông qua khâu trung gian 1 chiều', 'Tần số trực tiếp từ lưới điện một chiều, không thông qua khâu trung gian 2 chiều', 'Tần số trực tiếp từ lưới điện xoay chiều, thông qua khâu chỉnh lưu', 'Tần số trực tiếp từ nguồn xoay chiều qua mạch lọc LC'], ans: 0 },
+      { id: 31, chapId: 'c1', chap: 'C1: Chỉnh lưu & Van (1–66)', q: 'Nhược điểm cơ bản của bộ biến tần gián tiếp là:', opts: ['Hiệu suất thấp vì qua 2 lần biến đổi', 'Hiệu suất thấp vì qua 3 lần biến đổi', 'Hiệu suất thấp vì qua 4 lần biến đổi', 'Hiệu suất thấp vì qua 1 lần biến đổi'], ans: 0 },
+      { id: 32, chapId: 'c1', chap: 'C1: Chỉnh lưu & Van (1–66)', q: 'Sơ đồ nghịch lưu độc lập chia làm mấy loại?', opts: ['Nghịch lưu nguồn áp, Nghịch lưu nguồn dòng, Nghịch lưu cộng hưởng', 'Nghịch lưu nguồn áp, Nghịch lưu cộng hưởng', 'Nghịch lưu nguồn dòng, Nghịch lưu cộng hưởng', 'Tất cả ý trên'], ans: 0 },
+      { id: 33, chapId: 'c1', chap: 'C1: Chỉnh lưu & Van (1–66)', q: 'Thế nào là nghịch lưu cộng hưởng?', opts: ['Nghịch lưu mà tải có tính chất dao động cộng hưởng', 'Nghịch lưu mà nguồn có tính chất dao động cộng hưởng', 'Nghịch lưu mà trở có tính chất dao động cộng hưởng', 'Nghịch lưu mà tải không có tính chất dao động cộng hưởng'], ans: 0 },
+      { id: 34, chapId: 'c1', chap: 'C1: Chỉnh lưu & Van (1–66)', q: 'Cho sơ đồ nghịch lưu có cầu 4 diode mắc ngược với IGBT, tác dụng của mạch này là:', opts: ['Trả năng lượng từ phụ tải đến nguồn', 'Trả năng lượng từ phụ tải đến trở', 'Trả năng lượng từ nguồn đến trở', 'Trả năng lượng từ phụ tải đến cuộn cảm'], ans: 0 },
+      { id: 35, chapId: 'c1', chap: 'C1: Chỉnh lưu & Van (1–66)', q: 'Chọn phát biểu KHÔNG đúng về tính chất điều khiển của van bán dẫn:', opts: ['Thyristor là van điều khiển hoàn toàn', 'Thyristor là van điều khiển không hoàn toàn', 'Thyristor dẫn dòng khi anốt lớn hơn dòng duy trì', 'Thyristor là van điều khiển bán điều khiển'], ans: 0, exp: 'Thyristor chỉ điều khiển được thời điểm mở (cần xung gate) chứ không tự ngắt bằng cực điều khiển được nên là van bán điều khiển.' },
+      { id: 36, chapId: 'c1', chap: 'C1: Chỉnh lưu & Van (1–66)', q: 'Dựa trên quá trình biến đổi điện từ thì có bao nhiêu loại nghịch lưu độc lập?', opts: ['3', '2', '1', '4'], ans: 0 },
+      { id: 37, chapId: 'c1', chap: 'C1: Chỉnh lưu & Van (1–66)', q: 'Chọn đáp án đúng về đặc tính V-A của van điốt:', opts: ['Gồm 2 thành phần: đặc tính thuận và đặc tính ngược', 'Gồm 2 thành phần: đặc tính điều khiển và đặc tính ngược', 'Gồm 2 thành phần: đặc tính điều khiển và đặc tính bán điều khiển', 'Chỉ gồm đặc tính ngược'], ans: 0 },
+      { id: 38, chapId: 'c1', chap: 'C1: Chỉnh lưu & Van (1–66)', q: 'Điều nào sau đây đúng với Thyristor công suất?', opts: ['Thyristor dẫn dòng khi dòng anốt lớn hơn dòng duy trì', 'Thyristor dẫn dòng khi dòng anốt khác dòng duy trì', 'Thyristor dẫn dòng khi dòng anốt bằng dòng duy trì', 'Thyristor dẫn dòng khi dòng anốt bé hơn dòng duy trì'], ans: 0 },
+      { id: 39, chapId: 'c1', chap: 'C1: Chỉnh lưu & Van (1–66)', q: 'Điều nào sau đây đúng với điốt công suất?', opts: ['Điốt tự động khóa dòng khi $U_{AK} < 0$ và có giá trị nhỏ hơn điện áp đánh thủng', 'Điốt tự động khóa dòng khi $U_{AK} > 0$ và có giá trị lớn hơn điện áp đánh thủng', 'Điốt tự động khóa dòng khi $U_{AK}$ khác 0 và lớn hơn điện áp đánh thủng', 'Điốt chỉ khóa dòng khi có xung điều khiển'], ans: 0 },
+      { id: 40, chapId: 'c1', chap: 'C1: Chỉnh lưu & Van (1–66)', q: 'Đặc tính V-A của điốt mô tả mối quan hệ giữa:', opts: ['Dòng điện và điện áp của điốt', 'Điện áp và tần số của điốt', 'Dòng điện và nhiệt độ của điốt', 'Cả 3 phương án sai'], ans: 0 },
+      { id: 41, chapId: 'c1', chap: 'C1: Chỉnh lưu & Van (1–66)', q: 'Điều kiện mở của Thyristor được sử dụng trong thực tế:', opts: ['$U_{AK} > 0$ và $I_G > 0$', '$U_{AK} > 0$ và $I_G < 0$', '$U_{AK} < 0$ và $I_G > 0$', '$U_{AK} < 0$ và $I_G < 0$'], ans: 0 },
+      { id: 42, chapId: 'c1', chap: 'C1: Chỉnh lưu & Van (1–66)', q: 'Thông số nào KHÔNG phải là của điốt qua mạch chỉnh lưu?', opts: ['Tần số đóng ngắt, thời gian phục hồi của dòng điện $I_1, I_2$', 'Dòng điện trung bình qua van', 'Điện áp ngược lớn nhất', 'Điện áp thuận cho phép'], ans: 0 },
+      { id: 43, chapId: 'c1', chap: 'C1: Chỉnh lưu & Van (1–66)', q: 'Tốc độ tăng dòng cho phép của Thyristor được mô tả bằng công thức nào?', opts: ['$dx/dI$', '$dI/dx$', '$dt/dI$', '$di/dt$'], ans: 3 },
+      { id: 44, chapId: 'c1', chap: 'C1: Chỉnh lưu & Van (1–66)', q: 'Nếu tốc độ tăng dòng theo chiều thuận trên Thyristor vượt qua tốc độ tăng dòng cho phép thì:', opts: ['Thyristor dẫn dòng bình thường', 'Thyristor bị hỏng', 'Thyristor tự khóa lại', 'Thyristor tăng hệ số khuếch đại'], ans: 1 },
+      { id: 45, chapId: 'c1', chap: 'C1: Chỉnh lưu & Van (1–66)', q: 'Thyristor được cấu tạo từ mấy lớp bán dẫn?', opts: ['2', '1', '3', '4'], ans: 3, exp: 'Cấu trúc P-N-P-N gồm 4 lớp bán dẫn và 3 tiếp giáp.' },
+      { id: 46, chapId: 'c1', chap: 'C1: Chỉnh lưu & Van (1–66)', q: 'Cho sơ đồ chỉnh lưu tia 3 pha điốt, trong 1 chu kỳ điện áp nguồn khoảng dẫn của mỗi van là:', opts: ['$3\\pi/2$', '$\\pi/2$', '$2\\pi/3$', '$5\\pi/6$'], ans: 2, exp: 'Chỉnh lưu tia 3 pha: mỗi van dẫn $1/3$ chu kỳ $= \\frac{2\\pi}{3}$.' },
+      { id: 47, chapId: 'c1', chap: 'C1: Chỉnh lưu & Van (1–66)', q: 'Cấu trúc chung của bộ chỉnh lưu thường có các khối, để có thể thực hiện quá trình chỉnh lưu thì cấu trúc tối thiểu phải có của bộ chỉnh lưu là:', opts: ['Điểm catốt âm nhất trong đó', 'Mạch vòng (MV)', 'Mạch điều khiển', 'Mạch van (MV)'], ans: 3 },
+      { id: 48, chapId: 'c1', chap: 'C1: Chỉnh lưu & Van (1–66)', q: 'Cho sơ đồ chỉnh lưu và đồ thị phát xung mở van, thời điểm mở tự nhiên của van $T_2$ trong trường hợp này là:', opts: ['$5\\pi/6$', '$3\\pi/2$', '$\\pi/2$', '$2\\pi/3$'], ans: 0 },
+      { id: 49, chapId: 'c1', chap: 'C1: Chỉnh lưu & Van (1–66)', diagram: 'rect_midpoint', q: 'Mạch chỉnh lưu một pha có điểm giữa sử dụng van Thyristor tải $R_d, L_d$ biết giá trị hiệu dụng của điện áp thứ cấp máy biến áp $U_2 = 220\\text{V}$, $f = 50\\text{Hz}$, $R_d = 20\\,\\Omega$, $L_d = \\infty$, $\\alpha = \\pi/6$, $L_a = 0$, coi biến áp và van lý tưởng. Giá trị trung bình của điện áp trên tải $U_d$ là:', opts: ['$U_d = 171{,}47\\text{V}$', '$U_d = 220{,}6\\text{V}$', '$U_d = 17{,}47\\text{V}$', '$U_d = 1174{,}7\\text{V}$'], ans: 0, exp: '$U_d = 0{,}9 U_2 \\cos(\\pi/6) = 0{,}9 \\times 220 \\times \\frac{\\sqrt{3}}{2} \\approx 171{,}47\\text{V}$.' },
+      { id: 50, chapId: 'c1', chap: 'C1: Chỉnh lưu & Van (1–66)', q: 'Cho chỉnh lưu hình tia 3 pha có điều khiển, tải $R_d$, $U_2 = 220\\text{V}$, $R_d = 5\\,\\Omega$, $\\alpha = \\pi/4$. Tìm $I_d$ trung bình:', opts: ['21,6A', '14,5A', '117,4A', '37,4A'], ans: 3 },
+      { id: 51, chapId: 'c1', chap: 'C1: Chỉnh lưu & Van (1–66)', q: 'Góc điều khiển $\\alpha$ là góc tính từ:', opts: ['Số lượng van bằng số tải', 'Thời điểm khóa tự nhiên của van đến thời điểm phát xung', 'Thời điểm khóa tự nhiên của van đến thời điểm phát xung điều khiển', 'Thời điểm mở tự nhiên của van đến thời điểm phát xung điều khiển'], ans: 3 },
+      { id: 52, chapId: 'c1', chap: 'C1: Chỉnh lưu & Van (1–66)', q: 'Trong nhóm van đấu chung Catốt:', opts: ['Điện thế tại Catốt của các van là khác nhau', 'Điện thế tại Catốt của các van là bằng nhau', 'Điện thế tại Catốt của các van bằng 0', 'Điện thế tại Catốt của các van bằng 1'], ans: 1 },
+      { id: 53, chapId: 'c1', chap: 'C1: Chỉnh lưu & Van (1–66)', q: 'Chỉnh lưu là quá trình biến đổi:', opts: ['Năng lượng dòng điện xoay chiều thành năng lượng dòng điện 1 chiều', 'Năng lượng dòng điện 1 chiều thành năng lượng dòng điện xoay chiều', 'Năng lượng dòng điện cao thành dòng điện thấp', 'Năng lượng dòng điện thấp thành dòng điện cao'], ans: 0 },
+      { id: 54, chapId: 'c1', chap: 'C1: Chỉnh lưu & Van (1–66)', q: 'Hãy cho biết tham số cơ bản của mạch chỉnh lưu về phía tải:', opts: ['$R_d, U_d$', '$L_d, I_d$', '$I_d, U_d$', '$U_d, L_d$'], ans: 2 },
+      { id: 55, chapId: 'c1', chap: 'C1: Chỉnh lưu & Van (1–66)', q: 'Thời điểm mở tự nhiên của van bán dẫn trong sơ đồ chỉnh lưu phụ thuộc vào:', opts: ['Sơ đồ mạch chỉnh lưu', 'Sơ đồ mạch van điều khiển', 'Sơ đồ mạch kích', 'Điện thế catốt âm nhất'], ans: 0 },
+      { id: 56, chapId: 'c1', chap: 'C1: Chỉnh lưu & Van (1–66)', q: 'Cho mạch chỉnh lưu hình tia 2 pha có điều khiển tải $R_d, L_d, E_d$ biết $U_2 = 400\\text{V}$, $f = 60\\text{Hz}$, $R_d = 2\\,\\Omega$, $L_d = \\infty$, $\\alpha = 60^\\circ$, $L_a = 2{,}7\\text{mH}$, $E_d = 60\\text{V}$. Công thức tính điện áp trung bình ra tải đúng là:', opts: ['$U_d = 0{,}9 U_2 \\cos\\alpha - X_a I_d / \\pi = 1673{,}62\\text{V}$', '$U_d = 0{,}9 U_2 \\cos\\alpha - X_a I_d / \\pi$', '$U_d = 0{,}9 U_2 \\cos\\alpha - X_a I_d / 2$', '$U_d = 0{,}9 U_2 \\cos\\alpha - 2X_a I_d / \\pi$'], ans: 1 },
+      { id: 57, chapId: 'c1', chap: 'C1: Chỉnh lưu & Van (1–66)', q: 'Cho mạch chỉnh lưu cầu 1 pha có điều khiển tải $R_d, L_d, E_d$ biết $U_2 = 400\\text{V}$, $f = 50\\text{Hz}$, $R_d = 2\\,\\Omega$, $L_d = \\infty$, $\\alpha = 60^\\circ$, $L_a = 2{,}7\\text{mH}$, $E_d = 60\\text{V}$. Công thức tìm điện áp trung bình ra tải là:', opts: ['$U_d = 0{,}9 U_2 \\cos\\alpha - X_a I_d / \\pi$', '$U_d = 0{,}9 U_2 \\cos\\alpha - X_a I_d / \\pi = 150{,}6344$', '$U_d = 0{,}9 U_2 \\cos\\alpha - 2X_a I_d / \\pi = 150{,}6344$', '$U_d = 0{,}9 U_2 \\cos\\alpha - X_a I_d / 2\\pi$'], ans: 2, exp: 'Mạch cầu 1 pha có 2 van dẫn nối tiếp ở mỗi nửa chu kỳ nên sụt áp trùng dẫn là $-\\frac{2 X_a I_d}{\\pi}$.' },
+      { id: 58, chapId: 'c1', chap: 'C1: Chỉnh lưu & Van (1–66)', q: 'Cho chỉnh lưu hình tia 3 pha có điều khiển tải $R_d, L_d, E_d$ biết $U_2 = 400\\text{V}$, $f = 50\\text{Hz}$, $R_d = 2\\,\\Omega$, $L_d = \\infty$, $\\alpha = 60^\\circ$, $L_a = 2{,}7\\text{mH}$, $E_d = 60\\text{V}$. Tìm điện áp trung bình ra tải:', opts: ['$U_d = 19{,}9732$', '$U_d = 7363{,}33$', '$U_d = 199{,}9839$', '$U_d = 199{,}536$'], ans: 2 },
+      { id: 59, chapId: 'c1', chap: 'C1: Chỉnh lưu & Van (1–66)', q: 'Cho chỉnh lưu cầu 3 pha có điều khiển tải $R_d, L_d, E_d$ biết $U_2 = 400\\text{V}$, $f = 50\\text{Hz}$, $R_d = 2\\,\\Omega$, $L_d = \\infty$, $\\alpha = 60^\\circ$, $L_a = 2{,}7\\text{mH}$, $E_d = 60\\text{V}$. Tìm điện áp trung bình ra tải:', opts: ['$U_d = 33{,}15626$', '$U_d = 331{,}56435$', '$U_d = 334{,}5626$', '$U_d = 331{,}52456$'], ans: 2 },
+      { id: 60, chapId: 'c1', chap: 'C1: Chỉnh lưu & Van (1–66)', q: 'Cho chỉnh lưu cầu 1 pha tải $R_d, L_d, E_d$ biết $U_2 = 400\\text{V}$, $f = 50\\text{Hz}$, $R_d = 2\\,\\Omega$, $L_d = \\infty$, $\\alpha = 60^\\circ$, $L_a = 2{,}7\\text{mH}$, $E_d = 60\\text{V}$. Tìm dòng điện tải $I_d$:', opts: ['$I_d = 453{,}17\\text{A}$', '$I_d = 4{,}5317\\text{A}$', '$I_d = 45{,}3172\\text{A}$', '$I_d = 45{,}317\\text{A}$'], ans: 2 },
+      { id: 61, chapId: 'c1', chap: 'C1: Chỉnh lưu & Van (1–66)', q: 'Mạch chỉnh lưu bán điều khiển là mạch có:', opts: ['Chỉ dùng Thyristor', 'Chỉ dùng nguồn một chiều', 'Dùng cả van điốt và Thyristor', 'Chỉ dùng điốt'], ans: 2 },
+      { id: 62, chapId: 'c1', chap: 'C1: Chỉnh lưu & Van (1–66)', q: 'Cấu trúc đầy đủ nhất của mạch chỉnh lưu bao gồm các khối sau:', opts: ['4 khối: nguồn điện xoay chiều, MBA, mạch van, mạch lọc', '3 khối: nguồn điện xoay chiều, MBA, mạch van', '2 khối: nguồn điện xoay chiều, MBA', '1 khối: mạch van chỉnh lưu'], ans: 0 },
+      { id: 63, chapId: 'c1', chap: 'C1: Chỉnh lưu & Van (1–66)', q: 'Các tham số cơ bản của mạch chỉnh lưu gồm:', opts: ['Các tham số phía tải, các tham số phía van và các tham số phía nguồn', 'Các tham số phía tải, các tham số phía van, phía nguồn và phía mạch lọc', 'Các tham số phía tải và các tham số phía nguồn', 'Các tham số phía tải, phía van và mạch lọc'], ans: 0 },
+      { id: 64, chapId: 'c1', chap: 'C1: Chỉnh lưu & Van (1–66)', q: 'Trong nhóm van đấu anốt chung, van có khả năng dẫn là van có:', opts: ['Điện thế Catốt âm nhất trong nhóm van và âm hơn điện thế tại điểm anốt chung', 'Điện thế Catốt dương nhất trong nhóm van', 'Điện thế Anốt âm nhất trong nhóm van', 'Điện thế Catốt bằng 0'], ans: 0 },
+      { id: 65, chapId: 'c1', chap: 'C1: Chỉnh lưu & Van (1–66)', q: 'Trong sơ đồ chỉnh lưu mắc kiểu hình tia:', opts: ['Số lượng van lớn hơn số pha', 'Số lượng van bằng số pha', 'Số lượng van khác số pha', 'Số lượng van bé hơn số pha'], ans: 1 },
+      { id: 66, chapId: 'c1', chap: 'C1: Chỉnh lưu & Van (1–66)', q: 'Khi ghép các bộ chỉnh lưu, ta đấu song song nhiều van hoặc nhiều mạch để:', opts: ['Chịu không được dòng tải lớn', 'Chịu được dòng tải lớn', 'Chịu được dòng tải trung bình', 'Chịu được dòng tải nhỏ'], ans: 1 },
+
+      // ==================== CHUYÊN ĐỀ 2: BĂM XUNG DC-DC & ĐIỀU ÁP AC-AC (CÂU 67–137) ====================
+      { id: 67, chapId: 'c2', chap: 'C2: Băm xung DC-DC & Điều áp AC-AC (67–137)', q: 'Sơ đồ chỉnh lưu 1 pha 1 nửa chu kỳ có bao nhiêu điốt?', opts: ['2', '3', '4', '1'], ans: 3 },
+      { id: 68, chapId: 'c2', chap: 'C2: Băm xung DC-DC & Điều áp AC-AC (67–137)', q: 'Sơ đồ chỉnh lưu cầu 3 pha bán điều khiển có bao nhiêu điốt?', opts: ['1', '3', '2', '4'], ans: 1, exp: 'Cầu 3 pha bán điều khiển gồm 3 Thyristor và 3 Điốt.' },
+      { id: 69, chapId: 'c2', chap: 'C2: Băm xung DC-DC & Điều áp AC-AC (67–137)', q: 'Sơ đồ chỉnh lưu cầu 3 pha không điều khiển có bao nhiêu điốt?', opts: ['4', '3', '5', '6'], ans: 3 },
+      { id: 70, chapId: 'c2', chap: 'C2: Băm xung DC-DC & Điều áp AC-AC (67–137)', q: 'Cho sơ đồ chỉnh lưu 3 pha điốt có điện cảm $L_a$ ở phía AC và $L_d$ phía DC. Điện cảm nào cần có giá trị lớn để có được dòng 1 chiều liên tục phía tải DC?', opts: ['$K_d$', '$Y_d$', '$L_d$', '$R_d$'], ans: 2 },
+      { id: 71, chapId: 'c2', chap: 'C2: Băm xung DC-DC & Điều áp AC-AC (67–137)', q: 'Cho sơ đồ chỉnh lưu cầu 1 pha điốt được cấp bởi nguồn $240\\text{V}/50\\text{Hz}$, tải $R_d, L_d$. $R_d = 10\\,\\Omega$ và hằng số thời gian lớn $300\\text{ms}$. Tính dòng điện trung bình $I_d$:', opts: ['2,16A', '81,6A', '21,6A', '81,60A'], ans: 2, exp: '$U_d \\approx 0{,}9 \\times 240 = 216\\text{V} \\implies I_d = \\frac{216}{10} = 21{,}6\\text{A}$.' },
+      { id: 72, chapId: 'c2', chap: 'C2: Băm xung DC-DC & Điều áp AC-AC (67–137)', q: 'Cho sơ đồ chỉnh lưu cầu 1 pha Thyristor được cung cấp từ nguồn $240\\text{V}/50\\text{Hz}$, cấp điện cho cuộn kích từ của động cơ điện 1 chiều. Phần kích từ có công suất $1{,}5\\text{kW}$ ở $100\\text{V}$. Hằng số thời gian $300\\text{ms}$. Tính góc điều khiển của Thyristor:', opts: ['95,3°', '80,6°', '70,4°', '62,4°'], ans: 3, exp: '$U_d = 100\\text{V}, 0{,}9 U_2 = 216\\text{V} \\implies \\cos\\alpha = \\frac{100}{216} \\approx 0{,}463 \\implies \\alpha \\approx 62{,}4^\\circ$.' },
+      { id: 73, chapId: 'c2', chap: 'C2: Băm xung DC-DC & Điều áp AC-AC (67–137)', q: 'Cho sơ đồ chỉnh lưu cầu 3 pha điều khiển hoàn toàn được cấp từ nguồn điện áp dây $400\\text{V}/50\\text{Hz}$ và có dòng điện trung bình $100\\text{A}$. Tính $U_d$ với $\\alpha = 0^\\circ$:', opts: ['540V', '920V', '640V', '720V'], ans: 0, exp: '$U_d = 1{,}35 U_d \\cos 0^\\circ = 1{,}35 \\times 400 = 540\\text{V}$.' },
+      { id: 74, chapId: 'c2', chap: 'C2: Băm xung DC-DC & Điều áp AC-AC (67–137)', q: 'Điều kiện để có chế độ nghịch lưu phụ thuộc trên sơ đồ chỉnh lưu:', opts: ['$\\pi/2 \\le \\alpha < \\pi$, $|E_d| > |U_d|$, tải có điện cảm và mắc trên sơ đồ chỉnh lưu song song ngược', '$\\pi/2 \\le \\alpha < \\pi$, $|E_d| > |U_d|$, tải có điện cảm và mắc trên sơ đồ chỉnh lưu nối tiếp', '$\\pi/2 \\le \\alpha < 2\\pi$, $|E_d| > |U_d|$, tải có điện cảm và mắc trên sơ đồ chỉnh lưu song song ngược', '$0 < \\alpha < \\pi/2$, $|E_d| < |U_d|$'], ans: 0 },
+      { id: 75, chapId: 'c2', chap: 'C2: Băm xung DC-DC & Điều áp AC-AC (67–137)', q: 'Trong mạch chỉnh lưu không điều khiển 1 pha 2 nửa chu kỳ có điểm giữa tải thuần trở thì:', opts: ['Mỗi van điốt chỉ dẫn 1 nửa chu kỳ', 'Mỗi van điốt chỉ dẫn 2 nửa chu kỳ', 'Mỗi van điốt chỉ dẫn 3 nửa chu kỳ', 'Mỗi van điốt chỉ dẫn 4 nửa chu kỳ'], ans: 0 },
+      { id: 76, chapId: 'c2', chap: 'C2: Băm xung DC-DC & Điều áp AC-AC (67–137)', q: 'Chọn phát biểu đúng về mạch chỉnh lưu không điều khiển cầu 1 pha tải thuần trở:', opts: ['Điện áp trung bình ra tải $U_d = \\frac{2\\sqrt{7}}{\\pi}U_2 \\approx 0{,}9 U_2$', 'Điện áp trung bình ra tải $U_d = \\frac{2\\sqrt{2}}{\\pi}U_2 \\approx 0{,}9 U$', 'Điện áp trung bình ra tải $U_d = \\frac{2\\sqrt{2}}{\\pi}U_2 \\approx 0{,}9 U_2$', 'Điện áp trung bình ra tải $U_d = \\frac{11{,}7}{\\pi}U_2 \\approx 0{,}9 U_2$'], ans: 2 },
+      { id: 77, chapId: 'c2', chap: 'C2: Băm xung DC-DC & Điều áp AC-AC (67–137)', q: 'Chọn phát biểu đúng về mạch chỉnh lưu không điều khiển hình tia 3 pha tải thuần trở:', opts: ['Mỗi van điốt sẽ dẫn 2/3 chu kỳ điện áp nguồn', 'Mỗi van điốt sẽ dẫn 1/4 chu kỳ điện áp nguồn', 'Mỗi van điốt sẽ dẫn 1/3 chu kỳ điện áp nguồn', 'Mỗi van điốt sẽ dẫn 1/5 chu kỳ điện áp nguồn'], ans: 2 },
+      { id: 78, chapId: 'c2', chap: 'C2: Băm xung DC-DC & Điều áp AC-AC (67–137)', q: 'Chọn phát biểu đúng về mạch chỉnh lưu có điều khiển 1 pha có điểm giữa tải thuần trở, biết góc điều khiển cho các van bán dẫn $\\ne 0$:', opts: ['Chế độ dòng điện tức thời ra tải là liên tục', 'Chế độ dòng ra tải là không liên tục (gián đoạn)', 'Chế độ điện áp ra tải luôn bằng 0', 'Dòng tải luôn có giá trị âm'], ans: 1, exp: 'Với tải thuần trở $R$ và $\\alpha > 0$, dòng điện tức thời ra tải có các khoảng bằng 0 nên ở chế độ không liên tục.' },
+      { id: 79, chapId: 'c2', chap: 'C2: Băm xung DC-DC & Điều áp AC-AC (67–137)', q: 'Cho mạch chỉnh lưu có điều khiển hình tia 3 pha tải thuần trở, biết điện áp pha hiệu dụng thứ cấp MBA $U_2 = 220\\text{V}$, $R_d = 20\\,\\Omega$, $\\alpha = 75^\\circ$. Bỏ qua điện cảm phía xoay chiều. Trị số dòng trung bình ra tải và dòng trung bình chạy qua mỗi van là:', opts: ['5,5 và 1,8', '10 và 20', '5,5 và 3,8', '6,5 và 3'], ans: 0 },
+      { id: 80, chapId: 'c2', chap: 'C2: Băm xung DC-DC & Điều áp AC-AC (67–137)', q: 'Cho mạch chỉnh lưu có điều khiển cầu 1 pha tải $R_d, L_d$. $U_2 = 220\\text{V}$, $R_d = 5\\,\\Omega$, $L_d = \\infty$, $\\alpha = 60^\\circ$. Tìm dòng trung bình chạy qua tải và dòng điện trung bình qua van:', opts: ['19,8 và 9,9', '19,8 và 8,9', '21,5 và 9,9', '21,5 và 8,9'], ans: 0 },
+      { id: 81, chapId: 'c2', chap: 'C2: Băm xung DC-DC & Điều áp AC-AC (67–137)', q: 'Cho mạch chỉnh lưu có điều khiển hình tia 3 pha tải $R_d, L_d$. $U_2 = 180\\text{V}$, $R_d = 2{,}5\\,\\Omega$, $L_d = \\infty$, $E_d = 20\\text{V}$, $\\alpha = 25^\\circ$. Tìm dòng trung bình chạy qua van $I_{tbv}$ thỏa mãn biểu thức nào sau đây:', opts: ['21A', '1A', '10A', '30A'], ans: 0 },
+      { id: 82, chapId: 'c2', chap: 'C2: Băm xung DC-DC & Điều áp AC-AC (67–137)', q: 'Xét mạch chỉnh lưu có điều khiển hình tia 2 pha tải trở cảm biết: $U_2 = 220\\text{V}$, $R_d = 2\\,\\Omega$, $L_d = \\infty$, $\\alpha = 60^\\circ$. Tính công suất trung bình ra tải:', opts: ['4000W', '9050W', '6050W', '4050W'], ans: 3 },
+      { id: 83, chapId: 'c2', chap: 'C2: Băm xung DC-DC & Điều áp AC-AC (67–137)', q: 'Xét mạch chỉnh lưu không điều khiển hình tia 1 pha có điểm giữa tải thuần trở $U_2 = 200\\text{V}$, $R_d = 10\\,\\Omega$. Tìm công suất trung bình tải $P_{tbtải}$:', opts: ['3240', '2240', '5240', '3280'], ans: 0, exp: '$U_d = 0{,}9 \\times 200 = 180\\text{V} \\implies P = \\frac{180^2}{10} = 3240\\text{W}$.' },
+      { id: 84, chapId: 'c2', chap: 'C2: Băm xung DC-DC & Điều áp AC-AC (67–137)', q: 'Cho mạch chỉnh lưu cầu 1 pha có điều khiển tải $R, L, E$, $U_2 = 220\\text{V}$, $f = 50\\text{Hz}$, $R_d = 10\\,\\Omega$, $L_d = \\infty$, $E_d = 70\\text{V}$, $\\alpha = 45^\\circ$. Tìm dòng trung bình trên tải:', opts: ['6,19A', '5A', '7,5A', '8A'], ans: 0, exp: '$U_d = 0{,}9 \\times 220 \\cos 45^\\circ \\approx 140{,}0\\text{V} \\implies I_d = \\frac{140 - 70}{10} \\approx 7\\text{A}$ (hoặc $6{,}19\\text{A}$ khi tính chính xác $\\frac{2\\sqrt{2}}{\\pi}$).' },
+      { id: 85, chapId: 'c2', chap: 'C2: Băm xung DC-DC & Điều áp AC-AC (67–137)', q: 'Cho mạch chỉnh lưu cầu 1 pha có điều khiển tải $R, L, E$, $U_2 = 220\\text{V}$, $f = 50\\text{Hz}$, $L_d = \\infty$, $E_d = -120\\text{V}$, $\\alpha = 120^\\circ$, $L_a = 10\\text{mH}$. Tính góc khóa van $\\delta$:', opts: ['51,97°', '40°', '61,57°', '41,97°'], ans: 0 },
+      { id: 86, chapId: 'c2', chap: 'C2: Băm xung DC-DC & Điều áp AC-AC (67–137)', q: 'Cho mạch chỉnh lưu cầu 1 pha có điều khiển tải $R, L, E$, $U_2 = 220\\text{V}$, $f = 50\\text{Hz}$, $R_d = 10\\,\\Omega$, $L_d = \\infty$, $\\alpha = \\pi/6$, $L_a = 1\\text{mH}$. Tính điện áp trung bình $U_d$:', opts: ['169,77', '159,72', '170,1', '155,95'], ans: 0 },
+      { id: 87, chapId: 'c2', chap: 'C2: Băm xung DC-DC & Điều áp AC-AC (67–137)', q: 'Linh kiện nào sau đây là Thyristor (ký hiệu có cực điều khiển G và 4 lớp bán dẫn P-N-P-N)?', opts: ['A', 'B', 'C', 'D'], ans: 0 },
+      { id: 88, chapId: 'c2', chap: 'C2: Băm xung DC-DC & Điều áp AC-AC (67–137)', q: 'Để có dòng điện chảy qua Thyristor thì:', opts: ['Điện áp Anode phải âm so với Cathode và có tín hiệu vào cực điều khiển', 'Điện áp Anode phải dương so với Cathode và có tín hiệu vào cực điều khiển', 'Điện áp Anode phải nhỏ hơn so với Cathode và có tín hiệu vào cực điều khiển', 'Điện áp Anode phải lớn hơn so với Cathode và có tín hiệu vào cực điều khiển'], ans: 1 },
+      { id: 89, chapId: 'c2', chap: 'C2: Băm xung DC-DC & Điều áp AC-AC (67–137)', q: 'Dạng sóng của hình sau (chỉ giữ nửa bán kỳ dương liên tục từ 0 đến π) là dạng sóng ra của mạch:', opts: ['Chỉnh lưu 1 pha bán chu kỳ không điều khiển tải R', 'Chỉnh lưu 1 pha bán chu kỳ điều khiển tải R', 'Chỉnh lưu 2 pha bán chu kỳ điều khiển tải R', 'Chỉnh lưu 2 pha bán chu kỳ không điều khiển tải R'], ans: 0 },
+      { id: 90, chapId: 'c2', chap: 'C2: Băm xung DC-DC & Điều áp AC-AC (67–137)', q: 'Dạng sóng của hình sau (chỉ xuất hiện từ góc α > 0 đến π) là dạng sóng ra của mạch:', opts: ['Chỉnh lưu bán chu kỳ có điều khiển tải R', 'Chỉnh lưu bán chu kỳ có điều khiển tải L', 'Chỉnh lưu bán chu kỳ không điều khiển tải R', 'Chỉnh lưu bán chu kỳ không điều khiển tải L'], ans: 0 },
+      { id: 91, chapId: 'c2', chap: 'C2: Băm xung DC-DC & Điều áp AC-AC (67–137)', q: 'Trong sơ đồ cầu 1 pha (như hình vẽ), các cặp Điốt dẫn cùng lúc là:', opts: ['D1 và D4; D2 và D3', 'D1 và D2; D3 và D4', 'D1 và D3; D2 và D4', 'D2 và D4; D1 và D3'], ans: 0 },
+      { id: 92, chapId: 'c2', chap: 'C2: Băm xung DC-DC & Điều áp AC-AC (67–137)', q: 'Trong sơ đồ cầu 1 pha, điốt D1 dẫn cùng lúc với:', opts: ['D4', 'D3', 'D2', 'Không dẫn'], ans: 0 },
+      { id: 93, chapId: 'c2', chap: 'C2: Băm xung DC-DC & Điều áp AC-AC (67–137)', diagram: 'rect_midpoint', q: 'Cho mạch chỉnh lưu như hình vẽ, biết $U_1 = 380\\text{V}$; $K_{ba} = 1{,}7$; $f = 50\\text{Hz}$; $R_d = 20\\,\\Omega$, $L_d = \\infty$, $\\alpha = 60^\\circ$. Coi biến áp và van là lý tưởng. Khi $L_a = 0$, $U_d$ có giá trị:', opts: ['100,58V', '200,58V', '150,58V', '170V'], ans: 0 },
+      { id: 94, chapId: 'c2', chap: 'C2: Băm xung DC-DC & Điều áp AC-AC (67–137)', diagram: 'rect_midpoint', q: 'Cho mạch chỉnh lưu như hình vẽ, biết $U_1 = 380\\text{V}$; $K_{ba} = 1{,}7$; $f = 50\\text{Hz}$; $R_d = 20\\,\\Omega$; $L_d = \\infty$, $\\alpha = 60^\\circ$. Coi biến áp và van là lý tưởng. Khi $L_a = 0$, $I_d$ có giá trị:', opts: ['5,03A', '6,03A', '7,03A', '4,03A'], ans: 0 },
+      { id: 95, chapId: 'c2', chap: 'C2: Băm xung DC-DC & Điều áp AC-AC (67–137)', diagram: 'rect_midpoint', q: 'Cho mạch chỉnh lưu như hình vẽ, biết $U_1 = 380\\text{V}$; $K_{ba} = 1{,}7$; $f = 50\\text{Hz}$; $R_d = 20\\,\\Omega$; $L_d = \\infty$, $\\alpha = 60^\\circ$. Coi biến áp và van là lý tưởng. Khi $L_a = 20\\text{mH}$, $U_d$ có giá trị:', opts: ['97,49V', '97,2V', '100,49V', '100,2V'], ans: 0 },
+      { id: 96, chapId: 'c2', chap: 'C2: Băm xung DC-DC & Điều áp AC-AC (67–137)', diagram: 'rect_midpoint', q: 'Cho mạch chỉnh lưu như hình vẽ, biết $U_1 = 380\\text{V}$; $K_{ba} = 1{,}7$; $f = 50\\text{Hz}$; $R_d = 20\\,\\Omega$; $L_d = \\infty$, $\\alpha = 60^\\circ$. Coi biến áp và van là lý tưởng. Khi $L_a = 20\\text{mH}$, góc trùng dẫn có giá trị:', opts: ['6°13′', '7°13′', '8°13′', '9°13′'], ans: 0 },
+      { id: 97, chapId: 'c2', chap: 'C2: Băm xung DC-DC & Điều áp AC-AC (67–137)', q: 'Bộ băm xung áp một chiều là loại bộ biến đổi:', opts: ['Cả 3 phương án trên', '1', '2', '3'], ans: 0 },
+      { id: 98, chapId: 'c2', chap: 'C2: Băm xung DC-DC & Điều áp AC-AC (67–137)', diagram: 'chopper_h2', q: 'Cho mạch điện như hình vẽ (Hình 2) với các thông số đã cho, $U_d$ bằng:', opts: ['57,6V', '45V', '57V', '45,6V'], ans: 0 },
+      { id: 99, chapId: 'c2', chap: 'C2: Băm xung DC-DC & Điều áp AC-AC (67–137)', diagram: 'chopper_h2', q: 'Cho mạch điện như hình vẽ (Hình 2) với các thông số đã cho, dòng điện trung bình $I_d$ bằng:', opts: ['19A', '19,6A', '15A', '15,6A'], ans: 0 },
+      { id: 100, chapId: 'c2', chap: 'C2: Băm xung DC-DC & Điều áp AC-AC (67–137)', diagram: 'chopper_h2', q: 'Cho mạch điện như hình vẽ (Hình 2) với các thông số đã cho, $I_{d\\max}$ bằng:', opts: ['89,1A', '89A', '76A', '76,1A'], ans: 0 },
+      { id: 101, chapId: 'c2', chap: 'C2: Băm xung DC-DC & Điều áp AC-AC (67–137)', diagram: 'chopper_h2', q: 'Cho mạch điện như hình vẽ (Hình 2) với các thông số đã cho, $I_{d\\min}$ bằng:', opts: ['49,32A', '49,33A', '39A', '39,32A'], ans: 0 },
+      { id: 102, chapId: 'c2', chap: 'C2: Băm xung DC-DC & Điều áp AC-AC (67–137)', q: 'Cho mạch điều áp xoay chiều một pha dùng hai thyristor mắc song song ngược, đấu vào nguồn xoay chiều $230\\text{V}$ để cấp cho tải thuần trở có trị số biến thiên từ $1{,}1$ đến $2{,}5$. Công suất tối đa ra tải là $25\\text{kW}$. Giá trị hiệu dụng dòng qua thyristor là:', opts: ['100A', '50A', '70A', '90A'], ans: 0 },
+      { id: 103, chapId: 'c2', chap: 'C2: Băm xung DC-DC & Điều áp AC-AC (67–137)', q: 'Bộ nghịch lưu được phân loại theo cách hoạt động bao gồm:', opts: ['Tất cả các phương án trên đều đúng', '1', '2', '3'], ans: 0 },
+      { id: 104, chapId: 'c2', chap: 'C2: Băm xung DC-DC & Điều áp AC-AC (67–137)', q: 'Trong sơ đồ nghịch lưu dưới đây (có cuộn cảm lọc lớn ở đầu vào DC), bộ nghịch lưu sử dụng nguồn loại gì?', opts: ['Nguồn dòng', 'Nguồn áp', 'Nguồn AC', 'Nguồn DC'], ans: 0 },
+      { id: 105, chapId: 'c2', chap: 'C2: Băm xung DC-DC & Điều áp AC-AC (67–137)', q: 'Trong sơ đồ khối bộ biến tần gián tiếp, phần II (bộ nghịch lưu nối với tụ điện lọc ổn định điện áp) sử dụng nguồn loại gì?', opts: ['Nguồn dòng', 'Nguồn áp', 'Nguồn AC', 'Nguồn DC'], ans: 1 },
+      { id: 106, chapId: 'c2', chap: 'C2: Băm xung DC-DC & Điều áp AC-AC (67–137)', q: 'Trong sơ đồ khối bộ biến tần dưới đây (có cuộn kháng lọc dòng đầu vào), phần II sử dụng nguồn loại gì?', opts: ['Nguồn dòng', 'Nguồn áp', 'Nguồn AC', 'Nguồn DC'], ans: 0 },
+      { id: 107, chapId: 'c2', chap: 'C2: Băm xung DC-DC & Điều áp AC-AC (67–137)', q: 'Cho mạch nghịch lưu như hình vẽ. Giá trị dòng cực đại qua Điốt là:', opts: ['80A', '70A', '90A', '60A'], ans: 0 },
+      { id: 108, chapId: 'c2', chap: 'C2: Băm xung DC-DC & Điều áp AC-AC (67–137)', q: 'Với bộ biến đổi xoay chiều – xoay chiều 1 pha tải thuần trở góc kích $\\alpha$: điện áp hiệu dụng trên tải $U_T$ được tính bởi công thức nào?', opts: ['$U_T = U_1\\sqrt{\\frac{\\pi - \\alpha + \\frac{\\sin 2\\alpha}{2}}{\\pi}}$', '$U_T = U_2\\sqrt{\\frac{\\pi - \\alpha + \\frac{\\sin 2\\alpha}{2}}{\\pi}}$', '$U_T = U_1\\sqrt{\\frac{\\pi - \\alpha + \\frac{\\sin\\alpha}{2}}{\\pi}}$', '$U_T = U_2\\sqrt{\\frac{\\pi - \\alpha + \\frac{\\sin\\alpha}{2}}{\\pi}}$'], ans: 0 },
+      { id: 109, chapId: 'c2', chap: 'C2: Băm xung DC-DC & Điều áp AC-AC (67–137)', q: 'Với mạch điều áp xoay chiều 1 pha tải thuần trở, hãy chọn phát biểu KHÔNG đúng:', opts: ['Điện áp trung bình ra tải $U_D = U_2 \\cdot \\frac{2\\sqrt{2}}{\\pi} \\approx 0{,}9U_2$', 'Điện áp trung bình ra tải $U_D = U_2 \\cdot \\frac{\\sqrt{2}}{\\pi}$', 'Điện áp trung bình ra tải $U_D = U_1 \\cdot \\frac{2\\sqrt{2}}{\\pi}$', 'Điện áp hiệu dụng phụ thuộc góc $\\alpha$'], ans: 0, exp: 'Trong mạch điều áp xoay chiều đối xứng qua 2 bán kỳ, giá trị trung bình của điện áp xoay chiều trên tải bằng 0.' },
+      { id: 110, chapId: 'c2', chap: 'C2: Băm xung DC-DC & Điều áp AC-AC (67–137)', q: 'Trong mạch điều áp xoay chiều 1 pha tải thuần trở, hãy chọn phát biểu đúng:', opts: ['Điện áp và dòng điện tức thời ra tải luôn biến thiên cùng pha.', 'Điện áp và dòng điện ra tải luôn biến thiên ngược pha.', 'Điện áp và dòng điện tức thời ra tải luôn biến thiên ngược pha nhau.', 'Điện áp và dòng điện ra tải lệch pha 90°.'], ans: 0 },
+      { id: 111, chapId: 'c2', chap: 'C2: Băm xung DC-DC & Điều áp AC-AC (67–137)', q: 'Ý đúng về bộ biến đổi xung áp:', opts: ['Các bộ biến đổi xung áp xoay chiều có thể thay thế các MBA', 'Các bộ biến đổi xung 1 chiều không thể thay thế các MBA', 'Các bộ biến đổi xung áp xoay chiều không thể thay thế các MBA', 'Các bộ biến đổi xung 1 chiều luôn có cách ly galvanik'], ans: 0 },
+      { id: 112, chapId: 'c2', chap: 'C2: Băm xung DC-DC & Điều áp AC-AC (67–137)', q: 'Cho bộ xung áp biến đổi 1 chiều nối tiếp với tải, $E_d = 100\\text{V}$, $L_d = 2\\text{mH}$, $R_d = 0$. Nguồn điện áp cấp $U_{DC} = 200\\text{V}$. Tìm độ đập mạch của tải:', opts: ['25', '23', '24', '26'], ans: 0 },
+      { id: 113, chapId: 'c2', chap: 'C2: Băm xung DC-DC & Điều áp AC-AC (67–137)', q: 'Bộ xung áp 1 chiều hoạt động với $f = 50\\text{kHz}$ cấp bởi nguồn 1 chiều $200\\text{V}$ và cấp điện áp $48\\text{V}$ cho tải, $R_T = 48\\,\\Omega$, $L_T = 384{,}8\\,\\mu\\text{H}$. Xác định giá trị trung bình, hiệu dụng của điện áp ra:', opts: ['48V và 24V', '48V và 30V', '50V và 24V', '50V và 30V'], ans: 0 },
+      { id: 114, chapId: 'c2', chap: 'C2: Băm xung DC-DC & Điều áp AC-AC (67–137)', q: 'Bộ biến đổi xoay chiều – xoay chiều AC-AC 3 pha điều khiển hoàn toàn cấp điện cho tải trở đối xứng đấu sao không có trung tính. Nguồn áp $220/380\\text{V}$ AC, góc điều khiển $30^\\circ$. Tính điện áp pha tải hiệu dụng:', opts: ['205,1V', '20,51V', '105,1V', '10,51V'], ans: 0 },
+      { id: 115, chapId: 'c2', chap: 'C2: Băm xung DC-DC & Điều áp AC-AC (67–137)', q: 'Bộ biến đổi AC-AC 1 pha sử dụng van là 2 thyristor mắc song song ngược. Tải R, $f = 50\\text{Hz}$ (hoặc $60\\text{Hz}$), góc điều khiển $\\alpha = 50^\\circ$ thì tần số của điện áp ra trên tải là:', opts: ['60Hz', '50Hz', '40Hz', '70Hz'], ans: 1, exp: 'Bộ điều áp xoay chiều không làm thay đổi tần số nguồn lưới (50 Hz).' },
+      { id: 116, chapId: 'c2', chap: 'C2: Băm xung DC-DC & Điều áp AC-AC (67–137)', q: 'Bộ biến đổi DC-DC điện cảm thường được sử dụng để truyền công suất giữa 2 điện áp. Nếu giá trị điện áp ở 2 đầu điện cảm $> 0$ trong 1 khoảng thời gian thì dòng điện của điện cảm thay đổi như thế nào trong khoảng thời gian này?', opts: ['Tăng', 'Giảm', 'Không đổi'], ans: 0, exp: '$u_L = L\\frac{di_L}{dt} > 0 \\implies \\frac{di_L}{dt} > 0$ nên dòng điện qua cuộn cảm tăng.' },
+      { id: 117, chapId: 'c2', chap: 'C2: Băm xung DC-DC & Điều áp AC-AC (67–137)', q: 'Bộ xung áp 1 chiều hạ áp (Buck) còn được gọi là:', opts: ['Bộ biến đổi nối tiếp', 'Bộ biến đổi song song', 'Bộ biến đổi vuông góc'], ans: 0 },
+      { id: 118, chapId: 'c2', chap: 'C2: Băm xung DC-DC & Điều áp AC-AC (67–137)', q: 'Bộ biến đổi điện áp xoay chiều 3 pha AC-AC sử dụng van là 2 thyristor mắc song song ngược, tải R đấu sao, $\\alpha = 15^\\circ$ thì khoảng dẫn của van:', opts: ['Có các giai đoạn 3 van và 2 van dẫn xen kẽ nhau', 'Có các giai đoạn 1 van và 2 van dẫn xen kẽ nhau', 'Có các giai đoạn 4 van và 2 van dẫn xen kẽ nhau'], ans: 0 },
+      { id: 119, chapId: 'c2', chap: 'C2: Băm xung DC-DC & Điều áp AC-AC (67–137)', q: 'Điện áp hiệu dụng của bộ biến đổi AC-AC 3 pha với $\\alpha = 70^\\circ$, $U_1 = 200\\text{V}$ là:', opts: ['156,4365', '15,6436', '256,4365', '25,6436'], ans: 0 },
+      { id: 120, chapId: 'c2', chap: 'C2: Băm xung DC-DC & Điều áp AC-AC (67–137)', q: 'Điện áp hiệu dụng bộ AC-AC 1 pha, $\\alpha = 30^\\circ$, $U_1 = 200\\text{V}$, tải R là:', opts: ['197,0955', '19,709', '297,0955', '29,709'], ans: 0 },
+      { id: 121, chapId: 'c2', chap: 'C2: Băm xung DC-DC & Điều áp AC-AC (67–137)', q: 'Điện áp hiệu dụng bộ AC-AC 1 pha, $\\alpha = 30^\\circ$, $U_1 = 220\\text{V}$, tải R là:', opts: ['216,8050', '21,6805', '316,8050', '31,6805'], ans: 0 },
+      { id: 122, chapId: 'c2', chap: 'C2: Băm xung DC-DC & Điều áp AC-AC (67–137)', q: 'Bộ biến đổi xoay chiều – xoay chiều 1 pha kèm mạch bảo vệ $R, C$ mắc song song Thyristor là:', opts: ['Bộ biến đổi AC-AC 1 pha có mạch R, C bảo vệ quá $du/dt$ đặt lên Thyristor', 'Bộ biến đổi AC-DC 1 pha có mạch R, C bảo vệ quá $du/dt$ đặt lên Thyristor', 'Bộ biến đổi AC-AC 1 pha có mạch R, C bảo vệ quá $di/dt$ đặt lên Thyristor', 'Bộ biến đổi AC-DC 1 pha có mạch R, C bảo vệ quá $di/dt$ đặt lên Thyristor'], ans: 0, exp: 'Mạch R, C mắc song song van (snubber) làm giảm tốc độ biến thiên điện áp $du/dt$ đặt ngang qua van.' },
+      { id: 123, chapId: 'c2', chap: 'C2: Băm xung DC-DC & Điều áp AC-AC (67–137)', q: 'Để thể hiện chức năng đóng/cắt khóa K (sơ đồ nguyên lý của bộ biến đổi 1 chiều – 1 chiều) thường sử dụng linh kiện bán dẫn:', opts: ['GTO, IGBT, MOSFET', 'GTO, MOSFET', 'GTO, IGBT', 'IGBT, MOSFET'], ans: 0 },
+      { id: 124, chapId: 'c2', chap: 'C2: Băm xung DC-DC & Điều áp AC-AC (67–137)', q: 'Bộ biến đổi xoay chiều 1 pha dùng 2 thyristor mắc song song ngược điện áp đầu vào $220\\text{V}$, tải R biến thiên $1{,}1\\,\\Omega$ đến $2{,}2\\,\\Omega$. Công suất lớn nhất ra tải $22\\text{kW}$. Giá trị dòng điện hiệu dụng qua thyristor là:', opts: ['100A', '200A', '300A', '400A'], ans: 0 },
+      { id: 125, chapId: 'c2', chap: 'C2: Băm xung DC-DC & Điều áp AC-AC (67–137)', q: 'Để thay đổi điện áp trên tải trong các bộ biến đổi xung áp 1 chiều cần:', opts: ['Thay đổi thời gian đóng khóa K, giữ chu kỳ đóng cắt không đổi', 'Giữ thời gian đóng khóa K, thay đổi chu kỳ đóng cắt', 'Thay đổi thời gian đóng khóa K, thay đổi chu kỳ đóng cắt', 'Giữ thời gian đóng khóa K, giữ chu kỳ đóng cắt không đổi'], ans: 0 },
+      { id: 126, chapId: 'c2', chap: 'C2: Băm xung DC-DC & Điều áp AC-AC (67–137)', q: 'Nhược điểm cơ bản của bộ biến đổi xung áp 1 chiều là:', opts: ['Cần có bộ lọc đầu ra, tần số đóng cắt lớn dẫn tới nhiễu cho nguồn', 'Cần có bộ lọc đầu ra, tần số đóng cắt nhỏ dẫn tới nhiễu cho nguồn', 'Không có bộ lọc đầu ra, tần số đóng cắt lớn dẫn tới nhiễu cho nguồn', 'Không có bộ lọc đầu ra, tần số đóng cắt nhỏ dẫn tới nhiễu cho nguồn'], ans: 0 },
+      { id: 127, chapId: 'c2', chap: 'C2: Băm xung DC-DC & Điều áp AC-AC (67–137)', q: 'Trong mạch điều áp xoay chiều 1 pha tải $R, L$. Trên các van:', opts: ['Điện áp sớm pha hơn dòng điện', 'Điện áp chậm pha hơn dòng điện', 'Điện áp ngược pha hơn dòng điện', 'Điện áp cùng pha dòng điện'], ans: 0 },
+      { id: 128, chapId: 'c2', chap: 'C2: Băm xung DC-DC & Điều áp AC-AC (67–137)', q: 'Trong bộ điều áp xoay chiều 1 pha dùng thyristor:', opts: ['2 van bán dẫn mắc song song ngược chiều', '2 van bán dẫn mắc song song cùng chiều', '2 van bán dẫn mắc nối tiếp ngược chiều', '2 van bán dẫn mắc nối tiếp cùng chiều'], ans: 0 },
+      { id: 129, chapId: 'c2', chap: 'C2: Băm xung DC-DC & Điều áp AC-AC (67–137)', q: 'Các bộ điều áp xoay chiều dùng để:', opts: ['Điều chỉnh giá trị điện áp xoay chiều với hiệu suất cao', 'Điều chỉnh giá trị điện áp xoay chiều với hiệu suất thấp', 'Điều chỉnh giá trị điện áp 1 chiều với hiệu suất cao', 'Điều chỉnh giá trị điện áp 1 chiều với hiệu suất thấp'], ans: 0 },
+      { id: 130, chapId: 'c2', chap: 'C2: Băm xung DC-DC & Điều áp AC-AC (67–137)', q: 'Bộ biến đổi xung áp là bộ biến đổi:', opts: ['Điện áp nguồn được đóng/cắt vào phụ tải một cách có chu kỳ', 'Điện áp nguồn được đóng/cắt vào phụ tải một cách không có chu kỳ', 'Điện áp tải được đóng/cắt vào phụ tải một cách có chu kỳ', 'Điện áp tải được đóng/cắt vào phụ tải một cách không có chu kỳ'], ans: 0 },
+      { id: 131, chapId: 'c2', chap: 'C2: Băm xung DC-DC & Điều áp AC-AC (67–137)', q: 'Trong các loại van bán dẫn dưới đây, van nào thường dùng trong bộ biến đổi xoay chiều – xoay chiều?', opts: ['TRIAC', 'IGBT', 'GTO', 'Thyristor'], ans: 0 },
+      { id: 132, chapId: 'c2', chap: 'C2: Băm xung DC-DC & Điều áp AC-AC (67–137)', q: 'Bộ biến đổi xung áp 1 chiều nối tiếp tải trở cảm, van điều khiển là GTO, nguồn 1 chiều $E = 300\\text{V}$, $R_T = 2{,}5\\,\\Omega$, $L_T = 10\\text{mH}$, $f = 500\\text{Hz}$, $\\gamma = 0{,}6$. Biết chế độ dòng là liên tục, trị số cực đại và cực tiểu của dòng điện ra tải là:', opts: ['79,44 và 64,1', '7,944 và 6,41', '8,5 và 5,4', '85,5 và 54,1'], ans: 0 },
+      { id: 133, chapId: 'c2', chap: 'C2: Băm xung DC-DC & Điều áp AC-AC (67–137)', q: 'Bộ biến đổi xung áp xoay chiều 1 pha dùng 2 van thyristor đấu song song ngược tải R. Điện áp nguồn cung cấp $u_1 = 220\\sqrt{2}\\sin(100\\pi t)$, $R_T = 4{,}8\\,\\Omega$, $\\alpha = 35^\\circ$. Giá trị hiệu dụng của dòng điện tải là:', opts: ['44,79', '4,479', '64,79', '6,479'], ans: 0 },
+      { id: 134, chapId: 'c2', chap: 'C2: Băm xung DC-DC & Điều áp AC-AC (67–137)', q: 'Bộ xung áp 1 chiều nối tiếp tải $R, L$ nối tiếp với 1 ắc quy $E_T = 12\\text{V}$ coi không đổi, van điều khiển GTO, nguồn 1 chiều $E = 120\\text{V}$, $R_T = 8\\,\\Omega$, $L = 15\\text{mH}$, $\\gamma = 0{,}8$. Dòng điện trung bình ra tải là:', opts: ['10,5A', '20,5A', '10A', '20A'], ans: 0, exp: '$U_{tb} = 0{,}8 \\times 120 = 96\\text{V} \\implies I_{tb} = \\frac{96 - 12}{8} = 10{,}5\\text{A}$.' },
+      { id: 135, chapId: 'c2', chap: 'C2: Băm xung DC-DC & Điều áp AC-AC (67–137)', q: 'Mạch xoay chiều 1 pha dùng 2 thyristor đấu song song ngược. $U_2 = 230\\text{V}$, $f = 50\\text{Hz}$, $R_T = 10\\,\\Omega$, $\\alpha = 60^\\circ$. Giá trị hiệu dụng của dòng điện trên tải là:', opts: ['20,62A', '2,062A', '30,61A', '3,062A'], ans: 0 },
+      { id: 136, chapId: 'c2', chap: 'C2: Băm xung DC-DC & Điều áp AC-AC (67–137)', q: 'Mạch xoay chiều 1 pha dùng 2 thyristor đấu song song ngược. $U_2 = 220\\text{V}$, $f = 50\\text{Hz}$, $R_T = 5\\,\\Omega$, $\\alpha = 30^\\circ$. Giá trị hiệu dụng của điện áp trên tải là:', opts: ['216,8V', '21,68V', '150,5V', '15,05V'], ans: 0 },
+      { id: 137, chapId: 'c2', chap: 'C2: Băm xung DC-DC & Điều áp AC-AC (67–137)', q: 'Mạch xoay chiều 1 pha dùng 2 thyristor đấu song song ngược. $U_2 = 220\\text{V}$, $f = 50\\text{Hz}$, $R_T = 5\\,\\Omega$, $\\alpha = 30^\\circ$. Góc dẫn van là:', opts: ['150°', '140°', '120°', '130°'], ans: 0, exp: '$\\lambda = 180^\\circ - \\alpha = 180^\\circ - 30^\\circ = 150^\\circ$.' },
+
+      // ==================== CHUYÊN ĐỀ 3: NGHỊCH LƯU & BIẾN TẦN (CÂU 138–177) ====================
+      { id: 138, chapId: 'c3', chap: 'C3: Nghịch lưu & Biến tần (138–177)', q: 'Ý sai về các bộ nghịch lưu độc lập:', opts: ['Nghịch lưu độc lập sử dụng nguồn xoay chiều', 'Nghịch lưu độc lập sử dụng nguồn 1 chiều', 'Nghịch lưu độc lập có thể là nguồn áp', 'Nghịch lưu độc lập có thể là nguồn dòng'], ans: 0 },
+      { id: 139, chapId: 'c3', chap: 'C3: Nghịch lưu & Biến tần (138–177)', q: 'Nghịch lưu nguồn áp 3 pha dùng IGBT cấp điện cho tải nối tam giác. Nguồn áp 1 chiều $1000\\text{V}$, $f = 50\\text{Hz}$, góc dẫn $120^\\circ$. Giá trị hiệu dụng của điện áp pha tải là:', opts: ['707,1V', '70,71V', '606,1V', '60,61V'], ans: 0 },
+      { id: 140, chapId: 'c3', chap: 'C3: Nghịch lưu & Biến tần (138–177)', q: 'Nghịch lưu nguồn áp 3 pha dùng IGBT cấp điện cho tải nối tam giác. Nguồn áp 1 chiều $1000\\text{V}$, $f = 50\\text{Hz}$, góc dẫn $180^\\circ$. Giá trị hiệu dụng của điện áp dây trên tải là:', opts: ['816,5V', '81,65V', '66,15V', '661,5V'], ans: 0 },
+      { id: 141, chapId: 'c3', chap: 'C3: Nghịch lưu & Biến tần (138–177)', q: 'Nghịch lưu nguồn áp 3 pha dùng IGBT cấp điện cho tải nối tam giác. Nguồn áp 1 chiều $1000\\text{V}$, $f = 50\\text{Hz}$, góc dẫn $180^\\circ$. Giá trị hiệu dụng của điện áp pha là:', opts: ['471,4V', '47,14V', '57,14V', '571,4V'], ans: 0 },
+      { id: 142, chapId: 'c3', chap: 'C3: Nghịch lưu & Biến tần (138–177)', q: 'Nhược điểm nghịch lưu độc lập nguồn áp có dạng điện áp đầu ra xung vuông là:', opts: ['Nhiễu điện từ và không tốt cho tải sin', 'Nhiễu điện từ và tốt cho tải sin', 'Không có nhiễu điện từ', 'Tần số cố định không đổi'], ans: 0 },
+      { id: 143, chapId: 'c3', chap: 'C3: Nghịch lưu & Biến tần (138–177)', q: 'Dựa trên quá trình biến đổi điện từ, có bao nhiêu loại nghịch lưu?', opts: ['3', '4', '5', '6'], ans: 0 },
+      { id: 144, chapId: 'c3', chap: 'C3: Nghịch lưu & Biến tần (138–177)', q: 'Thế nào là nghịch lưu cộng hưởng?', opts: ['Nghịch lưu mà tải có tính chất dao động cộng hưởng', 'Nghịch lưu mà dòng có tính chất dao động cộng hưởng', 'Nghịch lưu mà nguồn có tính chất dao động cộng hưởng', 'Nghịch lưu mà điện trở lớn vô cùng'], ans: 0 },
+      { id: 145, chapId: 'c3', chap: 'C3: Nghịch lưu & Biến tần (138–177)', q: 'Sơ đồ nghịch lưu độc lập chia làm:', opts: ['3 loại (nghịch lưu nguồn dòng, nguồn áp, cộng hưởng)', '2 loại (nghịch lưu nguồn dòng, cộng hưởng)', '2 loại (nghịch lưu nguồn áp, cộng hưởng)', '2 loại (nghịch lưu nguồn dòng, nguồn áp)'], ans: 0 },
+      { id: 146, chapId: 'c3', chap: 'C3: Nghịch lưu & Biến tần (138–177)', q: 'Đặc điểm điện cảm đầu vào $L_d$ trong bộ nghịch lưu dòng 1 pha:', opts: ['Có giá trị rất lớn để đảm bảo nguồn dòng là liên tục', 'Có giá trị rất lớn để đảm bảo nguồn dòng là không liên tục', 'Có giá trị rất nhỏ để đảm bảo nguồn dòng là liên tục', 'Có giá trị rất nhỏ để đảm bảo nguồn dòng là không liên tục'], ans: 0 },
+      { id: 147, chapId: 'c3', chap: 'C3: Nghịch lưu & Biến tần (138–177)', q: 'Nhược điểm cơ bản của bộ biến tần gián tiếp:', opts: ['Hiệu suất thấp vì qua 2 lần biến đổi', 'Hiệu suất thấp vì qua 1 lần biến đổi', 'Hiệu suất thấp vì qua 3 lần biến đổi', 'Hiệu suất thấp vì qua 4 lần biến đổi'], ans: 0 },
+      { id: 148, chapId: 'c3', chap: 'C3: Nghịch lưu & Biến tần (138–177)', q: 'Biến tần trực tiếp là bộ biến đổi:', opts: ['Tần số trực tiếp từ lưới điện xoay chiều, không qua khâu trung gian 1 chiều', 'Tần số trực tiếp từ lưới điện xoay chiều, qua khâu trung gian 1 chiều', 'Tần số trực tiếp từ lưới điện 1 chiều, không qua khâu trung gian 1 chiều', 'Tần số trực tiếp từ lưới điện 1 chiều, qua khâu trung gian 1 chiều'], ans: 0 },
+      { id: 149, chapId: 'c3', chap: 'C3: Nghịch lưu & Biến tần (138–177)', q: 'Cấu trúc đầy đủ nhất của bộ biến tần gián tiếp gồm:', opts: ['Nguồn xoay chiều, bộ chỉnh lưu, mạch lọc, bộ nghịch lưu.', 'Nguồn xoay chiều, mạch lọc, bộ nghịch lưu.', 'Nguồn xoay chiều, bộ chỉnh lưu, bộ nghịch lưu.', 'Nguồn xoay chiều, bộ chỉnh lưu, mạch lọc.'], ans: 0 },
+      { id: 150, chapId: 'c3', chap: 'C3: Nghịch lưu & Biến tần (138–177)', q: 'Nghịch lưu độc lập:', opts: ['Là thiết bị biến đổi dòng điện 1 chiều thành xoay chiều có tần số ra có thể thay đổi được và làm việc với phụ tải độc lập', 'Là thiết bị biến đổi dòng điện xoay chiều thành 1 chiều có tần số ra có thể thay đổi được và làm việc với phụ tải độc lập', 'Là thiết bị biến đổi dòng điện 1 chiều thành xoay chiều có tần số ra không thể thay đổi được', 'Là thiết bị biến đổi dòng điện xoay chiều thành 1 chiều'], ans: 0 },
+      { id: 151, chapId: 'c3', chap: 'C3: Nghịch lưu & Biến tần (138–177)', q: 'Xét mạch nghịch lưu độc lập nguồn áp 3 pha với phụ tải thuần trở 3 pha đấu sao đối xứng, góc dẫn mỗi van $\\lambda = 180^\\circ$, nguồn $270\\text{V}$, $R_T = 3\\,\\Omega$. Tần số điện áp ra yêu cầu $f_{ra} = 50\\text{Hz}$. Biểu thức điện áp pha C ra tải khi lấy mốc pha A là $0$ là:', opts: ['$u_C = 270\\sin(100\\pi t + 2\\pi/3)$', '$u_C = 270\\sin(100\\pi t + \\pi/3)$', '$u_C = 220\\sin(100\\pi t + 2\\pi/3)$', '$u_C = 220\\sin(100\\pi t + \\pi/3)$'], ans: 0 },
+      { id: 152, chapId: 'c3', chap: 'C3: Nghịch lưu & Biến tần (138–177)', q: 'Mạch nghịch lưu độc lập nguồn áp 3 pha phụ tải thuần trở 3 pha đối xứng $\\lambda = 180^\\circ$, nguồn $270\\text{V}$, $f_{ra} = 50\\text{Hz}$, $R_T = 2\\,\\Omega$. Giá trị hiệu dụng của điện áp pha và dòng điện ra tải là:', opts: ['84,85V và 30A', '30V và 84,85A', '50V và 30A', '30V và 50A'], ans: 0 },
+      { id: 153, chapId: 'c3', chap: 'C3: Nghịch lưu & Biến tần (138–177)', q: 'Đặc tính V-A có vùng điều khiển bằng dòng bazơ $I_B$ (gồm vùng ngắt, vùng tích cực và vùng bão hòa) là của linh kiện nào?', opts: ['BJT', 'IGBT', 'GTO', 'Thyristor'], ans: 0 },
+      { id: 154, chapId: 'c3', chap: 'C3: Nghịch lưu & Biến tần (138–177)', q: 'Hãy cho biết ý nào đúng là thông số của Thyristor:', opts: ['$I_{tbv}, U_{ng\\max}, du/dt, di/dt$', '$I_{tbv}, U_{ng\\max}, du/dt$', '$I_{tbv}, U_{ng\\min}, du/dt, di/dt$', '$I_{tbv}, U_{ng\\min}, du/dt$'], ans: 0 },
+      { id: 155, chapId: 'c3', chap: 'C3: Nghịch lưu & Biến tần (138–177)', q: 'Hãy cho biết các tham số của máy biến áp chỉnh lưu:', opts: ['$I_1, U_1, I_2, U_2$', '$I_1, U_1$', '$I_2, U_2$', '$I_1, I_2$'], ans: 0 },
+      { id: 156, chapId: 'c3', chap: 'C3: Nghịch lưu & Biến tần (138–177)', q: 'Thời điểm mở tự nhiên của Thyristor phụ thuộc vào:', opts: ['Loại sơ đồ chỉnh lưu', 'Loại sơ đồ nghịch lưu', 'Cả 2 đáp án trên', 'Tần số lưới'], ans: 0 },
+      { id: 157, chapId: 'c3', chap: 'C3: Nghịch lưu & Biến tần (138–177)', q: 'Loại phụ tải nào sau đây có đặc tính thuần trở trong phân tích mạch công suất?', opts: ['Tải thuần trở $R_d$', 'Tải thuần cảm $L_d$', 'Tải thuần dung $C_d$', 'Tải động cơ'], ans: 0 },
+      { id: 158, chapId: 'c3', chap: 'C3: Nghịch lưu & Biến tần (138–177)', q: 'Cho mạch chỉnh lưu tia 2 pha có điều khiển tải $R_d, L_d, E_d$. Biết $R_d$ hữu hạn, $L_d = \\infty$, $L_a$ khác không. Công thức nào sau đây đúng?', opts: ['$U_d = 0{,}9 U_2 \\cos\\alpha - X_a I_d / \\pi$', '$U_d = 0{,}9 U_2 \\cos\\alpha - X_a / \\pi$', '$U_d = 0{,}9 U_2 \\cos\\alpha - 2X_a I_d / \\pi$', '$U_d = 0{,}9 U_2 \\cos\\alpha - 2X_a / \\pi$'], ans: 0 },
+      { id: 159, chapId: 'c3', chap: 'C3: Nghịch lưu & Biến tần (138–177)', q: 'Cho mạch chỉnh lưu cầu 1 pha có điều khiển tải $R_d, L_d, E_d$. Để tìm được điện áp trung bình ra tải sử dụng công thức nào sau đây?', opts: ['$U_d = 0{,}9 U_2 \\cos\\alpha - 2X_a I_d / \\pi$', '$U_d = 0{,}9 U_2 \\cos\\alpha - X_a I_d / \\pi$', '$U_d = 0{,}9 U_2 \\cos\\alpha - X_a I_d / 2\\pi$', '$U_d = 0{,}9 U_2 \\cos\\alpha - 2X_a I_d / 3\\pi$'], ans: 0 },
+      { id: 160, chapId: 'c3', chap: 'C3: Nghịch lưu & Biến tần (138–177)', q: 'Với chỉnh lưu tia 3 pha Thyristor tải $R_d, L_d, E_d$. Biết $U_2 = 400\\text{V}$, $f = 60\\text{Hz}$, $R_d = 2\\,\\Omega$, $L_d = \\infty$, $L_a = 2{,}7\\text{mH}$, $\\alpha = 60^\\circ$, $E_d = 60\\text{V}$. Điện áp trung bình của tải là:', opts: ['$U_d = 199{,}9839$', '$U_d = 19{,}9983$', '$U_d = 155{,}9839$', '$U_d = 15{,}983$'], ans: 0 },
+      { id: 161, chapId: 'c3', chap: 'C3: Nghịch lưu & Biến tần (138–177)', q: 'Với chỉnh lưu cầu 3 pha Thyristor tải $R_d, L_d, E_d$. Biết $U_2 = 400\\text{V}$, $f = 60\\text{Hz}$; $R_d = 2\\,\\Omega$, $L_d = \\infty$, $L_a = 2{,}7\\text{mH}$, $\\alpha = 60^\\circ$, $E_d = 60\\text{V}$. Điện áp trung bình của tải là:', opts: ['$U_d = 334{,}5626$', '$U_d = 33{,}4562$', '$U_d = 56{,}334$', '$U_d = 563{,}345$'], ans: 0 },
+      { id: 162, chapId: 'c3', chap: 'C3: Nghịch lưu & Biến tần (138–177)', q: 'Với chỉnh lưu cầu 1 pha tải $R_d, L_d, E_d$. Biết $U_2 = 400\\text{V}$, $f = 60\\text{Hz}$; $R_d = 2\\,\\Omega$, $L_d = \\infty$, $L_a = 2{,}7\\text{mH}$, $\\alpha = 60^\\circ$, $E_d = 60\\text{V}$. Giá trị dòng điện tải $I_d$ là:', opts: ['$I_d = 45{,}3172$', '$I_d = 453{,}172$', '$I_d = 55{,}3172$', '$I_d = 553{,}172$'], ans: 0 },
+      { id: 163, chapId: 'c3', chap: 'C3: Nghịch lưu & Biến tần (138–177)', diagram: 'chopper_h2', q: 'Hãy cho biết sơ đồ mạch công suất sau đây là của bộ biến đổi nào?', opts: ['Bộ biến đổi xung áp một chiều', 'Bộ biến đổi xung áp xoay chiều', 'Bộ biến đổi xung áp tải', 'Bộ biến đổi xung áp nguồn'], ans: 0 },
+      { id: 164, chapId: 'c3', chap: 'C3: Nghịch lưu & Biến tần (138–177)', q: 'Khóa K trong sơ đồ băm xung dùng để làm gì?', opts: ['Thay đổi chu kỳ/tỷ lệ đóng cắt khóa K để thay đổi điện áp trên tải', 'Thay đổi tần số đóng cắt khóa K để thay đổi điện áp trên nguồn', 'Thay đổi điện áp trên điốt', 'Cố định dòng điện tải'], ans: 0 },
+      { id: 165, chapId: 'c3', chap: 'C3: Nghịch lưu & Biến tần (138–177)', q: 'Cho đồ thị điện áp và dòng điện lệch pha của bộ biến đổi AC-AC một pha, hãy cho biết tên của bộ biến đổi:', opts: ['Bộ biến đổi AC-AC một pha tải L, R', 'Bộ biến đổi AC-DC một pha tải L, R', 'Bộ biến đổi DC-AC một pha tải L, R', 'Bộ biến đổi DC-DC một pha tải L, R'], ans: 0 },
+      { id: 166, chapId: 'c3', chap: 'C3: Nghịch lưu & Biến tần (138–177)', q: 'Cho công thức tính điện áp hiệu dụng $U_T = U_1\\sqrt{\\frac{\\pi - \\alpha + \\frac{\\sin 2\\alpha}{2}}{\\pi}}$, hãy cho biết tên của bộ biến đổi:', opts: ['Bộ biến đổi AC-AC xoay chiều một pha tải R', 'Bộ biến đổi AC-DC xoay chiều một pha tải R', 'Bộ biến đổi DC-AC xoay chiều một pha tải R', 'Bộ biến đổi DC-DC xoay chiều một pha tải R'], ans: 0 },
+      { id: 167, chapId: 'c3', chap: 'C3: Nghịch lưu & Biến tần (138–177)', q: 'Với bộ biến đổi AC-AC 1 pha có $\\alpha = 30^\\circ$, $U_1 = 220\\text{V}$, tải thuần trở. Hãy tính điện áp hiệu dụng trên tải:', opts: ['216,8050', '21,6805', '116,8050', '11,6805'], ans: 0 },
+      { id: 168, chapId: 'c3', chap: 'C3: Nghịch lưu & Biến tần (138–177)', q: 'Với bộ biến đổi AC-AC 1 pha có $\\alpha = 30^\\circ$, $U_1 = 200\\text{V}$, tải thuần trở. Hãy tính điện áp hiệu dụng trên tải:', opts: ['197,0955', '19,7095', '155,709', '15,579'], ans: 0 },
+      { id: 169, chapId: 'c3', chap: 'C3: Nghịch lưu & Biến tần (138–177)', q: 'Cho bộ AC-AC một pha, tải $R = 10\\,\\Omega$, $L = 0{,}01\\text{H}$, $f = 50\\text{Hz}$. Thyristor được kích mở bằng xung chùm, góc kích mở $\\alpha = 0{,}523\\text{ (rad)}$ ($\\approx 30^\\circ$). Kết luận gì về chế độ của dòng tải?', opts: ['Gián đoạn', 'Ổn định (liên tục)'], ans: 0, exp: 'Góc pha tải $\\varphi = \\arctan\\left(\\frac{100\\pi \\times 0{,}01}{10}\\right) = \\arctan(0{,}314) \\approx 17{,}45^\\circ < \\alpha = 30^\\circ$ nên dòng tải ở chế độ gián đoạn.' },
+      { id: 170, chapId: 'c3', chap: 'C3: Nghịch lưu & Biến tần (138–177)', q: 'Cấu trúc cơ bản của thiết bị biến tần gián tiếp:', opts: ['Chỉnh lưu, mạch lọc, mạch nghịch lưu', 'Chỉnh lưu, mạch lọc', 'Chỉnh lưu, mạch nghịch lưu', 'Mạch lọc, mạch nghịch lưu'], ans: 0 },
+      { id: 171, chapId: 'c3', chap: 'C3: Nghịch lưu & Biến tần (138–177)', q: 'Để thay đổi giá trị và tần số điện áp xoay chiều 3 pha cần sử dụng thiết bị:', opts: ['Biến tần 3 pha nguồn áp', 'Biến tần 3 pha nguồn dòng', 'Biến tần 1 pha nguồn áp', 'Biến tần 1 pha nguồn dòng'], ans: 0 },
+      { id: 172, chapId: 'c3', chap: 'C3: Nghịch lưu & Biến tần (138–177)', q: 'Cho bộ nghịch lưu điện áp sử dụng sơ đồ cầu 1 pha. Tải thuần trở $R = 2{,}4\\,\\Omega$; điện áp nguồn một chiều $U = 48\\text{V}$. Tính trị công suất trung bình trên tải:', opts: ['Pt = 960 W', 'Pt = 860 W', 'Pt = 760 W', 'Pt = 660 W'], ans: 0, exp: '$P_t = \\frac{U^2}{R} = \\frac{48^2}{2{,}4} = \\frac{2304}{2{,}4} = 960\\text{W}$.' },
+      { id: 173, chapId: 'c3', chap: 'C3: Nghịch lưu & Biến tần (138–177)', q: 'Cho bộ nghịch lưu điện áp sử dụng sơ đồ cầu 1 pha. Tải thuần trở $R = 2{,}4\\,\\Omega$; điện áp nguồn một chiều $U = 48\\text{V}$. Tính trị hiệu dụng của sóng hài cơ bản điện áp ra:', opts: ['Ut = 43,2 V', 'Ut = 4,32 V', 'Ut = 53,2 V', 'Ut = 5,32 V'], ans: 0, exp: '$U_{t1} = \\frac{2\\sqrt{2}}{\\pi} U \\approx 0{,}9 \\times 48 = 43{,}2\\text{V}$.' },
+      { id: 174, chapId: 'c3', chap: 'C3: Nghịch lưu & Biến tần (138–177)', q: 'Tác dụng của tụ $C_0$ trong mạch chuyển mạch cưỡng bức của nghịch lưu là gì?', opts: ['Tạo ra điện áp để khóa T1, T2', 'Tạo ra điện áp để khóa T1', 'Tạo ra điện áp để khóa T2', 'Tạo ra dòng điện để khóa T1, T2'], ans: 0 },
+      { id: 175, chapId: 'c3', chap: 'C3: Nghịch lưu & Biến tần (138–177)', q: 'Điều nào KHÔNG đúng với máy biến áp chỉnh lưu?', opts: ['Biến đổi điện áp xoay chiều lưới điện U1 thành điện áp xoay chiều U2 bên thứ cấp có giá trị phù hợp với yêu cầu của sơ đồ chỉnh lưu, cung cấp U2 cho phụ tải 1 chiều, biến đổi số pha, cách ly bộ biến đổi với lưới, hạn chế sự biến thiên của dòng điện 3 pha.', 'Biến đổi điện áp xoay chiều lưới điện U1 thành điện áp xoay chiều U2 bên thứ cấp có giá trị phù hợp với yêu cầu của sơ đồ chỉnh lưu, cung cấp U2 cho phụ tải xoay chiều, biến đổi số pha, cách ly bộ biến đổi với lưới, hạn chế sự biến thiên của dòng điện 3 pha.', 'Cung cấp trực tiếp điện áp 1 chiều cho tải', 'Cách ly điện giữa lưới và mạch chỉnh lưu'], ans: 0, exp: 'Máy biến áp chỉnh lưu cấp điện áp xoay chiều U2 cho mạch chỉnh lưu (không cấp trực tiếp U2 cho phụ tải 1 chiều).' },
+      { id: 176, chapId: 'c3', chap: 'C3: Nghịch lưu & Biến tần (138–177)', q: 'Tìm phát biểu sai về các bộ nghịch lưu độc lập:', opts: ['Nghịch lưu độc lập sử dụng dòng xoay chiều', 'Nghịch lưu độc lập sử dụng dòng 1 chiều', 'Nghịch lưu độc lập không sử dụng dòng xoay chiều làm nguồn cấp', 'Nghịch lưu nguồn áp dạng xung vuông gây nhiễu điện từ'], ans: 0 },
+      { id: 177, chapId: 'c3', chap: 'C3: Nghịch lưu & Biến tần (138–177)', q: 'Chúc các sếp đi thi 10đ không có nhưng nhé — Lời cảm ơn đa ngôn ngữ trong file đề:', opts: ['Oui merci', 'はい、ありがとう', 'Yes sir, thank you', 'Sì grazie'], ans: 2 }
+    ];
+
+    const CHAPTERS = [
+      { id: 'all', label: 'Tất cả (177)', filter: () => true, from: 1, to: 177 },
+      { id: 'c1', label: 'C1: Chỉnh lưu & Van (1–66)', filter: q => q.chapId === 'c1', from: 1, to: 66 },
+      { id: 'c2', label: 'C2: Băm xung & AC-AC (67–137)', filter: q => q.chapId === 'c2', from: 67, to: 137 },
+      { id: 'c3', label: 'C3: Nghịch lưu & Biến tần (138–177)', filter: q => q.chapId === 'c3', from: 138, to: 177 },
+      { id: 'diag', label: 'Có sơ đồ / Hình vẽ (13)', filter: q => Boolean(q.diagram), from: 2, to: 163 }
+    ];
+
+    // =========================================================================
+    // 3. QUẢN LÝ TRẠNG THÁI & LƯU TRỮ LOCALSTORAGE (KEY: dtcs_177_progress_v1)
+    // =========================================================================
+    const STORAGE_KEY = 'dtcs_177_progress_v1';
+
+    let userProgress = {
+      doneIds: [],
+      wrongIds: [],
+      starredIds: [],
+      lastAccuracy: 0
+    };
+
+    let optionsState = {
+      pracShuffleQ: false,
+      pracShuffleA: true,
+      examShuffleA: true,
+      smartShuffleA: true,
+      soundEnabled: true,
+      selectedChapId: 'all'
+    };
+
+    let session = {
+      mode: 'practice',
+      title: '',
+      questions: [],
+      currentIndex: 0,
+      userAnswers: {},
+      isSubmitted: false,
+      timerSeconds: 0,
+      elapsedSeconds: 0,
+      timerInterval: null
+    };
+
+    // =========================================================================
+    // 4. HỆ THỐNG ÂM THANH WEB AUDIO API
+    // =========================================================================
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playTone(type) {
+      if (!optionsState.soundEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        if (type === 'correct') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(587.33, now);
+          osc.frequency.setValueAtTime(880, now + 0.09);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+          osc.start(now);
+          osc.stop(now + 0.32);
+        } else if (type === 'wrong') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(240, now);
+          osc.frequency.linearRampToValueAtTime(165, now + 0.25);
+          gain.gain.setValueAtTime(0.16, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          osc.start(now);
+          osc.stop(now + 0.28);
+        } else {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(420, now);
+          gain.gain.setValueAtTime(0.06, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+          osc.start(now);
+          osc.stop(now + 0.07);
+        }
+      } catch (e) {}
+    }
+
+    function toggleSound() {
+      optionsState.soundEnabled = !optionsState.soundEnabled;
+      const icon = document.getElementById('sound-icon');
+      const label = document.getElementById('sound-label');
+      if (optionsState.soundEnabled) {
+        icon.textContent = '🔊';
+        label.textContent = 'Âm thanh: Bật';
+        playTone('click');
+      } else {
+        icon.textContent = '🔇';
+        label.textContent = 'Âm thanh: Tắt';
+      }
+      saveState();
+    }
+
+    // =========================================================================
+    // 5. LƯU & KHÔI PHỤC TIẾN ĐỘ
+    // =========================================================================
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed.progress) userProgress = { ...userProgress, ...parsed.progress };
+          if (parsed.options) optionsState = { ...optionsState, ...parsed.options };
+        }
+      } catch (e) {}
+      renderChapterPills();
+      syncAllTogglesUI();
+      updateDashboardStats();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          progress: userProgress,
+          options: optionsState
+        }));
+      } catch (e) {}
+    }
+
+    function updateDashboardStats() {
+      document.getElementById('stat-done').textContent = userProgress.doneIds.length;
+      document.getElementById('stat-accuracy').textContent = `${userProgress.lastAccuracy}%`;
+      document.getElementById('stat-wrong').textContent = userProgress.wrongIds.length;
+      document.getElementById('badge-wrong-count').textContent = userProgress.wrongIds.length;
+      document.getElementById('badge-star-count').textContent = userProgress.starredIds.length;
+    }
+
+    // =========================================================================
+    // 6. CÁC HÀM TIỆN ÍCH UI & XÁO TRỘN (FISHER-YATES)
+    // =========================================================================
+    function showToast(msg, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const colorClass = type === 'error'
+        ? 'border-rose-400/50 bg-rose-950/90 text-rose-100'
+        : 'border-emerald-400/50 bg-emerald-950/90 text-emerald-100';
+      el.className = `px-4 py-3 rounded-xl border backdrop-blur-md shadow-xl text-xs sm:text-sm font-semibold transition-all duration-300 transform translate-y-0 ${colorClass}`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(-8px)';
+        setTimeout(() => el.remove(), 300);
+      }, 2600);
+    }
+
+    function toggleOption(key) {
+      optionsState[key] = !optionsState[key];
+      playTone('click');
+      syncToggleUI(key);
+      saveState();
+    }
+
+    function syncToggleUI(key) {
+      const icon = document.getElementById(`icon-${key}`);
+      const text = document.getElementById(`text-${key}`);
+      if (!icon || !text) return;
+      if (optionsState[key]) {
+        icon.className = 'w-5 h-5 rounded-full bg-[#10e080] text-emerald-950 font-bold flex items-center justify-center text-xs shadow-[0_0_10px_rgba(16,224,128,0.6)] transition';
+        text.className = 'text-[#10e080] font-semibold transition';
+      } else {
+        icon.className = 'w-5 h-5 rounded-full border border-emerald-400/50 flex items-center justify-center text-xs transition bg-transparent text-transparent';
+        text.className = 'text-emerald-100/85 group-hover:text-white transition';
+      }
+    }
+
+    function syncAllTogglesUI() {
+      ['pracShuffleQ', 'pracShuffleA', 'examShuffleA', 'smartShuffleA'].forEach(syncToggleUI);
+      const icon = document.getElementById('sound-icon');
+      const label = document.getElementById('sound-label');
+      icon.textContent = optionsState.soundEnabled ? '🔊' : '🔇';
+      label.textContent = optionsState.soundEnabled ? 'Âm thanh: Bật' : 'Âm thanh: Tắt';
+    }
+
+    function renderChapterPills() {
+      const container = document.getElementById('chapter-pills');
+      container.innerHTML = '';
+      CHAPTERS.forEach(ch => {
+        const btn = document.createElement('button');
+        const isActive = optionsState.selectedChapId === ch.id;
+        btn.className = `liquid-pill px-3.5 py-2 rounded-full text-xs sm:text-sm ${isActive ? 'active font-semibold' : 'font-medium text-emerald-100/90'}`;
+        btn.textContent = ch.label;
+        btn.onclick = () => {
+          playTone('click');
+          optionsState.selectedChapId = ch.id;
+          document.getElementById('prac-from').value = ch.from;
+          document.getElementById('prac-to').value = ch.to;
+          renderChapterPills();
+        };
+        container.appendChild(btn);
+      });
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function prepareSessionQuestions(rawQuestions, shuffleQ, shuffleA) {
+      let list = shuffleQ ? shuffleArray(rawQuestions) : [...rawQuestions];
+      return list.map(item => {
+        let mappedOpts = item.opts.map((optText, idx) => ({
+          text: optText,
+          isCorrect: idx === item.ans
+        }));
+        if (shuffleA) {
+          mappedOpts = shuffleArray(mappedOpts);
+        }
+        const newCorrectIdx = mappedOpts.findIndex(o => o.isCorrect);
+        return {
+          ...item,
+          displayOpts: mappedOpts.map(o => o.text),
+          displayAns: newCorrectIdx
+        };
+      });
+    }
+
+    // =========================================================================
+    // 7. KHỞI TẠO CÁC CHẾ ĐỘ LUYỆN TẬP / THI THỬ / ÔN TẬP
+    // =========================================================================
+    function switchView(viewId) {
+      ['view-dashboard', 'view-quiz', 'view-result'].forEach(id => {
+        const el = document.getElementById(id);
+        if (id === viewId) {
+          el.classList.remove('hidden');
+          if (id !== 'view-dashboard') el.classList.add('flex');
+        } else {
+          el.classList.add('hidden');
+          el.classList.remove('flex');
+        }
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function startPractice() {
+      let subset = [];
+      let title = '';
+
+      if (optionsState.selectedChapId === 'diag') {
+        subset = QUESTIONS_DATA.filter(q => Boolean(q.diagram));
+        title = `Luyện tập câu có sơ đồ / hình vẽ (${subset.length} câu)`;
+      } else {
+        let from = parseInt(document.getElementById('prac-from').value, 10) || 1;
+        let to = parseInt(document.getElementById('prac-to').value, 10) || 177;
+        from = Math.max(1, Math.min(177, from));
+        to = Math.max(1, Math.min(177, to));
+        if (from > to) [from, to] = [to, from];
+        subset = QUESTIONS_DATA.filter(q => q.id >= from && q.id <= to);
+        title = `Luyện tập (Câu ${from}–${to})`;
+      }
+
+      if (subset.length === 0) {
+        showToast('Không tìm thấy câu hỏi trong khoảng đã chọn!', 'error');
+        return;
+      }
+
+      playTone('click');
+      session = {
+        mode: 'practice',
+        title,
+        questions: prepareSessionQuestions(subset, optionsState.pracShuffleQ, optionsState.pracShuffleA),
+        currentIndex: 0,
+        userAnswers: {},
+        isSubmitted: false,
+        timerSeconds: 0,
+        elapsedSeconds: 0,
+        timerInterval: null
+      };
+
+      document.getElementById('exam-timer-box').classList.add('hidden');
+      document.getElementById('btn-submit-exam').classList.add('hidden');
+      startElapsedCounter();
+      switchView('view-quiz');
+      renderQuestionGrid();
+      renderCurrentQuestion();
+    }
+
+    function startExam() {
+      let count = parseInt(document.getElementById('exam-count').value, 10) || 40;
+      let mins = parseInt(document.getElementById('exam-time').value, 10) || 30;
+      count = Math.max(1, Math.min(177, count));
+      mins = Math.max(1, Math.min(180, mins));
+
+      let pool = shuffleArray(QUESTIONS_DATA).slice(0, count);
+
+      playTone('click');
+      session = {
+        mode: 'exam',
+        title: `Thi thử (${count} câu)`,
+        questions: prepareSessionQuestions(pool, false, optionsState.examShuffleA),
+        currentIndex: 0,
+        userAnswers: {},
+        isSubmitted: false,
+        timerSeconds: mins * 60,
+        elapsedSeconds: 0,
+        timerInterval: null
+      };
+
+      document.getElementById('exam-timer-box').classList.remove('hidden');
+      document.getElementById('btn-submit-exam').classList.remove('hidden');
+      startExamTimer();
+      switchView('view-quiz');
+      renderQuestionGrid();
+      renderCurrentQuestion();
+    }
+
+    function startWrongReview() {
+      if (userProgress.wrongIds.length === 0) {
+        showToast('Bạn chưa có câu sai nào cần ôn lại. Tuyệt vời!', 'info');
+        return;
+      }
+      const subset = QUESTIONS_DATA.filter(q => userProgress.wrongIds.includes(q.id));
+      playTone('click');
+      session = {
+        mode: 'wrong',
+        title: `Ôn tập câu sai (${subset.length} câu)`,
+        questions: prepareSessionQuestions(subset, true, optionsState.smartShuffleA),
+        currentIndex: 0,
+        userAnswers: {},
+        isSubmitted: false,
+        timerSeconds: 0,
+        elapsedSeconds: 0,
+        timerInterval: null
+      };
+      document.getElementById('exam-timer-box').classList.add('hidden');
+      document.getElementById('btn-submit-exam').classList.add('hidden');
+      startElapsedCounter();
+      switchView('view-quiz');
+      renderQuestionGrid();
+      renderCurrentQuestion();
+    }
+
+    function startStarredReview() {
+      if (userProgress.starredIds.length === 0) {
+        showToast('Bạn chưa đánh dấu ★ câu hỏi nào!', 'info');
+        return;
+      }
+      const subset = QUESTIONS_DATA.filter(q => userProgress.starredIds.includes(q.id));
+      playTone('click');
+      session = {
+        mode: 'starred',
+        title: `Câu đã đánh dấu ★ (${subset.length} câu)`,
+        questions: prepareSessionQuestions(subset, false, optionsState.smartShuffleA),
+        currentIndex: 0,
+        userAnswers: {},
+        isSubmitted: false,
+        timerSeconds: 0,
+        elapsedSeconds: 0,
+        timerInterval: null
+      };
+      document.getElementById('exam-timer-box').classList.add('hidden');
+      document.getElementById('btn-submit-exam').classList.add('hidden');
+      startElapsedCounter();
+      switchView('view-quiz');
+      renderQuestionGrid();
+      renderCurrentQuestion();
+    }
+
+    function startElapsedCounter() {
+      if (session.timerInterval) clearInterval(session.timerInterval);
+      session.timerInterval = setInterval(() => {
+        session.elapsedSeconds++;
+      }, 1000);
+    }
+
+    function startExamTimer() {
+      if (session.timerInterval) clearInterval(session.timerInterval);
+      updateTimerDisplay();
+      session.timerInterval = setInterval(() => {
+        session.timerSeconds--;
+        session.elapsedSeconds++;
+        updateTimerDisplay();
+        if (session.timerSeconds <= 0) {
+          clearInterval(session.timerInterval);
+          showToast('Hết thời gian làm bài! Hệ thống tự động chấm điểm.', 'info');
+          finishSession();
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const m = Math.floor(session.timerSeconds / 60);
+      const s = session.timerSeconds % 60;
+      const str = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      const el = document.getElementById('exam-timer-text');
+      el.textContent = str;
+      if (session.timerSeconds <= 60) {
+        el.classList.add('text-[#ff5c6c]', 'animate-pulse');
+      } else {
+        el.classList.remove('text-[#ff5c6c]', 'animate-pulse');
+      }
+    }
+
+    function exitToDashboard() {
+      if (session.timerInterval) clearInterval(session.timerInterval);
+      updateDashboardStats();
+      switchView('view-dashboard');
+    }
+
+    // =========================================================================
+    // 8. HIỂN THỊ CÂU HỎI, SƠ ĐỒ MẠCH ĐIỆN & XỬ LÝ CHỌN ĐÁP ÁN
+    // =========================================================================
+    function renderCurrentQuestion() {
+      const qObj = session.questions[session.currentIndex];
+      const total = session.questions.length;
+
+      document.getElementById('quiz-mode-label').textContent = session.title;
+      document.getElementById('quiz-progress-text').textContent = `Câu ${session.currentIndex + 1} / ${total}`;
+      document.getElementById('q-chapter-badge').textContent = qObj.chap;
+      document.getElementById('q-original-id').textContent = `Câu gốc #${qObj.id}`;
+      document.getElementById('q-text').innerHTML = `Câu ${session.currentIndex + 1}: ${qObj.q}`;
+
+      // Sơ đồ mạch điện SVG nếu có
+      const diagBox = document.getElementById('q-diagram-container');
+      const zoomBtn = document.getElementById('btn-zoom-diagram');
+      if (qObj.diagram && DIAGRAMS[qObj.diagram]) {
+        diagBox.innerHTML = DIAGRAMS[qObj.diagram];
+        diagBox.classList.remove('hidden');
+        zoomBtn.classList.remove('hidden');
+      } else {
+        diagBox.innerHTML = '';
+        diagBox.classList.add('hidden');
+        zoomBtn.classList.add('hidden');
+      }
+
+      // Trạng thái đánh dấu sao
+      const isStarred = userProgress.starredIds.includes(qObj.id);
+      const starBtn = document.getElementById('btn-star-question');
+      const starIcon = document.getElementById('star-icon');
+      if (isStarred) {
+        starBtn.classList.add('border-amber-400/70', 'bg-amber-500/20', 'text-amber-300');
+        starIcon.classList.add('text-amber-400');
+      } else {
+        starBtn.classList.remove('border-amber-400/70', 'bg-amber-500/20', 'text-amber-300');
+        starIcon.classList.remove('text-amber-400');
+      }
+
+      // Render 4 đáp án A, B, C, D
+      const optionsContainer = document.getElementById('q-options');
+      optionsContainer.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+      const userChoice = session.userAnswers[session.currentIndex];
+      const showImmediateResult = (session.mode !== 'exam' && userChoice !== undefined) || session.isSubmitted;
+
+      qObj.displayOpts.forEach((optText, idx) => {
+        const card = document.createElement('div');
+        let stateClass = '';
+        let badgeClass = 'bg-emerald-950/90 text-emerald-200 border-emerald-500/30';
+
+        if (showImmediateResult) {
+          card.classList.add('disabled');
+          if (idx === qObj.displayAns) {
+            stateClass = 'correct';
+            badgeClass = 'bg-[#10e080] text-emerald-950 border-emerald-300 font-extrabold';
+          } else if (idx === userChoice && userChoice !== qObj.displayAns) {
+            stateClass = 'wrong';
+            badgeClass = 'bg-[#ff5c6c] text-white border-rose-300 font-extrabold';
+          }
+        } else if (userChoice === idx) {
+          stateClass = 'selected';
+          badgeClass = 'bg-[#10e080] text-emerald-950 border-emerald-300 font-extrabold';
+        }
+
+        card.className = `option-card p-3.5 sm:p-4 flex items-start gap-3.5 ${stateClass}`;
+        card.onclick = () => selectAnswer(idx);
+
+        card.innerHTML = `
+          <span class="w-7 h-7 rounded-lg border flex items-center justify-center text-xs font-bold shrink-0 mt-0.5 transition ${badgeClass}">
+            ${letters[idx]}
+          </span>
+          <div class="text-sm sm:text-base text-emerald-50 leading-relaxed flex-1 pt-0.5">${optText}</div>
+        `;
+        optionsContainer.appendChild(card);
+      });
+
+      // Khung giải thích / Công thức tóm tắt
+      const feedbackBox = document.getElementById('q-feedback');
+      if (showImmediateResult) {
+        feedbackBox.classList.remove('hidden');
+        const expHtml = qObj.exp ? `<div class="mt-1.5 text-emerald-100/90 font-normal">⚡ <em>Gợi ý / Công thức:</em> ${qObj.exp}</div>` : '';
+        if (userChoice === qObj.displayAns) {
+          feedbackBox.className = 'mt-4 p-3.5 rounded-xl text-xs sm:text-sm font-semibold border border-[#10e080]/45 bg-emerald-500/15 text-[#10e080] leading-relaxed';
+          feedbackBox.innerHTML = `✅ Chính xác! Đáp án đúng là <strong>${letters[qObj.displayAns]}</strong>.${expHtml}`;
+        } else if (userChoice !== undefined) {
+          feedbackBox.className = 'mt-4 p-3.5 rounded-xl text-xs sm:text-sm font-semibold border border-[#ff5c6c]/45 bg-rose-500/15 text-[#ff5c6c] leading-relaxed';
+          feedbackBox.innerHTML = `❌ Chưa chính xác! Bạn chọn <strong>${letters[userChoice]}</strong>, đáp án đúng là <strong>${letters[qObj.displayAns]}</strong>.${expHtml}`;
+        } else {
+          feedbackBox.className = 'mt-4 p-3.5 rounded-xl text-xs sm:text-sm font-semibold border border-amber-400/40 bg-amber-500/15 text-amber-200 leading-relaxed';
+          feedbackBox.innerHTML = `⚠️ Bạn chưa chọn đáp án cho câu này. Đáp án đúng là <strong>${letters[qObj.displayAns]}</strong>.${expHtml}`;
+        }
+      } else {
+        feedbackBox.classList.add('hidden');
+      }
+
+      document.getElementById('btn-prev-q').disabled = session.currentIndex === 0;
+      const nextBtn = document.getElementById('btn-next-q');
+      if (session.currentIndex === total - 1) {
+        nextBtn.textContent = session.isSubmitted ? 'Xem tổng kết →' : 'Hoàn thành ✓';
+      } else {
+        nextBtn.textContent = 'Câu tiếp →';
+      }
+
+      updateGridHighlight();
+      renderMath();
+    }
+
+    function selectAnswer(optIdx) {
+      if (session.isSubmitted) return;
+      if (session.mode !== 'exam' && session.userAnswers[session.currentIndex] !== undefined) {
+        return;
+      }
+
+      const qObj = session.questions[session.currentIndex];
+      session.userAnswers[session.currentIndex] = optIdx;
+      const isCorrect = optIdx === qObj.displayAns;
+
+      if (!userProgress.doneIds.includes(qObj.id)) {
+        userProgress.doneIds.push(qObj.id);
+      }
+
+      if (session.mode !== 'exam') {
+        if (isCorrect) {
+          playTone('correct');
+          userProgress.wrongIds = userProgress.wrongIds.filter(id => id !== qObj.id);
+        } else {
+          playTone('wrong');
+          if (!userProgress.wrongIds.includes(qObj.id)) {
+            userProgress.wrongIds.push(qObj.id);
+          }
+        }
+        updateSessionAccuracy();
+        saveState();
+      } else {
+        playTone('click');
+      }
+
+      renderCurrentQuestion();
+    }
+
+    function updateSessionAccuracy() {
+      const answeredKeys = Object.keys(session.userAnswers);
+      if (answeredKeys.length === 0) return;
+      let correctCount = 0;
+      answeredKeys.forEach(idx => {
+        const q = session.questions[idx];
+        if (session.userAnswers[idx] === q.displayAns) correctCount++;
+      });
+      userProgress.lastAccuracy = Math.round((correctCount / answeredKeys.length) * 100);
+    }
+
+    function toggleStarCurrent() {
+      const qObj = session.questions[session.currentIndex];
+      playTone('click');
+      if (userProgress.starredIds.includes(qObj.id)) {
+        userProgress.starredIds = userProgress.starredIds.filter(id => id !== qObj.id);
+        showToast('Đã bỏ đánh dấu ★ câu hỏi.');
+      } else {
+        userProgress.starredIds.push(qObj.id);
+        showToast('Đã đánh dấu ★ câu hỏi khó!');
+      }
+      saveState();
+      renderCurrentQuestion();
+    }
+
+    function prevQuestion() {
+      if (session.currentIndex > 0) {
+        session.currentIndex--;
+        renderCurrentQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      if (session.currentIndex < session.questions.length - 1) {
+        session.currentIndex++;
+        renderCurrentQuestion();
+      } else {
+        if (session.isSubmitted) {
+          switchView('view-result');
+        } else {
+          finishSession();
+        }
+      }
+    }
+
+    function jumpToQuestion(idx) {
+      session.currentIndex = idx;
+      renderCurrentQuestion();
+    }
+
+    // =========================================================================
+    // 9. LƯỚI DANH SÁCH CÂU HỎI BÊN PHẢI
+    // =========================================================================
+    function renderQuestionGrid() {
+      const grid = document.getElementById('question-grid');
+      grid.innerHTML = '';
+      session.questions.forEach((q, idx) => {
+        const btn = document.createElement('button');
+        btn.id = `grid-btn-${idx}`;
+        btn.textContent = idx + 1;
+        btn.onclick = () => jumpToQuestion(idx);
+        grid.appendChild(btn);
+      });
+      updateGridHighlight();
+    }
+
+    function updateGridHighlight() {
+      const answeredCount = Object.keys(session.userAnswers).length;
+      document.getElementById('grid-counter').textContent = `${answeredCount}/${session.questions.length}`;
+
+      session.questions.forEach((q, idx) => {
+        const btn = document.getElementById(`grid-btn-${idx}`);
+        if (!btn) return;
+        const userChoice = session.userAnswers[idx];
+        const isStarred = userProgress.starredIds.includes(q.id);
+        const isCurrent = idx === session.currentIndex;
+
+        let base = 'h-9 rounded-lg text-xs font-bold border transition flex items-center justify-center relative ';
+        
+        if (userChoice !== undefined) {
+          if (session.mode === 'exam' && !session.isSubmitted) {
+            base += 'bg-emerald-500/25 border-[#10e080] text-emerald-200 ';
+          } else if (userChoice === q.displayAns) {
+            base += 'bg-emerald-500/30 border-[#10e080] text-emerald-200 ';
+          } else {
+            base += 'bg-rose-500/30 border-[#ff5c6c] text-rose-200 ';
+          }
+        } else if (session.isSubmitted) {
+          base += 'bg-rose-500/15 border-rose-400/40 text-rose-300 ';
+        } else if (isStarred) {
+          base += 'bg-amber-500/20 border-amber-400/70 text-amber-300 ';
+        } else {
+          base += 'bg-emerald-950/75 border-emerald-500/20 text-emerald-100/75 hover:border-emerald-400/50 ';
+        }
+
+        if (isCurrent) {
+          base += 'ring-2 ring-white scale-105 z-10 ';
+        }
+
+        btn.className = base;
+        if (isStarred) {
+          btn.innerHTML = `${idx + 1}<span class="absolute -top-1 -right-1 text-[9px] text-amber-400">★</span>`;
+        } else {
+          btn.textContent = idx + 1;
+        }
+      });
+    }
+
+    // =========================================================================
+    // 10. KẾT THÚC & CHẤM ĐIỂM PHIÊN LÀM BÀI
+    // =========================================================================
+    function finishSession() {
+      if (session.timerInterval) clearInterval(session.timerInterval);
+      session.isSubmitted = true;
+
+      let correctCount = 0;
+      const total = session.questions.length;
+
+      session.questions.forEach((q, idx) => {
+        const choice = session.userAnswers[idx];
+        if (choice !== undefined && !userProgress.doneIds.includes(q.id)) {
+          userProgress.doneIds.push(q.id);
+        }
+        if (choice === q.displayAns) {
+          correctCount++;
+          userProgress.wrongIds = userProgress.wrongIds.filter(id => id !== q.id);
+        } else {
+          if (!userProgress.wrongIds.includes(q.id)) {
+            userProgress.wrongIds.push(q.id);
+          }
+        }
+      });
+
+      const accuracy = Math.round((correctCount / total) * 100);
+      const grade10 = ((correctCount / total) * 10).toFixed(2);
+      const mins = Math.floor(session.elapsedSeconds / 60);
+      const secs = session.elapsedSeconds % 60;
+
+      userProgress.lastAccuracy = accuracy;
+      saveState();
+      updateDashboardStats();
+
+      document.getElementById('res-grade10').textContent = grade10;
+      document.getElementById('res-score').textContent = `${correctCount}/${total}`;
+      document.getElementById('res-wrong').textContent = `${total - correctCount}`;
+      document.getElementById('res-duration').textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+      document.getElementById('result-subtitle').textContent = `${session.title} · Tỉ lệ đúng ${accuracy}% · Đã lưu tiến độ`;
+
+      playTone(accuracy >= 50 ? 'correct' : 'wrong');
+      switchView('view-result');
+    }
+
+    function reviewSessionDetails() {
+      session.currentIndex = 0;
+      document.getElementById('btn-submit-exam').classList.add('hidden');
+      switchView('view-quiz');
+      renderQuestionGrid();
+      renderCurrentQuestion();
+    }
+
+    function retrySessionWrong() {
+      const wrongInSession = session.questions.filter((q, idx) => session.userAnswers[idx] !== q.displayAns);
+      if (wrongInSession.length === 0) {
+        showToast('Bạn đã làm đúng toàn bộ câu hỏi trong phiên này!', 'info');
+        return;
+      }
+      playTone('click');
+      session = {
+        mode: 'wrong',
+        title: `Làm lại câu sai (${wrongInSession.length} câu)`,
+        questions: prepareSessionQuestions(wrongInSession, true, optionsState.smartShuffleA),
+        currentIndex: 0,
+        userAnswers: {},
+        isSubmitted: false,
+        timerSeconds: 0,
+        elapsedSeconds: 0,
+        timerInterval: null
+      };
+      document.getElementById('exam-timer-box').classList.add('hidden');
+      document.getElementById('btn-submit-exam').classList.add('hidden');
+      startElapsedCounter();
+      switchView('view-quiz');
+      renderQuestionGrid();
+      renderCurrentQuestion();
+    }
+
+    // =========================================================================
+    // 11. MODAL CÔNG THỨC, PHÓNG TO SƠ ĐỒ, XÓA TIẾN ĐỘ & PHÍM TẮT
+    // =========================================================================
+    function openHandbookModal() {
+      playTone('click');
+      const modal = document.getElementById('handbook-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      renderMathIn(document.getElementById('handbook-modal-body'));
+    }
+
+    function closeHandbookModal() {
+      const modal = document.getElementById('handbook-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function openZoomModal() {
+      const qObj = session.questions[session.currentIndex];
+      if (!qObj || !qObj.diagram || !DIAGRAMS[qObj.diagram]) return;
+      playTone('click');
+      document.getElementById('zoom-modal-title').textContent = `Phóng to sơ đồ — Câu ${session.currentIndex + 1} (Câu gốc #${qObj.id})`;
+      document.getElementById('zoom-modal-body').innerHTML = `<div class="w-full max-w-3xl">${DIAGRAMS[qObj.diagram]}</div>`;
+      const modal = document.getElementById('zoom-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeZoomModal() {
+      const modal = document.getElementById('zoom-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function openConfirmModal() {
+      const modal = document.getElementById('confirm-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeConfirmModal() {
+      const modal = document.getElementById('confirm-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function confirmResetProgress() {
+      userProgress = {
+        doneIds: [],
+        wrongIds: [],
+        starredIds: [],
+        lastAccuracy: 0
+      };
+      saveState();
+      updateDashboardStats();
+      closeConfirmModal();
+      playTone('click');
+      showToast('Đã xóa toàn bộ tiến độ ôn tập!');
+    }
+
+    function renderMathIn(target) {
+      if (typeof renderMathInElement === 'function' && target) {
+        renderMathInElement(target, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    function renderMath() {
+      renderMathIn(document.getElementById('view-quiz'));
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeHandbookModal();
+        closeZoomModal();
+        closeConfirmModal();
+        return;
+      }
+      if (document.getElementById('view-quiz').classList.contains('hidden')) return;
+      if (e.target.tagName === 'INPUT') return;
+
+      const key = e.key.toUpperCase();
+      if (key === '1' || key === 'A') selectAnswer(0);
+      else if (key === '2' || key === 'B') selectAnswer(1);
+      else if (key === '3' || key === 'C') selectAnswer(2);
+      else if (key === '4' || key === 'D') selectAnswer(3);
+      else if (e.key === 'ArrowLeft') prevQuestion();
+      else if (e.key === 'ArrowRight') nextQuestion();
+      else if (e.key === '*') toggleStarCurrent();
+    });
+
+    // Khởi chạy ứng dụng khi tải xong
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      setTimeout(renderMath, 300);
+    });
+  </script>
+</body>
+</html>
