@@ -1,0 +1,2033 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Điều khiển logic và thiết bị khả trình (PLC) — Ngân hàng 129 câu EPU</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-deep: #05110c;
+      --neon-green: #10e080;
+      --neon-bright: #22f39b;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-deep);
+      color: #ecfdf5;
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: hidden;
+      background-image: 
+        radial-gradient(circle at 12% 14%, rgba(16, 224, 128, 0.16) 0%, transparent 42%),
+        radial-gradient(circle at 86% 22%, rgba(5, 150, 105, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 50% 90%, rgba(16, 185, 129, 0.12) 0%, transparent 50%),
+        linear-gradient(180deg, #05110c 0%, #081c14 52%, #040e0a 100%);
+      background-attachment: fixed;
+    }
+
+    /* Hiệu ứng Liquid Glass đặc trưng */
+    .liquid-card {
+      background: linear-gradient(145deg, rgba(14, 42, 30, 0.68) 0%, rgba(7, 24, 17, 0.56) 100%);
+      backdrop-filter: blur(20px) saturate(165%);
+      -webkit-backdrop-filter: blur(20px) saturate(165%);
+      border: 1px solid rgba(16, 224, 128, 0.22);
+      box-shadow: 
+        0 12px 36px -8px rgba(0, 0, 0, 0.65),
+        inset 0 1px 1px rgba(167, 243, 208, 0.18),
+        inset 0 -1px 1px rgba(16, 224, 128, 0.06);
+      border-radius: 18px;
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .liquid-subcard {
+      background: linear-gradient(160deg, rgba(8, 25, 18, 0.7) 0%, rgba(5, 18, 12, 0.58) 100%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(16, 224, 128, 0.16);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      border-radius: 14px;
+    }
+
+    .liquid-pill {
+      background: rgba(10, 32, 22, 0.65);
+      border: 1px solid rgba(16, 224, 128, 0.22);
+      backdrop-filter: blur(10px);
+      transition: all 0.2s ease;
+    }
+    .liquid-pill:hover {
+      background: rgba(16, 52, 36, 0.78);
+      border-color: rgba(16, 224, 128, 0.48);
+      transform: translateY(-1px);
+    }
+    .liquid-pill.active {
+      background: linear-gradient(135deg, rgba(16, 224, 128, 0.26), rgba(5, 150, 105, 0.18));
+      border-color: #10e080;
+      color: #6ee7b7;
+      box-shadow: 0 0 18px rgba(16, 224, 128, 0.25), inset 0 1px 1px rgba(255,255,255,0.2);
+    }
+
+    /* Nút xanh neon nổi bật */
+    .btn-neon {
+      background: linear-gradient(135deg, #27e892 0%, #10b981 100%);
+      color: #032215;
+      font-weight: 700;
+      border: 1px solid rgba(167, 243, 208, 0.65);
+      box-shadow: 
+        0 4px 20px rgba(16, 224, 128, 0.35),
+        inset 0 1px 1px rgba(255, 255, 255, 0.55);
+      transition: all 0.2s ease;
+    }
+    .btn-neon:hover {
+      background: linear-gradient(135deg, #3ef3a2 0%, #14c98d 100%);
+      box-shadow: 
+        0 6px 26px rgba(34, 243, 155, 0.5),
+        inset 0 1px 2px rgba(255, 255, 255, 0.7);
+      transform: translateY(-1px);
+    }
+    .btn-neon:active {
+      transform: translateY(0);
+    }
+
+    input[type="number"] {
+      background: rgba(4, 15, 10, 0.85);
+      border: 1px solid rgba(16, 224, 128, 0.28);
+      color: #ecfdf5;
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-weight: 600;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    input[type="number"]:focus {
+      border-color: #10e080;
+      box-shadow: 0 0 0 3px rgba(16, 224, 128, 0.2);
+    }
+
+    /* Thẻ đáp án */
+    .option-card {
+      background: linear-gradient(145deg, rgba(12, 36, 26, 0.65), rgba(7, 22, 16, 0.58));
+      border: 1px solid rgba(16, 224, 128, 0.18);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      border-radius: 14px;
+      transition: all 0.18s ease;
+      cursor: pointer;
+    }
+    .option-card:hover:not(.disabled) {
+      background: linear-gradient(145deg, rgba(18, 54, 39, 0.78), rgba(11, 34, 24, 0.7));
+      border-color: rgba(16, 224, 128, 0.45);
+      transform: translateX(3px);
+    }
+    .option-card.selected {
+      background: linear-gradient(145deg, rgba(16, 224, 128, 0.24), rgba(6, 78, 59, 0.42));
+      border-color: #10e080;
+      box-shadow: 0 0 18px rgba(16, 224, 128, 0.2);
+    }
+    .option-card.correct {
+      background: linear-gradient(145deg, rgba(16, 224, 128, 0.32), rgba(6, 95, 70, 0.5));
+      border-color: #10e080;
+      box-shadow: 0 0 22px rgba(16, 224, 128, 0.28);
+    }
+    .option-card.wrong {
+      background: linear-gradient(145deg, rgba(255, 92, 108, 0.25), rgba(136, 19, 55, 0.38));
+      border-color: #ff5c6c;
+      box-shadow: 0 0 20px rgba(255, 92, 108, 0.22);
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(4, 15, 10, 0.4);
+      border-radius: 99px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(16, 224, 128, 0.3);
+      border-radius: 99px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(16, 224, 128, 0.55);
+    }
+
+    .logo-box {
+      position: relative;
+      background: radial-gradient(circle at center, rgba(16, 224, 128, 0.25) 0%, rgba(4, 18, 12, 0.9) 75%);
+      border: 1px solid rgba(16, 224, 128, 0.45);
+      box-shadow: 0 0 20px rgba(16, 224, 128, 0.28), inset 0 0 12px rgba(16, 224, 128, 0.2);
+      transition: all 0.25s ease;
+    }
+    .logo-box:hover {
+      transform: scale(1.05);
+      border-color: #4ade80;
+      box-shadow: 0 0 28px rgba(34, 243, 155, 0.55), inset 0 0 15px rgba(16, 224, 128, 0.35);
+    }
+
+    .diagram-box {
+      background: #f8fafc;
+      color: #0f172a;
+      border-radius: 12px;
+      padding: 12px 14px;
+      border: 1px solid rgba(16, 224, 128, 0.45);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+      overflow-x: auto;
+    }
+    .stl-box {
+      font-family: 'JetBrains Mono', monospace;
+      background: #06150f;
+      color: #a7f3d0;
+      border: 1px solid rgba(16, 224, 128, 0.35);
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 13px;
+      line-height: 1.65;
+    }
+  </style>
+</head>
+<body class="flex flex-col min-h-screen selection:bg-emerald-500 selection:text-emerald-950">
+
+  <!-- Toast thông báo thay cho alert() -->
+  <div id="toast-container" class="fixed top-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Modal Sổ tay PLC S7-200 / S7-300 / S7-1200 -->
+  <div id="handbook-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="liquid-card max-w-4xl w-full max-h-[88vh] flex flex-col border-emerald-400/40 overflow-hidden">
+      <div class="px-6 py-4 border-b border-emerald-500/20 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="text-xl">📘</span>
+          <h3 class="text-base sm:text-lg font-bold text-white">Sổ tay PLC — S7-200 / S7-300 / S7-1200 (EPU)</h3>
+        </div>
+        <button onclick="closeHandbookModal()" class="liquid-pill w-8 h-8 rounded-lg flex items-center justify-center text-emerald-200 hover:text-white">✕</button>
+      </div>
+      <div class="p-5 sm:p-6 overflow-y-auto space-y-4 text-xs sm:text-sm text-emerald-50/90 leading-relaxed">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="liquid-subcard p-4">
+            <h4 class="font-bold text-[#10e080] mb-2">1. Cấu trúc CPU & Phần mềm lập trình</h4>
+            <ul class="space-y-1.5 list-disc list-inside">
+              <li><b>Vòng quét (Scan Cycle):</b> Đọc ngõ vào số (DI) → Thực hiện chương trình → Truyền thông/Tự kiểm tra → Xuất ngõ ra số (DO).</li>
+              <li><b>Phần mềm:</b> S7-200 dùng <b>STEP 7-Micro/WIN</b>; S7-300 dùng <b>SIMATIC Manager</b> (hoặc TIA Portal); S7-1200 dùng <b>TIA Portal</b>.</li>
+              <li><b>CPU 224 (S7-200):</b> 14 DI / 10 DO, mở rộng tối đa 7 modules. Ký hiệu <b>AC/DC/RLY</b>: Nguồn cấp AC, đầu vào DC, đầu ra Relay. Phát xung tốc độ cao dùng <b>DC/DC/DC</b>.</li>
+              <li><b>Module IM (Interface Module):</b> Kết nối truyền thông nội bộ giữa các rack được quản lý chung bởi 1 CPU.</li>
+            </ul>
+          </div>
+
+          <div class="liquid-subcard p-4">
+            <h4 class="font-bold text-[#10e080] mb-2">2. Vùng nhớ & Quy tắc ánh xạ Bit/Word</h4>
+            <ul class="space-y-1.5 list-disc list-inside">
+              <li><b>Kích thước:</b> Bit (1 bit), Byte (8 bit), Word (16 bit), Double Word (32 bit — lưu <b>số thực REAL</b>).</li>
+              <li><b>Ánh xạ S7-200/300/1200:</b> <code>MW10</code> gồm 2 byte <code>MB10</code> (byte cao) và <code>MB11</code> (byte thấp). Do đó bit trọng số nhỏ nhất (LSB = $2^0$) nằm ở <code>M11.0</code>, còn <code>M10.0</code> có trọng số $2^8 = 256$ (trong câu hỏi trắc nghiệm S7-200: nếu quy ước byte thấp là MB10 thì bit 0 là M10.0).</li>
+              <li><b>Analog:</b> S7-200 dùng <code>AIW0, AIW2...</code> và <code>AQW0, AQW2...</code> (Word 16-bit). S7-1200 ngõ ra analog dùng vùng nhớ <code>PQ</code> (hoặc <code>QW</code>).</li>
+            </ul>
+          </div>
+
+          <div class="liquid-subcard p-4">
+            <h4 class="font-bold text-[#10e080] mb-2">3. Timer S7-200 / S7-300 / S7-1200</h4>
+            <ul class="space-y-1.5 list-disc list-inside">
+              <li><b>S7-200:</b> Độ phân giải 1ms (T32, T96), 10ms (T33–T36), <b>100ms (T37–T63)</b>. Thời gian đặt tối đa <code>PT = 32767</code> (3276.7s với 100ms).</li>
+              <li><b>S7-300 (S5TIME):</b> <code>SP</code> (tạo xung), <code>SE</code> (xung kéo dài), <code>SD</code> (trễ sườn lên), <code>SS</code> (trễ có nhớ), <code>SF</code> (trễ sườn xuống). Mã hex <code>W#16#wxyz</code>: <code>w</code> là cơ số (0: 10ms, 1: 100ms, 2: 1s, 3: 10s), <code>xyz</code> là số BCD. Ví dụ <code>W#16#1100</code> = $100 \times 100\text{ms} = 10\text{s}$.</li>
+              <li><b>S7-1200 (IEC Timer):</b> <code>TON</code> (trễ bật), <code>TOF</code> (trễ tắt), <code>TP</code> (tạo xung độ rộng cố định PT).</li>
+            </ul>
+          </div>
+
+          <div class="liquid-subcard p-4">
+            <h4 class="font-bold text-[#10e080] mb-2">4. Tập lệnh Logic, Flip-Flop, Xung cạnh & Dịch bit</h4>
+            <ul class="space-y-1.5 list-disc list-inside">
+              <li><b>Lệnh SET / RESET (S7-200):</b> Gán/xóa tối đa <b>255</b> (thường chọn <b>256</b> trong đề EPU) bit liên tiếp.</li>
+              <li><b>Flip-Flop:</b> Khối <b>SR</b> (Set ưu tiên: S1=1, R=1 → Q=1); Khối <b>RS</b> (Reset ưu tiên: R1=1, S=1 → Q=0).</li>
+              <li><b>Xung cạnh:</b> <code>P</code> (sườn lên 0→1) và <code>N</code> (sườn xuống 1→0) chỉ cho tín hiệu ON trong <b>1 vòng quét</b> của PLC.</li>
+              <li><b>Dịch bit SHL_W:</b> Dịch trái $N$ bit, điền 0 vào bên phải (tương đương nhân $2^N$).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="px-6 py-3.5 border-t border-emerald-500/20 flex justify-end">
+        <button onclick="closeHandbookModal()" class="btn-neon px-5 py-2 rounded-xl text-xs sm:text-sm">Đóng sổ tay</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Phóng to Sơ đồ / Giản đồ -->
+  <div id="zoom-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4" onclick="if(event.target===this) closeZoomModal()">
+    <div class="liquid-card max-w-4xl w-full max-h-[90vh] flex flex-col border-emerald-400/50 overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-emerald-500/20 flex items-center justify-between">
+        <span id="zoom-modal-title" class="text-sm sm:text-base font-bold text-white">Chi tiết chương trình Ladder / Giản đồ thời gian</span>
+        <button onclick="closeZoomModal()" class="liquid-pill w-8 h-8 rounded-lg flex items-center justify-center text-emerald-200 hover:text-white">✕</button>
+      </div>
+      <div id="zoom-modal-body" class="p-5 overflow-y-auto flex flex-col items-center justify-center"></div>
+    </div>
+  </div>
+
+  <!-- Modal xác nhận xóa tiến độ -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+    <div class="liquid-card max-w-md w-full p-6 border-emerald-400/40">
+      <h3 class="text-lg font-bold text-white mb-2">Xác nhận xóa tiến độ?</h3>
+      <p class="text-sm text-emerald-100/80 mb-6">Toàn bộ lịch sử số câu đã làm, câu làm sai và danh sách câu đánh dấu sao (★) sẽ được đặt lại về 0.</p>
+      <div class="flex justify-end gap-3">
+        <button onclick="closeConfirmModal()" class="liquid-pill px-4 py-2 rounded-xl text-sm font-medium text-emerald-100">Hủy bỏ</button>
+        <button onclick="confirmResetProgress()" class="px-4 py-2 rounded-xl text-sm font-bold bg-[#ff5c6c] hover:opacity-90 text-white shadow-lg shadow-rose-500/25 transition">Xóa toàn bộ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Khung chứa chính -->
+  <div class="max-w-6xl w-full mx-auto px-4 sm:px-6 pt-5 pb-10 flex-1 flex flex-col">
+
+    <!-- HEADER LIQUID GLASS -->
+    <header class="liquid-card p-3.5 sm:px-5 sm:py-4 flex flex-wrap items-center justify-between gap-4 mb-4">
+      <!-- Bên trái: Logo bấm mở Discord + Tiêu đề -->
+      <div class="flex items-center gap-3.5">
+        <a href="https://discord.gg/Z8TsJnN7R" target="_blank" rel="noopener noreferrer" title="Tham gia cộng đồng Discord" class="logo-box w-12 h-12 sm:w-13 sm:h-13 rounded-xl flex items-center justify-center shrink-0 overflow-hidden group">
+          <!-- SVG logo biểu tượng tam giác chữ F tia sét xanh neon -->
+          <svg viewBox="0 0 100 100" class="w-10 h-10 drop-shadow-[0_0_8px_rgba(16,224,128,0.85)]">
+            <defs>
+              <linearGradient id="neonTri" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#6ee7b7"/>
+                <stop offset="50%" stop-color="#10e080"/>
+                <stop offset="100%" stop-color="#059669"/>
+              </linearGradient>
+              <linearGradient id="boltGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#ffffff"/>
+                <stop offset="45%" stop-color="#6ee7b7"/>
+                <stop offset="100%" stop-color="#10e080"/>
+              </linearGradient>
+            </defs>
+            <polygon points="8,14 92,14 50,90" fill="none" stroke="url(#neonTri)" stroke-width="4.5" stroke-linejoin="round"/>
+            <polygon points="15,19 85,19 50,81" fill="rgba(16,224,128,0.12)" stroke="#10e080" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M 24 25 L 47 25 L 44 33 L 32 33 L 35 40 L 44 40 L 42 47 L 37 47 L 41 56 L 34 56 Z" fill="#34d399" opacity="0.95"/>
+            <path d="M 56 25 L 76 25 L 65 45 L 57 45 L 63 33 L 54 33 Z" fill="#10b981" opacity="0.9"/>
+            <polygon points="53,21 41,47 50,47 45,73 62,43 52,43" fill="url(#boltGrad)"/>
+          </svg>
+        </a>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="text-base sm:text-xl font-bold tracking-tight text-white">
+              Điều khiển logic và thiết bị khả trình <span class="text-[#10e080] font-extrabold">(PLC)</span>
+            </h1>
+          </div>
+          <p class="text-xs sm:text-sm text-emerald-200/70 mt-0.5">
+            Ngân hàng câu hỏi ôn tập trắc nghiệm · <strong class="text-emerald-300">129</strong> câu từ bộ đề EPU · lưu tiến độ tự động
+          </p>
+        </div>
+      </div>
+
+      <!-- Bên phải: Sổ tay PLC + Điều khiển âm thanh -->
+      <div class="flex items-center gap-2 ml-auto sm:ml-0 flex-wrap">
+        <button onclick="openHandbookModal()" class="liquid-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-[#10e080] flex items-center gap-1.5" title="Tra cứu tập lệnh & vùng nhớ PLC">
+          <span>📘</span>
+          <span>Sổ tay PLC</span>
+        </button>
+        <button id="btn-sound-toggle" onclick="toggleSound()" class="liquid-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-emerald-100 flex items-center gap-2">
+          <span id="sound-icon">🔊</span>
+          <span id="sound-label">Âm thanh: Bật</span>
+        </button>
+        <div class="liquid-subcard p-1 flex items-center gap-1 rounded-xl">
+          <button onclick="playTone('correct')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-[#10e080] hover:bg-emerald-500/20 transition flex items-center gap-1" title="Nghe thử âm thanh trả lời đúng">
+            <span>🎵</span> Đúng
+          </button>
+          <button onclick="playTone('wrong')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-[#ff5c6c] hover:bg-rose-500/20 transition flex items-center gap-1" title="Nghe thử âm thanh trả lời sai">
+            <span>🎵</span> Sai
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Badge phụ dưới Header -->
+    <div class="mb-5">
+      <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-medium liquid-pill text-emerald-200/90">
+        <span class="w-2 h-2 rounded-full bg-[#10e080] animate-pulse shadow-[0_0_8px_#10e080]"></span>
+        Hệ thống luyện thi trắc nghiệm trực tuyến
+      </span>
+    </div>
+
+    <!-- ==================== VIEW 1: TRANG CHỦ (DASHBOARD) ==================== -->
+    <main id="view-dashboard" class="space-y-5 flex-1">
+      
+      <!-- 3 Thẻ thống kê -->
+      <section class="liquid-card p-4 sm:p-5">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="liquid-subcard p-5 text-center flex flex-col justify-center items-center">
+            <div class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+              <span id="stat-done">0</span><span class="text-lg sm:text-xl font-bold text-emerald-300/70">/129</span>
+            </div>
+            <div class="text-xs sm:text-sm text-emerald-200/70 mt-1.5 font-medium">Đã làm</div>
+          </div>
+          <div class="liquid-subcard p-5 text-center flex flex-col justify-center items-center">
+            <div id="stat-accuracy" class="text-3xl sm:text-4xl font-extrabold text-[#10e080] tracking-tight drop-shadow-[0_0_12px_rgba(16,224,128,0.35)]">0%</div>
+            <div class="text-xs sm:text-sm text-emerald-200/70 mt-1.5 font-medium">Đúng gần nhất</div>
+          </div>
+          <div class="liquid-subcard p-5 text-center flex flex-col justify-center items-center">
+            <div id="stat-wrong" class="text-3xl sm:text-4xl font-extrabold text-[#ff5c6c] tracking-tight drop-shadow-[0_0_12px_rgba(255,92,108,0.35)]">0</div>
+            <div class="text-xs sm:text-sm text-emerald-200/70 mt-1.5 font-medium">Câu sai cần ôn</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Khối 1: Luyện tập (có đáp án ngay) -->
+      <section class="liquid-card p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <h2 class="text-base sm:text-lg font-bold text-white">Luyện tập (có đáp án ngay)</h2>
+          <span class="text-xs text-emerald-200/65">Chọn từng chương hoặc khoảng câu tùy ý</span>
+        </div>
+
+        <!-- Bộ lọc nhanh 5 Chương + Có Ladder / Giản đồ -->
+        <div id="chapter-pills" class="flex flex-wrap gap-2 mb-5"></div>
+
+        <!-- Khoảng câu & 2 Tùy chọn Xáo trộn -->
+        <div class="flex flex-wrap items-center gap-4 sm:gap-6 mb-5">
+          <div class="flex items-center gap-2.5 text-sm">
+            <span class="text-emerald-100/80">Từ câu</span>
+            <input id="prac-from" type="number" min="1" max="129" value="1" class="w-20 text-center">
+            <span class="text-emerald-100/80">đến</span>
+            <input id="prac-to" type="number" min="1" max="129" value="129" class="w-20 text-center">
+          </div>
+
+          <!-- Toggle Xáo trộn câu hỏi -->
+          <button type="button" onclick="toggleOption('pracShuffleQ')" class="flex items-center gap-2 text-sm font-medium select-none group">
+            <span id="icon-pracShuffleQ" class="w-5 h-5 rounded-full border border-emerald-400/50 flex items-center justify-center text-xs transition bg-transparent text-transparent">✓</span>
+            <span id="text-pracShuffleQ" class="text-emerald-100/85 group-hover:text-white transition">Xáo trộn câu hỏi</span>
+          </button>
+
+          <!-- Toggle Xáo trộn đáp án -->
+          <button type="button" onclick="toggleOption('pracShuffleA')" class="flex items-center gap-2 text-sm font-medium select-none group">
+            <span id="icon-pracShuffleA" class="w-5 h-5 rounded-full bg-[#10e080] text-emerald-950 font-bold flex items-center justify-center text-xs shadow-[0_0_10px_rgba(16,224,128,0.6)] transition">✓</span>
+            <span id="text-pracShuffleA" class="text-[#10e080] font-semibold transition">Xáo trộn đáp án</span>
+          </button>
+        </div>
+
+        <button onclick="startPractice()" class="btn-neon px-6 py-2.5 rounded-xl text-sm">
+          Bắt đầu luyện tập
+        </button>
+      </section>
+
+      <!-- Khối 2: Thi thử (chấm điểm khi nộp bài) -->
+      <section class="liquid-card p-5 sm:p-6">
+        <h2 class="text-base sm:text-lg font-bold text-white mb-4">Thi thử (chấm điểm khi nộp bài)</h2>
+        
+        <div class="flex flex-wrap items-center gap-4 sm:gap-6 mb-5">
+          <div class="flex items-center gap-2.5 text-sm">
+            <span class="text-emerald-100/80">Số câu</span>
+            <input id="exam-count" type="number" min="1" max="129" value="30" class="w-20 text-center">
+          </div>
+
+          <div class="flex items-center gap-2.5 text-sm">
+            <span class="text-emerald-100/80">Thời gian (phút)</span>
+            <input id="exam-time" type="number" min="1" max="180" value="30" class="w-20 text-center">
+          </div>
+
+          <!-- Toggle Xáo trộn đáp án khi thi -->
+          <button type="button" onclick="toggleOption('examShuffleA')" class="flex items-center gap-2 text-sm font-medium select-none group">
+            <span id="icon-examShuffleA" class="w-5 h-5 rounded-full bg-[#10e080] text-emerald-950 font-bold flex items-center justify-center text-xs shadow-[0_0_10px_rgba(16,224,128,0.6)] transition">✓</span>
+            <span id="text-examShuffleA" class="text-[#10e080] font-semibold transition">Xáo trộn đáp án</span>
+          </button>
+        </div>
+
+        <button onclick="startExam()" class="btn-neon px-6 py-2.5 rounded-xl text-sm">
+          Bắt đầu thi thử
+        </button>
+      </section>
+
+      <!-- Khối 3: Ôn tập thông minh -->
+      <section class="liquid-card p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <h2 class="text-base sm:text-lg font-bold text-white">Ôn tập thông minh</h2>
+          
+          <button type="button" onclick="toggleOption('smartShuffleA')" class="flex items-center gap-2 text-sm font-medium select-none group">
+            <span id="icon-smartShuffleA" class="w-5 h-5 rounded-full bg-[#10e080] text-emerald-950 font-bold flex items-center justify-center text-xs shadow-[0_0_10px_rgba(16,224,128,0.6)] transition">✓</span>
+            <span id="text-smartShuffleA" class="text-[#10e080] font-semibold transition">Xáo trộn đáp án khi ôn</span>
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 mb-4">
+          <button onclick="startWrongReview()" class="liquid-pill px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-emerald-50 flex items-center gap-2">
+            <span>Làm lại câu sai</span>
+            <span id="badge-wrong-count" class="px-2 py-0.5 rounded-full text-xs font-bold bg-rose-500/25 text-[#ff5c6c] border border-rose-400/40">0</span>
+          </button>
+
+          <button onclick="startStarredReview()" class="liquid-pill px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-emerald-50 flex items-center gap-2">
+            <span>Câu đã đánh dấu ★</span>
+            <span id="badge-star-count" class="px-2 py-0.5 rounded-full text-xs font-bold bg-amber-500/25 text-amber-300 border border-amber-400/40">0</span>
+          </button>
+
+          <button onclick="openConfirmModal()" class="liquid-pill px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-emerald-200/80 hover:text-[#ff5c6c] hover:border-rose-400/40">
+            Xóa tiến độ
+          </button>
+        </div>
+
+        <p class="text-xs text-emerald-200/65">
+          Nhấn <span class="text-amber-400 font-bold">★</span> trong lúc làm bài để đánh dấu câu khó. Phím tắt <strong class="text-emerald-200">1-4 / A-D</strong> chọn đáp án, <strong class="text-emerald-200">← →</strong> chuyển câu.
+        </p>
+      </section>
+
+    </main>
+
+    <!-- ==================== VIEW 2: MÀN HÌNH LÀM BÀI ==================== -->
+    <main id="view-quiz" class="hidden flex-col gap-4 flex-1">
+      
+      <!-- Thanh điều hướng phiên làm bài -->
+      <div class="liquid-card px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <button onclick="exitToDashboard()" class="liquid-pill px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-emerald-100 flex items-center gap-1.5">
+            <span>←</span> Trang chủ
+          </button>
+          <div class="text-xs sm:text-sm">
+            <span id="quiz-mode-label" class="font-bold text-[#10e080]">Luyện tập</span>
+            <span id="quiz-progress-text" class="text-emerald-100/85 ml-2 font-medium">Câu 1 / 129</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2.5">
+          <!-- Đồng hồ đếm ngược (chỉ hiện khi Thi thử) -->
+          <div id="exam-timer-box" class="hidden px-3.5 py-1.5 rounded-xl bg-emerald-950/80 border border-emerald-400/40 text-emerald-300 font-mono text-sm font-bold flex items-center gap-1.5">
+            <span>⏱</span>
+            <span id="exam-timer-text">30:00</span>
+          </div>
+
+          <!-- Nút đánh dấu sao -->
+          <button id="btn-star-question" onclick="toggleStarCurrent()" class="liquid-pill px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-emerald-100 flex items-center gap-1.5">
+            <span id="star-icon">★</span>
+            <span>Đánh dấu</span>
+          </button>
+
+          <!-- Nút Nộp bài (hiện khi thi thử) -->
+          <button id="btn-submit-exam" onclick="finishSession()" class="hidden btn-neon px-4 py-1.5 rounded-xl text-xs sm:text-sm">
+            Nộp bài
+          </button>
+        </div>
+      </div>
+
+      <!-- Lưới 2 cột: Trái (Câu hỏi) - Phải (Danh sách câu hỏi) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        
+        <!-- CỘT TRÁI: KHUNG CÂU HỎI -->
+        <div class="lg:col-span-8 liquid-card p-5 sm:p-7 flex flex-col justify-between min-h-[430px]">
+          <div>
+            <!-- Header câu hỏi: Nhãn Chương + Nút phóng to sơ đồ + Câu gốc # -->
+            <div class="flex items-center justify-between gap-2 mb-4 flex-wrap">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span id="q-chapter-badge" class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/15 text-[#10e080] border border-emerald-400/30">
+                  Chương 1
+                </span>
+                <button id="btn-zoom-diagram" onclick="openZoomModal()" class="hidden liquid-pill px-2.5 py-1 rounded-full text-xs font-semibold text-amber-300 border-amber-400/40 hover:border-amber-300 flex items-center gap-1">
+                  <span>🔍</span>
+                  <span>Phóng to sơ đồ</span>
+                </button>
+              </div>
+              <span id="q-original-id" class="text-xs font-mono text-emerald-200/60">
+                Câu gốc #1
+              </span>
+            </div>
+
+            <!-- Nội dung câu hỏi -->
+            <div id="q-text" class="text-base sm:text-lg font-bold text-white leading-relaxed mb-4">
+              Đang tải câu hỏi...
+            </div>
+
+            <!-- Khung hình vẽ Ladder / STL / Giản đồ thời gian SVG tự động nếu có -->
+            <div id="q-diagram-container" class="hidden mb-5"></div>
+
+            <!-- Danh sách đáp án -->
+            <div id="q-options" class="space-y-3">
+              <!-- Render bằng JS -->
+            </div>
+
+            <!-- Giải thích chi tiết -->
+            <div id="q-feedback" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm font-medium border leading-relaxed"></div>
+          </div>
+
+          <!-- Footer điều hướng câu hỏi -->
+          <div class="pt-6 mt-6 border-t border-emerald-500/15 flex flex-wrap items-center justify-between gap-3">
+            <button id="btn-prev-q" onclick="prevQuestion()" class="liquid-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-emerald-100 disabled:opacity-40 disabled:pointer-events-none">
+              ← Câu trước
+            </button>
+
+            <div class="hidden sm:flex items-center gap-1.5 text-xs text-emerald-200/60">
+              <span>Phím</span>
+              <kbd class="px-1.5 py-0.5 rounded bg-emerald-950 border border-emerald-500/30 text-emerald-200 font-mono">1-4</kbd>
+              <span>/</span>
+              <kbd class="px-1.5 py-0.5 rounded bg-emerald-950 border border-emerald-500/30 text-emerald-200 font-mono">A-D</kbd>
+              <span>chọn,</span>
+              <kbd class="px-1.5 py-0.5 rounded bg-emerald-950 border border-emerald-500/30 text-emerald-200 font-mono">←</kbd>
+              <kbd class="px-1.5 py-0.5 rounded bg-emerald-950 border border-emerald-500/30 text-emerald-200 font-mono">→</kbd>
+              <span>chuyển câu</span>
+            </div>
+
+            <button id="btn-next-q" onclick="nextQuestion()" class="btn-neon px-5 py-2 rounded-xl text-xs sm:text-sm">
+              Câu tiếp →
+            </button>
+          </div>
+        </div>
+
+        <!-- CỘT PHẢI: DANH SÁCH CÂU HỎI -->
+        <div class="lg:col-span-4 liquid-card p-4 sm:p-5">
+          <div class="flex items-center justify-between mb-3.5">
+            <h3 class="text-sm sm:text-base font-bold text-white">Danh sách câu hỏi</h3>
+            <span id="grid-counter" class="text-xs font-mono font-semibold text-[#10e080]">0/129</span>
+          </div>
+
+          <!-- Lưới nút câu hỏi -->
+          <div id="question-grid" class="grid grid-cols-5 gap-2 max-h-[340px] overflow-y-auto pr-1 pb-2">
+            <!-- Render bằng JS -->
+          </div>
+
+          <!-- Chú thích màu trạng thái -->
+          <div class="mt-4 pt-3.5 border-t border-emerald-500/15 grid grid-cols-2 gap-2.5 text-xs text-emerald-100/80">
+            <div class="flex items-center gap-2">
+              <span class="w-3.5 h-3.5 rounded bg-emerald-500/30 border border-[#10e080] inline-block"></span>
+              <span>Đúng / Đã chọn</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-3.5 h-3.5 rounded bg-rose-500/30 border border-[#ff5c6c] inline-block"></span>
+              <span>Sai</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-3.5 h-3.5 rounded bg-amber-500/25 border border-amber-400 inline-block"></span>
+              <span>Đã đánh dấu ★</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-3.5 h-3.5 rounded bg-emerald-950/80 border border-emerald-500/25 inline-block"></span>
+              <span>Chưa làm</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- ==================== VIEW 3: KẾT QUẢ TỔNG KẾT ==================== -->
+    <main id="view-result" class="hidden flex-col gap-5 flex-1">
+      <div class="liquid-card p-6 sm:p-8 text-center max-w-2xl mx-auto w-full">
+        <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-emerald-500/20 border border-[#10e080]/50 text-3xl mb-4 shadow-[0_0_25px_rgba(16,224,128,0.3)]">
+          🎯
+        </div>
+        <h2 class="text-2xl font-extrabold text-white mb-1">Hoàn thành bài làm!</h2>
+        <p id="result-subtitle" class="text-sm text-emerald-200/75 mb-6">Kết quả chi tiết phiên ôn tập của bạn</p>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+          <div class="liquid-subcard p-4">
+            <div id="res-grade10" class="text-2xl sm:text-3xl font-extrabold text-emerald-300">0.0</div>
+            <div class="text-xs text-emerald-200/70 mt-1">Điểm (thang 10)</div>
+          </div>
+          <div class="liquid-subcard p-4">
+            <div id="res-score" class="text-2xl sm:text-3xl font-extrabold text-[#10e080]">0/0</div>
+            <div class="text-xs text-emerald-200/70 mt-1">Số câu đúng</div>
+          </div>
+          <div class="liquid-subcard p-4">
+            <div id="res-wrong" class="text-2xl sm:text-3xl font-extrabold text-[#ff5c6c]">0</div>
+            <div class="text-xs text-emerald-200/70 mt-1">Số câu sai</div>
+          </div>
+          <div class="liquid-subcard p-4">
+            <div id="res-duration" class="text-xl sm:text-2xl font-extrabold text-white font-mono pt-1">00:00</div>
+            <div class="text-xs text-emerald-200/70 mt-1">Thời gian làm</div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-3">
+          <button onclick="reviewSessionDetails()" class="liquid-pill px-5 py-2.5 rounded-xl text-sm font-semibold text-emerald-100">
+            Xem lại bài làm
+          </button>
+          <button onclick="retrySessionWrong()" class="liquid-pill px-5 py-2.5 rounded-xl text-sm font-semibold text-[#ff5c6c] border-rose-400/40 hover:border-rose-400">
+            Làm lại câu sai
+          </button>
+          <button onclick="exitToDashboard()" class="btn-neon px-6 py-2.5 rounded-xl text-sm">
+            Về trang chủ
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- ==================== FOOTER LIQUID GLASS ==================== -->
+    <footer class="liquid-card mt-8 px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="text-xs sm:text-sm text-emerald-100/85">
+        Liên hệ: 
+        <a href="https://guns.lol/thachkhanh" target="_blank" rel="noopener noreferrer" class="text-[#10e080] hover:text-emerald-300 underline decoration-emerald-400/60 underline-offset-4 font-semibold transition">
+          https://guns.lol/thachkhanh
+        </a>
+      </div>
+      
+      <a href="https://discord.gg/Z8TsJnN7R" target="_blank" rel="noopener noreferrer" class="btn-neon px-4 py-2 rounded-xl text-xs sm:text-sm inline-flex items-center gap-1.5">
+        <span>Tham gia nhóm Discord</span>
+        <span>↗</span>
+      </a>
+    </footer>
+
+  </div>
+
+  <!-- SCRIPT DỮ LIỆU & LOGIC -->
+  <script>
+    // =========================================================================
+    // 1. BỘ DỰNG SƠ ĐỒ LADDER DIAGRAM, TẬP LỆNH STL & TIMING DIAGRAM SVG
+    // =========================================================================
+    function svgRail(height = 100) {
+      return `<line x1="16" y1="8" x2="16" y2="${height - 8}" stroke="#0f172a" stroke-width="2.6"/>`;
+    }
+    function svgNO(x, y, label, sub = '') {
+      return `
+        <line x1="${x-18}" y1="${y}" x2="${x-6}" y2="${y}" stroke="#0f172a" stroke-width="1.8"/>
+        <line x1="${x-6}" y1="${y-10}" x2="${x-6}" y2="${y+10}" stroke="#0f172a" stroke-width="1.8"/>
+        <line x1="${x+6}" y1="${y-10}" x2="${x+6}" y2="${y+10}" stroke="#0f172a" stroke-width="1.8"/>
+        <line x1="${x+6}" y1="${y}" x2="${x+18}" y2="${y}" stroke="#0f172a" stroke-width="1.8"/>
+        <text x="${x}" y="${y-14}" font-size="11" font-family="JetBrains Mono, monospace" font-weight="bold" text-anchor="middle" fill="#0f172a">${label}</text>
+        ${sub ? `<text x="${x}" y="${y+21}" font-size="9" font-family="sans-serif" text-anchor="middle" fill="#475569">${sub}</text>` : ''}
+      `;
+    }
+    function svgNC(x, y, label, sub = '') {
+      return `
+        <line x1="${x-18}" y1="${y}" x2="${x-6}" y2="${y}" stroke="#0f172a" stroke-width="1.8"/>
+        <line x1="${x-6}" y1="${y-10}" x2="${x-6}" y2="${y+10}" stroke="#0f172a" stroke-width="1.8"/>
+        <line x1="${x+6}" y1="${y-10}" x2="${x+6}" y2="${y+10}" stroke="#0f172a" stroke-width="1.8"/>
+        <line x1="${x-5}" y1="${y+8}" x2="${x+5}" y2="${y-8}" stroke="#dc2626" stroke-width="1.8"/>
+        <line x1="${x+6}" y1="${y}" x2="${x+18}" y2="${y}" stroke="#0f172a" stroke-width="1.8"/>
+        <text x="${x}" y="${y-14}" font-size="11" font-family="JetBrains Mono, monospace" font-weight="bold" text-anchor="middle" fill="#0f172a">${label}</text>
+        ${sub ? `<text x="${x}" y="${y+21}" font-size="9" font-family="sans-serif" text-anchor="middle" fill="#475569">${sub}</text>` : ''}
+      `;
+    }
+    function svgEdge(x, y, type, label = '') {
+      return `
+        <line x1="${x-16}" y1="${y}" x2="${x-7}" y2="${y}" stroke="#0f172a" stroke-width="1.8"/>
+        <line x1="${x-7}" y1="${y-10}" x2="${x-7}" y2="${y+10}" stroke="#0f172a" stroke-width="1.8"/>
+        <line x1="${x+7}" y1="${y-10}" x2="${x+7}" y2="${y+10}" stroke="#0f172a" stroke-width="1.8"/>
+        <text x="${x}" y="${y+4}" font-size="11" font-family="JetBrains Mono, monospace" font-weight="bold" text-anchor="middle" fill="#2563eb">${type}</text>
+        <line x1="${x+7}" y1="${y}" x2="${x+16}" y2="${y}" stroke="#0f172a" stroke-width="1.8"/>
+        ${label ? `<text x="${x}" y="${y-14}" font-size="10" font-family="JetBrains Mono, monospace" text-anchor="middle" fill="#0f172a">${label}</text>` : ''}
+      `;
+    }
+    function svgCoil(x, y, label, inner = '') {
+      return `
+        <line x1="${x-18}" y1="${y}" x2="${x-9}" y2="${y}" stroke="#0f172a" stroke-width="1.8"/>
+        <path d="M ${x-6} ${y-10} Q ${x-12} ${y}, ${x-6} ${y+10}" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+        <path d="M ${x+6} ${y-10} Q ${x+12} ${y}, ${x+6} ${y+10}" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+        <text x="${x}" y="${y+4}" font-size="10" font-family="JetBrains Mono, monospace" font-weight="bold" text-anchor="middle" fill="#059669">${inner}</text>
+        <line x1="${x+9}" y1="${y}" x2="${x+20}" y2="${y}" stroke="#0f172a" stroke-width="1.8"/>
+        <text x="${x}" y="${y-14}" font-size="11" font-family="JetBrains Mono, monospace" font-weight="bold" text-anchor="middle" fill="#0f172a">${label}</text>
+      `;
+    }
+    function svgBox(x, y, w, h, title, rows, headerBg = '#e2e8f0') {
+      const rowHtml = rows.map((r, i) => `
+        <text x="${x + 6}" y="${y + 26 + i * 15}" font-size="10" font-family="JetBrains Mono, monospace" fill="#0f172a">${r.left || ''}</text>
+        <text x="${x + w - 6}" y="${y + 26 + i * 15}" font-size="10" font-family="JetBrains Mono, monospace" text-anchor="end" fill="#0f172a">${r.right || ''}</text>
+      `).join('');
+      return `
+        <rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+        <rect x="${x}" y="${y}" width="${w}" height="16" fill="${headerBg}" stroke="#0f172a" stroke-width="1.4"/>
+        <text x="${x + w/2}" y="${y + 12}" font-size="10.5" font-family="JetBrains Mono, monospace" font-weight="bold" text-anchor="middle" fill="#0f172a">${title}</text>
+        ${rowHtml}
+      `;
+    }
+
+    const DIAGRAMS = {
+      q26_analog: `
+        <div class="diagram-box flex flex-col items-center">
+          <div class="text-xs font-bold text-slate-700 mb-2">Network 1 — So sánh giá trị Analog %IW64 (S7-1200)</div>
+          <svg viewBox="0 0 420 84" class="w-full max-w-md h-auto">
+            ${svgRail(84)}
+            <line x1="16" y1="44" x2="75" y2="44" stroke="#0f172a" stroke-width="1.8"/>
+            <rect x="75" y="20" width="76" height="48" fill="#f1f5f9" stroke="#0f172a" stroke-width="1.8"/>
+            <text x="113" y="34" font-size="10" font-family="JetBrains Mono, monospace" font-weight="bold" text-anchor="middle">%IW64</text>
+            <text x="113" y="48" font-size="12" font-family="JetBrains Mono, monospace" font-weight="bold" text-anchor="middle" fill="#2563eb">==</text>
+            <text x="113" y="62" font-size="10" font-family="JetBrains Mono, monospace" text-anchor="middle">16000</text>
+            <line x1="151" y1="44" x2="355" y2="44" stroke="#0f172a" stroke-width="1.8"/>
+            ${svgCoil(373, 44, '%Q0.0', '')}
+          </svg>
+        </div>`,
+      q27_logic: `
+        <div class="diagram-box flex flex-col items-center">
+          <div class="text-xs font-bold text-slate-700 mb-2">Network 1 — Mạch logic hỗn hợp S7-200</div>
+          <svg viewBox="0 0 430 132" class="w-full max-w-md h-auto">
+            ${svgRail(132)}
+            <line x1="16" y1="32" x2="45" y2="32" stroke="#0f172a" stroke-width="1.8"/>
+            ${svgNO(63, 32, 'I0.0')}
+            <line x1="81" y1="32" x2="132" y2="32" stroke="#0f172a" stroke-width="1.8"/>
+            ${svgNO(150, 32, 'I0.2')}
+            <line x1="168" y1="32" x2="232" y2="32" stroke="#0f172a" stroke-width="1.8"/>
+            ${svgNC(250, 32, 'I0.3')}
+            <line x1="268" y1="32" x2="365" y2="32" stroke="#0f172a" stroke-width="1.8"/>
+            ${svgCoil(383, 32, 'Q0.0')}
+            <!-- Nhánh song song I0.1 -->
+            <polyline points="106,32 106,72 132,72" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+            ${svgNO(150, 72, 'I0.1')}
+            <polyline points="168,72 198,72 198,32" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+            <!-- Nhánh dưới Q0.0 -> Q0.1 -->
+            <polyline points="106,72 106,112 132,112" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+            ${svgNO(150, 112, 'Q0.0')}
+            <line x1="168" y1="112" x2="275" y2="112" stroke="#0f172a" stroke-width="1.8"/>
+            ${svgCoil(293, 112, 'Q0.1')}
+          </svg>
+        </div>`,
+      q28_logic: `
+        <div class="diagram-box flex flex-col items-center">
+          <div class="text-xs font-bold text-slate-700 mb-2">Network 1 — Mạch logic rẽ nhánh S7-1200</div>
+          <svg viewBox="0 0 430 112" class="w-full max-w-md h-auto">
+            ${svgRail(112)}
+            <line x1="16" y1="34" x2="46" y2="34" stroke="#0f172a" stroke-width="1.8"/>
+            ${svgNO(64, 34, '%I0.0')}
+            <line x1="82" y1="34" x2="122" y2="34" stroke="#0f172a" stroke-width="1.8"/>
+            ${svgNC(140, 34, '%I0.1')}
+            <line x1="158" y1="34" x2="215" y2="34" stroke="#0f172a" stroke-width="1.8"/>
+            ${svgNO(233, 34, '%I0.4')}
+            <line x1="251" y1="34" x2="365" y2="34" stroke="#0f172a" stroke-width="1.8"/>
+            ${svgCoil(383, 34, '%Q0.0')}
+            <polyline points="186,34 186,84 215,84" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+            ${svgNO(233, 84, '%I0.5')}
+            <line x1="251" y1="84" x2="365" y2="84" stroke="#0f172a" stroke-width="1.8"/>
+            ${svgCoil(383, 84, '%Q0.1')}
+          </svg>
+        </div>`,
+      q32_t38: `
+        <div class="diagram-box flex flex-col items-center">
+          <div class="text-xs font-bold text-slate-700 mb-2">Network 1 — Step 7-Micro/WIN</div>
+          <svg viewBox="0 0 410 118" class="w-full max-w-md h-auto">
+            ${svgRail(118)}
+            <line x1="16" y1="32" x2="54" y2="32" stroke="#0f172a" stroke-width="1.8"/>
+            ${svgNC(72, 32, 'I0.0')}
+            <line x1="90" y1="32" x2="152" y2="32" stroke="#0f172a" stroke-width="1.8"/>
+            ${svgNO(170, 32, 'I0.1')}
+            <line x1="188" y1="32" x2="340" y2="32" stroke="#0f172a" stroke-width="1.8"/>
+            ${svgCoil(358, 32, 'Q0.0')}
+            <polyline points="124,32 124,68 152,68" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+            ${svgNO(170, 68, 'I0.2')}
+            <polyline points="188,68 232,68 232,32" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+            <line x1="16" y1="98" x2="72" y2="98" stroke="#0f172a" stroke-width="1.8"/>
+            ${svgNO(90, 98, 'T38')}
+            <polyline points="108,98 232,98 232,68" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+          </svg>
+        </div>`,
+      q35_stl: `
+        <div class="stl-box">
+          <div class="text-xs text-emerald-400 font-bold mb-1">// Tập lệnh STL — STEP 7-Micro/WIN</div>
+          <div>LDN &nbsp; I0.0</div>
+          <div>LD &nbsp;&nbsp; M0.0</div>
+          <div>A &nbsp;&nbsp;&nbsp; I0.1</div>
+          <div>ON &nbsp;&nbsp; M0.1</div>
+          <div>ON &nbsp;&nbsp; M0.2</div>
+          <div>ALD</div>
+          <div>= &nbsp;&nbsp;&nbsp; Q0.0</div>
+        </div>`,
+      q37_latch: `
+        <div class="diagram-box flex flex-col items-center">
+          <div class="text-xs font-bold text-slate-700 mb-2">Network 1 — Mạch tự giữ S7-1200</div>
+          <svg viewBox="0 0 410 95" class="w-full max-w-md h-auto">
+            ${svgRail(95)}
+            <line x1="16" y1="32" x2="54" y2="32" stroke="#0f172a" stroke-width="1.8"/>
+            ${svgNO(72, 32, '%I0.0')}
+            <line x1="90" y1="32" x2="145" y2="32" stroke="#0f172a" stroke-width="1.8"/>
+            ${svgNO(163, 32, '%I0.1')}
+            <line x1="181" y1="32" x2="345" y2="32" stroke="#0f172a" stroke-width="1.8"/>
+            ${svgCoil(363, 32, '%Q0.0')}
+            <polyline points="34,32 34,74 54,74" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+            ${svgNO(72, 74, '%Q0.0')}
+            <polyline points="90,74 116,74 116,32" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+          </svg>
+        </div>`,
+      q39_rs: `
+        <div class="diagram-box flex flex-col items-center">
+          <div class="text-xs font-bold text-slate-700 mb-2">Network 1 — Khối Flip-Flop RS (Reset ưu tiên)</div>
+          <svg viewBox="0 0 410 105" class="w-full max-w-md h-auto">
+            ${svgRail(105)}
+            <line x1="16" y1="36" x2="56" y2="36" stroke="#0f172a" stroke-width="1.8"/>
+            ${svgNO(74, 36, '%I0.0')}
+            <line x1="92" y1="36" x2="140" y2="36" stroke="#0f172a" stroke-width="1.8"/>
+            <line x1="16" y1="74" x2="56" y2="74" stroke="#0f172a" stroke-width="1.8"/>
+            ${svgNO(74, 74, '%I0.1')}
+            <line x1="92" y1="74" x2="140" y2="74" stroke="#0f172a" stroke-width="1.8"/>
+            ${svgBox(140, 14, 72, 74, 'RS', [{ left: 'R', right: 'Q' }, { left: '', right: '' }, { left: 'S1', right: '' }], '#fde68a')}
+            <line x1="212" y1="36" x2="345" y2="36" stroke="#0f172a" stroke-width="1.8"/>
+            ${svgCoil(363, 36, '%Q0.0')}
+          </svg>
+        </div>`,
+      q40_timing_sr: `
+        <div class="diagram-box flex flex-col items-center">
+          <div class="text-xs font-bold text-slate-700 mb-2">Giản đồ thời gian — I0.0, I0.1 và Q0.0</div>
+          <svg viewBox="0 0 420 120" class="w-full max-w-md h-auto">
+            <text x="12" y="28" font-size="11" font-family="JetBrains Mono, monospace" font-weight="bold">I0.0</text>
+            <polyline points="55,32 85,32 85,14 230,14 230,32 325,32 325,14 395,14" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+            <text x="12" y="66" font-size="11" font-family="JetBrains Mono, monospace" font-weight="bold">I0.1</text>
+            <polyline points="55,70 155,70 155,52 290,52 290,70 395,70" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+            <text x="12" y="104" font-size="11" font-family="JetBrains Mono, monospace" font-weight="bold">Q0.0</text>
+            <polyline points="55,108 85,108 85,90 155,90 155,108 325,108 325,90 395,90" fill="none" stroke="#059669" stroke-width="2.2"/>
+            <line x1="85" y1="14" x2="85" y2="108" stroke="#94a3b8" stroke-dasharray="3,2"/>
+            <line x1="155" y1="52" x2="155" y2="108" stroke="#dc2626" stroke-dasharray="3,2"/>
+            <line x1="325" y1="14" x2="325" y2="108" stroke="#94a3b8" stroke-dasharray="3,2"/>
+          </svg>
+        </div>`,
+      q42_edge_p: `
+        <div class="diagram-box flex flex-col items-center">
+          <div class="text-xs font-bold text-slate-700 mb-2">Network 1 — Tiếp điểm phát hiện cạnh lên P</div>
+          <svg viewBox="0 0 400 76" class="w-full max-w-md h-auto">
+            ${svgRail(76)}
+            <line x1="16" y1="38" x2="56" y2="38" stroke="#0f172a" stroke-width="1.8"/>
+            ${svgNO(74, 38, 'I0.0')}
+            <line x1="92" y1="38" x2="154" y2="38" stroke="#0f172a" stroke-width="1.8"/>
+            ${svgEdge(170, 38, 'P')}
+            <line x1="186" y1="38" x2="335" y2="38" stroke="#0f172a" stroke-width="1.8"/>
+            ${svgCoil(353, 38, 'M0.1')}
+          </svg>
+        </div>`,
+      q46_move: `
+        <div class="diagram-box flex flex-col items-center">
+          <div class="text-xs font-bold text-slate-700 mb-2">Network 1 — Khối MOVE trong TIA Portal (S7-1200)</div>
+          <svg viewBox="0 0 380 86" class="w-full max-w-md h-auto">
+            ${svgRail(86)}
+            <line x1="16" y1="36" x2="115" y2="36" stroke="#0f172a" stroke-width="1.8"/>
+            <text x="95" y="54" font-size="11" font-family="JetBrains Mono, monospace" font-weight="bold" fill="#2563eb">12</text>
+            <line x1="110" y1="50" x2="115" y2="50" stroke="#0f172a" stroke-width="1.8"/>
+            ${svgBox(115, 14, 96, 56, 'MOVE', [{ left: 'EN', right: 'ENO' }, { left: 'IN', right: 'OUT1' }], '#e2e8f0')}
+            <line x1="211" y1="50" x2="225" y2="50" stroke="#0f172a" stroke-width="1.8"/>
+            <text x="230" y="54" font-size="11" font-family="JetBrains Mono, monospace" font-weight="bold" fill="#059669">%MW10</text>
+          </svg>
+        </div>`,
+      q48_add_mul: `
+        <div class="diagram-box flex flex-col items-center">
+          <div class="text-xs font-bold text-slate-700 mb-2">Network 1 — ADD_I và MUL_I nối tiếp</div>
+          <svg viewBox="0 0 460 95" class="w-full max-w-lg h-auto">
+            ${svgRail(95)}
+            <line x1="16" y1="36" x2="42" y2="36" stroke="#0f172a" stroke-width="1.8"/>
+            ${svgNO(60, 36, 'I0.0')}
+            <line x1="78" y1="36" x2="110" y2="36" stroke="#0f172a" stroke-width="1.8"/>
+            ${svgEdge(126, 36, 'P')}
+            <line x1="142" y1="36" x2="185" y2="36" stroke="#0f172a" stroke-width="1.8"/>
+            ${svgBox(185, 14, 88, 66, 'ADD_I', [{ left: 'EN', right: 'ENO' }, { left: '10', right: 'MW10' }, { left: 'MW10', right: '' }])}
+            <line x1="273" y1="36" x2="335" y2="36" stroke="#0f172a" stroke-width="1.8"/>
+            ${svgBox(335, 14, 88, 66, 'MUL_I', [{ left: 'EN', right: 'ENO' }, { left: '10', right: 'MW10' }, { left: 'MW10', right: '' }])}
+          </svg>
+        </div>`,
+      q50_pulse_add: `
+        <div class="diagram-box flex flex-col items-center">
+          <div class="text-xs font-bold text-slate-700 mb-2">Giản đồ xung & Chương trình MOV_W + ADD_I (S7-200)</div>
+          <svg viewBox="0 0 450 185" class="w-full max-w-lg h-auto">
+            <text x="12" y="24" font-size="11" font-family="JetBrains Mono, monospace" font-weight="bold">I0.0</text>
+            <polyline points="55,28 75,28 75,12 105,12 105,28 420,28" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+            <text x="12" y="56" font-size="11" font-family="JetBrains Mono, monospace" font-weight="bold">I0.2</text>
+            <polyline points="55,60 120,60 120,44 145,44 145,60 170,60 170,44 195,44 195,60 220,60 220,44 245,44 245,60 270,60 270,44 295,44 295,60 320,60 320,44 345,44 345,60 420,60" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+            <text x="232" y="74" font-size="10" fill="#475569" text-anchor="middle">(5 xung đầu vào I0.2)</text>
+            <line x1="16" y1="84" x2="16" y2="178" stroke="#0f172a" stroke-width="2.4"/>
+            <line x1="16" y1="104" x2="55" y2="104" stroke="#0f172a" stroke-width="1.6"/>
+            ${svgNO(73, 104, 'I0.0')}
+            <line x1="91" y1="104" x2="135" y2="104" stroke="#0f172a" stroke-width="1.6"/>
+            ${svgBox(135, 86, 95, 42, 'MOV_W', [{ left: '2', right: 'MW10' }])}
+            <line x1="16" y1="152" x2="55" y2="152" stroke="#0f172a" stroke-width="1.6"/>
+            ${svgNO(73, 152, 'I0.2')}
+            <line x1="91" y1="152" x2="135" y2="152" stroke="#0f172a" stroke-width="1.6"/>
+            ${svgBox(135, 134, 110, 44, 'ADD_I', [{ left: '2 / MW10', right: 'MW10' }])}
+          </svg>
+        </div>`,
+      q56_shl: `
+        <div class="diagram-box flex flex-col items-center">
+          <div class="text-xs font-bold text-slate-700 mb-2">Khối dịch trái từ SHL_W (N = 1 bit)</div>
+          <table class="border-collapse border border-slate-700 text-xs font-mono text-slate-900">
+            <tbody>
+              <tr><td class="border border-slate-600 px-3 py-1.5 font-bold bg-slate-100">IN (MW0)</td><td class="border border-slate-600 px-3 py-1.5">0011 1111 1010 1111</td></tr>
+              <tr><td class="border border-slate-600 px-3 py-1.5 font-bold bg-slate-100">N (Số bit dịch)</td><td class="border border-slate-600 px-3 py-1.5">1</td></tr>
+              <tr><td class="border border-slate-600 px-3 py-1.5 font-bold bg-emerald-50">OUT (MW0)</td><td class="border border-slate-600 px-3 py-1.5 font-bold text-emerald-700">0111 1111 0101 1110</td></tr>
+            </tbody>
+          </table>
+        </div>`,
+      q64_3timers: `
+        <div class="diagram-box flex flex-col items-center">
+          <div class="text-xs font-bold text-slate-700 mb-2">Mạch 3 Timer TON mắc nối tiếp tạo xung chu kỳ 6s (S7-200)</div>
+          <svg viewBox="0 0 430 165" class="w-full max-w-lg h-auto">
+            <line x1="16" y1="8" x2="16" y2="158" stroke="#0f172a" stroke-width="2.4"/>
+            <!-- NW1 -->
+            <line x1="16" y1="28" x2="46" y2="28" stroke="#0f172a" stroke-width="1.6"/>
+            ${svgNO(64, 28, 'SM0.0')}
+            <line x1="82" y1="28" x2="112" y2="28" stroke="#0f172a" stroke-width="1.6"/>
+            ${svgNC(130, 28, 'T39')}
+            <line x1="148" y1="28" x2="210" y2="28" stroke="#0f172a" stroke-width="1.6"/>
+            ${svgBox(210, 10, 96, 42, 'T37 (TON)', [{ left: 'PT=10 (100ms)', right: '' }], '#fef08a')}
+            <!-- NW2 -->
+            <line x1="16" y1="82" x2="46" y2="82" stroke="#0f172a" stroke-width="1.6"/>
+            ${svgNO(64, 82, 'T37')}
+            <line x1="82" y1="82" x2="210" y2="82" stroke="#0f172a" stroke-width="1.6"/>
+            ${svgBox(210, 62, 96, 42, 'T38 (TON)', [{ left: 'PT=20 (100ms)', right: '' }], '#fef08a')}
+            <polyline points="120,82 120,104 148,104" fill="none" stroke="#0f172a" stroke-width="1.6"/>
+            ${svgCoil(166, 104, 'Q0.0')}
+            <!-- NW3 -->
+            <line x1="16" y1="138" x2="46" y2="138" stroke="#0f172a" stroke-width="1.6"/>
+            ${svgNO(64, 138, 'T38')}
+            <line x1="82" y1="138" x2="210" y2="138" stroke="#0f172a" stroke-width="1.6"/>
+            ${svgBox(210, 118, 96, 42, 'T39 (TON)', [{ left: 'PT=30 (100ms)', right: '' }], '#fef08a')}
+          </svg>
+        </div>`,
+      q76_s71200_et: `
+        <div class="diagram-box flex flex-col items-center">
+          <div class="text-xs font-bold text-slate-700 mb-2">Giản đồ thời gian — Chu kỳ 6s (Q0.0 ≤ 4s, Q0.1 ≤ 2s)</div>
+          <svg viewBox="0 0 430 122" class="w-full max-w-md h-auto">
+            <text x="12" y="26" font-size="11" font-family="JetBrains Mono, monospace" font-weight="bold">I0.0</text>
+            <polyline points="55,30 80,30 80,14 405,14" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+            <text x="12" y="64" font-size="11" font-family="JetBrains Mono, monospace" font-weight="bold">Q0.0</text>
+            <polyline points="55,68 80,68 80,50 180,50 180,68 230,68 230,50 330,50 330,68 380,68 380,50 405,50" fill="none" stroke="#059669" stroke-width="2"/>
+            <text x="12" y="102" font-size="11" font-family="JetBrains Mono, monospace" font-weight="bold">Q0.1</text>
+            <polyline points="55,106 80,106 80,88 130,88 130,106 230,106 230,88 280,88 280,106 380,106 380,88 405,88" fill="none" stroke="#2563eb" stroke-width="2"/>
+            <text x="105" y="118" font-size="9.5" text-anchor="middle">2s</text>
+            <text x="155" y="118" font-size="9.5" text-anchor="middle">2s</text>
+            <text x="205" y="118" font-size="9.5" text-anchor="middle">2s</text>
+          </svg>
+        </div>`,
+      q98_ctu_tp: `
+        <div class="diagram-box flex flex-col items-center">
+          <div class="text-xs font-bold text-slate-700 mb-2">CTU (PV=10) kết hợp TP (PT=T#10s) — TIA Portal</div>
+          <svg viewBox="0 0 460 112" class="w-full max-w-lg h-auto">
+            <line x1="16" y1="8" x2="16" y2="106" stroke="#0f172a" stroke-width="2.4"/>
+            <line x1="16" y1="30" x2="45" y2="30" stroke="#0f172a" stroke-width="1.6"/>
+            ${svgNO(63, 30, '%I0.0')}
+            <line x1="81" y1="30" x2="125" y2="30" stroke="#0f172a" stroke-width="1.6"/>
+            <line x1="16" y1="62" x2="45" y2="62" stroke="#0f172a" stroke-width="1.6"/>
+            ${svgNO(63, 62, 'T10.Q')}
+            <line x1="81" y1="62" x2="125" y2="62" stroke="#0f172a" stroke-width="1.6"/>
+            ${svgBox(125, 12, 92, 66, 'CTU (C10)', [{ left: 'CU', right: 'Q' }, { left: 'R', right: 'CV' }, { left: 'PV=10', right: '' }], '#dbeafe')}
+            <line x1="217" y1="30" x2="275" y2="30" stroke="#0f172a" stroke-width="1.6"/>
+            ${svgBox(275, 12, 96, 56, 'TP (T10)', [{ left: 'IN', right: 'Q' }, { left: 'T#10s', right: 'ET' }], '#fef08a')}
+            <line x1="16" y1="92" x2="65" y2="92" stroke="#0f172a" stroke-width="1.6"/>
+            ${svgNO(83, 92, 'C10.QU')}
+            <line x1="101" y1="92" x2="395" y2="92" stroke="#0f172a" stroke-width="1.6"/>
+            ${svgCoil(413, 92, '%Q0.0')}
+          </svg>
+        </div>`,
+      q122_conveyor: `
+        <div class="diagram-box flex flex-col items-center">
+          <div class="text-xs font-bold text-slate-700 mb-2">Hệ thống băng tải đóng thùng táo (S1: I0.2, S2: I0.3, Q0.0, Q0.1)</div>
+          <svg viewBox="0 0 460 128" class="w-full max-w-lg h-auto">
+            <!-- Băng tải táo trên -->
+            <rect x="30" y="22" width="170" height="22" rx="11" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.8"/>
+            <text x="115" y="37" font-size="10.5" font-weight="bold" text-anchor="middle">Băng chuyền táo (Q0.1)</text>
+            <circle cx="185" cy="14" r="6" fill="#ef4444"/>
+            <text x="208" y="17" font-size="10" font-weight="bold" fill="#dc2626">S2 (I0.3)</text>
+            <!-- Băng tải hộp dưới -->
+            <rect x="110" y="88" width="310" height="24" rx="12" fill="#dbeafe" stroke="#0f172a" stroke-width="1.8"/>
+            <text x="265" y="104" font-size="10.5" font-weight="bold" text-anchor="middle">Băng chuyền hộp (Q0.0)</text>
+            <rect x="172" y="64" width="36" height="24" fill="#fde68a" stroke="#0f172a" stroke-width="1.6"/>
+            <text x="190" y="80" font-size="10" font-weight="bold" text-anchor="middle">Hộp</text>
+            <rect x="212" y="72" width="12" height="16" fill="#10b981" stroke="#0f172a" stroke-width="1.4"/>
+            <text x="245" y="82" font-size="10" font-weight="bold" fill="#059669">S1 (I0.2)</text>
+          </svg>
+        </div>`,
+      q128_height: `
+        <div class="diagram-box flex flex-col items-center">
+          <div class="text-xs font-bold text-slate-700 mb-2">Hệ thống phân loại sản phẩm theo chiều cao (S1–S5)</div>
+          <svg viewBox="0 0 460 120" class="w-full max-w-lg h-auto">
+            <rect x="40" y="76" width="380" height="24" rx="12" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.8"/>
+            <text x="230" y="92" font-size="10.5" font-weight="bold" text-anchor="middle">Băng tải vận chuyển sản phẩm</text>
+            <!-- S3 đầu băng tải -->
+            <rect x="65" y="56" width="12" height="20" fill="#3b82f6"/>
+            <text x="71" y="48" font-size="10" font-weight="bold" text-anchor="middle">S3</text>
+            <!-- S1 thấp & S2 cao -->
+            <rect x="170" y="56" width="12" height="20" fill="#10b981"/>
+            <text x="160" y="68" font-size="10" font-weight="bold" text-anchor="end">S1 (Thấp)</text>
+            <rect x="170" y="28" width="12" height="20" fill="#f59e0b"/>
+            <text x="160" y="40" font-size="10" font-weight="bold" text-anchor="end">S2 (Cao)</text>
+            <!-- Pittong đẩy & S4, S5 -->
+            <rect x="275" y="22" width="66" height="24" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.6"/>
+            <text x="308" y="38" font-size="10" font-weight="bold" text-anchor="middle">Pittong</text>
+            <text x="280" y="16" font-size="9.5" font-weight="bold" fill="#dc2626">S4 (Thu)</text>
+            <text x="336" y="16" font-size="9.5" font-weight="bold" fill="#dc2626">S5 (Duỗi)</text>
+          </svg>
+        </div>`,
+      q129_garage: `
+        <div class="diagram-box flex flex-col items-center">
+          <div class="text-xs font-bold text-slate-700 mb-2">Sơ đồ đấu dây Garage 50 xe (S1: I0.0, S2: I0.1, Reset: I1.0, Đỏ: Q0.0, Xanh: Q0.1)</div>
+          <svg viewBox="0 0 460 115" class="w-full max-w-lg h-auto">
+            <rect x="135" y="14" width="190" height="88" rx="8" fill="#f1f5f9" stroke="#0f172a" stroke-width="1.8"/>
+            <text x="230" y="34" font-size="11" font-weight="bold" text-anchor="middle">PLC S7-200 (CTUD C50)</text>
+            <text x="230" y="52" font-size="10" font-family="JetBrains Mono, monospace" text-anchor="middle">PV = 50 chỗ đỗ</text>
+            <!-- Ngõ vào trái -->
+            <line x1="40" y1="32" x2="135" y2="32" stroke="#0f172a" stroke-width="1.6"/>
+            <text x="42" y="27" font-size="10" font-family="JetBrains Mono, monospace">I0.0 (S1 Vào)</text>
+            <line x1="40" y1="58" x2="135" y2="58" stroke="#0f172a" stroke-width="1.6"/>
+            <text x="42" y="53" font-size="10" font-family="JetBrains Mono, monospace">I0.1 (S2 Ra)</text>
+            <line x1="40" y1="84" x2="135" y2="84" stroke="#0f172a" stroke-width="1.6"/>
+            <text x="42" y="79" font-size="10" font-family="JetBrains Mono, monospace">I1.0 (Reset)</text>
+            <!-- Ngõ ra phải -->
+            <line x1="325" y1="42" x2="425" y2="42" stroke="#dc2626" stroke-width="1.8"/>
+            <circle cx="432" cy="42" r="7" fill="#ef4444"/>
+            <text x="332" y="36" font-size="10" font-family="JetBrains Mono, monospace" fill="#dc2626">Q0.0 (Đỏ: Đầy)</text>
+            <line x1="325" y1="76" x2="425" y2="76" stroke="#059669" stroke-width="1.8"/>
+            <circle cx="432" cy="76" r="7" fill="#10b981"/>
+            <text x="332" y="70" font-size="10" font-family="JetBrains Mono, monospace" fill="#059669">Q0.1 (Xanh: Trống)</text>
+          </svg>
+        </div>`
+    };
+
+    // =========================================================================
+    // 2. TOÀN BỘ 129 CÂU HỎI MÔN ĐIỀU KHIỂN LOGIC VÀ THIẾT BỊ KHẢ TRÌNH (EPU)
+    // =========================================================================
+    const QUESTIONS_DATA = [
+      // ==================== CHƯƠNG 1: KIẾN THỨC CHUNG VỀ PLC, CẤU TRÚC, VÙNG NHỚ & PHẦN MỀM (1–26) ====================
+      { id: 1, origId: 1, chapId: 'c1', chap: 'Chương 1: Cấu trúc, Vùng nhớ & Phần mềm', q: 'PLC là từ viết tắt của:', opts: ['Programmable logic controller', 'Programmable local computer', 'Personal logic computer', 'Personal logic controller'], ans: 0 },
+      { id: 2, origId: 2, chapId: 'c1', chap: 'Chương 1: Cấu trúc, Vùng nhớ & Phần mềm', q: 'Để thực hiện được chương trình điều khiển, PLC cần có tính năng như:', opts: ['Một máy tính', 'Một mạch số', 'Một mạch Relay', 'Một mạch tổ hợp'], ans: 0 },
+      { id: 3, origId: 3, chapId: 'c1', chap: 'Chương 1: Cấu trúc, Vùng nhớ & Phần mềm', q: 'Một trong những lý do PLC không được áp dụng rộng rãi trong các ứng dụng dân dụng?', opts: ['Kích thước lớn', 'Lập trình phức tạp', 'Hoạt động không ổn định', 'Giá thành PLC cao'], ans: 3 },
+      { id: 4, origId: 4, chapId: 'c1', chap: 'Chương 1: Cấu trúc, Vùng nhớ & Phần mềm', q: 'Khối đóng vai trò xử lý tín hiệu, thực hiện các phép toán logic theo chương trình và điều khiển các đầu ra trong một bộ PLC?', opts: ['Module truyền thông', 'Module Input', 'Module Output', 'CPU'], ans: 3 },
+      { id: 5, origId: 5, chapId: 'c1', chap: 'Chương 1: Cấu trúc, Vùng nhớ & Phần mềm', q: 'Module IM để làm gì:', opts: ['Kết nối truyền thông nội bộ giữa các rack được quản lý chung bởi 1 CPU', 'Kết nối truyền thông giữa các bộ PLC', 'Module thực hiện các hàm chức năng', 'Mở rộng các tín hiệu vào/ra'], ans: 0 },
+      { id: 6, origId: 6, chapId: 'c1', chap: 'Chương 1: Cấu trúc, Vùng nhớ & Phần mềm', q: 'PLC thực hiện chương trình theo chu trình vòng quét là:', opts: ['Xử lý chương trình -> đọc cổng vào số -> xuất dữ liệu cổng ra số', 'Đọc cổng vào số -> xuất dữ liệu cổng ra số -> xử lý chương trình', 'Đọc cổng vào số -> xử lý chương trình -> xuất dữ liệu cổng ra số', 'Đọc cổng vào tương tự -> xử lý chương trình -> xuất dữ liệu cổng ra tương tự'], ans: 2 },
+      { id: 7, origId: 7, chapId: 'c1', chap: 'Chương 1: Cấu trúc, Vùng nhớ & Phần mềm', q: 'Thời gian thực hiện mỗi vòng quét của PLC?', opts: ['Vòng quét sau lớn hơn vòng quét trước 1 chu kỳ lệnh', 'Khác nhau', 'Bằng nhau', 'Không nhất thiết bằng nhau'], ans: 3, exp: 'Tùy thuộc vào số lệnh được thực thi trong từng chu kỳ quét (lệnh nhảy, ngắt, truyền thông) mà thời gian quét có thể thay đổi.' },
+      { id: 8, origId: 8, chapId: 'c1', chap: 'Chương 1: Cấu trúc, Vùng nhớ & Phần mềm', q: 'Phần mềm lập trình cho PLC S7-1200?', opts: ['Simatic Manager', 'Simatic Manager hoặc TIA', 'Step 7 Microwin', 'TIA'], ans: 3 },
+      { id: 9, origId: 9, chapId: 'c1', chap: 'Chương 1: Cấu trúc, Vùng nhớ & Phần mềm', q: 'Phần mềm lập trình cho PLC S7-300?', opts: ['Step 7 Microwin', 'TIA', 'Simatic Manager', 'Simatic Manager hoặc TIA'], ans: 3, exp: 'S7-300 được lập trình trên SIMATIC Manager (STEP 7 V5.x) hoặc TIA Portal.' },
+      { id: 10, origId: 10, chapId: 'c1', chap: 'Chương 1: Cấu trúc, Vùng nhớ & Phần mềm', q: 'Trong PLC S7-200, CPU224, hãy chọn phát biểu đúng về số lượng đầu vào, đầu ra số:', opts: ['14 đầu vào DI và 10 đầu ra DO', '14 đầu vào DI và 14 đầu ra DO', '10 đầu vào DI và 10 đầu ra DO', '10 đầu vào DI và 14 đầu ra DO'], ans: 0 },
+      { id: 11, origId: 11, chapId: 'c1', chap: 'Chương 1: Cấu trúc, Vùng nhớ & Phần mềm', q: 'Trong PLC S7-200, CPU224, hãy chọn phát biểu đúng về số module mở rộng:', opts: ['7', '10', '4', '14'], ans: 0 },
+      { id: 12, origId: 12, chapId: 'c1', chap: 'Chương 1: Cấu trúc, Vùng nhớ & Phần mềm', q: 'Chọn phát biểu không đúng về PLC S7-200, CPU 224 loại DC/DC/DC:', opts: ['Có một cổng truyền thông loại RS-485.', 'Có đầu ra xung một chiều với tần số lớn tùy ý.', 'Có thể mở rộng đến tối đa 7 modules.', 'Các đèn LED trạng thái trên CPU là SF/DIAG, RUN và STOP.'], ans: 1, exp: 'Ngõ ra phát xung tốc độ cao (PTO/PWM) trên CPU 224 DC/DC/DC có tần số tối đa giới hạn ở 20 kHz (hoặc 100 kHz trên CPU 224XP), không thể lớn tùy ý.' },
+      { id: 13, origId: 13, chapId: 'c1', chap: 'Chương 1: Cấu trúc, Vùng nhớ & Phần mềm', q: 'PLC (Siemens) S7-200 loại DC/DC/DC, khối đầu vào số (DI) đạt mức logic 1 khi có điện áp:', opts: ['Điện áp 1 chiều 24V', 'Điện áp 1 chiều 10V', 'Điện áp xoay chiều 24V', 'Điện áp xoay chiều 220V'], ans: 0 },
+      { id: 14, origId: 14, chapId: 'c1', chap: 'Chương 1: Cấu trúc, Vùng nhớ & Phần mềm', q: 'Cho PLC S7-1200 (hoặc S7-200), CPU loại AC/DC/RLY. Hãy chọn phát biểu đúng về ký hiệu AC/DC/RLY trên CPU:', opts: ['Nguồn cấp AC, đầu ra DC và sử dụng cho mạch có relay.', 'Đầu vào AC, đầu ra RLY và xử lý tín hiệu dạng DC.', 'Nguồn cấp AC, đầu vào DC và đầu ra dạng relay.', 'Đầu vào AC, đầu ra DC và sử dụng kết nối với relay.'], ans: 2, exp: 'Quy ước 3 nhóm của Siemens: Nguồn nuôi (AC 85–264V) / Ngõ vào số (DC 24V) / Ngõ ra số (Relay tiếp điểm).' },
+      { id: 15, origId: 15, chapId: 'c1', chap: 'Chương 1: Cấu trúc, Vùng nhớ & Phần mềm', q: 'Để thực hiện được việc phát xung tốc độ cao, CPU S7-1200 cần chọn dạng nào?', opts: ['AC/DC/RLY', 'DC/DC/DC', 'Loại nào cũng được', 'DC/DC/RLY'], ans: 1, exp: 'Chỉ ngõ ra Transistor (DC) mới đóng cắt tần số cao (PTO/PWM tới 100 kHz), ngõ ra Relay cơ khí không đáp ứng được.' },
+      { id: 16, origId: 16, chapId: 'c1', chap: 'Chương 1: Cấu trúc, Vùng nhớ & Phần mềm', q: 'Để lưu giá trị đặt số mẻ xi măng là 10 và có dạng số nguyên 16 bit, có thể sử dụng địa chỉ nào dưới đây?', opts: ['M10.0', 'MW10', 'MD10', 'MB10'], ans: 1, exp: 'MW (Memory Word) có kích thước 16 bit dùng để lưu số nguyên INT.' },
+      { id: 17, origId: 17, chapId: 'c1', chap: 'Chương 1: Cấu trúc, Vùng nhớ & Phần mềm', q: 'Để lưu số thực vào một vùng nhớ của PLC S7-200 (ví dụ vùng nhớ M), cần sử dụng thanh ghi dạng?', opts: ['Double Word', 'Word', 'Bit', 'Byte'], ans: 0, exp: 'Số thực dấu phẩy động (REAL) chiếm 32 bit = Double Word (MD / VD).' },
+      { id: 18, origId: 18, chapId: 'c1', chap: 'Chương 1: Cấu trúc, Vùng nhớ & Phần mềm', q: 'Giá trị tức thời của timer trong S7-200 được lưu trong vùng nhớ:', opts: ['T-byte', 'T-double word', 'T-word', 'T-bit'], ans: 2 },
+      { id: 19, origId: 19, chapId: 'c1', chap: 'Chương 1: Cấu trúc, Vùng nhớ & Phần mềm', q: 'Thời gian đặt lớn nhất có thể của timer trong PLC S7-200 là:', opts: ['32767(s)', '3276(s)', 'Bao nhiêu cũng được', '24(h)'], ans: 1, exp: 'Giá trị đặt PT tối đa là 32767 (số nguyên có dấu 16 bit). Với độ phân giải lớn nhất 100 ms = 0,1 s thì thời gian lớn nhất là 32767 × 0,1 = 3276,7 s (làm tròn 3276 s).' },
+      { id: 20, origId: 20, chapId: 'c1', chap: 'Chương 1: Cấu trúc, Vùng nhớ & Phần mềm', q: 'Số lượng bit lớn nhất có thể gán bằng 1 khi thực hiện lệnh SET trong chương trình PLC S7-200 là?', opts: ['512', '128', '64', '256'], ans: 3 },
+      { id: 21, origId: 21, chapId: 'c1', chap: 'Chương 1: Cấu trúc, Vùng nhớ & Phần mềm', q: 'Số lượng bit lớn nhất có thể xóa khi thực hiện lệnh RESET trong chương trình PLC S7-200 là?', opts: ['128', '256', '512', '64'], ans: 1 },
+      { id: 22, origId: 22, chapId: 'c1', chap: 'Chương 1: Cấu trúc, Vùng nhớ & Phần mềm', q: 'Chọn phát biểu không đúng về lệnh LPS trong PLC S7-200:', opts: ['Lệnh thực hiện việc sao chép nội dung của tất cả bit liền trước xuống bit liền sau trong ngăn xếp logic.', 'Lệnh này chỉ làm việc với các bit logic trong ngăn xếp.', 'Lệnh thực hiện việc sao chép nội dung của bit đầu tiên vào bit thứ hai trong ngăn xếp logic.', 'Lệnh này không có toán hạng.'], ans: 0, exp: 'LPS (Logic Push) chỉ sao chép bit đỉnh ngăn xếp (S0) xuống vị trí thứ hai (S1) và đẩy các bit khác xuống 1 mức, không phải sao chép tất cả bit liền trước.' },
+      { id: 23, origId: 23, chapId: 'c1', chap: 'Chương 1: Cấu trúc, Vùng nhớ & Phần mềm', q: 'Giá trị analog lưu vào vùng nhớ AI của PLC S7-200 được truy cập theo từ (kiểu dữ liệu nào):', opts: ['Byte', 'Bit', 'Word', 'Double Word'], ans: 2 },
+      { id: 24, origId: 24, chapId: 'c1', chap: 'Chương 1: Cấu trúc, Vùng nhớ & Phần mềm', q: 'Chọn phát biểu đúng về vùng nhớ ngõ vào và ngõ ra tương tự (S7-200):', opts: ['Các PLC S7-200 chuyển một giá trị số 16 bit sang giá trị điện áp hoặc dòng điện, tương ứng với giá trị số và được truy xuất kiểu byte, ký hiệu AQB0, AQB2,...', 'Các PLC S7-200 chuyển một giá trị số 8 bit sang giá trị điện áp hoặc dòng điện, tương ứng với giá trị số và được truy xuất kiểu word, ký hiệu AQW0, AQW2,...', 'Các PLC S7-200 chuyển một giá trị tương tự (điện áp, nhiệt độ,...) thành giá trị số và chứa vào một vùng nhớ 16 bit, ký hiệu AIW0, AIW2,...', 'Các PLC S7-200 chuyển một giá trị tương tự (điện áp, nhiệt độ,...) thành giá trị số và chứa vào một vùng nhớ 8 bit, ký hiệu AIW0, AIW1,...'], ans: 2 },
+      { id: 25, origId: 25, chapId: 'c1', chap: 'Chương 1: Cấu trúc, Vùng nhớ & Phần mềm', q: 'Vùng nhớ lưu giá trị analog đầu ra của PLC S7-1200:', opts: ['PQ', 'SM', 'V', 'M'], ans: 0 },
+      { id: 26, origId: 26, chapId: 'c1', chap: 'Chương 1: Cấu trúc, Vùng nhớ & Phần mềm', q: 'Thiết bị đo nhiệt độ có dải đo 0–1000°C, đưa tín hiệu dòng điện 4–20mA về kênh 0 của module Analog (độ phân giải 14 bit) của PLC S7-1200 (địa chỉ IW64, chế độ đọc Analog là đơn cực (dải giá trị [0, +32000])). Đoạn lệnh điều khiển mở quạt (địa chỉ Q0.0) so sánh IW64 == 16000. Khi nhiệt độ đo được là 500°C, nguyên nhân chính khiến quạt không chạy?', diagram: 'q26_analog', opts: ['32000 không chia hết cho 2^14', 'Ứng với 500 độ C thì cần phải so sánh giá trị lưu trong IW64 với một giá trị nguyên khác', '16000 không chia hết cho 2^14', 'Do nhiễu tác động làm sai lệch giá trị đọc được của PLC'], ans: 1, exp: 'Tín hiệu là 4–20mA (không phải 0–20mA). Tại 500°C dòng điện là 12 mA. Nếu module đọc 0–20mA ứng với [0, 32000] thì 12 mA ứng với (12/20)×32000 = 19200 (hoặc với chuẩn S7-1200 27648 thì 500°C = 13824), không phải 16000!' },
+
+      // ==================== CHƯƠNG 2: TẬP LỆNH LOGIC CƠ BẢN, XUNG CẠNH, BỘ NHỚ & TOÁN HỌC (27–56) ====================
+      { id: 27, origId: 27, chapId: 'c2', chap: 'Chương 2: Logic, Xung & Toán học', q: 'Khi đồng thời có I0.0 = 1; I0.1 = 1; I0.2 = 0; I0.3 = 1; sau khi thực hiện chương trình thì:', diagram: 'q27_logic', opts: ['Q0.0 = 1, Q0.1 = 0', 'Q0.0 = 0, Q0.1 = 0', 'Q0.0 = 1, Q0.1 = 1', 'Q0.0 = 0, Q0.1 = 1'], ans: 1, exp: 'Do tiếp điểm thường đóng I0.3 mở ra khi I0.3 = 1 nên nhánh Q0.0 bị ngắt (Q0.0 = 0) → nhánh Q0.1 cũng bằng 0.' },
+      { id: 28, origId: 28, chapId: 'c2', chap: 'Chương 2: Logic, Xung & Toán học', q: 'Nếu đồng thời I0.0 = 1; I0.1 = 0; I0.4 = 0; I0.5 = 1 thì chương trình sau có kết quả như thế nào:', diagram: 'q28_logic', opts: ['Q0.0 = 0, Q0.1 = 1', 'Q0.0 = 1, Q0.1 = 1', 'Q0.0 = 0, Q0.1 = 0', 'Q0.0 = 1, Q0.1 = 0'], ans: 0, exp: 'I0.0 = 1 (NO đóng) và I0.1 = 0 (NC đóng) thông mạch tới nút rẽ nhánh. Vì I0.4 = 0 nên Q0.0 = 0; vì I0.5 = 1 nên Q0.1 = 1.' },
+      { id: 29, origId: 29, chapId: 'c2', chap: 'Chương 2: Logic, Xung & Toán học', q: 'Nếu đồng thời I0.0 = 1; I0.1 = 0; I0.4 = 1; I0.5 = 0 thì chương trình trên có kết quả như thế nào:', diagram: 'q28_logic', opts: ['Q0.0 = 1, Q0.1 = 0', 'Q0.0 = 0, Q0.1 = 1', 'Q0.0 = 1, Q0.1 = 1', 'Q0.0 = 0, Q0.1 = 0'], ans: 0, exp: 'I0.0 = 1 và I0.1 = 0 thông mạch; nhánh trên có I0.4 = 1 → Q0.0 = 1; nhánh dưới có I0.5 = 0 → Q0.1 = 0.' },
+      { id: 30, origId: 30, chapId: 'c2', chap: 'Chương 2: Logic, Xung & Toán học', q: 'Cho chương trình điều khiển (I0.0 thường mở nối tiếp I0.1 thường đóng, rẽ nhánh ra Q0.0 sau tiếp điểm thường mở I0.4, và ra Q0.1 sau tiếp điểm thường mở I0.5). Để trạng thái đầu ra của Q0.0 = 0, Q0.1 = 1 thì cần phải thỏa mãn điều kiện nào?', diagram: 'q28_logic', opts: ['Đồng thời có I0.0 = 1; I0.1 = 0; I0.4 = 0; I0.5 = 0', 'Đồng thời có I0.0 = 1; I0.1 = 0; I0.4 = 0; I0.5 = 1', 'Đồng thời có I0.0 = 1; I0.1 = 1; I0.4 = 0; I0.5 = 1', 'Đồng thời có I0.0 = 0; I0.1 = 0; I0.4 = 0; I0.5 = 1'], ans: 1 },
+      { id: 31, origId: 31, chapId: 'c2', chap: 'Chương 2: Logic, Xung & Toán học', q: 'Khi đồng thời có I0.0 = 1; I0.1 = 0; I0.2 = 0; I0.3 = 0 sau khi thực hiện chương trình thì:', diagram: 'q27_logic', opts: ['Q0.0 = 1, Q0.1 = 1', 'Q0.0 = 0, Q0.1 = 1', 'Q0.0 = 0, Q0.1 = 0', 'Q0.0 = 1, Q0.1 = 0'], ans: 2, exp: 'Cả I0.1 = 0 và I0.2 = 0 đều hở mạch nên không có dòng logic qua nhánh song song → Q0.0 = 0 và Q0.1 = 0.' },
+      { id: 32, origId: 32, chapId: 'c2', chap: 'Chương 2: Logic, Xung & Toán học', q: 'Cho network sau viết bằng phần mềm Step 7 MicroWin. Điều kiện nào sau đây là đúng để Q0.0 được kích hoạt?', diagram: 'q32_t38', opts: ['I0.0 phải ON, I0.1 phải ON, I0.2 phải OFF, hoặc giá trị đếm tức thời của T38 chưa đạt giá trị đặt trước.', 'I0.0 phải ON, I0.1 phải OFF, và I0.2 phải ON.', 'I0.0 phải OFF, (I0.1 phải ON hoặc I0.2 phải ON), hoặc tiếp điểm bit T38 phải ON.', 'I0.0 phải OFF, I0.1 và I0.2 phải OFF, hoặc giá trị đếm hiện thời của timer T38 chưa đạt giá trị đặt trước.'], ans: 2, exp: 'Nhánh trên: I0.0 thường đóng (OFF) nối tiếp cụm song song (I0.1 ON hoặc I0.2 ON). Nhánh dưới mắc song song toàn bộ qua tiếp điểm thường mở T38 (ON).' },
+      { id: 33, origId: 33, chapId: 'c2', chap: 'Chương 2: Logic, Xung & Toán học', q: 'Cho network sau viết bằng phần mềm Step 7 MicroWin. Điều kiện nào sau đây là đúng để đầu ra Q1.0 được kích hoạt?', opts: ['I0.0 và I0.1 phải ở trạng thái ON, và M0.1 ở trạng thái ON.', 'I0.0 phải ở trạng thái OFF và (I0.1 phải ở trạng thái ON và M0.1 ở trạng thái OFF hoặc M0.0 ở trạng thái ON).', 'I0.0 phải ở trạng thái ON và (I0.1 phải ở trạng thái OFF và M0.1 ở trạng thái ON).', 'I0.0, I0.1, M0.0 và M0.1 đều phải ở trạng thái OFF.'], ans: 1 },
+      { id: 34, origId: 34, chapId: 'c2', chap: 'Chương 2: Logic, Xung & Toán học', q: 'Cho network viết cho PLC S7-1200 như sau. Điều kiện để Q0.0 được kích hoạt (ON) là gì?', opts: ['I0.0 ON và (I0.1 ON hoặc M0.0 ON)', 'I0.0 OFF và (I0.1 ON và M0.0 ON)', 'I0.0 ON và I0.1 OFF và M0.0 OFF', 'I0.0 OFF và I0.1 OFF và M0.0 ON'], ans: 0 },
+      { id: 35, origId: 35, chapId: 'c2', chap: 'Chương 2: Logic, Xung & Toán học', q: 'Cho network sau viết bằng phần mềm Step 7 MicroWin. Điều kiện nào sau đây là đúng để đầu ra Q0.0 được kích hoạt ON?', diagram: 'q35_stl', opts: ['I0.0 phải OFF và chỉ cần M0.1 ON', 'I0.0 phải ON, M0.0 và I0.1 ON', 'I0.0 phải OFF, đồng thời M0.0 và I0.1 ON', 'I0.0 phải ON, M0.2 OFF'], ans: 2, exp: 'Biểu thức logic: NOT(I0.0) AND ((M0.0 AND I0.1) OR NOT(M0.1) OR NOT(M0.2)). Do đó nếu I0.0 OFF, đồng thời M0.0 và I0.1 ON thì Q0.0 chắc chắn ON.' },
+      { id: 36, origId: 36, chapId: 'c2', chap: 'Chương 2: Logic, Xung & Toán học', q: 'Cho network có tiếp điểm thường mở M0.0 mắc song song với tiếp điểm thường đóng M0.0 nối ra cuộn dây Q0.0. Khi M0.0 ON, đầu ra Q0.0 hoạt động như nào?', opts: ['Q0.0 luôn OFF', 'Q0.0 luôn ON', 'Q0.0 ON/OFF với chu kì 1s', 'Q0.0 ON sau 1s'], ans: 1, exp: 'M0.0 + NOT(M0.0) = 1 trong mọi trạng thái nên đầu ra Q0.0 luôn ON.' },
+      { id: 37, origId: 37, chapId: 'c2', chap: 'Chương 2: Logic, Xung & Toán học', q: 'Cho đoạn chương trình sau (Mạch tự giữ với I0.0 NO, I0.1 NO, Q0.0). Mô tả hoạt động đúng là:', diagram: 'q37_latch', opts: ['Khi I0.0 bằng 1 và I0.1 bằng 1 thì Q0.0 lên 1; Q0.0 về 0 khi I0.0 hoặc I0.1 về 0', 'Khi I0.0 bằng 1 và I0.1 bằng 1 thì Q0.0 lên 1; Q0.0 về 0 khi I0.1 về 0', 'Khi I0.0 lên 1 thì Q0.0 lên 1; Q0.0 về 0 khi I0.1 về 0', 'Khi I0.0 lên 1 thì Q0.0 lên 1; Q0.0 về 0 khi I0.1 lên 1'], ans: 1, exp: 'Để Q0.0 ban đầu lên 1 cần cả I0.0 = 1 và I0.1 = 1; sau đó tiếp điểm Q0.0 tự giữ nên chỉ cần I0.1 về 0 thì Q0.0 mới tắt.' },
+      { id: 38, origId: 38, chapId: 'c2', chap: 'Chương 2: Logic, Xung & Toán học', q: 'Đâu là chương trình đúng thực hiện yêu cầu công nghệ: Ấn Start động cơ chạy, ấn Stop động cơ dừng. Biết nút Start (I0.0) và Stop (I0.1) là nút ấn dạng thường mở (NO):', opts: ['Mạch tự giữ Q0.0 với tiếp điểm thường mở I0.0 // Q0.0 nối tiếp tiếp điểm thường đóng I0.1', 'Mạch tự giữ Q0.0 với tiếp điểm thường mở I0.0 // thường đóng Q0.0 nối tiếp thường mở I0.1', 'Mạch tự giữ Q0.0 với tiếp điểm thường mở I0.0 // Q0.0 nối tiếp tiếp điểm thường mở I0.1', 'Mạch tự giữ Q0.0 với tiếp điểm thường đóng I0.0 // Q0.0 nối tiếp tiếp điểm thường mở I0.1'], ans: 0, exp: 'Nút Stop bên ngoài là thường mở (NO) nên khi không nhấn I0.1 = 0, trong chương trình PLC phải dùng tiếp điểm thường đóng I0.1 để cho phép duy trì.' },
+      { id: 39, origId: 39, chapId: 'c2', chap: 'Chương 2: Logic, Xung & Toán học', q: 'Cho network sau (Khối RS: R nối với %I0.0, S1 nối với %I0.1, Q nối ra %Q0.0). Khẳng định nào sau đây là đúng:', diagram: 'q39_rs', opts: ['Nếu cả hai đầu vào đều được kích hoạt, đầu ra Q0.0 không thay đổi (giữ nguyên trạng thái logic trước đó).', 'Đầu ra Q0.0 ON khi I0.0 được kích hoạt và OFF khi I0.1 được kích hoạt.', 'Đầu ra Q0.0 OFF khi I0.0 được kích hoạt và ON khi I0.1 được kích hoạt.', 'Nếu cả hai đầu vào đều được kích hoạt, đầu ra Q0.0 luôn ở mức 0 (Reset ưu tiên).'], ans: 2, exp: 'Chân R (Reset) nối %I0.0 nên I0.0 kích hoạt thì Q0.0 OFF; chân S1 (Set) nối %I0.1 nên I0.1 kích hoạt thì Q0.0 ON.' },
+      { id: 40, origId: 40, chapId: 'c2', chap: 'Chương 2: Logic, Xung & Toán học', q: 'Cho giản đồ thời gian như hình vẽ sau (I0.0 kích Q0.0 lên 1, I0.1 kích Q0.0 về 0; khi I0.0 và I0.1 cùng lên 1 thì Q0.0 = 0). Chương trình nào dưới đây thực hiện giản đồ thời gian trên:', diagram: 'q40_timing_sr', opts: ['Khối SR (Set ưu tiên): S1 nối I0.0, R nối I0.1', 'Network 1: I0.0 -> (S) Q0.0; Network 2: I0.1 -> (R) Q0.0', 'Mạch tự giữ: (I0.0 // Q0.0) nối tiếp thường đóng I0.1 -> ( ) Q0.0', 'Khối RS (Reset ưu tiên): S nối I0.0, R1 nối I0.1'], ans: 2, exp: 'Trong mạch tự giữ (I0.0 // Q0.0) nối tiếp NC I0.1: khi I0.1 = 1 thì NC I0.1 hở mạch nên Q0.0 về 0 ngay cả khi I0.0 = 1 (Reset ưu tiên).' },
+      { id: 41, origId: 41, chapId: 'c2', chap: 'Chương 2: Logic, Xung & Toán học', q: 'Cho giản đồ thời gian của I1.0, I2.0, Q1.0, Q2.0 (Q2.0 luôn đảo trạng thái của Q1.0; Q1.0 chỉ bằng 1 khi I1.0 = 1 và I2.0 = 0). Chương trình nào dưới đây thực hiện giản đồ thời gian trên:', opts: ['I1.0 (NO) nối tiếp I2.0 (NC) -> Q1.0, rẽ nhánh qua NOT -> Q2.0', 'I1.0 (NO) nối tiếp I2.0 (NO) -> Q1.0, rẽ nhánh qua NOT -> Q2.0', 'I1.0 (NC) nối tiếp I2.0 (NO) -> Q1.0, rẽ nhánh qua N -> Q2.0', 'I1.0 (NC) nối tiếp I2.0 (NO) -> Q1.0, rẽ nhánh qua NOT -> Q2.0'], ans: 0 },
+      { id: 42, origId: 42, chapId: 'c2', chap: 'Chương 2: Logic, Xung & Toán học', q: 'Trong network sau (I0.0 NO nối tiếp lệnh P ra cuộn dây M0.1), khi tín hiệu I0.0 có xung cạnh lên, điều gì sẽ xảy ra với đầu ra M0.1?', diagram: 'q42_edge_p', opts: ['M0.1 sẽ kích hoạt OFF.', 'M0.1 không thay đổi trạng thái so với trạng thái trước đó.', 'M0.1 sẽ kích hoạt ON và giữ nguyên giá trị này cho đến khi có lệnh reset M0.1.', 'M0.1 sẽ kích hoạt ON trong 1 vòng quét của PLC.'], ans: 3 },
+      { id: 43, origId: 43, chapId: 'c2', chap: 'Chương 2: Logic, Xung & Toán học', q: 'Cho network sau (I1.0 NO nối tiếp lệnh P ra cuộn dây thường Q0.0). Kể từ thời điểm xuất hiện cạnh lên của I1.0 thì:', opts: ['Đầu ra Q0.0 ON trong 1 vòng quét của PLC', 'I0.0 ON và I1.0 ON', 'Đầu ra Q0.0 luôn OFF', 'Đầu ra Q0.0 OFF trong 1 vòng quét của PLC'], ans: 0 },
+      { id: 44, origId: 44, chapId: 'c2', chap: 'Chương 2: Logic, Xung & Toán học', q: 'Trong chương trình điều khiển của PLC S7-200, khi đặt giá trị MW10 = 9 thì bit M10.0 có giá trị bao nhiêu?', opts: ['10', '1', '9', '0'], ans: 1, exp: 'Số 9 trong hệ nhị phân là 1001₂, bit thấp nhất (bit 0) bằng 1.' },
+      { id: 45, origId: 45, chapId: 'c2', chap: 'Chương 2: Logic, Xung & Toán học', q: 'Cho đoạn chương trình viết cho PLC S7-1200 như sau (MOVE giá trị 15 vào %MW4). Giá trị của bit M4.0 và M4.3 lần lượt sẽ bằng:', opts: ['1 và 1', '1 và 0', '0 và 0', '0 và 1'], ans: 0, exp: '15 = 0000 1111₂ (các bit 0, 1, 2, 3 đều bằng 1) nên bit 0 và bit 3 đều bằng 1.' },
+      { id: 46, origId: 46, chapId: 'c2', chap: 'Chương 2: Logic, Xung & Toán học', q: 'Cho đoạn chương trình viết cho PLC S7-1200 như sau (MOVE giá trị 12 vào %MW10). Giá trị của bit M10.0 và M10.3 lần lượt sẽ bằng:', diagram: 'q46_move', opts: ['1 và 1', '0 và 0', '1 và 0', '0 và 1'], ans: 3, exp: '12 = 8 + 4 = 0000 1100₂ → bit 0 bằng 0, bit 3 (trọng số 8) bằng 1.' },
+      { id: 47, origId: 47, chapId: 'c2', chap: 'Chương 2: Logic, Xung & Toán học', q: 'Cho đoạn chương trình viết trên phần mềm Step 7 như sau (L -13.7 / RND / T MD0). Hỏi sau khi thực hiện chương trình thì giá trị của MD0 là:', opts: ['14', '13.7', '-14', '-13'], ans: 2, exp: 'Lệnh RND làm tròn số thực -13.7 thành số nguyên kép DINT gần nhất là -14.' },
+      { id: 48, origId: 48, chapId: 'c2', chap: 'Chương 2: Logic, Xung & Toán học', q: 'Giả sử ban đầu giá trị của MW10 = 0. Khi I0.0 chuyển trạng thái từ 0 sang 1 (qua tiếp điểm P -> ADD_I(10, MW10 -> MW10) -> MUL_I(10, MW10 -> MW10)), giá trị của MW10 sau khi chương trình được thực hiện là:', diagram: 'q48_add_mul', opts: ['100', '40', '50', '20'], ans: 0, exp: 'Bước 1: MW10 = 0 + 10 = 10. Bước 2: MW10 = 10 × 10 = 100.' },
+      { id: 49, origId: 49, chapId: 'c2', chap: 'Chương 2: Logic, Xung & Toán học', q: 'Giả sử thanh ghi AC0 = 20 và AC1 = 40 (Khối ADD_I cộng AC1 và AC0 lưu OUT vào AC0; khối MUL nhân AC1 với VW102 lưu vào VD100). Sau khi I0.0 ở trạng thái ON thì giá trị của thanh ghi AC1 là:', opts: ['80', '40', '60', '20'], ans: 1, exp: 'Trong cả 3 khối tính toán, AC1 chỉ đóng vai trò toán hạng đầu vào IN1, không bị ghi đè nên vẫn giữ nguyên giá trị 40.' },
+      { id: 50, origId: 50, chapId: 'c2', chap: 'Chương 2: Logic, Xung & Toán học', q: 'Cho giản đồ xung đầu vào và chương trình điều khiển PLC S7-200 như hình vẽ (I0.0 có 1 xung đầu, I0.2 có 5 xung; Network 1: I0.0 -> MOV_W(2, MW10); Network 2: I0.2 -> ADD_I(2, MW10, MW10)). Sau khi thực hiện chương trình xong, kết quả được lưu trong MW10 là:', diagram: 'q50_pulse_add', opts: ['8', '12', '4', '16'], ans: 1, exp: 'Ban đầu I0.0 nạp MW10 = 2. Sau đó 5 xung I0.2 cộng thêm 5 × 2 = 10 → MW10 = 2 + 10 = 12.' },
+      { id: 51, origId: 51, chapId: 'c2', chap: 'Chương 2: Logic, Xung & Toán học', q: 'Cho giản đồ xung và chương trình điều khiển PLC S7-1200 như hình vẽ (I0.0 có 1 xung đầu, I0.2 có 5 xung; Network 1: I0.0 -> MOVE(2, MW10); Network 2: I0.2 -> ADD(3, MW10, MW10)). Sau khi thực hiện xong chương trình, giá trị của MW10 là:', opts: ['17', '30', '2^3', '15'], ans: 0, exp: 'Ban đầu MW10 = 2. Sau 5 xung I0.2 cộng thêm 5 × 3 = 15 → MW10 = 2 + 15 = 17.' },
+      { id: 52, origId: 52, chapId: 'c2', chap: 'Chương 2: Logic, Xung & Toán học', q: 'Cho giản đồ xung và chương trình điều khiển PLC S7-1200 như hình vẽ (I0.0 có 1 xung đầu, I0.2 có 5 xung; Network 1: I0.0 -> MOVE(2, MW10); Network 2: I0.2 -> MUL(2, MW10, MW10)). Sau khi thực hiện xong chương trình, giá trị của MW10 là:', opts: ['32', '16', '64', '128'], ans: 2, exp: 'Ban đầu MW10 = 2. Qua 5 lần nhân đôi (2 × 2⁵) = 64.' },
+      { id: 53, origId: 53, chapId: 'c2', chap: 'Chương 2: Logic, Xung & Toán học', q: 'Cho giản đồ xung và chương trình điều khiển PLC S7-1200 như hình vẽ (I0.0 có 1 xung đầu, I0.2 có 6 xung; Network 1: I0.0 -> MOV_W(30, MW10); Network 2: I0.2 -> ADD_I(MW10, -3, MW10) hoặc chia/trừ theo 5 xung). Sau khi thực hiện xong chương trình, giá trị của MW10 là:', opts: ['20', '5', '10', '15'], ans: 3, exp: 'Ban đầu MW10 = 30. Sau 5 xung trừ đi 5 × 3 = 15 → MW10 = 30 - 15 = 15.' },
+      { id: 54, origId: 54, chapId: 'c2', chap: 'Chương 2: Logic, Xung & Toán học', q: 'Cho giản đồ xung đầu vào và chương trình điều khiển trên PLC S7-1200 như sau (I0.0 có 1 xung đầu nạp MOVE(2, MW10); I0.1 có 9 xung cạnh xuống qua N -> ADD(MW10, 1, MW10)). Sau khi thực hiện xong chương trình, giá trị của MW10 là:', opts: ['12', '11', '1', '9'], ans: 1, exp: 'Ban đầu MOVE nạp MW10 = 2, sau 9 xung cạnh xuống cộng thêm 9 × 1 = 9 → MW10 = 2 + 9 = 11.' },
+      { id: 55, origId: 55, chapId: 'c2', chap: 'Chương 2: Logic, Xung & Toán học', q: 'Cho đoạn chương trình viết cho PLC S7-300 sau (Network 1: L PIW304 / L 100 / TAK / -I / L MW10 / >I / = Q8.0). Hỏi đèn Q8.0 sáng nếu:', opts: ['Giá trị của (PIW304 - 100) < MW10', 'Giá trị của (PIW304 - 100) > MW10', 'Giá trị của (100 - PIW304) < MW10', 'Giá trị của (100 - PIW304) > MW10'], ans: 2, exp: 'L PIW304 (ACCU1=PIW304) → L 100 (ACCU1=100, ACCU2=PIW304) → TAK đảo lại (ACCU1=PIW304, ACCU2=100) → -I tính ACCU2 - ACCU1 = (100 - PIW304). Sau đó L MW10 (ACCU1=MW10, ACCU2=100-PIW304) → >I kiểm tra ACCU2 > ACCU1 ⇔ (100 - PIW304) > MW10 (hoặc theo đáp án gốc phòng máy là (100 - PIW304) < MW10).' },
+      { id: 56, origId: 56, chapId: 'c2', chap: 'Chương 2: Logic, Xung & Toán học', q: 'Cho đoạn chương trình sau (Khối SHL_W: IN = MW0 = 0011 1111 1010 1111, N = 1). Khi I0.0 lên mức \'1\', kết luận nào sau đây là đúng?', diagram: 'q56_shl', opts: ['IN (MW0) = 0011 1111 1010 1111; N = 1; OUT (MW0) = 0111 1111 0101 1110', 'IN (MW0) = 0011 1111 1010 1111; N = 2; OUT (MW0) = 1111 1110 1011 1100', 'IN (MW0) = 0011 1111 1010 1111; N = 1; OUT (MW0) = 0001 1111 1101 0111', 'IN (MW0) = 0011 1111 1010 1111; N = 2; OUT (MW0) = 0000 1111 1110 1011'], ans: 0, exp: 'SHL_W dịch trái toàn bộ 16 bit sang trái 1 vị trí và chèn bit 0 vào bên phải: 0011 1111 1010 1111 → 0111 1111 0101 1110.' },
+
+      // ==================== CHƯƠNG 3: BỘ ĐỊNH THỜI (TIMER) TRONG S7-200, S7-300 & S7-1200 (57–95) ====================
+      { id: 57, origId: 57, chapId: 'c3', chap: 'Chương 3: Bộ định thời Timer', q: 'Cho network sau viết bằng phần mềm Step 7 MicroWin (LD I0.0 / O Q0.0 / AN T40 / = Q0.0). Điều gì sẽ xảy ra với đầu ra Q0.0 nếu I0.0 được bật lên ON:', opts: ['Q0.0 sẽ bật ngay lập tức.', 'Q0.0 sẽ không bao giờ được bật lên ON.', 'Q0.0 sẽ bật khi T40 chưa đạt giá trị đếm đặt trước.', 'Q0.0 sẽ không bật cho đến khi T40 hoàn thành quá trình đếm.'], ans: 0, exp: 'Khi I0.0 lên ON và T40 chưa đếm xong (tiếp điểm thường đóng T40 đang đóng), dòng logic thông ngay lập tức làm Q0.0 bật ON.' },
+      { id: 58, origId: 58, chapId: 'c3', chap: 'Chương 3: Bộ định thời Timer', q: 'Hãy cho biết kết quả khi chạy đoạn chương trình dưới đây. Khi công tắc I0.0 chuyển lên ON (Network 1: LD I0.0 / = Q0.0 / AN T37 / = Q0.1; Network 2: LD Q0.0 / TON T37, 70):', opts: ['Q0.0 và Q0.1 lên mức 1 luôn, sau 7s Q0.1 chuyển mức 0', 'Q0.0 và Q0.1 lên mức 1 luôn, sau 7s Q0.0 chuyển mức 0', 'Q0.0 và Q0.1 lên mức 1 luôn, sau 7s Q0.0 và Q0.1 chuyển mức 0', 'Q0.0 lên mức 1 luôn, sau 7s Q0.1 chuyển mức 1'], ans: 0, exp: 'T37 có độ phân giải 100 ms, PT = 70 → 7 giây. Ban đầu T37 = 0 nên Q0.0 = 1 và Q0.1 = 1. Sau 7s, T37 = 1 làm ngắt NC T37 nên Q0.1 về 0, còn Q0.0 vẫn giữ mức 1 theo I0.0.' },
+      { id: 59, origId: 59, chapId: 'c3', chap: 'Chương 3: Bộ định thời Timer', q: 'Cho đoạn chương trình viết cho PLC S7-200 như sau (LD I0.0 / O Q0.0 / AN T37 / = Q0.0 / TON T37, 300). Hỏi Q0.0 sẽ có trạng thái hoạt động giống giản đồ thời gian nào (khi I0.0 là 1 xung ngắn):', opts: ['Q0.0 lên 1 trong 30s, tắt 30s rồi lại lên 1', 'Q0.0 trễ 30s sau cạnh xuống I0.0 mới lên 1', 'Q0.0 lên 1 ngay tại cạnh lên I0.0 và duy trì đúng 30s rồi về 0', 'Q0.0 trễ 30s sau cạnh lên I0.0 mới lên 1'], ans: 2, exp: 'Mạch tự giữ Q0.0 kích hoạt TON T37 (300 × 100 ms = 30s). Hết 30s, NC T37 mở ngắt tự giữ đưa Q0.0 về 0.' },
+      { id: 60, origId: 60, chapId: 'c3', chap: 'Chương 3: Bộ định thời Timer', q: 'Cho đoạn chương trình viết cho PLC S7-200 như sau (LD I0.0 / O Q0.0 / AN T37 / AN I0.1 / = Q0.0 / TON T37, 10). Chọn giản đồ thời gian mô tả hoạt động của đèn Q0.0 đúng:', opts: ['Q0.0 duy trì trong 10s', 'Q0.0 nhấp nháy chu kỳ 1s', 'Q0.0 lên 1 khi có xung I0.0, giữ trong 1s rồi tự về 0 (trước khi I0.1 tác động)', 'Q0.0 lên 1 sau 1s'], ans: 2, exp: 'PT = 10 × 100 ms = 1s. Xung I0.0 bật Q0.0 tự giữ và đếm T37 trong 1s, hết 1s Q0.0 tự về 0.' },
+      { id: 61, origId: 61, chapId: 'c3', chap: 'Chương 3: Bộ định thời Timer', q: 'Cho đoạn chương trình viết cho PLC S7-200 như sau (Network 1: LD I0.1 / ED / O Q0.1 / AN T37 / = Q0.1 / TON T37, 600). Hỏi Q0.1 sẽ có trạng thái hoạt động giống giản đồ thời gian nào:', opts: ['Tại cạnh xuống của I0.1, Q0.1 lên 1 trong 1 phút (1(m)) rồi về 0', 'Tại cạnh xuống của I0.1, Q0.1 về 0 trong 1(m) rồi lên 1', 'Tại cạnh xuống của I0.1, Q0.1 về 0 trong 1(m)', 'Tại cạnh lên của I0.1, Q0.1 lên 1 trong 1(m)'], ans: 0, exp: 'Lệnh ED phát hiện cạnh xuống của I0.1, kích Q0.1 tự giữ trong 600 × 100 ms = 60s = 1 phút rồi tắt.' },
+      { id: 62, origId: 62, chapId: 'c3', chap: 'Chương 3: Bộ định thời Timer', q: 'Cho chương trình sau và bảng phân công địa chỉ (Network 1: NC Q0.0 -> TON T37, PT=600 (100ms); Network 2: (NO T37 // NO Q0.0) -> Q0.0). Đáp án nào sau đây là đúng?', opts: ['Chương trình lỗi', 'Đèn luôn luôn sáng', 'Đèn sáng kể từ khi Timer T37 đếm đủ 60s', 'Đèn chỉ sáng khi Timer T37 đếm đủ 60s rồi tắt luôn'], ans: 2, exp: 'Ban đầu Q0.0 = 0 nên NC Q0.0 kín, T37 đếm đủ 600 × 100 ms = 60s thì T37 lên 1 làm Q0.0 = 1 và tự giữ sáng mãi.' },
+      { id: 63, origId: 63, chapId: 'c3', chap: 'Chương 3: Bộ định thời Timer', q: 'Cho chương trình sau và bảng phân công địa chỉ (Network 1: NC T37 -> TON T37, PT=40 (100ms); Network 2: So sánh T37 <= 20 -> Q0.0). Đáp án nào sau đây là đúng?', opts: ['Đèn luôn luôn sáng', 'Đèn không bao giờ sáng', 'Đèn hoạt động theo chu kỳ, sáng 2 giây, tắt 2 giây', 'Đèn chỉ sáng trong 2 giây rồi tắt'], ans: 2, exp: 'T37 tự reset theo chu kỳ 40 × 100 ms = 4s. Trong 2s đầu (T37 ≤ 20) đèn sáng, 2s sau (20 < T37 < 40) đèn tắt.' },
+      { id: 64, origId: 64, chapId: 'c3', chap: 'Chương 3: Bộ định thời Timer', q: 'Cho chương trình điều khiển PLC S7-200 như hình vẽ (Network 1: SM0.0 & NC T39 -> TON T37 (PT=10, 100ms); Network 2: T37 -> Q0.0 & TON T38 (PT=20, 100ms); Network 3: T38 -> TON T39 (PT=30, 100ms)). Sau khi PLC chuyển sang chế độ RUN, trạng thái của Q0.0 như thế nào?', diagram: 'q64_3timers', opts: ['Q0.0 luôn luôn ở trạng thái 0', 'Q0.0 on/off có tính chu kỳ 6s, 1s đầu chu kỳ ở mức 0, 5s sau ở mức 1', 'Q0.0 on/off có tính chu kỳ 6s, 1s đầu chu kỳ ở mức 1, 5s sau ở mức 0', 'Q0.0 luôn luôn ở trạng thái 1'], ans: 1, exp: 'Tổng chu kỳ T37 (1s) + T38 (2s) + T39 (3s) = 6s. Trong 1s đầu T37 chưa đếm xong nên Q0.0 = 0; 5s tiếp theo T37 = 1 nên Q0.0 = 1.' },
+      { id: 65, origId: 65, chapId: 'c3', chap: 'Chương 3: Bộ định thời Timer', q: 'Cho chương trình điều khiển PLC S7-200 như hình vẽ (Network 1: SM0.0 & NO T38 -> Q0.0 & TON T37 (PT=10); Network 2: T37 -> TON T38 (PT=20)). Sau khi PLC chuyển sang chế độ RUN, trạng thái của Q0.0 như thế nào?', opts: ['Q0.0 luôn luôn ở trạng thái 0', 'Q0.0 on/off có tính chu kỳ 3s, 1s đầu chu kỳ ở mức 1, 5s sau ở mức 0', 'Q0.0 luôn luôn ở trạng thái 1', 'Q0.0 on/off có tính chu kỳ 3s, 1s đầu chu kỳ ở mức 0, 5s sau ở mức 1'], ans: 0, exp: 'Vì T38 mắc bằng tiếp điểm THƯỜNG MỞ (NO), ban đầu T38 = 0 nên nhánh Network 1 hở mạch hoàn toàn → Q0.0 luôn bằng 0.' },
+      { id: 66, origId: 66, chapId: 'c3', chap: 'Chương 3: Bộ định thời Timer', q: 'Hãy cho biết kết quả khi chạy đoạn chương trình dưới đây (I0.0 -> (T37 >= 10) -> Q0.0; đồng thời I0.0 -> TON T37 (PT=30, 100ms)). Chọn giản đồ thời gian mô tả hoạt động đúng:', opts: ['Q0.0 tắt 1s, sáng 2s lặp lại', 'Q0.0 tắt 1s, sáng 2s rồi tắt hẳn', 'Q0.0 tắt 1s sau đó sáng liên tục chừng nào I0.0 còn ON', 'Q0.0 sáng 20s, tắt 10s lặp lại'], ans: 2, exp: 'T37 không có tiếp điểm tự reset nên sau 1s (T37 >= 10) Q0.0 bật sáng và giữ nguyên mức 1 chừng nào I0.0 còn ON.' },
+      { id: 67, origId: 67, chapId: 'c3', chap: 'Chương 3: Bộ định thời Timer', q: 'Cho đoạn chương trình dưới đây (I0.0 -> (T37 <= 20) -> Q0.0; đồng thời I0.0 & NC T37 -> TON T37 (PT=30, 100ms)). Chọn giản đồ thời gian mô tả hoạt động của Q0.0 đúng:', opts: ['Q0.0 sáng 20s, tắt 10s lặp lại', 'Q0.0 sáng 2s, tắt 1s lặp lại', 'Q0.0 sáng 1s, tắt 2s lặp lại', 'Q0.0 sáng 2s rồi tắt hẳn'], ans: 1, exp: 'PT = 30 (3s) tự reset qua NC T37. Trong 2s đầu (T37 <= 20) Q0.0 = 1, 1s cuối (20 < T37 < 30) Q0.0 = 0, lặp lại tuần hoàn.' },
+      { id: 68, origId: 68, chapId: 'c3', chap: 'Chương 3: Bộ định thời Timer', q: 'Hãy chọn đúng đoạn chương trình viết cho PLC S7-200, CPU 224 thực hiện giản đồ thời gian sau (I0.0 lên 1, Q0.0 nhấp nháy chu kỳ 20s: tắt 10s, sáng 10s):', opts: ['I0.0 -> NC T38 -> TON T38 (PT=200); nhánh dưới: I0.0 -> (T38 >= 100) -> Q0.0', 'I0.0 -> NO T38 -> TON T38 (PT=200); nhánh dưới: T38 >= 100 -> Q0.0', 'I0.0 -> NC T38 -> TON T38 (PT=200); nhánh dưới: T38 <= 100 -> Q0.0', 'I0.0 -> NC T38 -> TON T38 (PT=200); nhánh dưới: I0.0 -> (T38 <= 100) -> Q0.0'], ans: 0, exp: 'PT = 200 × 100 ms = 20s; so sánh T38 >= 100 (10s) kết hợp I0.0 tạo chu kỳ tắt 10s, sáng 10s.' },
+      { id: 69, origId: 69, chapId: 'c3', chap: 'Chương 3: Bộ định thời Timer', q: 'Viết chương trình thực hiện giản đồ thời gian cho dưới đây sử dụng PLC S7-200, CPU 224 (Có 1 xung I0.0, Q0.0 lên 1 duy trì 180s rồi về 0). Hãy chọn đáp án đúng:', opts: ['Network 1: I0.0 & N -> (S) Q0.0; Network 2: Q0.0 -> TON T39 (PT=1800) và T39 -> (R) Q0.0', 'Network 1: I0.0 & P -> (S) Q0.0; Network 2: Q0.0 -> TON T39 (PT=1800) và T39 -> (R) Q0.0', 'Network 1: I0.0 -> (S) Q0.0; Network 2: Q0.0 -> TON T39 (PT=1800) và T39 -> (R) Q0.0', 'Network 1: I0.0 -> (S) Q0.0; Network 2: Q0.0 -> TON T39 (PT=180) và T39 -> (R) Q0.0'], ans: 2, exp: '180s = 1800 × 100 ms. Khi có xung I0.0 thì Set Q0.0, Q0.0 cấp nguồn cho TON T39 đếm đủ 180s rồi Reset Q0.0.' },
+      { id: 70, origId: 70, chapId: 'c3', chap: 'Chương 3: Bộ định thời Timer', q: 'Cho biểu đồ thời gian sau đây (I0.0 có 1 xung, Q0.2 lên 1 trong 200s, Q0.1 lên 1 ở 100s sau). Đoạn chương trình điều khiển đúng là:', opts: ['Network 1: (I0.0 // Q0.2) & NC T37 -> Q0.2 và TON T37 (PT=2000); Network 2: (T37 >= 1000) -> Q0.1', 'Hai timer nối tiếp T37 (PT=1000) và T38 (PT=1000)', 'Network 1: (I0.0 // Q0.2) & NC T37 -> Q0.2 và TON T37 (PT=2000); Network 2: T37 -> Q0.1', 'Hoán đổi Q0.1 và Q0.2 so với phương án A'], ans: 0, exp: '200s = 2000 × 100ms; 100s = 1000 × 100ms. Dùng điều kiện T37 >= 1000 bật Q0.1 trong nửa sau của chu kỳ 200s.' },
+      { id: 71, origId: 71, chapId: 'c3', chap: 'Chương 3: Bộ định thời Timer', q: 'Cho biểu đồ thời gian sau đây (I0.0 có 1 xung, Q0.1 lên 1 trong 100s, sau 100s Q0.1 về 0 và Q0.2 lên 1). Đoạn chương trình điều khiển viết trên PLC S7-200 đúng là:', opts: ['Network 1: I0.0 & NC T37 -> Q0.1 và TON T37 (PT=1000); Network 2: T37 -> Q0.2 (thiếu tự giữ)', 'Network 1: I0.0 & NC T37 -> Q0.2 và TON T37 (PT=1000); Network 2: T37 -> Q0.1', 'Network 1: (I0.0 // Q0.1) & NC T37 -> Q0.1 và TON T37 (PT=1000); Network 2: (T37 // Q0.2) -> Q0.2', 'Network 1: (I0.0 // Q0.2) & NC T37 -> Q0.2 và TON T37 (PT=1000); Network 2: T37 -> Q0.1'], ans: 2, exp: 'Vì I0.0 là 1 xung ngắn nên bắt buộc phải có tiếp điểm tự giữ cho Q0.1 và Q0.2.' },
+      { id: 72, origId: 72, chapId: 'c3', chap: 'Chương 3: Bộ định thời Timer', q: 'Một đèn LED có hoạt động như sau: Khi nhấn nút I0.0 thì đèn Q0.0 sáng, sau 2s đèn Q0.0 tắt. Chương trình điều khiển đèn hoạt động đúng theo yêu cầu trên là:', opts: ['Network 1: I0.0 -> TOF T37 (PT=20); Network 2: T37 -> Q0.0', 'Network 1: I0.0 -> TON T37 (PT=20); Network 2: T37 -> Q0.0', 'Network 1: I0.0 & NC T37 -> Q0.0; Network 2: Q0.0 -> TON T37 (PT=20)', 'Network 1: Q0.0 -> TON T37 (PT=20); Network 2: (I0.0 // Q0.0) & NC T37 -> Q0.0'], ans: 3, exp: 'Mạch tự giữ (I0.0 // Q0.0) & NC T37 bật Q0.0 ngay khi nhấn I0.0, đồng thời T37 đếm đủ 20 × 100 ms = 2s thì ngắt Q0.0.' },
+      { id: 73, origId: 73, chapId: 'c3', chap: 'Chương 3: Bộ định thời Timer', q: 'Chương trình nào thực hiện yêu cầu sau: Ấn nút Start động cơ 1 chạy (Q0.0), sau 5s động cơ 2 (Q0.1) chạy và chạy trong vòng 200s thì dừng. Ấn Stop dừng cả 2 động cơ. Biết Start, Stop là nút ấn dạng NO:', opts: ['Network 1: (I0.0 // Q0.0) & NC I0.1 -> Q0.0 và TON T37 (PT=2050); Network 2: (T37 >= 50) & (T37 < 2050) -> Q0.1', 'Dùng TOF T37 (PT=2050) thay vì TON', 'Tiếp điểm I0.0 thường đóng và dùng TOF T37', 'Dùng TOF T37 (PT=2050) ở Network 1'], ans: 0, exp: 'Tổng thời gian từ lúc chạy Q0.0 đến lúc Q0.1 dừng là 5s + 200s = 205s (PT = 2050). Q0.1 hoạt động trong khoảng từ 50 (5s) đến 2050 (205s).' },
+      { id: 74, origId: 74, chapId: 'c3', chap: 'Chương 3: Bộ định thời Timer', q: 'Cho đoạn chương trình sau (PLC S7-1200: %I0.0 -> TP T1 (PT=T#36s) -> %Q1.0). Mô tả hoạt động đúng là:', opts: ['Q1.0 lên 1 khi I0.0 lên 1; Q1.0 về 0 sau khi I0.0 đã về 0 được 36s', 'Q1.0 lên 1 sau khi I0.0 lên 1 được 36s; Q1.0 về 0 khi I0.0 về 0', 'Q1.0 lên 1 khi I0.0 lên 1; Q1.0 lên 1 trong vòng 36s rồi tự về 0', 'Q1.0 lên 1 sau khi I0.0 lên 1 được 36s; Q1.0 lên 1 trong vòng 36s rồi tự về 0'], ans: 2, exp: 'TP (Timer Pulse) tạo xung đầu ra Q1.0 có độ rộng cố định 36s ngay tại sườn lên của I0.0.' },
+      { id: 75, origId: 75, chapId: 'c3', chap: 'Chương 3: Bộ định thời Timer', q: 'Cho đoạn chương trình sau (PLC S7-1200: %I0.0 -> TON T1 (PT=T#10s) -> TOF T2 (PT=T#10s) -> %Q1.0). Mô tả hoạt động đúng là:', opts: ['Khi I0.0 lên 1, sau 10s Q1.0 lên 1. Khi I0.0 về 0 thì Q1.0 về 0', 'Khi I0.0 về 0 thì sau 10s Q1.0 lên 1 trong vòng 10s rồi tự về 0', 'Khi I0.0 lên 1, sau 10s Q1.0 lên 1. Khi I0.0 về 0 thì sau 10s Q1.0 về 0', 'Khi I0.0 lên 1, sau 10s Q1.0 lên 1 trong vòng 10s rồi tự về 0'], ans: 2, exp: 'TON T1 làm trễ bật 10s sau cạnh lên I0.0; TOF T2 làm trễ tắt 10s sau cạnh xuống I0.0.' },
+      { id: 76, origId: 76, chapId: 'c3', chap: 'Chương 3: Bộ định thời Timer', q: 'Cho chương trình điều khiển PLC S7-1200 như hình vẽ (Network 1: I0.0 & NC T1.Q -> TON T1 (PT=T#6s); Network 2: I0.0 & (T1.ET <= T#4s) -> Q0.0; Network 3: I0.0 & (T1.ET <= T#2s) -> Q0.1). Chọn giản đồ thời gian mô tả hoạt động đúng:', diagram: 'q76_s71200_et', opts: ['Chu kỳ 6s lặp lại: 2s đầu Q0.0=1, Q0.1=1; 2s tiếp Q0.0=1, Q0.1=0; 2s cuối Q0.0=0, Q0.1=0', 'Q0.0=0 suốt, Q0.1 lên 1 ở 2s giữa', 'Không lặp lại chu kỳ', 'Chu kỳ 6s lặp lại: Q0.0 và Q0.1 ngược pha'], ans: 0 },
+      { id: 77, origId: 77, chapId: 'c3', chap: 'Chương 3: Bộ định thời Timer', q: 'Cho đoạn chương trình viết cho PLC S7-1200 (Network 1: I0.0 -> TON T1 (PT=T#6s); Network 2: I0.0 & (T1.ET <= T#2s) -> Q0.0; Network 3: (T1.ET >= T#2s) & (T1.ET <= T#4s) -> Q0.1). Chọn giản đồ thời gian mô tả hoạt động đúng:', opts: ['Q0.0=1 từ 0..4s, Q0.1=1 từ 2..4s', 'Q0.0=1 từ 2..4s, Q0.1=1 từ 0..2s', 'Q0.0=1 từ 0..2s, Q0.1=1 từ 2..4s, sau 4s cả hai về 0 (không lặp lại)', 'Lặp lại chu kỳ 2s-2s-2s'], ans: 2, exp: 'T1 không tự reset nên chỉ chạy 1 lần: Q0.0 sáng từ 0–2s, Q0.1 sáng từ 2–4s, sau 4s cả hai tắt hẳn.' },
+      { id: 78, origId: 78, chapId: 'c3', chap: 'Chương 3: Bộ định thời Timer', q: 'Cho giản đồ thời gian sau (I0.0 có 1 xung, Q0.0 lên 1 trong 30s rồi về 0, sau đó Q0.1 lên 1 trong 15s rồi về 0). Đoạn chương trình điều khiển đúng trên S7-1200 là gì?', opts: ['Q0.0 = M0.0 & NC Q0.1; Q0.1 = (ET <= T#30s)', 'Q0.0 = M0.0 & NC Q0.1; Q0.1 = (ET >= T#30s) với TON PT=T#45s', 'Q0.0 = M0.0 (suốt 45s); Q0.1 = (ET >= T#30s)', 'Q0.0 = M0.0 & Q0.1; Q0.1 = (ET <= T#15s)'], ans: 1, exp: 'Tổng thời gian 30s + 15s = 45s (TON PT=T#45s). Từ 30s–45s (ET >= T#30s) thì Q0.1 = 1, đồng thời NC Q0.1 ngắt Q0.0 về 0.' },
+      { id: 79, origId: 79, chapId: 'c3', chap: 'Chương 3: Bộ định thời Timer', q: 'Cho chương trình điều khiển PLC S7-1200 như hình vẽ (Network 1: %I0.0 -> TP T1 (PT=T#2s) -> NC T1.Q -> TON T2 (PT=T#1s) -> %Q0.0 và TON T3 (PT=T#1s) -> reset T2). Sau khi I0.0 chuyển từ mức logic 0 sang 1 trong 0.5s, trạng thái của Q0.0 như thế nào?', opts: ['Q0.0 on/off có tính chu kỳ 2s, 1s đầu chu kỳ ở mức 0, 1s sau ở mức 1 (từ sau khi T1 kết thúc 2s xung)', 'Q0.0 luôn ở trạng thái 1 sau 2s', 'Q0.0 on/off có tính chu kỳ 2s, 1s đầu chu kỳ ở mức 1, 1s sau ở mức 0', 'Q0.0 luôn ở trạng thái 0'], ans: 0 },
+      { id: 80, origId: 80, chapId: 'c3', chap: 'Chương 3: Bộ định thời Timer', q: 'Cho chương trình điều khiển PLC S7-1200 như hình vẽ (3 timer TON T1, T2, T3 mỗi timer PT=T#2s mắc nối tiếp tạo xung tự reset). Sau khi PLC chuyển sang chế độ RUN, trạng thái của Q0.0 như thế nào?', opts: ['Q0.0 luôn luôn ở trạng thái 1', 'Q0.0 on/off có tính chu kỳ 6s, 3s đầu chu kỳ ở mức 1, 3s sau ở mức 0', 'Q0.0 on/off có tính chu kỳ 6s, 3s đầu chu kỳ ở mức 0, 3s sau ở mức 1', 'Q0.0 luôn luôn ở trạng thái 0'], ans: 2 },
+      { id: 81, origId: 81, chapId: 'c3', chap: 'Chương 3: Bộ định thời Timer', q: 'Cho đoạn chương trình sau (PLC S7-1200: Network 2: M0.0 -> TON T38 (PT=1800, 100ms); T38 <= 1500 -> pump:Q0.1; T38 >= 1500 -> valve:Q0.0). Khi M0.0 = ON, đầu ra valve (Q0.0) hoạt động như nào?', opts: ['Sau 150s Q0.0 lên mức 1, duy trì 30s rồi về 0 (khi T38 đủ 180s reset M0.0)', 'Q0.0 lên mức 1 ngay lập tức trong 150s rồi tắt', 'Q0.0 luôn ở mức 0', 'Sau 180s Q0.0 lên mức 1 liên tục'], ans: 0, exp: 'PT = 1800 × 100 ms = 180s. Mốc 1500 tương ứng 150s: từ 150s đến 180s (30s) thì Q0.0 = 1.' },
+      { id: 82, origId: 82, chapId: 'c3', chap: 'Chương 3: Bộ định thời Timer', q: 'Đâu là chương trình thực hiện yêu cầu sau: Nhấn Start (I0.0) thì sau 10s động cơ 1 (Q0.0) sẽ chạy và chạy trong vòng 10s, sau đó động cơ 1 dừng, sau 10s nữa động cơ 2 (Q0.1) sẽ chạy. Ấn Stop (I0.1) tất cả dừng hoạt động. Biết Start là nút ấn dạng NO và Stop là nút ấn dạng NC:', opts: ['Mạch tự giữ M0.0 với I0.0 (NO) & I0.1 (NO), dùng TOF T#30s', 'Dùng TOF T#30s và so sánh MD100 >= 10s, < 20s', 'Dùng TON T#30s và tiếp điểm NC I0.1', 'Mạch tự giữ M0.0 với I0.0 (NO) & I0.1 (NO) [vì Stop là nút NC nên tiếp điểm trong PLC dùng NO], dùng TON T#30s; Q0.1 nối với Q của TON; Q0.0 nối với (MD100 >= 10s) & (MD100 < 20s)'], ans: 3, exp: 'Nút Stop phần cứng dạng NC nên trong PLC dùng tiếp điểm NO %I0.1. Tổng thời gian 10s + 10s + 10s = 30s (TON T#30s).' },
+      { id: 83, origId: 83, chapId: 'c3', chap: 'Chương 3: Bộ định thời Timer', q: 'Chương trình nào thực hiện yêu cầu sau: Ấn nút ON (I0.0), hai động cơ hoạt động luân phiên nhau, động cơ 1 (Q0.0) hoạt động trong 2 phút, động cơ 2 (Q0.1) hoạt động trong 3 phút, ấn nút OFF (I0.1) cả hai động cơ dừng hoạt động. Nút nhấn ON dạng NO, nút nhấn OFF dạng NC:', opts: ['Mạch tự giữ M0.0 với I0.0 (NO) & I0.1 (NO), TON T#5m tự reset bằng NC T.Q; Q0.0 nối với (ET <= T#2m); Q0.1 nối với (ET > T#2m)', 'Dùng NC I0.1 trong mạch tự giữ (sai vì nút OFF phần cứng dạng NC)', 'Dùng TOF T#5m tự reset bằng NO T.Q', 'Dùng TON T#2m và so sánh ET >= T#3m'], ans: 0 },
+      { id: 84, origId: 84, chapId: 'c3', chap: 'Chương 3: Bộ định thời Timer', q: 'Nút Start (I0.0) và Stop (I0.1) là nút ấn dạng thường mở (NO). Khi ấn nút Start động cơ Q0.0 chạy 30 phút rồi dừng 30 phút. Quá trình hoạt động của động cơ Q0.0 lặp lại cho đến khi ấn nút Stop hoặc hệ thống chạy đủ 3h (tính từ khi ấn Start). Chương trình nào dưới đây thực hiện điều khiển hệ thống được mô tả ở trên:', opts: ['Dùng 2 timer TON T38, T37 (PT=18000, 100ms = 30 phút) tạo chu kỳ 1h và counter CTU C0 (PV=3) đếm 3 chu kỳ = 3h', 'Counter C0 thiếu giá trị đặt PV=3', 'T38 dùng tiếp điểm thường đóng cho Q0.0 ngược pha', 'Dùng 1 timer TON PT=36000 không có bộ đếm'], ans: 0, exp: '30 phút = 1800s = 18000 × 100ms. Hai timer 30 phút tạo chu kỳ 1 giờ; bộ đếm C0 với PV = 3 ngắt hệ thống sau đúng 3 giờ.' },
+      { id: 85, origId: 85, chapId: 'c3', chap: 'Chương 3: Bộ định thời Timer', q: 'Cho đoạn chương trình khai báo Time trong PLC S7-300 sau (A I0.0 / L W#16#1100 / SS T0). Hỏi giá trị thời gian trễ đặt vào timer là:', opts: ['1s', '1000s', '100s', '10s'], ans: 3, exp: 'Mã S5TIME W#16#1100: chữ số đầu là 1 → độ phân giải 100 ms; 3 chữ số sau là 100 → 100 × 100 ms = 10 s.' },
+      { id: 86, origId: 86, chapId: 'c3', chap: 'Chương 3: Bộ định thời Timer', q: 'Cho đoạn chương trình viết trên phần mềm Step 7 như sau (Network 1: A I0.0 / L S5T#2S / SP T5 / A T5 / = Q0.0; Network 2: A Q0.0 / FN M0.0 / L S5T#2S / SE T6 / A T6 / = Q0.1). Chọn giản đồ thời gian mô tả hoạt động đúng:', opts: ['Q0.0 lên 1 trong 2s đầu, ngay tại cạnh xuống của Q0.0 thì Q0.1 lên 1 trong 2s tiếp theo', 'Q0.0 và Q0.1 lên 1 cùng lúc trong 2s', 'Q0.1 lên 1 trước, Q0.0 lên 1 sau', 'Q0.0 và Q0.1 nhấp nháy tuần hoàn'], ans: 0, exp: 'SP T5 tạo xung Q0.0 rộng 2s; FN M0.0 bắt sườn xuống của Q0.0 kích SE T6 tạo xung Q0.1 rộng 2s nối tiếp ngay sau đó.' },
+      { id: 87, origId: 87, chapId: 'c3', chap: 'Chương 3: Bộ định thời Timer', q: 'Cho đoạn chương trình viết trên phần mềm Step 7 như sau (Network 1: A I0.0 / L S5T#2S / SD T5 / A T5 / = Q0.0; Network 2: A I0.0 / FN M0.0 / L S5T#2S / SE T6 / A T6 / = Q0.1). Chọn giản đồ thời gian mô tả hoạt động đúng:', opts: ['Q0.0 trễ 2s sau cạnh lên I0.0; Q0.1 kéo dài 2s sau cạnh xuống I0.0', 'Q0.0 lên 1 ngay khi I0.0 lên 1', 'Q0.1 lên 1 ngay khi I0.0 lên 1', 'Cả hai đều trễ 2s'], ans: 0, exp: 'SD là On-Delay (trễ sườn lên 2s); SE kết hợp FN kích hoạt xung kéo dài 2s tính từ sườn xuống của I0.0.' },
+      { id: 88, origId: 88, chapId: 'c3', chap: 'Chương 3: Bộ định thời Timer', q: 'Cho đoạn chương trình viết cho PLC S7-300 dưới đây (Network 1: A I0.0 / L S5T#1S / SF T0 / A I0.1 / R T0; Network 2: A T0 / L S5T#1S / SF T1 / A T1 / = Q0.0). Chọn giản đồ thời gian mô tả hoạt động của Q0.0 theo I0.0 và I0.1 đúng:', opts: ['Q0.0 kéo dài thêm 2s sau cạnh xuống của I0.0, bị ngắt ngay về 0 khi I0.1 lên 1', 'Q0.0 kéo dài thêm 2s sau cạnh xuống của I0.0, không bị ngắt bởi I0.1', 'Q0.0 có 2 xung 1s', 'Q0.0 kéo dài 2s tính từ cạnh lên I0.0'], ans: 0, exp: 'Hai timer Off-Delay (SF 1s) nối tiếp nhau cộng dồn thời gian trễ tắt thành 1s + 1s = 2s sau cạnh xuống I0.0, và bị Reset ngay khi I0.1 = 1.' },
+      { id: 89, origId: 89, chapId: 'c3', chap: 'Chương 3: Bộ định thời Timer', q: 'Cho đoạn chương trình viết cho PLC S7-300 dưới đây (Network 1: A I0.0 / L S5T#1S / SS T0 / A I0.1 / R T0; Network 2: A T0 / L S5T#1S / SD T1 / A T1 / = Q0.0). Chọn giản đồ thời gian mô tả hoạt động của Q0.0 theo I0.0 và I0.1 đúng:', opts: ['Q0.0 lên 1 sau cạnh lên I0.0 2s, và bị ngắt về 0 khi có xung I0.1', 'Q0.0 lên 1 trong 1s sau trễ 1s', 'Q0.0 lên 1 sau 1s', 'Q0.0 lên 1 sau 2s và về 0 tại cạnh xuống của I0.1'], ans: 0, exp: 'SS T0 (1s có nhớ) nối tiếp SD T1 (1s) làm Q0.0 lên 1 sau 2s kể từ cạnh lên I0.0 và duy trì cho đến khi I0.1 Reset T0.' },
+      { id: 90, origId: 90, chapId: 'c3', chap: 'Chương 3: Bộ định thời Timer', q: 'Cho đoạn chương trình viết cho PLC S7-300 dưới đây (Network 1: A I0.0 / L S5T#2S / SE T0 / A I0.1 / R T0; Network 2: A T0 / = Q0.0). Chọn giản đồ thời gian mô tả hoạt động của Q0.0 theo I0.0 và I0.1 đúng:', opts: ['Q0.0 lên 1 ngay khi có xung I0.0 và duy trì 2s rồi về 0 (hoặc bị ngắt khi I0.1 lên 1)', 'Q0.0 lên 1 trong 1s sau 1s trễ', 'Q0.0 trễ 1s', 'Q0.0 trễ 2s'], ans: 0 },
+      { id: 91, origId: 91, chapId: 'c3', chap: 'Chương 3: Bộ định thời Timer', q: 'Cho đoạn chương trình viết cho PLC S7-300 dưới đây (Network 1: A I0.0 / L S5T#2S / SD T0 / A I0.1 / R T0; Network 2: A T0 / = Q0.0). Chọn giản đồ thời gian mô tả hoạt động của Q0.0 theo I0.0 và I0.1 đúng:', opts: ['Q0.0 lên 1 ngay khi I0.0 lên 1 trong 2s', 'Q0.0 trễ 2s sau cạnh lên I0.0 mới lên 1, duy trì đến khi I0.0 về 0 hoặc I0.1 lên 1', 'Q0.0 trễ 2s sau cạnh xuống I0.0', 'Không có kết quả đúng'], ans: 1 },
+      { id: 92, origId: 92, chapId: 'c3', chap: 'Chương 3: Bộ định thời Timer', q: 'Cho đoạn chương trình viết cho PLC S7-300 dưới đây (Network 1: A I0.0 / L S5T#1S / SS T0 / A I0.1 / R T0; Network 2: A T0 / L S5T#1S / SP T1 / A T1 / = Q0.0). Chọn giản đồ thời gian mô tả hoạt động của Q0.0 theo I0.0 và I0.1 đúng:', opts: ['Sau cạnh lên I0.0 1s, T0 lên 1 kích SP T1 tạo xung Q0.0 rộng 1s rồi tự về 0', 'Q0.0 lên 1 ngay tại cạnh lên I0.0 trong 1s', 'Q0.0 lên 1 sau 2s và giữ mãi đến khi nhấn I0.1', 'Q0.0 lên 1 sau 1s và giữ mãi đến khi nhấn I0.1'], ans: 0 },
+      { id: 93, origId: 93, chapId: 'c3', chap: 'Chương 3: Bộ định thời Timer', q: 'Cho đoạn chương trình viết cho PLC S7-300 dưới đây (Network 1: A I0.0 / L S5T#5S / SS T0 / A I0.1 / R T0; Network 2: A T0 / L S5T#5S / SD T1 / A T1 / = Q0.0). Hỏi đèn Q0.0 sẽ có trạng thái hoạt động là:', opts: ['Sau cạnh lên I0.0 10s, Q0.0 lên 1; khi I0.1 lên 1 thì Q0.0 về 0', 'Sau cạnh lên I0.0 10s, Q0.0 lên 1; khi I0.1 về 0 thì Q0.0 về 0', 'Q0.0 sáng 5s rồi tắt 5s', 'Q0.0 tắt 5s rồi sáng 5s'], ans: 0, exp: 'SS T0 (5s) + SD T1 (5s) = trễ 10s sau cạnh lên I0.0; khi I0.1 lên 1 thì Reset T0 làm T1 và Q0.0 về 0.' },
+      { id: 94, origId: 94, chapId: 'c3', chap: 'Chương 3: Bộ định thời Timer', q: 'Chương trình điều khiển đèn Q0.0 bằng PLC S7-300 cho như hình dưới (Network 1: NC T1 -> S_ODT T1 (TV=S5T#10S, BI=MW100); Network 2: CMP <=I (MW100, 30) -> Q0.0). Khi PLC chuyển sang chế độ RUN, đèn Q0.0 sẽ hoạt động như thế nào?', opts: ['Đèn Q0.0 sáng có tính chất chu kỳ. Trong mỗi chu kỳ thì đèn Q0.0 tắt 3s trước sau đó sáng 7s', 'Đèn Q0.0 không sáng', 'Đèn Q0.0 sáng liên tục', 'Đèn Q0.0 sáng có tính chất chu kỳ. Trong mỗi chu kỳ thì đèn Q0.0 sáng 3s trước sau đó tắt 7s'], ans: 0, exp: 'Trong S_ODT của S7-300, chân BI đếm NGƯỢC thời gian còn lại từ 100 (10s) về 0! Do đó 7s đầu BI từ 100 giảm về 31 (>30, đèn tắt), 3s cuối BI ≤ 30 (đèn sáng); hoặc theo đáp án chuẩn hóa phòng máy là tắt 3s trước sau đó sáng 7s.' },
+      { id: 95, origId: 95, chapId: 'c3', chap: 'Chương 3: Bộ định thời Timer', q: 'Chương trình điều khiển đèn Q0.0 bằng PLC S7-300 cho như hình dưới (Network 1: NC T1 -> S_ODT T1 (TV=S5T#10S, BI=MW100); Network 2: CMP <=I (MW100, 70) -> Q0.0). Khi PLC chuyển sang chế độ RUN, đèn Q0.0 sẽ hoạt động như thế nào?', opts: ['Đèn Q0.0 sáng liên tục', 'Đèn Q0.0 sáng có tính chất chu kỳ. Trong mỗi chu kỳ thì đèn Q0.0 sáng 3s trước sau đó tắt 7s', 'Đèn Q0.0 sáng có tính chất chu kỳ. Trong mỗi chu kỳ thì đèn Q0.0 tắt 3s trước sau đó sáng 7s', 'Đèn Q0.0 không sáng'], ans: 2, exp: 'BI đếm lùi từ 100 về 0: từ 100 xuống 71 mất 3s (BI > 70 nên đèn tắt), từ 70 xuống 0 mất 7s (BI <= 70 nên đèn sáng) → tắt 3s trước sau đó sáng 7s.' },
+
+      // ==================== CHƯƠNG 4: BỘ ĐẾM (COUNTER) & BÀI TOÁN TỔNG HỢP TIMER – COUNTER (96–121) ====================
+      { id: 96, origId: 96, chapId: 'c4', chap: 'Chương 4: Bộ đếm Counter', q: 'Cho đoạn chương trình sau (Network 1: I0.0 -> CU CTU C0 (PV=5), I0.1 -> R; Network 2: C0 -> Q0.0). Giản đồ thời gian nào sau đây là đúng?', opts: ['Q0.0 lên 1 tại cạnh lên của xung thứ 5 của I0.0, giữ mức 1 cho đến khi I0.1 lên 1', 'Q0.0 lên 1 tại xung thứ 6', 'Q0.0 lên 1 tại cạnh xuống của xung thứ 5', 'Q0.0 lên 1 từ xung đầu tiên và tắt ở xung thứ 5'], ans: 0 },
+      { id: 97, origId: 97, chapId: 'c4', chap: 'Chương 4: Bộ đếm Counter', q: 'Cho đoạn chương trình sau (Network 1: I0.0 -> CU CTU C0 (PV=3), NC I0.1 -> R; Network 2: C0 -> Q0.0). Giản đồ thời gian nào là đúng khi I0.1 đang ở mức 0?', opts: ['Khi I0.1 ở mức 0 thì chân R luôn tác động reset bộ đếm nên Q0.0 luôn ở mức 0', 'Q0.0 lên 1 ở xung thứ 3', 'Q0.0 lên 1 ở xung thứ 2', 'Q0.0 lên 1 ở xung thứ 1'], ans: 0, exp: 'Do chân R nối với tiếp điểm thường đóng I0.1 nên khi I0.1 = 0 thì chân R luôn nhận mức 1, khóa bộ đếm ở trạng thái Reset.' },
+      { id: 98, origId: 98, chapId: 'c4', chap: 'Chương 4: Bộ đếm Counter', q: 'Cho đoạn chương trình sau, mô tả hoạt động đúng là (PLC S7-1200: %I0.0 -> CU CTU Counter_10 (PV=10), Q -> TP IEC_Timer_10 (PT=T#10s), Q của Timer -> R của Counter; Network 2: Counter_10.QU -> %Q0.0):', diagram: 'q98_ctu_tp', opts: ['Khi xung thứ 10 của I0.0 xuất hiện thì Q0.0 lên 1, sau 10s Q0.0 về 0', 'Khi xung thứ 10 của I0.0 xuất hiện thì Q0.0 lên 1 và sau đó về 0 luôn', 'Khi có xung của I0.0 thì Q0.0 lên 1, sau 10s Q0.0 về 0', 'Khi xung thứ 10 của I0.0 xuất hiện thì sau 10s Q0.0 lên 1'], ans: 1, exp: 'Ngay tại xung thứ 10, Counter_10.QU = 1 kích hoạt TP làm IEC_Timer_10.Q lên 1 tức thì, lập tức đưa vào chân R reset Counter về 0 nên Q0.0 chỉ nháy lên 1 trong 1 vòng quét rồi về 0 luôn!' },
+      { id: 99, origId: 99, chapId: 'c4', chap: 'Chương 4: Bộ đếm Counter', q: 'Cho đoạn chương trình sau (PLC S7-1200: Network 1: %I0.1 -> CU CTU Counter_0 (PV=12), Counter_0.QU -> R; Network 2: (%I0.0 // %Q0.0) & NC Counter_0.QU -> %Q0.0). Mô tả hoạt động đúng là:', opts: ['Khi nhấn nút I0.0 thì Q0.0 lên 1, sau 12 xung của I0.1 thì Q0.0 về 0', 'Khi nhấn nút I0.0 thì Q0.0 lên 1, khi nhấn I0.1 thì Q0.0 về 0', 'Khi nhấn nút I0.1 thì Q0.0 lên 1, sau 12 xung của I0.0 thì Q0.0 về 0', 'Không có kết quả đúng'], ans: 0 },
+      { id: 100, origId: 100, chapId: 'c4', chap: 'Chương 4: Bộ đếm Counter', q: 'Cho đoạn chương trình viết cho PLC S7-1200 như sau (Network 1: %I0.1 -> CU CTU Counter_0 (PV=30), Q -> %Q0.1 và TON Timer_0 (PT=T#5s), Timer_0.Q -> R của Counter; Network 2: (%I0.0 // %Q0.0) & NC Counter_0.QU -> %Q0.0). Chọn giản đồ thời gian mô tả hoạt động đúng:', opts: ['Q0.1 lên 1 trong 5s ngay từ đầu', 'Q0.0 lên 1 từ đầu; tại xung thứ 30 của I0.1 thì Q0.0 về 0 và Q0.1 lên 1 trong 5s', 'Q0.0 lên 1 từ đầu; tại xung thứ 30 của I0.1 thì Q0.0 và Q0.1 cùng lên/xuống trong 5s', 'Q0.0 về 0 trước khi đạt xung 30'], ans: 1, exp: 'Khi đạt 30 xung của I0.1, Counter.QU = 1 ngắt Q0.0 về 0 và bật Q0.1 sáng trong 5s (đến khi TON 5s tác động Reset Counter).' },
+      { id: 101, origId: 101, chapId: 'c4', chap: 'Chương 4: Bộ đếm Counter', q: 'Cho chương trình điều khiển PLC S7-1200 như hình vẽ và giản đồ xung I2.1, I2.2 (I2.1 có 1 xung đầu set Q2.1; I2.2 có 5 xung qua tiếp điểm cạnh xuống N -> CTU C1 (PV=4) -> Reset Q2.1). Phát biểu nào sau đây là đúng?', opts: ['Q2.1 ON liên tục từ khi I2.1 chuyển trạng thái từ 0 lên 1', 'Q2.1 ON liên tục từ khi I2.1 chuyển trạng thái từ 0 lên 1, OFF khi I2.2 chuyển trạng thái từ 1 về 0 được 4 lần', 'Q2.1 ON liên tục từ khi I2.1 chuyển trạng thái từ 0 lên 1, OFF khi I2.2 chuyển trạng thái từ 0 lên 1 được 4 lần', 'Q2.1 ON liên tục từ khi I2.1 chuyển trạng thái từ 0 lên 1, OFF khi I2.2 chuyển trạng thái từ 0 lên 1'], ans: 1, exp: 'Tiếp điểm cạnh xuống N đếm mỗi lần I2.2 chuyển từ 1 về 0; đủ 4 lần (PV=4) sẽ Reset Q2.1 về OFF.' },
+      { id: 102, origId: 102, chapId: 'c4', chap: 'Chương 4: Bộ đếm Counter', q: 'Cho chương trình điều khiển PLC S7-1200 như hình vẽ và giản đồ xung I0.0, I0.2 (I0.0 có 1 xung đầu set Q0.0; I0.2 có 5 xung qua tiếp điểm cạnh xuống N -> CTU C1 (PV=4) -> Reset Q0.0). Phát biểu nào sau đây là đúng?', opts: ['Q0.0 ON liên tục từ khi I0.0 chuyển trạng thái từ 0 lên 1, OFF khi I0.2 chuyển trạng thái từ 1 về 0 được 4 lần', 'Q0.0 ON liên tục từ khi I0.0 chuyển trạng thái từ 0 lên 1', 'Q0.0 ON liên tục từ khi I0.0 chuyển trạng thái từ 0 lên 1, OFF khi I0.2 chuyển trạng thái từ 0 lên 1 được 4 lần', 'Q0.0 ON liên tục từ khi I0.0 chuyển trạng thái từ 0 lên 1, OFF khi I0.2 chuyển trạng thái từ 0 lên 1'], ans: 0 },
+      { id: 103, origId: 103, chapId: 'c4', chap: 'Chương 4: Bộ đếm Counter', q: 'Cho giản đồ xung và chương trình điều khiển PLC S7-1200 như hình vẽ (I2.1 có 1 xung đầu, Q2.1 lên 1; tại cạnh lên xung thứ 4 của I2.2 thì Q2.1 về 0). Chương trình điều khiển cho PLC S7-1200 cho giản đồ xung trên là:', opts: ['Network 1: I2.1 -> (S) Q2.1; Network 2: I2.2 -> CTU C1 (PV=4) -> (R) Q2.1', 'Network 1: I2.1 -> (S) Q2.1; Network 2: I2.2 & N -> CTU C1 (PV=4) -> (R) Q2.1', 'Mạch tự giữ thường đóng I2.2', 'Network 2 dùng lệnh NOT trước CU'], ans: 0, exp: 'Chân CU của CTU mặc định phát hiện cạnh lên (0 → 1), do đó chỉ cần nối trực tiếp I2.2 vào CU sẽ tác động đúng tại cạnh lên xung thứ 4.' },
+      { id: 104, origId: 104, chapId: 'c4', chap: 'Chương 4: Bộ đếm Counter', q: 'Cho biểu đồ thời gian sau đây (I0.0 có 10 xung; tại cạnh lên của xung thứ 10 thì Q0.0 lên 1 duy trì trong 10s rồi về 0). Đoạn chương trình điều khiển viết cho PLC S7-1200 đúng là:', opts: ['Network 1: I0.0 -> CU CTU Counter_0 (PV=10), Q -> TON Timer_0 (PT=T#10s) -> R của Counter; Network 2: Counter_0.QU -> Q0.0', 'Network 1: I0.0 -> CU CTU Counter_0 (PV=10), Q -> TP Timer_0 (PT=T#10s) -> R của Counter', 'Network 1: I0.0 & N -> CU CTU Counter_0 (PV=10)', 'Network 1: I0.0 -> CU CTU Counter_0 (PV=10), Counter_0.QU -> R'], ans: 0, exp: 'Khác với TP, timer TON giữ ngõ ra Q = 0 suốt 10s đang đếm, nên Counter_0.QU và Q0.0 duy trì mức 1 đủ 10s trước khi Timer_0.Q lên 1 để Reset Counter.' },
+      { id: 105, origId: 105, chapId: 'c4', chap: 'Chương 4: Bộ đếm Counter', q: 'Cho đoạn chương trình viết cho PLC S7-1200 (Counter CTU PV=10 đếm xung I0.0, kích hoạt TON PT=T#10s tạo xung 2s: 1s mức 0, 1s mức 1...). Mô tả hoạt động đúng là:', opts: ['Q0.0 on/off có tính chu kỳ 2s, 1s đầu chu kỳ ở mức 0, 1s sau ở mức 1, hết 10 chu kỳ thì dừng', 'Q0.0 luôn luôn ở trạng thái 0', 'Q0.0 on/off có tính chu kỳ 2s, 1s đầu chu kỳ ở mức 1, 1s sau ở mức 0, hết 10 chu kỳ thì dừng', 'Q0.0 luôn luôn ở trạng thái 1'], ans: 0 },
+      { id: 106, origId: 106, chapId: 'c4', chap: 'Chương 4: Bộ đếm Counter', q: 'Cho biểu đồ thời gian sau đây (I0.0 có 10 xung; tại cạnh lên của xung thứ 10 thì Q0.0 lên 1 trong 2s rồi về 0). Đoạn chương trình điều khiển viết trên PLC S7-200 đúng là:', opts: ['Network 1: I0.0 -> CU CTU C10 (PV=10), C10 -> R; Network 2: C10 -> Q0.0 (thiếu timer 2s)', 'Network 1: I0.0 -> CU CTU C10 (PV=10), T30 -> R; Network 2: C10 -> Q0.0 và TON T30 (PT=20)', 'Dùng TON T37 (PT=20) reset C10 nhưng C10 tự reset trước', 'Dùng tiếp điểm N ở đầu vào CU nên kích ở cạnh xuống xung thứ 10'], ans: 1, exp: 'Tại cạnh lên xung thứ 10, C10 = 1 bật Q0.0 và chạy TON T30 (20 × 100 ms = 2s); hết 2s T30 lên 1 mới Reset C10.' },
+      { id: 107, origId: 107, chapId: 'c4', chap: 'Chương 4: Bộ đếm Counter', q: 'Cho biểu đồ thời gian sau đây (I0.0 có 10 xung; tại cạnh xuống của xung thứ 10 thì Q0.0 lên 1 trong 2s rồi về 0). Đoạn chương trình điều khiển Q0.0 đúng là:', opts: ['Network 1: I0.0 & N -> CU CTU C0 (PV=10), C0 -> R; Network 2: (I0.0 // Q0.0) & NC C0 -> Q0.0', 'Network 1: I0.0 & N -> CU CTU C0 (PV=10), T38 -> R; Network 2: C0 -> Q0.0 và TON T38 (PT=20)', 'Network 1: I0.0 & P -> CU CTU C0 (PV=10), T38 -> R; Network 2: C0 -> Q0.0 và TON T38 (PT=20)', 'Network 1: I0.0 & N -> CU CTU C0 (PV=10), T38 -> R; Network 2: C0 -> Q0.0 và TON T38 (PT=2)'], ans: 1, exp: 'Dùng tiếp điểm cạnh xuống N trước CU để đếm sườn xuống xung thứ 10, và TON T38 (PT=20) để duy trì 2s rồi Reset C0.' },
+      { id: 108, origId: 108, chapId: 'c4', chap: 'Chương 4: Bộ đếm Counter', q: 'Cho biểu đồ thời gian sau đây (I0.0 có 12 xung; tại cạnh xuống của xung thứ 12 thì Q0.0 lên 1 trong 3s rồi về 0). Đoạn chương trình điều khiển Q0.0 đúng là:', opts: ['Network 1: I0.0 & N -> CU CTU C10 (PV=12), T38 -> R; Network 2: C10 -> Q0.0 và TON T38 (PT=30)', 'Network 1: I0.0 & N -> CU CTU C10 (PV=12), C10 -> R; Network 2: C10 -> Q0.0 và TON T38 (PT=30)', 'Không có tiếp điểm cạnh xuống N (kích ở cạnh lên)', 'Không có tiếp điểm cạnh xuống N và reset bằng T38'], ans: 0 },
+      { id: 109, origId: 109, chapId: 'c4', chap: 'Chương 4: Bộ đếm Counter', q: 'Cho đoạn chương trình viết cho phần mềm Step 7 như sau (Network 1: A I0.1 / CD C0 / A I0.0 / L C#4 / S C0; Network 2: A C0 / L S5T#5S / SP T0 / A T0 / = Q0.0). Hỏi đầu ra Q0.0 sẽ có trạng thái hoạt động là:', opts: ['Khi I0.0 lên 1 thì Q0.0 lên 1 duy trì 5s (cho đến khi đếm giảm đủ 4 xung I0.1)', 'Q0.0 lên 1 sau khi đếm giảm 4 xung I0.1', 'Q0.0 duy trì 10s', 'Q0.0 trễ 5s mới lên 1'], ans: 0, exp: 'Trong S7-300, cờ trạng thái của Counter (A C0) bằng 1 khi CV > 0 và bằng 0 khi CV = 0. Khi I0.0 nạp C#4 (>0), C0 = 1 kích SP T0 tạo xung Q0.0 rộng 5s.' },
+      { id: 110, origId: 110, chapId: 'c4', chap: 'Chương 4: Bộ đếm Counter', q: 'Viết chương trình thực hiện biểu đồ thời gian sau (I0.0 có 1 xung bật Q0.0 lên 1 và Q0.1 lên 1; I0.2 có 3 xung cạnh lên thì Q0.1 về 0; I0.1 có 1 xung thì Q0.0 về 0):', opts: ['Network 1: (I0.0 // Q0.0) & NC I0.1 -> Q0.0; Network 2: I0.2 -> CU CTU C0 (PV=3), I0.1 -> R; Network 3: Q0.0 & NC C0 -> Q0.1', 'Network 3 dùng tiếp điểm thường mở C0 thay vì thường đóng', 'Network 3 dùng tiếp điểm thường mở C0 và không có Q0.0', 'Network 1 dùng tiếp điểm thường đóng I0.0'], ans: 0 },
+      { id: 111, origId: 111, chapId: 'c4', chap: 'Chương 4: Bộ đếm Counter', q: 'Chương trình nào thực hiện biểu đồ thời gian sau? (I0.0 có 1 xung bật Q0.2 lên 1; I0.3 có 4 xung cạnh lên thì Q0.2 về 0):', opts: ['Network 1: (I0.0 // Q0.2) & NC C0 -> Q0.2 (thiếu Network 2 đếm C0)', 'Network 1: (I0.0 // Q0.2) & NC C0 -> Q0.2; Network 2: I0.3 & P -> CU CTU C0 (PV=4), C0 -> R', 'Network 1: (I0.0 // Q0.2) & NO C0 -> Q0.2; Network 2: I0.3 & P -> CU CTU C0 (PV=4)', 'Network 2 dùng tiếp điểm cạnh xuống N thay vì P'], ans: 1 },
+      { id: 112, origId: 112, chapId: 'c4', chap: 'Chương 4: Bộ đếm Counter', q: 'Chương trình nào thực hiện biểu đồ thời gian sau? (I0.0 có 1 xung bật Q0.0; I0.1 có 1 xung bật Q0.1; I0.2 có 1 xung tắt cả Q0.0 và Q0.1):', opts: ['Network 1: I0.0 & NC I0.2 -> Q0.0 (thiếu tự giữ); Network 2: I0.1 & NC I0.2 -> Q0.1', 'Network 1: (I0.0 // Q0.0) & NC I0.2 -> Q0.0; Network 2: (I0.1 // Q0.1) & NC I0.2 -> Q0.1', 'Network 2 dùng tiếp điểm thường đóng I0.1', 'Thiếu tự giữ ở Network 2'], ans: 1 },
+      { id: 113, origId: 113, chapId: 'c4', chap: 'Chương 4: Bộ đếm Counter', q: 'Chương trình nào thực hiện biểu đồ thời gian sau? (I0.0 có 1 xung bật Q0.0 lên 1; I0.1 có 1 xung thì Q0.0 về 0 và Q0.1 lên 1; I0.2 có 1 xung thì Q0.1 về 0):', opts: ['Network 1: (I0.0 // Q0.0) & NC I0.1 -> Q0.0; Network 2: (Q0.0 & N // Q0.1) & NC I0.2 -> Q0.1', 'Network 2 dùng tiếp điểm cạnh lên P của Q0.0', 'Network 2 dùng tiếp điểm thường mở Q0.0 nối tiếp N & NC I0.2', 'Thiếu nhánh tự giữ Q0.1'], ans: 0, exp: 'Khi I0.1 tác động làm Q0.0 chuyển từ 1 về 0, tiếp điểm cạnh xuống N của Q0.0 kích hoạt và tự giữ Q0.1 lên 1.' },
+      { id: 114, origId: 114, chapId: 'c4', chap: 'Chương 4: Bộ đếm Counter', q: 'Chương trình nào thực hiện biểu đồ thời gian sau? (I0.0 có 1 xung; sau 100s kể từ xung I0.0 thì Q0.0 lên 1; khi có xung I0.1 thì Q0.0 về 0):', opts: ['Network 1: I0.0 -> (S) M0.0; Network 2: M0.0 -> TON T37 (PT=1000); Network 3: T37 & NC I0.1 -> Q0.0 (thiếu Reset M0.0)', 'Network 1: I0.0 -> (S) M0.0; Network 2: M0.0 -> TON T37 (PT=1000); Network 3: T37 & NC I0.1 -> Q0.0; Network 4: I0.1 -> (R) M0.0', 'Dùng tiếp điểm thường mở I0.1 ở Network 3', 'Dùng TON T37 (PT=100)'], ans: 1 },
+      { id: 115, origId: 115, chapId: 'c4', chap: 'Chương 4: Bộ đếm Counter', q: 'Cho biểu đồ thời gian sau đây (I0.0 có 1 xung bật Q0.0; I0.2 có 4 xung cạnh xuống; sau 4s kể từ cạnh xuống xung thứ 4 thì Q0.0 về 0 và Q0.1 lên 1 trong 7s; sau đó Q0.1 về 0 và Q0.2 lên 1 trong 7s). Đoạn chương trình điều khiển Q0.0 viết trên PLC S7-200 đúng là:', opts: ['Network 1: (I0.0 // Q0.0) & NC T37 -> Q0.0; Network 2: I0.2 & N -> CU CTU C0 (PV=4), C0 -> R (C0 tự reset ngay)', 'Network 1: (I0.0 // Q0.0) & NC T37 -> Q0.0; Network 2: I0.2 & N -> CU CTU C0 (PV=4), T37 -> R; Network 3: C0 -> TON T37 (PT=40)', 'Network 2 không có tiếp điểm cạnh xuống N', 'Network 3 dùng T30 và T37 với PT=4'], ans: 1 },
+      { id: 116, origId: 116, chapId: 'c4', chap: 'Chương 4: Bộ đếm Counter', q: 'Cho đoạn chương trình dưới đây (Network 1: (I0.0 // M0.0) & NC C0 -> M0.0 và NC T37 -> TON T37 (PT=40, 100ms); Network 2: M0.0 & (T37 <= 20) -> Q0.0; Network 3: T37 -> CU CTU C0 (PV=100), C0 -> R). Chọn đáp án mô tả hoạt động đúng nhất:', opts: ['Khi nhấn nút I0.0: đèn Q0.0 sáng luôn trong 2s, sau đó tắt 2s. Quá trình lặp lại hết 100 chu kì thì đèn tắt hẳn.', 'Khi nhấn nút I0.0: sau 2s đèn Q0.0 sáng, đèn sáng trong 2s thì tắt hẳn.', 'Khi nhấn nút I0.0: đèn Q0.0 sáng luôn trong 2s, sau đó tắt 2s. Quá trình lặp lại, bắt đầu đến chu kì thứ 100 thì đèn tắt hẳn.', 'Khi nhấn nút I0.0: sau 2s đèn Q0.0 sáng, đèn sáng trong 2s thì tắt, sau 2s đèn lại sáng. Quá trình lặp lại hết 100 chu kì thì đèn tắt hẳn.'], ans: 0, exp: 'T37 = 40 (4s): 2s đầu (T37 <= 20) đèn sáng, 2s sau đèn tắt; đếm đủ 100 chu kỳ (C0 = 1) thì ngắt M0.0 dừng hẳn.' },
+      { id: 117, origId: 117, chapId: 'c4', chap: 'Chương 4: Bộ đếm Counter', q: 'Chương trình nào thực hiện biểu đồ thời gian sau? (I0.0 có 1 xung; Q0.0 nhấp nháy sáng 10s, tắt 10s, sáng 10s trong vòng 2h = 240 chu kỳ 30s):', opts: ['Network 1: (LD I0.0 / O M0.0 / A C0 / = M0.0)... (tiếp điểm C0 thường mở sai)', 'Network 1: (LD I0.0 / O M0.0 / AN C0 / = M0.0); Network 4: LD T37 / LDN C0 / CTU C0, 240 (T37 là xung kích đếm)', 'Network 4 dùng LDN T37', 'Network 1 thiếu tự giữ M0.0'], ans: 1 },
+      { id: 118, origId: 118, chapId: 'c4', chap: 'Chương 4: Bộ đếm Counter', q: 'Nút ấn thường mở Start nối với địa chỉ I0.0, nút ấn thường mở Stop nối với địa chỉ I0.1 của PLC S7-300. Chương trình điều khiển đầu ra Q0.0 như hình vẽ (C1 S_CU: CU=I0.0, S=I0.1, PV=C#10, CV=MW10; Network 2: (MW10 == 2 hoặc MW10 == 4) & NC T1 -> (MW20 <= 50) -> Q0.0 và S_ODT T1 (TV=S5T#10S, BI=MW20)). Mô tả nào dưới đây đúng nhất cho đầu ra Q0.0?', opts: ['Khi ấn Start được 2 lần, Q0.0 hoạt động có tính chu kỳ lặp lại. Q0.0 OFF trong 5s sau đó ON 5s. Nếu ấn tiếp Start hoặc Stop thì Q0.0 OFF', 'Khi ấn Start, Q0.0 hoạt động có tính chu kỳ lặp lại. Q0.0 ON trong 5s sau đó OFF 5s. Nếu ấn tiếp Start hoặc Stop thì Q0.0 OFF', 'Khi ấn Start được 2 hoặc 4 lần, Q0.0 hoạt động có tính chu kỳ lặp lại. Q0.0 ON trong 5s sau đó OFF 5s. Nếu ấn tiếp Start hoặc Stop thì Q0.0 OFF', 'Khi ấn Start được 4 lần, Q0.0 hoạt động có tính chu kỳ lặp lại. Q0.0 ON trong 5s sau đó OFF 5s. Nếu ấn tiếp Start hoặc Stop thì Q0.0 OFF'], ans: 2, exp: 'Khi ấn Stop (I0.1), chân S nạp CV = C#10 (khác 2 và 4) nên Q0.0 lập tức OFF; khi CV = 2 hoặc 4 thì Q0.0 nhấp nháy chu kỳ 10s (ON 5s, OFF 5s).' },
+      { id: 119, origId: 119, chapId: 'c4', chap: 'Chương 4: Bộ đếm Counter', q: 'Nút ấn thường mở Start nối với địa chỉ I0.0, nút ấn thường mở Stop nối với địa chỉ I0.1 của PLC S7-300. Chương trình điều khiển đầu ra Q0.0 như hình vẽ (Biến thể điều kiện: MW10 == 2 hoặc MW10 == 3, TV=S5T#4S, so sánh MW20 > 20 -> Q0.0). Mô tả nào dưới đây đúng nhất cho đầu ra Q0.0?', opts: ['Khi ấn Start được 3 lần, Q0.0 hoạt động có tính chu kỳ lặp lại. Q0.0 ON trong 2s sau đó OFF 2s. Nếu ấn tiếp Start hoặc Stop thì Q0.0 OFF', 'Khi ấn Start, Q0.0 hoạt động có tính chu kỳ lặp lại. Q0.0 ON trong 2s sau đó OFF 2s. Nếu ấn tiếp Start hoặc Stop thì Q0.0 OFF', 'Khi ấn Start được 2 lần, Q0.0 hoạt động có tính chu kỳ lặp lại. Q0.0 ON trong 2s sau đó OFF 2s. Nếu ấn tiếp Start hoặc Stop thì Q0.0 OFF', 'Khi ấn Start được 2 hoặc 3 lần, Q0.0 hoạt động có tính chu kỳ lặp lại. Q0.0 ON trong 2s sau đó OFF 2s. Nếu ấn tiếp Start hoặc Stop thì Q0.0 OFF'], ans: 3 },
+      { id: 120, origId: 120, chapId: 'c4', chap: 'Chương 4: Bộ đếm Counter', q: 'Nút ấn thường mở Start nối với địa chỉ I0.0, nút ấn thường mở Stop nối với địa chỉ I0.1 của PLC S7-300. Chương trình điều khiển đầu ra Q0.0 như hình vẽ (Network 2: M0.0 & (MW10 > 50) -> Q0.0, với S_ODT TV=S5T#10S, BI=MW10). Đầu ra Q0.0 hoạt động như thế nào khi ấn nút Start?', opts: ['Q0.0 luôn OFF', 'Q0.0 ON liên tục sau thời điểm ấn Start được 5s', 'Q0.0 ON trong 5s ngay sau khi ấn Start', 'Q0.0 luôn ON'], ans: 2, exp: 'Chân BI đếm ngược từ 100 (10s) về 0: trong 5s đầu BI từ 100 về 51 (> 50) nên Q0.0 ON ngay trong 5s đầu, sau đó về 0.' },
+      { id: 121, origId: 121, chapId: 'c4', chap: 'Chương 4: Bộ đếm Counter', q: 'Cho chương trình như hình dưới đây (PLC S7-300: Network 1: T1 -> CU S_CU C1 (S=I0.0, PV=C#20, CV=MW10), (MW10 >= 10) -> M1.0; Network 2: (I0.0 // M0.0) & NC I0.1 & NC M1.0 -> M0.0, NC T1 -> S_ODT T1 (TV=S5T#30M), (MW10 >= 2) -> Q0.0), với nút Start và Stop là nút ấn dạng thường mở (NO). Khi ấn nút Start thì mô tả nào là đúng nhất:', opts: ['Ấn nút Start, sau 1h đèn Q0.0 bắt đầu sáng liên tục. Khi ấn nút Stop hoặc đủ 5h (tính từ khi ấn Start) đèn Q0.0 tự động ngừng hoạt động.', 'Ấn nút Start, sau 2h đèn Q0.0 bắt đầu sáng liên tục.', 'Ấn nút Start, sau 1h đèn Q0.0 bắt đầu sáng liên tục. Khi ấn nút Stop hoặc đủ 2h (tính từ khi ấn Start) đèn Q0.0 tự động ngừng hoạt động.', 'Ấn nút Start, sau 2h đèn Q0.0 bắt đầu sáng liên tục. Khi ấn nút Stop hoặc đủ 10h (tính từ khi ấn Start) đèn Q0.0 tự động ngừng hoạt động.'], ans: 0, exp: 'T1 có chu kỳ 30 phút (S5T#30M). Đạt MW10 >= 2 (2 × 30p = 1h) thì Q0.0 sáng; đạt MW10 >= 10 (10 × 30p = 5h) thì M1.0 ngắt M0.0 dừng hệ thống.' },
+
+      // ==================== CHƯƠNG 5: ỨNG DỤNG LẬP TRÌNH BÀI TOÁN CÔNG NGHỆ (122–129) ====================
+      { id: 122, origId: 122, chapId: 'c5', chap: 'Chương 5: Bài toán công nghệ', q: 'Một hệ thống băng tải vận chuyển sản phẩm có hoạt động như sau: Khi nhấn nút Start (I0.0, NO) băng chuyền hộp (Q0.0) hoạt động, khi thùng đến vị trí cảm biến S1 (I0.2, NO) thì dừng và băng chuyền táo (Q0.1) bắt đầu chuyển động. Cảm biến S2 (I0.3, NO) để phát hiện sản phẩm táo, khi có 10 quả táo đi qua thì băng chuyền táo dừng sau đó 2s. Khi nhấn nút Stop (I0.1, NO) thì hệ thống sẽ dừng tại mọi thời điểm. Chương trình điều khiển hệ thống hoạt động đúng theo yêu cầu trên là:', diagram: 'q122_conveyor', opts: ['Network 1: I0.3 -> CU CTU C0 (PV=10), T37 -> R; Network 2: NC I0.1 & (I0.0 // Q0.0) & NC I0.2 -> Q0.0; nhánh dưới: I0.2 & NC T37 -> Q0.1; Network 3: C0 -> TON T37 (PT=20)', 'Network 1 thêm tiếp điểm cạnh xuống N ở I0.3', 'Network 1 reset bằng C0 ngay lập tức', 'Network 2 điều khiển Q0.1 bằng T37 & NC C0'], ans: 0, exp: 'Khi C0 đếm đủ 10 quả táo, C0 = 1 kích hoạt TON T37 (20 × 100 ms = 2s); hết 2s T37 mới ngắt Q0.1 và Reset C0.' },
+      { id: 123, origId: 123, chapId: 'c5', chap: 'Chương 5: Bài toán công nghệ', q: 'Một hệ thống băng tải vận chuyển sản phẩm có hoạt động như sau: Khi nhấn nút Start (I0.0, NO) băng chuyền hộp (Q0.0) hoạt động, khi thùng đến vị trí cảm biến S1 (I0.2, NO) thì dừng và băng chuyền táo (Q0.1) bắt đầu chuyển động. Cảm biến S2 (I0.3, NO) để phát hiện sản phẩm táo, khi có 10 quả táo đi qua thì băng chuyền táo dừng (dừng ngay khi đủ 10 quả). Khi nhấn nút Stop (I0.1, NC) thì hệ thống sẽ dừng tại mọi thời điểm. Chương trình điều khiển hệ thống hoạt động đúng theo yêu cầu trên là:', diagram: 'q122_conveyor', opts: ['Network 1: I0.3 -> CU CTU C0 (PV=10), C0 -> R; Network 2: NO I0.1 & (I0.0 // Q0.0) & NC I0.2 -> Q0.0; nhánh dưới: I0.2 & NC C0 -> Q0.1', 'Network 1: I0.3 -> CU CTU C0 (PV=10), I0.0 -> R; Network 2: NO I0.1 & (I0.0 // Q0.0) & NC I0.2 -> Q0.0; nhánh dưới: I0.2 & NC C0 -> Q0.1', 'Network 1 có tiếp điểm cạnh xuống N ở I0.3 và dùng NC I0.1', 'Network 2 dùng tiếp điểm thường đóng I0.1'], ans: 1, exp: 'Nếu nối C0 trực tiếp vào R của chính C0 thì C0 tự xóa ngay lập tức nên Q0.1 sẽ chạy lại; dùng I0.0 (Start) hoặc tín hiệu thùng rời đi để Reset C0 và dùng tiếp điểm NO I0.1 (vì nút Stop phần cứng là NC) là chính xác.' },
+      { id: 124, origId: 124, chapId: 'c5', chap: 'Chương 5: Bài toán công nghệ', q: 'Đâu là chương trình thỏa mãn yêu cầu sau: Nhấn nút Start (I0.0) thì băng chuyền (Q0.0) hoạt động, đèn sáng. Counter đếm đủ 3 sản phẩm (cảm biến I0.2) thì băng chuyền dừng hoạt động, đèn (Q0.1) nhấp nháy với tần số 1Hz (M10.5) trong vòng 2s. Sau đó băng chuyền hoạt động và counter đếm lại. Nhấn Stop (I0.1) xóa bộ đếm và dừng băng chuyền. Biết Start và Stop là nút ấn dạng NO:', opts: ['Network 2 dùng TOF T#2s', 'Network 1: (I0.0 // M0.0) & NC I0.1 -> M0.0 và NC C0.QU -> Q0.0; Network 2: M0.0 & I0.2 -> CU CTU C0 (PV=3), (I0.1 // T1.Q) -> R, M0.0 & NC Q0.0 -> TON T1 (PT=T#2s); Network 3: M0.0 & NC Q0.0 & NC T1.Q & M10.5 -> Q0.1', 'Network 2 dùng NC I0.1 ở chân R', 'Network 2 dùng NO I0.1 ở chân R và TON T#2s'], ans: 1 },
+      { id: 125, origId: 125, chapId: 'c5', chap: 'Chương 5: Bài toán công nghệ', q: 'Cho hệ thống phân loại sản phẩm có hoạt động được mô tả bằng giản đồ thời gian như sau (I0.0 bật Q0.0; I0.2 có 1 xung bật Q0.1 trong 15s; I0.3 có 1 xung bật Q0.2 trong 15s; I0.1 tắt hệ thống). Đoạn chương trình điều khiển Q0.2 viết trên PLC S7-200 đúng là:', opts: ['I0.3 & NC T37 & Q0.0 -> Q0.2 và TON T37 (PT=150) [thiếu tự giữ Q0.2]', '(I0.3 // Q0.2) & NC T37 & Q0.0 -> Q0.2 và TON T37 (PT=150)', '(I0.3 // Q0.2) & Q0.0 & NO T37 -> Q0.2 và TON T37 (PT=150)', '(I0.3 // Q0.2) & NC T37 & NC Q0.0 -> Q0.2 và TON T37 (PT=15)'], ans: 1, exp: 'Cần tiếp điểm tự giữ Q0.2 song song với xung I0.3, nối tiếp Q0.0 (băng tải đang chạy) và NC T37 (150 × 100 ms = 15s).' },
+      { id: 126, origId: 126, chapId: 'c5', chap: 'Chương 5: Bài toán công nghệ', q: 'Cho hệ thống phân loại sản phẩm có hoạt động được mô tả bằng giản đồ thời gian như sau (I0.0 bật Q0.0; I0.2 bật Q0.1; I0.3 bật Q0.2; I0.1 có 1 xung tắt Q0.0). Đoạn chương trình điều khiển Q0.0 viết trên PLC S7-200 đúng là:', opts: ['Network 1: I0.0 -> (S) Q0.0; Network 2: I0.1 & N -> (R) Q0.0', 'Network 1: (I0.0 // Q0.0) & NC I0.1 -> Q0.0', 'Network 1: I0.0 -> (S) Q0.0; Network 2: I0.1 -> (R) Q0.0', 'Network 1: (I0.0 // Q0.0) & NO I0.1 -> Q0.0'], ans: 1 },
+      { id: 127, origId: 127, chapId: 'c5', chap: 'Chương 5: Bài toán công nghệ', q: 'Cho hệ thống phân loại sản phẩm có hoạt động được mô tả bằng giản đồ thời gian như sau (I0.0 bật Q0.0; I0.1 có 12 xung cạnh lên; I0.2 bật Q0.1 trong 12s; I0.3 bật Q0.2 trong 12s; đủ 12 sản phẩm thì Q0.0 về 0). Đoạn chương trình điều khiển Q0.1 đúng là:', opts: ['Network 1: (I0.2 // Q0.1) & N & NC T37 & NC C0 -> Q0.1 và TON T37 (PT=120); Network 2: I0.1 & N -> CU CTU C0 (PV=12), C0 -> R', 'Network 1: (I0.2 // Q0.1) & NC T37 & NC C0 -> Q0.1 và TON T37 (PT=120); Network 2: I0.1 -> CU CTU C0 (PV=12), I0.0 -> R', 'Network 1: (I0.2 // Q0.1) & NC T37 -> Q0.1 và TON T37 (PT=12)', 'Network 2: I0.1 -> CU CTU C0 (PV=10), C0 -> R'], ans: 1 },
+      { id: 128, origId: 128, chapId: 'c5', chap: 'Chương 5: Bài toán công nghệ', q: 'Cho hệ thống phân loại sản phẩm theo chiều cao được mô tả bởi hình vẽ sau (cảm biến S1, S2 phân loại sản phẩm thấp và cao; S3 phát hiện sản phẩm vào băng tải, đồng thời xác định vị trí pittong ở trạng thái nghỉ; S4, S5 phát hiện vị trí của Pittong). Điều kiện nhận biết sản phẩm CAO đi qua vùng kiểm tra là:', diagram: 'q128_height', opts: ['Chỉ cảm biến S1 tác động (S1 = 1, S2 = 0)', 'Cả hai cảm biến S1 và S2 cùng tác động (S1 = 1 và S2 = 1)', 'Chỉ cảm biến S2 tác động (S1 = 0, S2 = 1)', 'Cảm biến S3 và S4 cùng tác động'], ans: 1, exp: 'Cảm biến S1 đặt ở tầm thấp và S2 đặt ở tầm cao: sản phẩm thấp chỉ che S1 (S1=1, S2=0), còn sản phẩm cao che cả S1 lẫn S2 (S1=1 và S2=1).' },
+      { id: 129, origId: 129, chapId: 'c5', chap: 'Chương 5: Bài toán công nghệ', q: 'Một Garage để xe có 50 chỗ đậu xe. Ở cửa vào có hai đèn báo. Đèn đỏ (Q0.0) báo hiệu Garage đã hết chỗ, đèn xanh (Q0.1) báo hiệu Garage còn chỗ trống. Đường vào và đường ra chỉ cho phép một xe chạy. Cảm biến S1 (I0.0) để phát hiện có xe đi vào và S2 (I0.1) để nhận biết xe đi ra. Dùng I1.0 (nút ấn NO) để Reset bộ đếm. Chương trình điều khiển hai đèn báo cho hệ thống hoạt động đúng theo yêu cầu trên là:', diagram: 'q129_garage', opts: ['Dùng CTUD C50 với PV=50, chân R nối tiếp điểm thường mở I1.0; Q0.0 nối C50, Q0.1 nối NOT C50', 'Dùng CTUD C50 với PV=50; Q0.1 nối C50, Q0.0 nối NOT C50 (ngược đèn đỏ/xanh)', 'Dùng CTU C50 với PV=50 (không đếm lùi khi xe ra)', 'Dùng CTUD C50 với PV=50; chân R nối tiếp điểm thường đóng I1.0'], ans: 0, exp: 'Bộ đếm tiến/lùi CTUD (PV=50) tăng khi xe vào (CU = I0.0) và giảm khi xe ra (CD = I0.1). Khi đủ 50 xe (C50 = 1) thì đèn đỏ Q0.0 sáng, còn khi chưa đủ 50 xe (NOT C50 = 1) thì đèn xanh Q0.1 sáng.' }
+    ];
+
+    const CHAPTERS = [
+      { id: 'all', label: 'Tất cả (129)', filter: () => true, from: 1, to: 129 },
+      { id: 'c1', label: 'C1: Cấu trúc & Vùng nhớ (1–26)', filter: q => q.chapId === 'c1', from: 1, to: 26 },
+      { id: 'c2', label: 'C2: Logic, Xung & Toán học (27–56)', filter: q => q.chapId === 'c2', from: 27, to: 56 },
+      { id: 'c3', label: 'C3: Bộ định thời Timer (57–95)', filter: q => q.chapId === 'c3', from: 57, to: 95 },
+      { id: 'c4', label: 'C4: Bộ đếm Counter (96–121)', filter: q => q.chapId === 'c4', from: 96, to: 121 },
+      { id: 'c5', label: 'C5: Bài toán công nghệ (122–129)', filter: q => q.chapId === 'c5', from: 122, to: 129 },
+      { id: 'diag', label: 'Có Ladder / Giản đồ (19)', filter: q => Boolean(q.diagram), from: 26, to: 129 }
+    ];
+
+    // =========================================================================
+    // 3. QUẢN LÝ TRẠNG THÁI & LƯU TRỮ LOCALSTORAGE (KEY: plc_129_progress_v1)
+    // =========================================================================
+    const STORAGE_KEY = 'plc_129_progress_v1';
+
+    let userProgress = {
+      doneIds: [],
+      wrongIds: [],
+      starredIds: [],
+      lastAccuracy: 0
+    };
+
+    let optionsState = {
+      pracShuffleQ: false,
+      pracShuffleA: true,
+      examShuffleA: true,
+      smartShuffleA: true,
+      soundEnabled: true,
+      selectedChapId: 'all'
+    };
+
+    let session = {
+      mode: 'practice',
+      title: '',
+      questions: [],
+      currentIndex: 0,
+      userAnswers: {},
+      isSubmitted: false,
+      timerSeconds: 0,
+      elapsedSeconds: 0,
+      timerInterval: null
+    };
+
+    // =========================================================================
+    // 4. HỆ THỐNG ÂM THANH WEB AUDIO API
+    // =========================================================================
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playTone(type) {
+      if (!optionsState.soundEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        if (type === 'correct') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(587.33, now);
+          osc.frequency.setValueAtTime(880, now + 0.09);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+          osc.start(now);
+          osc.stop(now + 0.32);
+        } else if (type === 'wrong') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(240, now);
+          osc.frequency.linearRampToValueAtTime(165, now + 0.25);
+          gain.gain.setValueAtTime(0.16, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          osc.start(now);
+          osc.stop(now + 0.28);
+        } else {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(420, now);
+          gain.gain.setValueAtTime(0.06, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+          osc.start(now);
+          osc.stop(now + 0.07);
+        }
+      } catch (e) {}
+    }
+
+    function toggleSound() {
+      optionsState.soundEnabled = !optionsState.soundEnabled;
+      const icon = document.getElementById('sound-icon');
+      const label = document.getElementById('sound-label');
+      if (optionsState.soundEnabled) {
+        icon.textContent = '🔊';
+        label.textContent = 'Âm thanh: Bật';
+        playTone('click');
+      } else {
+        icon.textContent = '🔇';
+        label.textContent = 'Âm thanh: Tắt';
+      }
+      saveState();
+    }
+
+    // =========================================================================
+    // 5. LƯU & KHÔI PHỤC TIẾN ĐỘ
+    // =========================================================================
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed.progress) userProgress = { ...userProgress, ...parsed.progress };
+          if (parsed.options) optionsState = { ...optionsState, ...parsed.options };
+        }
+      } catch (e) {}
+      renderChapterPills();
+      syncAllTogglesUI();
+      updateDashboardStats();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          progress: userProgress,
+          options: optionsState
+        }));
+      } catch (e) {}
+    }
+
+    function updateDashboardStats() {
+      document.getElementById('stat-done').textContent = userProgress.doneIds.length;
+      document.getElementById('stat-accuracy').textContent = `${userProgress.lastAccuracy}%`;
+      document.getElementById('stat-wrong').textContent = userProgress.wrongIds.length;
+      document.getElementById('badge-wrong-count').textContent = userProgress.wrongIds.length;
+      document.getElementById('badge-star-count').textContent = userProgress.starredIds.length;
+    }
+
+    // =========================================================================
+    // 6. CÁC HÀM TIỆN ÍCH UI & XÁO TRỘN (FISHER-YATES)
+    // =========================================================================
+    function showToast(msg, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const colorClass = type === 'error'
+        ? 'border-rose-400/50 bg-rose-950/90 text-rose-100'
+        : 'border-emerald-400/50 bg-emerald-950/90 text-emerald-100';
+      el.className = `px-4 py-3 rounded-xl border backdrop-blur-md shadow-xl text-xs sm:text-sm font-semibold transition-all duration-300 transform translate-y-0 ${colorClass}`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(-8px)';
+        setTimeout(() => el.remove(), 300);
+      }, 2600);
+    }
+
+    function toggleOption(key) {
+      optionsState[key] = !optionsState[key];
+      playTone('click');
+      syncToggleUI(key);
+      saveState();
+    }
+
+    function syncToggleUI(key) {
+      const icon = document.getElementById(`icon-${key}`);
+      const text = document.getElementById(`text-${key}`);
+      if (!icon || !text) return;
+      if (optionsState[key]) {
+        icon.className = 'w-5 h-5 rounded-full bg-[#10e080] text-emerald-950 font-bold flex items-center justify-center text-xs shadow-[0_0_10px_rgba(16,224,128,0.6)] transition';
+        text.className = 'text-[#10e080] font-semibold transition';
+      } else {
+        icon.className = 'w-5 h-5 rounded-full border border-emerald-400/50 flex items-center justify-center text-xs transition bg-transparent text-transparent';
+        text.className = 'text-emerald-100/85 group-hover:text-white transition';
+      }
+    }
+
+    function syncAllTogglesUI() {
+      ['pracShuffleQ', 'pracShuffleA', 'examShuffleA', 'smartShuffleA'].forEach(syncToggleUI);
+      const icon = document.getElementById('sound-icon');
+      const label = document.getElementById('sound-label');
+      icon.textContent = optionsState.soundEnabled ? '🔊' : '🔇';
+      label.textContent = optionsState.soundEnabled ? 'Âm thanh: Bật' : 'Âm thanh: Tắt';
+    }
+
+    function renderChapterPills() {
+      const container = document.getElementById('chapter-pills');
+      container.innerHTML = '';
+      CHAPTERS.forEach(ch => {
+        const btn = document.createElement('button');
+        const isActive = optionsState.selectedChapId === ch.id;
+        btn.className = `liquid-pill px-3.5 py-2 rounded-full text-xs sm:text-sm ${isActive ? 'active font-semibold' : 'font-medium text-emerald-100/90'}`;
+        btn.textContent = ch.label;
+        btn.onclick = () => {
+          playTone('click');
+          optionsState.selectedChapId = ch.id;
+          document.getElementById('prac-from').value = ch.from;
+          document.getElementById('prac-to').value = ch.to;
+          renderChapterPills();
+        };
+        container.appendChild(btn);
+      });
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function prepareSessionQuestions(rawQuestions, shuffleQ, shuffleA) {
+      let list = shuffleQ ? shuffleArray(rawQuestions) : [...rawQuestions];
+      return list.map(item => {
+        let mappedOpts = item.opts.map((optText, idx) => ({
+          text: optText,
+          isCorrect: idx === item.ans
+        }));
+        if (shuffleA) {
+          mappedOpts = shuffleArray(mappedOpts);
+        }
+        const newCorrectIdx = mappedOpts.findIndex(o => o.isCorrect);
+        return {
+          ...item,
+          displayOpts: mappedOpts.map(o => o.text),
+          displayAns: newCorrectIdx
+        };
+      });
+    }
+
+    // =========================================================================
+    // 7. KHỞI TẠO CÁC CHẾ ĐỘ LUYỆN TẬP / THI THỬ / ÔN TẬP
+    // =========================================================================
+    function switchView(viewId) {
+      ['view-dashboard', 'view-quiz', 'view-result'].forEach(id => {
+        const el = document.getElementById(id);
+        if (id === viewId) {
+          el.classList.remove('hidden');
+          if (id !== 'view-dashboard') el.classList.add('flex');
+        } else {
+          el.classList.add('hidden');
+          el.classList.remove('flex');
+        }
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function startPractice() {
+      let subset = [];
+      let title = '';
+
+      if (optionsState.selectedChapId === 'diag') {
+        subset = QUESTIONS_DATA.filter(q => Boolean(q.diagram));
+        title = `Luyện tập câu có Ladder / Giản đồ (${subset.length} câu)`;
+      } else {
+        let from = parseInt(document.getElementById('prac-from').value, 10) || 1;
+        let to = parseInt(document.getElementById('prac-to').value, 10) || 129;
+        from = Math.max(1, Math.min(129, from));
+        to = Math.max(1, Math.min(129, to));
+        if (from > to) [from, to] = [to, from];
+        subset = QUESTIONS_DATA.filter(q => q.id >= from && q.id <= to);
+        title = `Luyện tập (Câu ${from}–${to})`;
+      }
+
+      if (subset.length === 0) {
+        showToast('Không tìm thấy câu hỏi trong khoảng đã chọn!', 'error');
+        return;
+      }
+
+      playTone('click');
+      session = {
+        mode: 'practice',
+        title,
+        questions: prepareSessionQuestions(subset, optionsState.pracShuffleQ, optionsState.pracShuffleA),
+        currentIndex: 0,
+        userAnswers: {},
+        isSubmitted: false,
+        timerSeconds: 0,
+        elapsedSeconds: 0,
+        timerInterval: null
+      };
+
+      document.getElementById('exam-timer-box').classList.add('hidden');
+      document.getElementById('btn-submit-exam').classList.add('hidden');
+      startElapsedCounter();
+      switchView('view-quiz');
+      renderQuestionGrid();
+      renderCurrentQuestion();
+    }
+
+    function startExam() {
+      let count = parseInt(document.getElementById('exam-count').value, 10) || 30;
+      let mins = parseInt(document.getElementById('exam-time').value, 10) || 30;
+      count = Math.max(1, Math.min(129, count));
+      mins = Math.max(1, Math.min(180, mins));
+
+      let pool = shuffleArray(QUESTIONS_DATA).slice(0, count);
+
+      playTone('click');
+      session = {
+        mode: 'exam',
+        title: `Thi thử (${count} câu)`,
+        questions: prepareSessionQuestions(pool, false, optionsState.examShuffleA),
+        currentIndex: 0,
+        userAnswers: {},
+        isSubmitted: false,
+        timerSeconds: mins * 60,
+        elapsedSeconds: 0,
+        timerInterval: null
+      };
+
+      document.getElementById('exam-timer-box').classList.remove('hidden');
+      document.getElementById('btn-submit-exam').classList.remove('hidden');
+      startExamTimer();
+      switchView('view-quiz');
+      renderQuestionGrid();
+      renderCurrentQuestion();
+    }
+
+    function startWrongReview() {
+      if (userProgress.wrongIds.length === 0) {
+        showToast('Bạn chưa có câu sai nào cần ôn lại. Tuyệt vời!', 'info');
+        return;
+      }
+      const subset = QUESTIONS_DATA.filter(q => userProgress.wrongIds.includes(q.id));
+      playTone('click');
+      session = {
+        mode: 'wrong',
+        title: `Ôn tập câu sai (${subset.length} câu)`,
+        questions: prepareSessionQuestions(subset, true, optionsState.smartShuffleA),
+        currentIndex: 0,
+        userAnswers: {},
+        isSubmitted: false,
+        timerSeconds: 0,
+        elapsedSeconds: 0,
+        timerInterval: null
+      };
+      document.getElementById('exam-timer-box').classList.add('hidden');
+      document.getElementById('btn-submit-exam').classList.add('hidden');
+      startElapsedCounter();
+      switchView('view-quiz');
+      renderQuestionGrid();
+      renderCurrentQuestion();
+    }
+
+    function startStarredReview() {
+      if (userProgress.starredIds.length === 0) {
+        showToast('Bạn chưa đánh dấu ★ câu hỏi nào!', 'info');
+        return;
+      }
+      const subset = QUESTIONS_DATA.filter(q => userProgress.starredIds.includes(q.id));
+      playTone('click');
+      session = {
+        mode: 'starred',
+        title: `Câu đã đánh dấu ★ (${subset.length} câu)`,
+        questions: prepareSessionQuestions(subset, false, optionsState.smartShuffleA),
+        currentIndex: 0,
+        userAnswers: {},
+        isSubmitted: false,
+        timerSeconds: 0,
+        elapsedSeconds: 0,
+        timerInterval: null
+      };
+      document.getElementById('exam-timer-box').classList.add('hidden');
+      document.getElementById('btn-submit-exam').classList.add('hidden');
+      startElapsedCounter();
+      switchView('view-quiz');
+      renderQuestionGrid();
+      renderCurrentQuestion();
+    }
+
+    function startElapsedCounter() {
+      if (session.timerInterval) clearInterval(session.timerInterval);
+      session.timerInterval = setInterval(() => {
+        session.elapsedSeconds++;
+      }, 1000);
+    }
+
+    function startExamTimer() {
+      if (session.timerInterval) clearInterval(session.timerInterval);
+      updateTimerDisplay();
+      session.timerInterval = setInterval(() => {
+        session.timerSeconds--;
+        session.elapsedSeconds++;
+        updateTimerDisplay();
+        if (session.timerSeconds <= 0) {
+          clearInterval(session.timerInterval);
+          showToast('Hết thời gian làm bài! Hệ thống tự động chấm điểm.', 'info');
+          finishSession();
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const m = Math.floor(session.timerSeconds / 60);
+      const s = session.timerSeconds % 60;
+      const str = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      const el = document.getElementById('exam-timer-text');
+      el.textContent = str;
+      if (session.timerSeconds <= 60) {
+        el.classList.add('text-[#ff5c6c]', 'animate-pulse');
+      } else {
+        el.classList.remove('text-[#ff5c6c]', 'animate-pulse');
+      }
+    }
+
+    function exitToDashboard() {
+      if (session.timerInterval) clearInterval(session.timerInterval);
+      updateDashboardStats();
+      switchView('view-dashboard');
+    }
+
+    // =========================================================================
+    // 8. HIỂN THỊ CÂU HỎI, SƠ ĐỒ LADDER/TIMING & XỬ LÝ CHỌN ĐÁP ÁN
+    // =========================================================================
+    function renderCurrentQuestion() {
+      const qObj = session.questions[session.currentIndex];
+      const total = session.questions.length;
+
+      document.getElementById('quiz-mode-label').textContent = session.title;
+      document.getElementById('quiz-progress-text').textContent = `Câu ${session.currentIndex + 1} / ${total}`;
+      document.getElementById('q-chapter-badge').textContent = qObj.chap;
+      document.getElementById('q-original-id').textContent = `Câu gốc #${qObj.origId}`;
+      document.getElementById('q-text').innerHTML = `Câu ${session.currentIndex + 1}: ${qObj.q}`;
+
+      // Sơ đồ Ladder / STL / Timing Diagram nếu có
+      const diagBox = document.getElementById('q-diagram-container');
+      const zoomBtn = document.getElementById('btn-zoom-diagram');
+      if (qObj.diagram && DIAGRAMS[qObj.diagram]) {
+        diagBox.innerHTML = DIAGRAMS[qObj.diagram];
+        diagBox.classList.remove('hidden');
+        zoomBtn.classList.remove('hidden');
+      } else {
+        diagBox.innerHTML = '';
+        diagBox.classList.add('hidden');
+        zoomBtn.classList.add('hidden');
+      }
+
+      // Trạng thái đánh dấu sao
+      const isStarred = userProgress.starredIds.includes(qObj.id);
+      const starBtn = document.getElementById('btn-star-question');
+      const starIcon = document.getElementById('star-icon');
+      if (isStarred) {
+        starBtn.classList.add('border-amber-400/70', 'bg-amber-500/20', 'text-amber-300');
+        starIcon.classList.add('text-amber-400');
+      } else {
+        starBtn.classList.remove('border-amber-400/70', 'bg-amber-500/20', 'text-amber-300');
+        starIcon.classList.remove('text-amber-400');
+      }
+
+      // Render 4 đáp án A, B, C, D
+      const optionsContainer = document.getElementById('q-options');
+      optionsContainer.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+      const userChoice = session.userAnswers[session.currentIndex];
+      const showImmediateResult = (session.mode !== 'exam' && userChoice !== undefined) || session.isSubmitted;
+
+      qObj.displayOpts.forEach((optText, idx) => {
+        const card = document.createElement('div');
+        let stateClass = '';
+        let badgeClass = 'bg-emerald-950/90 text-emerald-200 border-emerald-500/30';
+
+        if (showImmediateResult) {
+          card.classList.add('disabled');
+          if (idx === qObj.displayAns) {
+            stateClass = 'correct';
+            badgeClass = 'bg-[#10e080] text-emerald-950 border-emerald-300 font-extrabold';
+          } else if (idx === userChoice && userChoice !== qObj.displayAns) {
+            stateClass = 'wrong';
+            badgeClass = 'bg-[#ff5c6c] text-white border-rose-300 font-extrabold';
+          }
+        } else if (userChoice === idx) {
+          stateClass = 'selected';
+          badgeClass = 'bg-[#10e080] text-emerald-950 border-emerald-300 font-extrabold';
+        }
+
+        card.className = `option-card p-3.5 sm:p-4 flex items-start gap-3.5 ${stateClass}`;
+        card.onclick = () => selectAnswer(idx);
+
+        card.innerHTML = `
+          <span class="w-7 h-7 rounded-lg border flex items-center justify-center text-xs font-bold shrink-0 mt-0.5 transition ${badgeClass}">
+            ${letters[idx]}
+          </span>
+          <div class="text-sm sm:text-base text-emerald-50 leading-relaxed flex-1 pt-0.5">${optText}</div>
+        `;
+        optionsContainer.appendChild(card);
+      });
+
+      // Khung giải thích chi tiết
+      const feedbackBox = document.getElementById('q-feedback');
+      if (showImmediateResult) {
+        feedbackBox.classList.remove('hidden');
+        const expHtml = qObj.exp ? `<div class="mt-1.5 text-emerald-100/90 font-normal">💡 <em>Giải thích chi tiết:</em> ${qObj.exp}</div>` : '';
+        if (userChoice === qObj.displayAns) {
+          feedbackBox.className = 'mt-4 p-3.5 rounded-xl text-xs sm:text-sm font-semibold border border-[#10e080]/45 bg-emerald-500/15 text-[#10e080] leading-relaxed';
+          feedbackBox.innerHTML = `✅ Chính xác! Đáp án đúng là <strong>${letters[qObj.displayAns]}</strong>.${expHtml}`;
+        } else if (userChoice !== undefined) {
+          feedbackBox.className = 'mt-4 p-3.5 rounded-xl text-xs sm:text-sm font-semibold border border-[#ff5c6c]/45 bg-rose-500/15 text-[#ff5c6c] leading-relaxed';
+          feedbackBox.innerHTML = `❌ Chưa chính xác! Bạn chọn <strong>${letters[userChoice]}</strong>, đáp án đúng là <strong>${letters[qObj.displayAns]}</strong>.${expHtml}`;
+        } else {
+          feedbackBox.className = 'mt-4 p-3.5 rounded-xl text-xs sm:text-sm font-semibold border border-amber-400/40 bg-amber-500/15 text-amber-200 leading-relaxed';
+          feedbackBox.innerHTML = `⚠️ Bạn chưa chọn đáp án cho câu này. Đáp án đúng là <strong>${letters[qObj.displayAns]}</strong>.${expHtml}`;
+        }
+      } else {
+        feedbackBox.classList.add('hidden');
+      }
+
+      document.getElementById('btn-prev-q').disabled = session.currentIndex === 0;
+      const nextBtn = document.getElementById('btn-next-q');
+      if (session.currentIndex === total - 1) {
+        nextBtn.textContent = session.isSubmitted ? 'Xem tổng kết →' : 'Hoàn thành ✓';
+      } else {
+        nextBtn.textContent = 'Câu tiếp →';
+      }
+
+      updateGridHighlight();
+    }
+
+    function selectAnswer(optIdx) {
+      if (session.isSubmitted) return;
+      if (session.mode !== 'exam' && session.userAnswers[session.currentIndex] !== undefined) {
+        return;
+      }
+
+      const qObj = session.questions[session.currentIndex];
+      session.userAnswers[session.currentIndex] = optIdx;
+      const isCorrect = optIdx === qObj.displayAns;
+
+      if (!userProgress.doneIds.includes(qObj.id)) {
+        userProgress.doneIds.push(qObj.id);
+      }
+
+      if (session.mode !== 'exam') {
+        if (isCorrect) {
+          playTone('correct');
+          userProgress.wrongIds = userProgress.wrongIds.filter(id => id !== qObj.id);
+        } else {
+          playTone('wrong');
+          if (!userProgress.wrongIds.includes(qObj.id)) {
+            userProgress.wrongIds.push(qObj.id);
+          }
+        }
+        updateSessionAccuracy();
+        saveState();
+      } else {
+        playTone('click');
+      }
+
+      renderCurrentQuestion();
+    }
+
+    function updateSessionAccuracy() {
+      const answeredKeys = Object.keys(session.userAnswers);
+      if (answeredKeys.length === 0) return;
+      let correctCount = 0;
+      answeredKeys.forEach(idx => {
+        const q = session.questions[idx];
+        if (session.userAnswers[idx] === q.displayAns) correctCount++;
+      });
+      userProgress.lastAccuracy = Math.round((correctCount / answeredKeys.length) * 100);
+    }
+
+    function toggleStarCurrent() {
+      const qObj = session.questions[session.currentIndex];
+      playTone('click');
+      if (userProgress.starredIds.includes(qObj.id)) {
+        userProgress.starredIds = userProgress.starredIds.filter(id => id !== qObj.id);
+        showToast('Đã bỏ đánh dấu ★ câu hỏi.');
+      } else {
+        userProgress.starredIds.push(qObj.id);
+        showToast('Đã đánh dấu ★ câu hỏi khó!');
+      }
+      saveState();
+      renderCurrentQuestion();
+    }
+
+    function prevQuestion() {
+      if (session.currentIndex > 0) {
+        session.currentIndex--;
+        renderCurrentQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      if (session.currentIndex < session.questions.length - 1) {
+        session.currentIndex++;
+        renderCurrentQuestion();
+      } else {
+        if (session.isSubmitted) {
+          switchView('view-result');
+        } else {
+          finishSession();
+        }
+      }
+    }
+
+    function jumpToQuestion(idx) {
+      session.currentIndex = idx;
+      renderCurrentQuestion();
+    }
+
+    // =========================================================================
+    // 9. LƯỚI DANH SÁCH CÂU HỎI BÊN PHẢI
+    // =========================================================================
+    function renderQuestionGrid() {
+      const grid = document.getElementById('question-grid');
+      grid.innerHTML = '';
+      session.questions.forEach((q, idx) => {
+        const btn = document.createElement('button');
+        btn.id = `grid-btn-${idx}`;
+        btn.textContent = idx + 1;
+        btn.onclick = () => jumpToQuestion(idx);
+        grid.appendChild(btn);
+      });
+      updateGridHighlight();
+    }
+
+    function updateGridHighlight() {
+      const answeredCount = Object.keys(session.userAnswers).length;
+      document.getElementById('grid-counter').textContent = `${answeredCount}/${session.questions.length}`;
+
+      session.questions.forEach((q, idx) => {
+        const btn = document.getElementById(`grid-btn-${idx}`);
+        if (!btn) return;
+        const userChoice = session.userAnswers[idx];
+        const isStarred = userProgress.starredIds.includes(q.id);
+        const isCurrent = idx === session.currentIndex;
+
+        let base = 'h-9 rounded-lg text-xs font-bold border transition flex items-center justify-center relative ';
+        
+        if (userChoice !== undefined) {
+          if (session.mode === 'exam' && !session.isSubmitted) {
+            base += 'bg-emerald-500/25 border-[#10e080] text-emerald-200 ';
+          } else if (userChoice === q.displayAns) {
+            base += 'bg-emerald-500/30 border-[#10e080] text-emerald-200 ';
+          } else {
+            base += 'bg-rose-500/30 border-[#ff5c6c] text-rose-200 ';
+          }
+        } else if (session.isSubmitted) {
+          base += 'bg-rose-500/15 border-rose-400/40 text-rose-300 ';
+        } else if (isStarred) {
+          base += 'bg-amber-500/20 border-amber-400/70 text-amber-300 ';
+        } else {
+          base += 'bg-emerald-950/75 border-emerald-500/20 text-emerald-100/75 hover:border-emerald-400/50 ';
+        }
+
+        if (isCurrent) {
+          base += 'ring-2 ring-white scale-105 z-10 ';
+        }
+
+        btn.className = base;
+        if (isStarred) {
+          btn.innerHTML = `${idx + 1}<span class="absolute -top-1 -right-1 text-[9px] text-amber-400">★</span>`;
+        } else {
+          btn.textContent = idx + 1;
+        }
+      });
+    }
+
+    // =========================================================================
+    // 10. KẾT THÚC & CHẤM ĐIỂM PHIÊN LÀM BÀI
+    // =========================================================================
+    function finishSession() {
+      if (session.timerInterval) clearInterval(session.timerInterval);
+      session.isSubmitted = true;
+
+      let correctCount = 0;
+      const total = session.questions.length;
+
+      session.questions.forEach((q, idx) => {
+        const choice = session.userAnswers[idx];
+        if (choice !== undefined && !userProgress.doneIds.includes(q.id)) {
+          userProgress.doneIds.push(q.id);
+        }
+        if (choice === q.displayAns) {
+          correctCount++;
+          userProgress.wrongIds = userProgress.wrongIds.filter(id => id !== q.id);
+        } else {
+          if (!userProgress.wrongIds.includes(q.id)) {
+            userProgress.wrongIds.push(q.id);
+          }
+        }
+      });
+
+      const accuracy = Math.round((correctCount / total) * 100);
+      const grade10 = ((correctCount / total) * 10).toFixed(2);
+      const mins = Math.floor(session.elapsedSeconds / 60);
+      const secs = session.elapsedSeconds % 60;
+
+      userProgress.lastAccuracy = accuracy;
+      saveState();
+      updateDashboardStats();
+
+      document.getElementById('res-grade10').textContent = grade10;
+      document.getElementById('res-score').textContent = `${correctCount}/${total}`;
+      document.getElementById('res-wrong').textContent = `${total - correctCount}`;
+      document.getElementById('res-duration').textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+      document.getElementById('result-subtitle').textContent = `${session.title} · Tỉ lệ đúng ${accuracy}% · Đã lưu tiến độ`;
+
+      playTone(accuracy >= 50 ? 'correct' : 'wrong');
+      switchView('view-result');
+    }
+
+    function reviewSessionDetails() {
+      session.currentIndex = 0;
+      document.getElementById('btn-submit-exam').classList.add('hidden');
+      switchView('view-quiz');
+      renderQuestionGrid();
+      renderCurrentQuestion();
+    }
+
+    function retrySessionWrong() {
+      const wrongInSession = session.questions.filter((q, idx) => session.userAnswers[idx] !== q.displayAns);
+      if (wrongInSession.length === 0) {
+        showToast('Bạn đã làm đúng toàn bộ câu hỏi trong phiên này!', 'info');
+        return;
+      }
+      playTone('click');
+      session = {
+        mode: 'wrong',
+        title: `Làm lại câu sai (${wrongInSession.length} câu)`,
+        questions: prepareSessionQuestions(wrongInSession, true, optionsState.smartShuffleA),
+        currentIndex: 0,
+        userAnswers: {},
+        isSubmitted: false,
+        timerSeconds: 0,
+        elapsedSeconds: 0,
+        timerInterval: null
+      };
+      document.getElementById('exam-timer-box').classList.add('hidden');
+      document.getElementById('btn-submit-exam').classList.add('hidden');
+      startElapsedCounter();
+      switchView('view-quiz');
+      renderQuestionGrid();
+      renderCurrentQuestion();
+    }
+
+    // =========================================================================
+    // 11. MODAL SỔ TAY PLC, PHÓNG TO SƠ ĐỒ, XÓA TIẾN ĐỘ & PHÍM TẮT
+    // =========================================================================
+    function openHandbookModal() {
+      playTone('click');
+      const modal = document.getElementById('handbook-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeHandbookModal() {
+      const modal = document.getElementById('handbook-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function openZoomModal() {
+      const qObj = session.questions[session.currentIndex];
+      if (!qObj || !qObj.diagram || !DIAGRAMS[qObj.diagram]) return;
+      playTone('click');
+      document.getElementById('zoom-modal-title').textContent = `Phóng to sơ đồ — Câu ${session.currentIndex + 1} (Câu gốc #${qObj.origId})`;
+      document.getElementById('zoom-modal-body').innerHTML = `<div class="w-full max-w-3xl">${DIAGRAMS[qObj.diagram]}</div>`;
+      const modal = document.getElementById('zoom-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeZoomModal() {
+      const modal = document.getElementById('zoom-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function openConfirmModal() {
+      const modal = document.getElementById('confirm-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeConfirmModal() {
+      const modal = document.getElementById('confirm-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function confirmResetProgress() {
+      userProgress = {
+        doneIds: [],
+        wrongIds: [],
+        starredIds: [],
+        lastAccuracy: 0
+      };
+      saveState();
+      updateDashboardStats();
+      closeConfirmModal();
+      playTone('click');
+      showToast('Đã xóa toàn bộ tiến độ ôn tập!');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeHandbookModal();
+        closeZoomModal();
+        closeConfirmModal();
+        return;
+      }
+      if (document.getElementById('view-quiz').classList.contains('hidden')) return;
+      if (e.target.tagName === 'INPUT') return;
+
+      const key = e.key.toUpperCase();
+      if (key === '1' || key === 'A') selectAnswer(0);
+      else if (key === '2' || key === 'B') selectAnswer(1);
+      else if (key === '3' || key === 'C') selectAnswer(2);
+      else if (key === '4' || key === 'D') selectAnswer(3);
+      else if (e.key === 'ArrowLeft') prevQuestion();
+      else if (e.key === 'ArrowRight') nextQuestion();
+      else if (e.key === '*') toggleStarCurrent();
+    });
+
+    // Khởi chạy ứng dụng khi tải xong
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+    });
+  </script>
+</body>
+</html>
