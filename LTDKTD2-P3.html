@@ -1,0 +1,1831 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lý thuyết điều khiển tự động 2 (EPU) — Tổng hợp LTDKTD2222</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- KaTeX để hiển thị công thức toán học và ma trận chuẩn xác -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+
+  <style>
+    :root {
+      --bg-deep: #040d0a;
+      --neon-green: #10b981;
+      --neon-bright: #34d399;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-deep);
+      color: #ecfdf5;
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 12% 14%, rgba(16, 185, 129, 0.16) 0%, transparent 42%),
+        radial-gradient(circle at 86% 20%, rgba(5, 150, 105, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 50% 90%, rgba(52, 211, 153, 0.10) 0%, transparent 50%),
+        linear-gradient(180deg, #040d0a 0%, #071912 52%, #030a07 100%);
+      background-attachment: fixed;
+    }
+
+    /* Hiệu ứng Liquid Glass (Emerald Dark Glassmorphism) */
+    .liquid-card {
+      background: linear-gradient(145deg, rgba(13, 40, 29, 0.66) 0%, rgba(6, 22, 16, 0.56) 100%);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      box-shadow:
+        0 12px 36px -8px rgba(0, 0, 0, 0.68),
+        inset 0 1px 1px rgba(167, 243, 208, 0.18),
+        inset 0 -1px 1px rgba(16, 185, 129, 0.06);
+      border-radius: 18px;
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .liquid-subcard {
+      background: linear-gradient(160deg, rgba(7, 24, 17, 0.72) 0%, rgba(4, 16, 11, 0.60) 100%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(16, 185, 129, 0.18);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      border-radius: 14px;
+    }
+
+    .liquid-pill {
+      background: rgba(9, 30, 21, 0.68);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      backdrop-filter: blur(10px);
+      transition: all 0.2s ease;
+    }
+    .liquid-pill:hover {
+      background: rgba(16, 52, 36, 0.80);
+      border-color: rgba(52, 211, 153, 0.52);
+      transform: translateY(-1px);
+    }
+    .liquid-pill.active {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.28), rgba(5, 150, 105, 0.20));
+      border-color: #34d399;
+      color: #6ee7b7;
+      box-shadow: 0 0 18px rgba(16, 185, 129, 0.28), inset 0 1px 1px rgba(255,255,255,0.2);
+    }
+
+    .btn-neon {
+      background: linear-gradient(135deg, #34d399 0%, #10b981 100%);
+      color: #032215;
+      font-weight: 700;
+      border: 1px solid rgba(167, 243, 208, 0.65);
+      box-shadow:
+        0 4px 20px rgba(16, 185, 129, 0.38),
+        inset 0 1px 1px rgba(255, 255, 255, 0.55);
+      transition: all 0.2s ease;
+    }
+    .btn-neon:hover {
+      background: linear-gradient(135deg, #4ade80 0%, #10b981 100%);
+      box-shadow:
+        0 6px 26px rgba(52, 211, 153, 0.52),
+        inset 0 1px 2px rgba(255, 255, 255, 0.72);
+      transform: translateY(-1px);
+    }
+    .btn-neon:active {
+      transform: translateY(0);
+    }
+
+    input[type="number"] {
+      background: rgba(4, 15, 10, 0.88);
+      border: 1px solid rgba(16, 185, 129, 0.30);
+      color: #ecfdf5;
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-weight: 600;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    input[type="number"]:focus {
+      border-color: #34d399;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
+    }
+
+    .option-card {
+      background: linear-gradient(145deg, rgba(11, 34, 24, 0.68), rgba(6, 20, 14, 0.60));
+      border: 1px solid rgba(16, 185, 129, 0.20);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      border-radius: 14px;
+      transition: all 0.18s ease;
+      cursor: pointer;
+    }
+    .option-card:hover:not(.disabled) {
+      background: linear-gradient(145deg, rgba(16, 52, 37, 0.80), rgba(10, 32, 23, 0.72));
+      border-color: rgba(52, 211, 153, 0.48);
+      transform: translateX(3px);
+    }
+    .option-card.selected {
+      background: linear-gradient(145deg, rgba(16, 185, 129, 0.24), rgba(6, 78, 59, 0.42));
+      border-color: #34d399;
+      box-shadow: 0 0 18px rgba(16, 185, 129, 0.22);
+    }
+    .option-card.correct {
+      background: linear-gradient(145deg, rgba(16, 185, 129, 0.34), rgba(6, 95, 70, 0.52));
+      border-color: #34d399;
+      box-shadow: 0 0 22px rgba(16, 185, 129, 0.30);
+    }
+    .option-card.wrong {
+      background: linear-gradient(145deg, rgba(244, 63, 94, 0.25), rgba(136, 19, 55, 0.38));
+      border-color: #fb7185;
+      box-shadow: 0 0 20px rgba(244, 63, 94, 0.22);
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(4, 15, 10, 0.4);
+      border-radius: 99px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(16, 185, 129, 0.32);
+      border-radius: 99px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(52, 211, 153, 0.58);
+    }
+
+    .logo-box {
+      position: relative;
+      background: radial-gradient(circle at center, rgba(16, 185, 129, 0.28) 0%, rgba(4, 18, 12, 0.92) 75%);
+      border: 1px solid rgba(52, 211, 153, 0.48);
+      box-shadow: 0 0 20px rgba(16, 185, 129, 0.30), inset 0 0 12px rgba(52, 211, 153, 0.22);
+      transition: all 0.25s ease;
+    }
+    .logo-box:hover {
+      transform: scale(1.05);
+      border-color: #6ee7b7;
+      box-shadow: 0 0 28px rgba(52, 211, 153, 0.58), inset 0 0 15px rgba(52, 211, 153, 0.35);
+    }
+
+    .diagram-box {
+      background: rgba(255, 255, 255, 0.97);
+      color: #0f172a;
+      border-radius: 12px;
+      padding: 14px;
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+      overflow-x: auto;
+    }
+
+    .katex {
+      font-size: 1.04em;
+    }
+  </style>
+</head>
+<body class="flex flex-col min-h-screen selection:bg-emerald-500 selection:text-emerald-950">
+
+  <!-- Toast thông báo thay cho alert() -->
+  <div id="toast-container" class="fixed top-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Modal Bảng công thức nhanh -->
+  <div id="formula-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4" onclick="if(event.target===this) closeFormulaModal()">
+    <div class="liquid-card max-w-3xl w-full max-h-[86vh] flex flex-col border-emerald-400/40 overflow-hidden">
+      <div class="px-6 py-4 border-b border-emerald-500/20 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="text-xl">📐</span>
+          <h3 class="text-base sm:text-lg font-bold text-white">Sổ tay công thức — Lý thuyết điều khiển tự động 2</h3>
+        </div>
+        <button onclick="closeFormulaModal()" class="liquid-pill w-8 h-8 rounded-lg flex items-center justify-center text-emerald-200 hover:text-white">✕</button>
+      </div>
+      <div id="formula-modal-body" class="p-5 sm:p-6 overflow-y-auto space-y-4 text-xs sm:text-sm text-emerald-50/90 leading-relaxed">
+        <div class="liquid-subcard p-4">
+          <h4 class="font-bold text-emerald-400 mb-2">1. Biến đổi Z & Rời rạc hóa</h4>
+          <ul class="space-y-1.5 list-disc list-inside">
+            <li>Định nghĩa: $X(z) = \mathcal{Z}\{x(k)\} = \sum_{k=-\infty}^{+\infty} x(k)z^{-k}$</li>
+            <li>Dịch trước $m$ mẫu: $\mathcal{Z}\{x(n+2)u(n)\} = z^2 X(z) - z^2 x(0) - z x(1)$</li>
+            <li>$\mathcal{Z}\{\delta(n+3)\} = z^3$ ; $\mathcal{Z}\{\cos(\omega n)u(n)\} = \frac{z(z - \cos\omega)}{z^2 - 2z\cos\omega + 1}$</li>
+            <li>Khâu giữ bậc 0 (ZOH): $G(z) = (1 - z^{-1})\mathcal{Z}\left\{\frac{G(s)}{s}\right\}$</li>
+          </ul>
+        </div>
+
+        <div class="liquid-subcard p-4">
+          <h4 class="font-bold text-emerald-400 mb-2">2. Hàm truyền xung & Sơ đồ khối</h4>
+          <ul class="space-y-1.5 list-disc list-inside">
+            <li>Hai khâu nối tiếp <b>không</b> có khóa lấy mẫu ở giữa: $G(z) = \mathcal{Z}\{G_1(s)G_2(s)\} = G_1G_2(z)$</li>
+            <li>Hai khâu nối tiếp <b>cách nhau</b> bởi khóa lấy mẫu: $G(z) = G_1(z)G_2(z)$</li>
+            <li>Hồi tiếp âm có lấy mẫu trong kênh sai số: $G_k(z) = \frac{G(z)}{1 + GH(z)}$</li>
+          </ul>
+        </div>
+
+        <div class="liquid-subcard p-4">
+          <h4 class="font-bold text-emerald-400 mb-2">3. Ổn định, Tiêu chuẩn Jury & Đáp ứng quá độ</h4>
+          <ul class="space-y-1.5 list-disc list-inside">
+            <li>Ổn định: Tất cả nghiệm của PT đặc tính nằm <b>trong vòng tròn đơn vị</b> ($|z_i| < 1$).</li>
+            <li>Biên giới ổn định: Có ít nhất 1 nghiệm đơn nằm <b>trên</b> vòng tròn đơn vị ($|z| = 1$).</li>
+            <li>Tiêu chuẩn Jury: Tất cả các hệ số hàng lẻ, cột 1 của bảng Jury đều dương.</li>
+            <li>Cặp cực quyết định: $z_{1,2}^* = e^{-\xi\omega_n T \pm j\omega_n\sqrt{1-\xi^2}T}$, thời gian quá độ (5%): $t_{qđ} \approx \frac{3}{\xi\omega_n}$.</li>
+          </ul>
+        </div>
+
+        <div class="liquid-subcard p-4">
+          <h4 class="font-bold text-emerald-400 mb-2">4. Không gian trạng thái & Bộ điều khiển PID số</h4>
+          <ul class="space-y-1.5 list-disc list-inside">
+            <li>Hàm truyền: $G(z) = C_d(zI - A_d)^{-1}B_d$ ; PT đặc tính vòng hở: $\det(zI - A_d) = 0$</li>
+            <li>Hồi tiếp trạng thái $u(k) = r(k) - Kx(k)$: $\det(zI - A_d + B_d K) = 0$</li>
+            <li>PID số: $G_{PID}(z) = K_P + K_I T \frac{z}{z-1} + \frac{K_D}{T}\frac{z-1}{z}$ (I triệt tiêu sai số xác lập).</li>
+          </ul>
+        </div>
+      </div>
+      <div class="px-6 py-3.5 border-t border-emerald-500/20 flex justify-end">
+        <button onclick="closeFormulaModal()" class="btn-neon px-5 py-2 rounded-xl text-xs sm:text-sm">Đã hiểu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal xác nhận xóa tiến độ -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+    <div class="liquid-card max-w-md w-full p-6 border-emerald-400/40">
+      <h3 class="text-lg font-bold text-white mb-2">Xác nhận xóa tiến độ?</h3>
+      <p class="text-sm text-emerald-100/80 mb-6">Toàn bộ lịch sử số câu đã làm, câu làm sai và danh sách câu đánh dấu sao (★) sẽ được đặt lại về 0.</p>
+      <div class="flex justify-end gap-3">
+        <button onclick="closeConfirmModal()" class="liquid-pill px-4 py-2 rounded-xl text-sm font-medium text-emerald-100">Hủy bỏ</button>
+        <button onclick="confirmResetProgress()" class="px-4 py-2 rounded-xl text-sm font-bold bg-rose-500/90 hover:bg-rose-500 text-white shadow-lg shadow-rose-500/25 transition">Xóa toàn bộ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Khung chứa chính -->
+  <div class="max-w-6xl w-full mx-auto px-4 sm:px-6 pt-5 pb-10 flex-1 flex flex-col">
+
+    <!-- HEADER LIQUID GLASS -->
+    <header class="liquid-card p-3.5 sm:px-5 sm:py-4 flex flex-wrap items-center justify-between gap-4 mb-4">
+      <!-- Bên trái: Logo tam giác chữ F tia sét xanh neon bấm mở Discord -->
+      <div class="flex items-center gap-3.5">
+        <a href="https://discord.gg/Z8TsJnN7R" target="_blank" rel="noopener noreferrer" title="Tham gia cộng đồng Discord" class="logo-box w-12 h-12 sm:w-13 sm:h-13 rounded-xl flex items-center justify-center shrink-0 overflow-hidden">
+          <svg viewBox="0 0 100 100" class="w-10 h-10 drop-shadow-[0_0_8px_rgba(52,211,153,0.85)]">
+            <defs>
+              <linearGradient id="neonTri" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#6ee7b7"/>
+                <stop offset="50%" stop-color="#34d399"/>
+                <stop offset="100%" stop-color="#10b981"/>
+              </linearGradient>
+              <linearGradient id="boltGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#ffffff"/>
+                <stop offset="45%" stop-color="#6ee7b7"/>
+                <stop offset="100%" stop-color="#10b981"/>
+              </linearGradient>
+            </defs>
+            <polygon points="8,14 92,14 50,90" fill="none" stroke="url(#neonTri)" stroke-width="4.5" stroke-linejoin="round"/>
+            <polygon points="15,19 85,19 50,81" fill="rgba(16,185,129,0.14)" stroke="#34d399" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M 24 25 L 47 25 L 44 33 L 32 33 L 35 40 L 44 40 L 42 47 L 37 47 L 41 56 L 34 56 Z" fill="#34d399" opacity="0.95"/>
+            <path d="M 56 25 L 76 25 L 65 45 L 57 45 L 63 33 L 54 33 Z" fill="#10b981" opacity="0.9"/>
+            <polygon points="53,21 41,47 50,47 45,73 62,43 52,43" fill="url(#boltGrad)"/>
+          </svg>
+        </a>
+        <div>
+          <h1 class="text-base sm:text-xl font-bold tracking-tight text-white">
+            Lý thuyết điều khiển tự động 2 <span class="text-emerald-400 font-extrabold">(EPU)</span>
+          </h1>
+          <p class="text-xs sm:text-sm text-emerald-200/70 mt-0.5">
+            Ngân hàng câu hỏi ôn tập trắc nghiệm · <strong class="text-emerald-300">LTDKTD2222</strong> · lưu tiến độ tự động
+          </p>
+        </div>
+      </div>
+
+      <!-- Bên phải: Công thức + Điều khiển âm thanh -->
+      <div class="flex items-center gap-2 ml-auto sm:ml-0 flex-wrap">
+        <button onclick="openFormulaModal()" class="liquid-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-emerald-300 flex items-center gap-1.5" title="Tra cứu công thức LTDKTD2">
+          <span>📐</span>
+          <span>Công thức</span>
+        </button>
+        <button id="btn-sound-toggle" onclick="toggleSound()" class="liquid-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-emerald-100 flex items-center gap-2">
+          <span id="sound-icon">🔊</span>
+          <span id="sound-label">Âm thanh: Bật</span>
+        </button>
+        <div class="liquid-subcard p-1 flex items-center gap-1 rounded-xl">
+          <button onclick="playTone('correct')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-emerald-300 hover:bg-emerald-500/20 transition flex items-center gap-1" title="Nghe thử âm thanh Đúng">
+            <span>🎵</span> Đúng
+          </button>
+          <button onclick="playTone('wrong')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-rose-300 hover:bg-rose-500/20 transition flex items-center gap-1" title="Nghe thử âm thanh Sai">
+            <span>🎵</span> Sai
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Badge phụ dưới Header -->
+    <div class="mb-5">
+      <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-medium liquid-pill text-emerald-200/90">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_8px_#34d399]"></span>
+        Hệ thống luyện thi trắc nghiệm trực tuyến
+      </span>
+    </div>
+
+    <!-- ==================== VIEW 1: DASHBOARD ==================== -->
+    <main id="view-dashboard" class="space-y-5 flex-1">
+      <!-- 3 Thẻ thống kê -->
+      <section class="liquid-card p-4 sm:p-5">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="liquid-subcard p-5 text-center flex flex-col justify-center items-center">
+            <div class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+              <span id="stat-done">0</span><span id="stat-total" class="text-lg sm:text-xl font-bold text-emerald-300/70">/73</span>
+            </div>
+            <div class="text-xs sm:text-sm text-emerald-200/70 mt-1.5 font-medium">Đã làm</div>
+          </div>
+          <div class="liquid-subcard p-5 text-center flex flex-col justify-center items-center">
+            <div id="stat-accuracy" class="text-3xl sm:text-4xl font-extrabold text-emerald-400 tracking-tight drop-shadow-[0_0_12px_rgba(52,211,153,0.35)]">0%</div>
+            <div class="text-xs sm:text-sm text-emerald-200/70 mt-1.5 font-medium">Đúng gần nhất (%)</div>
+          </div>
+          <div class="liquid-subcard p-5 text-center flex flex-col justify-center items-center">
+            <div id="stat-wrong" class="text-3xl sm:text-4xl font-extrabold text-rose-400 tracking-tight drop-shadow-[0_0_12px_rgba(251,113,133,0.35)]">0</div>
+            <div class="text-xs sm:text-sm text-emerald-200/70 mt-1.5 font-medium">Câu sai cần ôn</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Khu vực Luyện tập (có đáp án ngay) -->
+      <section class="liquid-card p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <h2 class="text-base sm:text-lg font-bold text-white">Luyện tập (có đáp án ngay)</h2>
+          <span class="text-xs text-emerald-200/65">Chọn từng chương/nhóm câu hoặc khoảng câu tùy ý</span>
+        </div>
+
+        <!-- Nút lọc nhanh theo chương -->
+        <div id="chapter-pills" class="flex flex-wrap gap-2 mb-5"></div>
+
+        <!-- Khoảng câu & 2 toggle độc lập -->
+        <div class="flex flex-wrap items-center gap-4 sm:gap-6 mb-5">
+          <div class="flex items-center gap-2.5 text-sm">
+            <span class="text-emerald-100/80">Từ câu</span>
+            <input id="prac-from" type="number" min="1" max="73" value="1" class="w-20 text-center">
+            <span class="text-emerald-100/80">đến</span>
+            <input id="prac-to" type="number" min="1" max="73" value="73" class="w-20 text-center">
+          </div>
+
+          <button type="button" onclick="toggleOption('pracShuffleQ')" class="flex items-center gap-2 text-sm font-medium select-none group">
+            <span id="icon-pracShuffleQ" class="w-5 h-5 rounded-full border border-emerald-400/50 flex items-center justify-center text-xs transition bg-transparent text-transparent">✓</span>
+            <span id="text-pracShuffleQ" class="text-emerald-100/85 group-hover:text-white transition">Xáo trộn câu hỏi</span>
+          </button>
+
+          <button type="button" onclick="toggleOption('pracShuffleA')" class="flex items-center gap-2 text-sm font-medium select-none group">
+            <span id="icon-pracShuffleA" class="w-5 h-5 rounded-full bg-emerald-400 text-emerald-950 font-bold flex items-center justify-center text-xs shadow-[0_0_10px_rgba(52,211,153,0.6)] transition">✓</span>
+            <span id="text-pracShuffleA" class="text-emerald-400 font-semibold transition">Xáo trộn đáp án</span>
+          </button>
+        </div>
+
+        <button onclick="startPractice()" class="btn-neon px-6 py-2.5 rounded-xl text-sm">
+          Bắt đầu luyện tập
+        </button>
+      </section>
+
+      <!-- Khu vực Thi thử -->
+      <section class="liquid-card p-5 sm:p-6">
+        <h2 class="text-base sm:text-lg font-bold text-white mb-4">Thi thử (chấm điểm khi nộp bài)</h2>
+
+        <div class="flex flex-wrap items-center gap-4 sm:gap-6 mb-5">
+          <div class="flex items-center gap-2.5 text-sm">
+            <span class="text-emerald-100/80">Số câu</span>
+            <input id="exam-count" type="number" min="1" max="73" value="30" class="w-20 text-center">
+          </div>
+
+          <div class="flex items-center gap-2.5 text-sm">
+            <span class="text-emerald-100/80">Thời gian (phút)</span>
+            <input id="exam-time" type="number" min="1" max="180" value="30" class="w-20 text-center">
+          </div>
+
+          <button type="button" onclick="toggleOption('examShuffleA')" class="flex items-center gap-2 text-sm font-medium select-none group">
+            <span id="icon-examShuffleA" class="w-5 h-5 rounded-full bg-emerald-400 text-emerald-950 font-bold flex items-center justify-center text-xs shadow-[0_0_10px_rgba(52,211,153,0.6)] transition">✓</span>
+            <span id="text-examShuffleA" class="text-emerald-400 font-semibold transition">Xáo trộn đáp án</span>
+          </button>
+        </div>
+
+        <button onclick="startExam()" class="btn-neon px-6 py-2.5 rounded-xl text-sm">
+          Bắt đầu thi thử
+        </button>
+      </section>
+
+      <!-- Khu vực Ôn tập thông minh -->
+      <section class="liquid-card p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <h2 class="text-base sm:text-lg font-bold text-white">Ôn tập thông minh</h2>
+
+          <button type="button" onclick="toggleOption('smartShuffleA')" class="flex items-center gap-2 text-sm font-medium select-none group">
+            <span id="icon-smartShuffleA" class="w-5 h-5 rounded-full bg-emerald-400 text-emerald-950 font-bold flex items-center justify-center text-xs shadow-[0_0_10px_rgba(52,211,153,0.6)] transition">✓</span>
+            <span id="text-smartShuffleA" class="text-emerald-400 font-semibold transition">Xáo trộn đáp án khi ôn</span>
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 mb-4">
+          <button onclick="startWrongReview()" class="liquid-pill px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-emerald-50 flex items-center gap-2">
+            <span>Làm lại câu sai</span>
+            <span id="badge-wrong-count" class="px-2 py-0.5 rounded-full text-xs font-bold bg-rose-500/25 text-rose-300 border border-rose-400/40">0</span>
+          </button>
+
+          <button onclick="startStarredReview()" class="liquid-pill px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-emerald-50 flex items-center gap-2">
+            <span>Câu đã đánh dấu ★</span>
+            <span id="badge-star-count" class="px-2 py-0.5 rounded-full text-xs font-bold bg-amber-500/25 text-amber-300 border border-amber-400/40">0</span>
+          </button>
+
+          <button onclick="openConfirmModal()" class="liquid-pill px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-emerald-200/80 hover:text-rose-300 hover:border-rose-400/40">
+            Xóa tiến độ
+          </button>
+        </div>
+
+        <p class="text-xs text-emerald-200/65">
+          Nhấn <span class="text-amber-400 font-bold">★</span> trong lúc làm bài để đánh dấu câu khó. Phím tắt <strong class="text-emerald-200">1-4 / A-D</strong> chọn đáp án, <strong class="text-emerald-200">← →</strong> chuyển câu.
+        </p>
+      </section>
+    </main>
+
+    <!-- ==================== VIEW 2: MÀN HÌNH LÀM BÀI ==================== -->
+    <main id="view-quiz" class="hidden flex-col gap-4 flex-1">
+      <!-- Thanh điều hướng phiên làm bài -->
+      <div class="liquid-card px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <button onclick="exitToDashboard()" class="liquid-pill px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-emerald-100 flex items-center gap-1.5">
+            <span>←</span> Trang chủ
+          </button>
+          <div class="text-xs sm:text-sm">
+            <span id="quiz-mode-label" class="font-bold text-emerald-400">Luyện tập</span>
+            <span id="quiz-progress-text" class="text-emerald-100/85 ml-2 font-medium">Câu 1 / 73</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2.5">
+          <div id="exam-timer-box" class="hidden px-3.5 py-1.5 rounded-xl bg-emerald-950/80 border border-emerald-400/40 text-emerald-300 font-mono text-sm font-bold flex items-center gap-1.5">
+            <span>⏱</span>
+            <span id="exam-timer-text">30:00</span>
+          </div>
+
+          <button id="btn-star-question" onclick="toggleStarCurrent()" class="liquid-pill px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-emerald-100 flex items-center gap-1.5">
+            <span id="star-icon">★</span>
+            <span>Đánh dấu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Lưới 2 cột: Trái (Câu hỏi) - Phải (Danh sách câu hỏi) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- CỘT TRÁI -->
+        <div class="lg:col-span-8 liquid-card p-5 sm:p-7 flex flex-col justify-between min-h-[430px]">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4 flex-wrap">
+              <span id="q-chapter-badge" class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">
+                Chủ đề
+              </span>
+              <span id="q-original-id" class="text-xs font-mono text-emerald-200/60">
+                Câu gốc #1
+              </span>
+            </div>
+
+            <div id="q-text" class="text-base sm:text-lg font-bold text-white leading-relaxed mb-4">
+              Đang tải câu hỏi...
+            </div>
+
+            <div id="q-diagram-container" class="hidden mb-5"></div>
+
+            <div id="q-options" class="space-y-3"></div>
+
+            <div id="q-feedback" class="hidden mt-4 p-3.5 rounded-xl text-xs sm:text-sm font-medium border leading-relaxed"></div>
+          </div>
+
+          <div class="pt-6 mt-6 border-t border-emerald-500/15 flex flex-wrap items-center justify-between gap-3">
+            <button id="btn-prev-q" onclick="prevQuestion()" class="liquid-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-emerald-100 disabled:opacity-40 disabled:pointer-events-none">
+              ← Câu trước
+            </button>
+
+            <div class="hidden sm:flex items-center gap-1.5 text-xs text-emerald-200/60">
+              <span>Phím</span>
+              <kbd class="px-1.5 py-0.5 rounded bg-emerald-950 border border-emerald-500/30 text-emerald-200 font-mono">1-4</kbd>
+              <span>/</span>
+              <kbd class="px-1.5 py-0.5 rounded bg-emerald-950 border border-emerald-500/30 text-emerald-200 font-mono">A-D</kbd>
+              <span>chọn,</span>
+              <kbd class="px-1.5 py-0.5 rounded bg-emerald-950 border border-emerald-500/30 text-emerald-200 font-mono">←</kbd>
+              <kbd class="px-1.5 py-0.5 rounded bg-emerald-950 border border-emerald-500/30 text-emerald-200 font-mono">→</kbd>
+              <span>chuyển câu</span>
+            </div>
+
+            <button id="btn-next-q" onclick="nextQuestion()" class="btn-neon px-5 py-2 rounded-xl text-xs sm:text-sm">
+              Câu tiếp →
+            </button>
+          </div>
+        </div>
+
+        <!-- CỘT PHẢI -->
+        <div class="lg:col-span-4 liquid-card p-4 sm:p-5">
+          <div class="flex items-center justify-between mb-3.5">
+            <h3 class="text-sm sm:text-base font-bold text-white">Danh sách câu hỏi</h3>
+            <span id="grid-counter" class="text-xs font-mono font-semibold text-emerald-300">0/73</span>
+          </div>
+
+          <div id="question-grid" class="grid grid-cols-5 gap-2 max-h-[340px] overflow-y-auto pr-1 pb-2"></div>
+
+          <button id="btn-submit-exam" onclick="finishSession()" class="hidden w-full mt-4 btn-neon py-2.5 rounded-xl text-sm">
+            Nộp bài
+          </button>
+
+          <div class="mt-4 pt-3.5 border-t border-emerald-500/15 grid grid-cols-2 gap-2.5 text-xs text-emerald-100/80">
+            <div class="flex items-center gap-2">
+              <span class="w-3.5 h-3.5 rounded bg-emerald-500/30 border border-emerald-400 inline-block"></span>
+              <span>Đúng / Đã chọn</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-3.5 h-3.5 rounded bg-rose-500/30 border border-rose-400 inline-block"></span>
+              <span>Sai</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-3.5 h-3.5 rounded bg-amber-500/25 border border-amber-400 inline-block"></span>
+              <span>Đã đánh dấu ★</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-3.5 h-3.5 rounded bg-emerald-950/80 border border-emerald-500/25 inline-block"></span>
+              <span>Chưa làm</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ==================== VIEW 3: KẾT QUẢ ==================== -->
+    <main id="view-result" class="hidden flex-col gap-5 flex-1">
+      <div class="liquid-card p-6 sm:p-8 text-center max-w-3xl mx-auto w-full">
+        <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-emerald-500/20 border border-emerald-400/50 text-3xl mb-4 shadow-[0_0_25px_rgba(16,185,129,0.3)]">
+          🎯
+        </div>
+        <h2 class="text-2xl font-extrabold text-white mb-1">Hoàn thành bài làm!</h2>
+        <p id="result-subtitle" class="text-sm text-emerald-200/75 mb-6">Kết quả chi tiết phiên ôn tập của bạn</p>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+          <div class="liquid-subcard p-4">
+            <div id="res-grade10" class="text-2xl sm:text-3xl font-extrabold text-emerald-300">0.0</div>
+            <div class="text-xs text-emerald-200/70 mt-1">Điểm (thang 10)</div>
+          </div>
+          <div class="liquid-subcard p-4">
+            <div id="res-score" class="text-2xl sm:text-3xl font-extrabold text-emerald-400">0/0</div>
+            <div class="text-xs text-emerald-200/70 mt-1">Số câu đúng</div>
+          </div>
+          <div class="liquid-subcard p-4">
+            <div id="res-wrong" class="text-2xl sm:text-3xl font-extrabold text-rose-400">0</div>
+            <div class="text-xs text-emerald-200/70 mt-1">Số câu sai</div>
+          </div>
+          <div class="liquid-subcard p-4">
+            <div id="res-unanswered" class="text-2xl sm:text-3xl font-extrabold text-amber-300">0</div>
+            <div class="text-xs text-emerald-200/70 mt-1">Chưa làm</div>
+          </div>
+        </div>
+
+        <div class="text-xs text-emerald-200/70 mb-6">
+          Tỉ lệ đúng: <strong id="res-percent" class="text-emerald-400">0%</strong> · Thời gian: <strong id="res-duration" class="font-mono text-white">00:00</strong>
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-3 mb-6">
+          <button onclick="reviewSessionDetails()" class="liquid-pill px-5 py-2.5 rounded-xl text-sm font-semibold text-emerald-100">
+            Xem lại từng câu
+          </button>
+          <button onclick="retrySessionWrong()" class="liquid-pill px-5 py-2.5 rounded-xl text-sm font-semibold text-rose-300 border-rose-400/40 hover:border-rose-400">
+            Làm lại câu sai
+          </button>
+          <button onclick="exitToDashboard()" class="btn-neon px-6 py-2.5 rounded-xl text-sm">
+            Về trang chủ
+          </button>
+        </div>
+
+        <div id="result-review-list" class="text-left space-y-2 max-h-72 overflow-y-auto pr-1"></div>
+      </div>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="liquid-card mt-8 px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="text-xs sm:text-sm text-emerald-100/85">
+        Liên hệ:
+        <a href="https://guns.lol/thachkhanh" target="_blank" rel="noopener noreferrer" class="text-emerald-400 hover:text-emerald-300 underline decoration-emerald-400/60 underline-offset-4 font-semibold transition">
+          https://guns.lol/thachkhanh
+        </a>
+      </div>
+      <a href="https://discord.gg/Z8TsJnN7R" target="_blank" rel="noopener noreferrer" class="btn-neon px-4 py-2 rounded-xl text-xs sm:text-sm inline-flex items-center gap-1.5">
+        <span>Tham gia nhóm Discord</span>
+        <span>↗</span>
+      </a>
+    </footer>
+
+  </div>
+
+  <!-- SCRIPT DỮ LIỆU & LOGIC -->
+  <script>
+    // =========================================================================
+    // 1. THƯ VIỆN SƠ ĐỒ KHỐI & BẢNG JURY SVG SẮC NÉT
+    // =========================================================================
+    const DIAGRAMS = {
+      d_q4_pd_zoh_5: `
+        <div class="diagram-box flex flex-col items-center">
+          <svg viewBox="0 0 490 105" class="w-full max-w-lg h-auto">
+            <line x1="12" y1="36" x2="72" y2="36" stroke="#0f172a" stroke-width="1.8"/>
+            <polygon points="72,36 65,32 65,40" fill="#0f172a"/>
+            <text x="14" y="26" font-size="12" font-family="serif" font-style="italic">r(t) = 2·1(t)</text>
+            <circle cx="86" cy="36" r="13" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+            <line x1="77" y1="27" x2="95" y2="45" stroke="#0f172a" stroke-width="1.4"/>
+            <line x1="95" y1="27" x2="77" y2="45" stroke="#0f172a" stroke-width="1.4"/>
+            <text x="80" y="58" font-size="12">−</text>
+            <line x1="99" y1="36" x2="128" y2="36" stroke="#0f172a" stroke-width="1.8"/>
+            <text x="112" y="24" font-size="11" font-family="serif" font-style="italic">T = 0.1s</text>
+            <line x1="128" y1="36" x2="148" y2="20" stroke="#0f172a" stroke-width="2"/>
+            <line x1="148" y1="36" x2="182" y2="36" stroke="#0f172a" stroke-width="1.8"/>
+            <polygon points="182,36 175,32 175,40" fill="#0f172a"/>
+            <rect x="184" y="14" width="112" height="44" fill="#f8fafc" stroke="#0f172a" stroke-width="1.8"/>
+            <text x="240" y="40" font-size="12" font-family="serif" text-anchor="middle">10 + 0.1(z−1)/z</text>
+            <line x1="296" y1="36" x2="324" y2="36" stroke="#0f172a" stroke-width="1.8"/>
+            <polygon points="324,36 317,32 317,40" fill="#0f172a"/>
+            <rect x="326" y="18" width="54" height="36" fill="#fef08a" stroke="#0f172a" stroke-width="1.8"/>
+            <text x="353" y="40" font-size="11" font-family="serif" text-anchor="middle">ZOH</text>
+            <line x1="380" y1="36" x2="408" y2="36" stroke="#0f172a" stroke-width="1.8"/>
+            <polygon points="408,36 401,32 401,40" fill="#0f172a"/>
+            <rect x="410" y="18" width="42" height="36" fill="#dbeafe" stroke="#0f172a" stroke-width="1.8"/>
+            <text x="431" y="40" font-size="13" font-family="serif" text-anchor="middle">5</text>
+            <line x1="452" y1="36" x2="484" y2="36" stroke="#0f172a" stroke-width="1.8"/>
+            <text x="466" y="26" font-size="12" font-family="serif" font-style="italic">y(t)</text>
+            <polyline points="468,36 468,88 86,88 86,49" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+            <polygon points="86,49 82,56 90,56" fill="#0f172a"/>
+          </svg>
+        </div>`,
+      d_q8_no_mid: `
+        <div class="diagram-box flex flex-col items-center">
+          <svg viewBox="0 0 470 110" class="w-full max-w-lg h-auto">
+            <line x1="16" y1="74" x2="66" y2="74" stroke="#0f172a" stroke-width="1.8"/>
+            <polygon points="66,74 59,70 59,78" fill="#0f172a"/>
+            <text x="28" y="64" font-size="12" font-family="serif">R(s)</text>
+            <line x1="66" y1="74" x2="88" y2="54" stroke="#0f172a" stroke-width="2"/>
+            <text x="72" y="96" font-size="12" font-family="serif">T</text>
+            <line x1="88" y1="74" x2="128" y2="74" stroke="#0f172a" stroke-width="1.8"/>
+            <rect x="128" y="52" width="76" height="44" fill="#f8fafc" stroke="#0f172a" stroke-width="1.8"/>
+            <text x="166" y="78" font-size="13" font-family="serif" font-style="italic" text-anchor="middle">G₁(s)</text>
+            <line x1="204" y1="74" x2="266" y2="74" stroke="#0f172a" stroke-width="1.8"/>
+            <rect x="266" y="52" width="76" height="44" fill="#f8fafc" stroke="#0f172a" stroke-width="1.8"/>
+            <text x="304" y="78" font-size="13" font-family="serif" font-style="italic" text-anchor="middle">G₂(s)</text>
+            <line x1="342" y1="74" x2="374" y2="74" stroke="#0f172a" stroke-width="1.8"/>
+            <line x1="374" y1="74" x2="396" y2="54" stroke="#0f172a" stroke-width="2"/>
+            <text x="380" y="96" font-size="12" font-family="serif">T</text>
+            <line x1="396" y1="74" x2="454" y2="74" stroke="#0f172a" stroke-width="1.8"/>
+            <polygon points="454,74 447,70 447,78" fill="#0f172a"/>
+            <text x="410" y="62" font-size="12" font-family="serif">Y*(s)=Y(z)</text>
+            <polyline points="78,63 78,18 386,18 386,63" fill="none" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="5,4"/>
+          </svg>
+        </div>`,
+      d_q9_state_fb: `
+        <div class="diagram-box flex flex-col items-center">
+          <svg viewBox="0 0 470 150" class="w-full max-w-lg h-auto">
+            <line x1="16" y1="42" x2="64" y2="42" stroke="#0f172a" stroke-width="1.8"/>
+            <polygon points="64,42 57,38 57,46" fill="#0f172a"/>
+            <text x="26" y="34" font-size="12" font-family="serif">r(k)</text>
+            <circle cx="80" cy="42" r="15" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+            <line x1="69" y1="31" x2="91" y2="53" stroke="#0f172a" stroke-width="1.4"/>
+            <line x1="91" y1="31" x2="69" y2="53" stroke="#0f172a" stroke-width="1.4"/>
+            <text x="68" y="46" font-size="12">+</text><text x="77" y="55" font-size="12">−</text>
+            <line x1="95" y1="42" x2="145" y2="42" stroke="#0f172a" stroke-width="1.8"/>
+            <polygon points="145,42 138,38 138,46" fill="#0f172a"/>
+            <text x="108" y="34" font-size="12" font-family="serif">u(k)</text>
+            <rect x="147" y="18" width="184" height="48" fill="#f8fafc" stroke="#0f172a" stroke-width="1.8"/>
+            <text x="239" y="46" font-size="12" font-family="serif" font-style="italic" text-anchor="middle">x(k+1) = Ad·x(k) + Bd·u(k)</text>
+            <line x1="331" y1="42" x2="378" y2="42" stroke="#0f172a" stroke-width="1.8"/>
+            <polygon points="378,42 371,38 371,46" fill="#0f172a"/>
+            <text x="344" y="34" font-size="12" font-family="serif">x(k)</text>
+            <rect x="380" y="22" width="42" height="40" fill="#f8fafc" stroke="#0f172a" stroke-width="1.8"/>
+            <text x="401" y="46" font-size="12" font-family="serif" text-anchor="middle">Cd</text>
+            <line x1="422" y1="42" x2="462" y2="42" stroke="#0f172a" stroke-width="1.8"/>
+            <polygon points="462,42 455,38 455,46" fill="#0f172a"/>
+            <text x="434" y="34" font-size="12" font-family="serif">y(k)</text>
+            <polyline points="354,42 354,118 256,118" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+            <polygon points="256,118 263,114 263,122" fill="#0f172a"/>
+            <rect x="196" y="100" width="58" height="36" fill="#f8fafc" stroke="#0f172a" stroke-width="1.8"/>
+            <text x="225" y="122" font-size="12" font-family="serif" text-anchor="middle">K</text>
+            <polyline points="196,118 80,118 80,57" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+            <polygon points="80,57 76,64 84,64" fill="#0f172a"/>
+          </svg>
+        </div>`,
+      d_q11_lead_zoh: `
+        <div class="diagram-box flex flex-col items-center">
+          <svg viewBox="0 0 470 108" class="w-full max-w-lg h-auto">
+            <line x1="16" y1="36" x2="62" y2="36" stroke="#0f172a" stroke-width="1.8"/>
+            <polygon points="62,36 55,32 55,40" fill="#0f172a"/>
+            <text x="24" y="26" font-size="12" font-family="serif" font-style="italic">r(t)</text>
+            <circle cx="76" cy="36" r="13" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+            <text x="70" y="56" font-size="12">−</text>
+            <line x1="89" y1="36" x2="118" y2="36" stroke="#0f172a" stroke-width="1.8"/>
+            <text x="116" y="24" font-size="11" font-family="serif" font-style="italic">T</text>
+            <line x1="118" y1="36" x2="138" y2="20" stroke="#0f172a" stroke-width="2"/>
+            <line x1="138" y1="36" x2="174" y2="36" stroke="#0f172a" stroke-width="1.8"/>
+            <polygon points="174,36 167,32 167,40" fill="#0f172a"/>
+            <rect x="176" y="14" width="102" height="44" fill="#f8fafc" stroke="#0f172a" stroke-width="1.8"/>
+            <text x="227" y="40" font-size="12" font-family="serif" text-anchor="middle">0.5(z−1)/(z−0.2)</text>
+            <line x1="278" y1="36" x2="310" y2="36" stroke="#0f172a" stroke-width="1.8"/>
+            <polygon points="310,36 303,32 303,40" fill="#0f172a"/>
+            <rect x="312" y="18" width="56" height="36" fill="#fef08a" stroke="#0f172a" stroke-width="1.8"/>
+            <text x="340" y="40" font-size="11" font-family="serif" text-anchor="middle">ZOH</text>
+            <line x1="368" y1="36" x2="398" y2="36" stroke="#0f172a" stroke-width="1.8"/>
+            <polygon points="398,36 391,32 391,40" fill="#0f172a"/>
+            <rect x="400" y="14" width="46" height="44" fill="#dbeafe" stroke="#0f172a" stroke-width="1.8"/>
+            <text x="423" y="32" font-size="12" font-family="serif" text-anchor="middle">1</text>
+            <line x1="412" y1="36" x2="434" y2="36" stroke="#0f172a" stroke-width="1.2"/>
+            <text x="423" y="50" font-size="12" font-family="serif" font-style="italic" text-anchor="middle">s</text>
+            <polyline points="454,36 454,88 76,88 76,49" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+            <polygon points="76,49 72,56 80,56" fill="#0f172a"/>
+          </svg>
+        </div>`,
+      d_q15_open_zoh: `
+        <div class="diagram-box flex flex-col items-center">
+          <svg viewBox="0 0 470 90" class="w-full max-w-lg h-auto">
+            <line x1="14" y1="42" x2="64" y2="42" stroke="#0f172a" stroke-width="1.8"/>
+            <polygon points="64,42 57,38 57,46" fill="#0f172a"/>
+            <text x="22" y="34" font-size="12" font-family="serif">r(t)</text>
+            <circle cx="80" cy="42" r="15" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+            <text x="69" y="46" font-size="12">+</text><text x="77" y="55" font-size="12">−</text>
+            <line x1="95" y1="42" x2="128" y2="42" stroke="#0f172a" stroke-width="1.8"/>
+            <line x1="128" y1="42" x2="150" y2="24" stroke="#0f172a" stroke-width="2"/>
+            <text x="136" y="64" font-size="12" font-family="serif">T</text>
+            <line x1="150" y1="42" x2="195" y2="42" stroke="#0f172a" stroke-width="1.8"/>
+            <polygon points="195,42 188,38 188,46" fill="#0f172a"/>
+            <text x="162" y="32" font-size="12" font-family="serif">e(k)</text>
+            <rect x="197" y="22" width="76" height="40" fill="#fef08a" stroke="#0f172a" stroke-width="1.8"/>
+            <text x="235" y="46" font-size="13" font-family="serif" text-anchor="middle">ZOH</text>
+            <line x1="273" y1="42" x2="316" y2="42" stroke="#0f172a" stroke-width="1.8"/>
+            <polygon points="316,42 309,38 309,46" fill="#0f172a"/>
+            <rect x="318" y="20" width="84" height="44" fill="#dbeafe" stroke="#0f172a" stroke-width="1.8"/>
+            <text x="360" y="46" font-size="13" font-family="serif" font-style="italic" text-anchor="middle">G(s)</text>
+            <line x1="402" y1="42" x2="454" y2="42" stroke="#0f172a" stroke-width="1.8"/>
+            <polygon points="454,42 447,38 447,46" fill="#0f172a"/>
+            <text x="424" y="34" font-size="12" font-family="serif">Y(s)</text>
+          </svg>
+        </div>`,
+      d_q16_closed_zoh: `
+        <div class="diagram-box flex flex-col items-center">
+          <svg viewBox="0 0 470 110" class="w-full max-w-lg h-auto">
+            <line x1="18" y1="36" x2="66" y2="36" stroke="#0f172a" stroke-width="1.8"/>
+            <polygon points="66,36 59,32 59,40" fill="#0f172a"/>
+            <text x="28" y="28" font-size="12" font-family="serif" font-style="italic">R(s)</text>
+            <circle cx="82" cy="36" r="15" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+            <text x="70" y="40" font-size="12">+</text><text x="79" y="49" font-size="12">−</text>
+            <line x1="97" y1="36" x2="128" y2="36" stroke="#0f172a" stroke-width="1.8"/>
+            <line x1="128" y1="36" x2="150" y2="20" stroke="#0f172a" stroke-width="2"/>
+            <text x="122" y="56" font-size="11" font-family="serif" font-style="italic">T = 0.5</text>
+            <line x1="150" y1="36" x2="198" y2="36" stroke="#0f172a" stroke-width="1.8"/>
+            <polygon points="198,36 191,32 191,40" fill="#0f172a"/>
+            <rect x="200" y="18" width="74" height="36" fill="#fef08a" stroke="#0f172a" stroke-width="1.8"/>
+            <text x="237" y="40" font-size="13" font-family="serif" font-style="italic" text-anchor="middle">ZOH</text>
+            <line x1="274" y1="36" x2="314" y2="36" stroke="#0f172a" stroke-width="1.8"/>
+            <polygon points="314,36 307,32 307,40" fill="#0f172a"/>
+            <rect x="316" y="18" width="76" height="36" fill="#3b82f6" stroke="#0f172a" stroke-width="1.8"/>
+            <text x="354" y="40" font-size="13" font-family="serif" font-style="italic" fill="#fff" text-anchor="middle">G(s)</text>
+            <line x1="392" y1="36" x2="452" y2="36" stroke="#0f172a" stroke-width="1.8"/>
+            <polygon points="452,36 445,32 445,40" fill="#0f172a"/>
+            <text x="424" y="28" font-size="12" font-family="serif" font-style="italic">C(s)</text>
+            <polyline points="416,36 416,92 82,92 82,51" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+            <polygon points="82,51 78,58 86,58" fill="#0f172a"/>
+          </svg>
+        </div>`,
+      d_q19_state_05: `
+        <div class="diagram-box flex flex-col items-center">
+          <svg viewBox="0 0 470 150" class="w-full max-w-lg h-auto">
+            <line x1="12" y1="42" x2="46" y2="42" stroke="#0f172a" stroke-width="1.8"/>
+            <text x="16" y="32" font-size="12" font-family="serif" font-style="italic">r(k)</text>
+            <rect x="48" y="24" width="42" height="36" fill="#f8fafc" stroke="#0f172a" stroke-width="1.8"/>
+            <text x="69" y="46" font-size="12" font-family="serif" text-anchor="middle">0.5</text>
+            <line x1="90" y1="42" x2="120" y2="42" stroke="#0f172a" stroke-width="1.8"/>
+            <circle cx="135" cy="42" r="14" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+            <text x="124" y="46" font-size="11">+</text><text x="132" y="54" font-size="11">−</text>
+            <line x1="149" y1="42" x2="188" y2="42" stroke="#0f172a" stroke-width="1.8"/>
+            <text x="158" y="32" font-size="12" font-family="serif" font-style="italic">u(k)</text>
+            <rect x="190" y="20" width="166" height="44" fill="#f8fafc" stroke="#0f172a" stroke-width="1.8"/>
+            <text x="273" y="46" font-size="12" font-family="serif" font-style="italic" text-anchor="middle">x(k+1) = Gx(k) + Hu(k)</text>
+            <line x1="356" y1="42" x2="386" y2="42" stroke="#0f172a" stroke-width="1.8"/>
+            <rect x="388" y="24" width="38" height="36" fill="#f8fafc" stroke="#0f172a" stroke-width="1.8"/>
+            <text x="407" y="46" font-size="12" font-family="serif" text-anchor="middle">0.5</text>
+            <line x1="426" y1="42" x2="462" y2="42" stroke="#0f172a" stroke-width="1.8"/>
+            <text x="436" y="32" font-size="12" font-family="serif" font-style="italic">y(k)</text>
+            <polyline points="315,64 315,120 276,120" fill="none" stroke="#0f172a" stroke-width="1.6"/>
+            <polyline points="321,64 321,126 276,126" fill="none" stroke="#0f172a" stroke-width="1.6"/>
+            <text x="330" y="96" font-size="12" font-family="serif" font-style="italic">x(k)</text>
+            <rect x="228" y="104" width="46" height="36" fill="#f8fafc" stroke="#0f172a" stroke-width="1.8"/>
+            <text x="251" y="126" font-size="12" font-family="serif" text-anchor="middle">K</text>
+            <polyline points="228,122 135,122 135,56" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+          </svg>
+        </div>`,
+      d_q32_pi_zoh: `
+        <div class="diagram-box flex flex-col items-center">
+          <svg viewBox="0 0 470 108" class="w-full max-w-lg h-auto">
+            <line x1="16" y1="36" x2="62" y2="36" stroke="#0f172a" stroke-width="1.8"/>
+            <text x="24" y="26" font-size="12" font-family="serif" font-style="italic">r(t)</text>
+            <circle cx="76" cy="36" r="13" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+            <text x="70" y="56" font-size="12">−</text>
+            <line x1="89" y1="36" x2="118" y2="36" stroke="#0f172a" stroke-width="1.8"/>
+            <text x="106" y="24" font-size="11" font-family="serif" font-style="italic">T = 0.2s</text>
+            <line x1="118" y1="36" x2="138" y2="20" stroke="#0f172a" stroke-width="2"/>
+            <line x1="138" y1="36" x2="174" y2="36" stroke="#0f172a" stroke-width="1.8"/>
+            <rect x="176" y="14" width="106" height="44" fill="#f8fafc" stroke="#0f172a" stroke-width="1.8"/>
+            <text x="229" y="40" font-size="12" font-family="serif" text-anchor="middle">2 + 0.2·z/(z−1)</text>
+            <line x1="282" y1="36" x2="314" y2="36" stroke="#0f172a" stroke-width="1.8"/>
+            <rect x="316" y="18" width="56" height="36" fill="#fef08a" stroke="#0f172a" stroke-width="1.8"/>
+            <text x="344" y="40" font-size="11" font-family="serif" text-anchor="middle">ZOH</text>
+            <line x1="372" y1="36" x2="402" y2="36" stroke="#0f172a" stroke-width="1.8"/>
+            <rect x="404" y="18" width="52" height="36" fill="#dbeafe" stroke="#0f172a" stroke-width="1.8"/>
+            <text x="430" y="40" font-size="12" font-family="serif" font-style="italic" text-anchor="middle">G(s)</text>
+            <polyline points="462,36 462,88 76,88 76,49" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+          </svg>
+        </div>`,
+      d_q35_sampler: `
+        <div class="diagram-box flex flex-col items-center">
+          <svg viewBox="0 0 360 180" class="w-full max-w-sm h-auto">
+            <line x1="65" y1="28" x2="135" y2="28" stroke="#0f172a" stroke-width="1.8"/>
+            <text x="85" y="20" font-size="12" font-family="serif" font-style="italic">x(t)</text>
+            <rect x="135" y="12" width="80" height="32" fill="#fef08a" stroke="#0f172a" stroke-width="1.8"/>
+            <line x1="152" y1="30" x2="170" y2="30" stroke="#0f172a" stroke-width="1.8"/>
+            <line x1="170" y1="30" x2="188" y2="18" stroke="#0f172a" stroke-width="1.8"/>
+            <line x1="188" y1="30" x2="202" y2="30" stroke="#0f172a" stroke-width="1.8"/>
+            <text x="174" y="41" font-size="11" font-family="serif" font-style="italic">T</text>
+            <line x1="215" y1="28" x2="290" y2="28" stroke="#0f172a" stroke-width="1.8"/>
+            <text x="245" y="20" font-size="12" font-family="serif" font-style="italic">x*(t)</text>
+            <line x1="90" y1="58" x2="90" y2="108" stroke="#0f172a" stroke-width="1.5"/>
+            <line x1="90" y1="108" x2="285" y2="108" stroke="#0f172a" stroke-width="1.5"/>
+            <text x="64" y="72" font-size="11" font-family="serif" font-style="italic">x(t)</text>
+            <path d="M 90 92 Q 145 62, 200 88 T 280 92" fill="none" stroke="#dc2626" stroke-width="2"/>
+            <line x1="90" y1="124" x2="90" y2="172" stroke="#0f172a" stroke-width="1.5"/>
+            <line x1="90" y1="172" x2="285" y2="172" stroke="#0f172a" stroke-width="1.5"/>
+            <text x="60" y="138" font-size="11" font-family="serif" font-style="italic">x*(t)</text>
+            <path d="M 90 156 Q 145 126, 200 152 T 280 156" fill="none" stroke="#475569" stroke-width="1.2" stroke-dasharray="3,2"/>
+            <line x1="108" y1="172" x2="108" y2="145" stroke="#dc2626" stroke-width="1.8"/>
+            <line x1="128" y1="172" x2="128" y2="140" stroke="#dc2626" stroke-width="1.8"/>
+            <line x1="148" y1="172" x2="148" y2="140" stroke="#dc2626" stroke-width="1.8"/>
+            <line x1="168" y1="172" x2="168" y2="145" stroke="#dc2626" stroke-width="1.8"/>
+            <line x1="188" y1="172" x2="188" y2="152" stroke="#dc2626" stroke-width="1.8"/>
+            <line x1="208" y1="172" x2="208" y2="158" stroke="#dc2626" stroke-width="1.8"/>
+            <line x1="228" y1="172" x2="228" y2="162" stroke="#dc2626" stroke-width="1.8"/>
+            <line x1="248" y1="172" x2="248" y2="158" stroke="#dc2626" stroke-width="1.8"/>
+          </svg>
+        </div>`,
+      d_q40_zoh_int1: `
+        <div class="diagram-box flex flex-col items-center">
+          <svg viewBox="0 0 470 108" class="w-full max-w-lg h-auto">
+            <line x1="18" y1="36" x2="66" y2="36" stroke="#0f172a" stroke-width="1.8"/>
+            <text x="28" y="28" font-size="12" font-family="serif">u(t)</text>
+            <circle cx="82" cy="36" r="14" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+            <text x="72" y="54" font-size="12">−</text>
+            <line x1="96" y1="36" x2="128" y2="36" stroke="#0f172a" stroke-width="1.8"/>
+            <line x1="128" y1="36" x2="148" y2="20" stroke="#0f172a" stroke-width="2"/>
+            <text x="132" y="54" font-size="11" font-family="serif">T</text>
+            <line x1="148" y1="36" x2="195" y2="36" stroke="#0f172a" stroke-width="1.8"/>
+            <rect x="197" y="18" width="66" height="36" fill="#fef08a" stroke="#0f172a" stroke-width="1.8"/>
+            <text x="230" y="40" font-size="12" font-family="serif" text-anchor="middle">ZOH</text>
+            <line x1="263" y1="36" x2="306" y2="36" stroke="#0f172a" stroke-width="1.8"/>
+            <rect x="308" y="14" width="84" height="44" fill="#dbeafe" stroke="#0f172a" stroke-width="1.8"/>
+            <text x="350" y="32" font-size="12" font-family="serif" text-anchor="middle">1</text>
+            <line x1="324" y1="37" x2="376" y2="37" stroke="#0f172a" stroke-width="1.2"/>
+            <text x="350" y="51" font-size="12" font-family="serif" text-anchor="middle">s(s + 1)</text>
+            <line x1="392" y1="36" x2="452" y2="36" stroke="#0f172a" stroke-width="1.8"/>
+            <text x="424" y="28" font-size="12" font-family="serif">y(t)</text>
+            <polyline points="416,36 416,88 82,88 82,50" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+          </svg>
+        </div>`,
+      d_q45_ks_zoh: `
+        <div class="diagram-box flex flex-col items-center">
+          <svg viewBox="0 0 470 108" class="w-full max-w-lg h-auto">
+            <line x1="18" y1="36" x2="66" y2="36" stroke="#0f172a" stroke-width="1.8"/>
+            <text x="28" y="28" font-size="12" font-family="serif">R(s)</text>
+            <circle cx="82" cy="36" r="14" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+            <text x="72" y="54" font-size="12">−</text>
+            <line x1="96" y1="36" x2="128" y2="36" stroke="#0f172a" stroke-width="1.8"/>
+            <line x1="128" y1="36" x2="148" y2="20" stroke="#0f172a" stroke-width="2"/>
+            <text x="118" y="56" font-size="11" font-family="serif">T = 0.2s</text>
+            <line x1="148" y1="36" x2="198" y2="36" stroke="#0f172a" stroke-width="1.8"/>
+            <rect x="200" y="18" width="74" height="36" fill="#fef08a" stroke="#0f172a" stroke-width="1.8"/>
+            <text x="237" y="40" font-size="13" font-family="serif" text-anchor="middle">ZOH</text>
+            <line x1="274" y1="36" x2="314" y2="36" stroke="#0f172a" stroke-width="1.8"/>
+            <rect x="316" y="14" width="76" height="44" fill="#dbeafe" stroke="#0f172a" stroke-width="1.8"/>
+            <text x="354" y="32" font-size="13" font-family="serif" font-style="italic" text-anchor="middle">K</text>
+            <line x1="340" y1="36" x2="368" y2="36" stroke="#0f172a" stroke-width="1.3"/>
+            <text x="354" y="51" font-size="13" font-family="serif" font-style="italic" text-anchor="middle">s</text>
+            <line x1="392" y1="36" x2="452" y2="36" stroke="#0f172a" stroke-width="1.8"/>
+            <text x="424" y="28" font-size="12" font-family="serif">Y(s)</text>
+            <polyline points="416,36 416,88 82,88 82,50" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+          </svg>
+        </div>`,
+      d_q47_jury_abc: `
+        <div class="diagram-box flex flex-col items-center">
+          <table class="border-collapse border border-slate-800 text-xs sm:text-sm font-mono text-slate-900">
+            <tbody>
+              <tr><td class="border border-slate-700 px-4 py-1.5 font-bold bg-slate-100">Hàng 1</td><td class="border border-slate-700 px-4 py-1.5">1</td><td class="border border-slate-700 px-4 py-1.5">-3</td><td class="border border-slate-700 px-4 py-1.5">2</td><td class="border border-slate-700 px-4 py-1.5">-0.5</td></tr>
+              <tr><td class="border border-slate-700 px-4 py-1.5 font-bold bg-slate-100">Hàng 2</td><td class="border border-slate-700 px-4 py-1.5">-0.5</td><td class="border border-slate-700 px-4 py-1.5">2</td><td class="border border-slate-700 px-4 py-1.5">-3</td><td class="border border-slate-700 px-4 py-1.5">1</td></tr>
+              <tr><td class="border border-slate-700 px-4 py-1.5 font-bold bg-amber-100">Hàng 3</td><td class="border border-slate-700 px-4 py-1.5 font-bold text-emerald-700">a = ?</td><td class="border border-slate-700 px-4 py-1.5 font-extrabold text-rose-600 bg-amber-50">b = ?</td><td class="border border-slate-700 px-4 py-1.5 font-bold">c</td><td class="border border-slate-700 px-4 py-1.5">d</td></tr>
+            </tbody>
+          </table>
+        </div>`
+    };
+
+    // =========================================================================
+    // 2. TOÀN BỘ 73 CÂU HỎI CHUẨN HÓA TỪ LTDKTD2222.docx
+    // =========================================================================
+    const QUESTIONS_DATA = [
+      { id: 1, origId: 1, chapId: 'state', chap: 'Phương trình trạng thái', q: 'Cho hệ thống điều khiển được mô tả bằng hệ phương trình trạng thái: $\\begin{bmatrix} x_1(k+1) \\\\ x_2(k+1) \\end{bmatrix} = \\begin{bmatrix} 1 & 0{,}485 \\\\ -2 & 0{,}85 \\end{bmatrix}\\begin{bmatrix} x_1(k) \\\\ x_2(k) \\end{bmatrix} + \\begin{bmatrix} 0{,}0142 \\\\ 0{,}0245 \\end{bmatrix}u(k)$; $y(k) = \\begin{bmatrix} 1 & 0 \\end{bmatrix}\\begin{bmatrix} x_1(k) \\\\ x_2(k) \\end{bmatrix}$. Kết luận nào là đúng?', opts: ['Hệ thống không điều khiển được hoàn toàn.', 'Hệ thống không quan sát được.', 'Hạng của ma trận quan sát được $\\text{Rank}(M) = 3$.', 'Hệ thống quan sát được hoàn toàn.'], ans: 3, exp: 'Ma trận quan sát $M = \\begin{bmatrix} C \\\\ CA \\end{bmatrix} = \\begin{bmatrix} 1 & 0 \\\\ 1 & 0{,}485 \\end{bmatrix}$ có $\\det(M) = 0{,}485 \\ne 0 \\implies \\text{Rank}(M) = 2 = n$.' },
+      { id: 2, origId: 2, chapId: 'state', chap: 'Phương trình trạng thái', q: 'Phương trình đặc trưng của hệ hồi tiếp trạng thái là: $\\det(zI - A_c) = \\begin{vmatrix} z - (2{,}5 - k_1) & -1 \\\\ 1 + k_2 & z \\end{vmatrix} = 0$. Bộ hồi tiếp có 2 nghiệm cực là $0{,}5$ khi:', opts: ['$k_1 = 1{,}63;\\; k_2 = 0{,}5$', '$k_1 = 1{,}91;\\; k_2 = 0{,}7$', '$k_1 = 1{,}52;\\; k_2 = 1{,}3$', '$k_1 = 1{,}5;\\; k_2 = -0{,}75$'], ans: 3, exp: 'Đồng nhất $z^2 - (2{,}5-k_1)z + (1+k_2) = (z-0{,}5)^2 = z^2 - z + 0{,}25 \\implies k_1=1{,}5;\\; k_2=-0{,}75$.' },
+      { id: 3, origId: 3, chapId: 'ctrl', chap: 'Bộ điều khiển PID/Sớm-Trễ pha/Dead-beat', q: 'Trong thiết kế bộ điều khiển PID số, thành phần tích phân (I) của bộ điều khiển có tác dụng chính là gì?', opts: ['Tăng độ ổn định của hệ thống.', 'Xóa bỏ sai số xác lập (steady-state error).', 'Cải thiện độ nhạy của hệ thống đối với nhiễu đầu vào.', 'Giảm độ vọt lố (overshoot) của hệ thống.'], ans: 1 },
+      { id: 4, origId: 4, chapId: 'tf', chap: 'Hàm truyền & Sơ đồ khối', diagram: 'd_q4_pd_zoh_5', q: 'Cho hệ điều khiển có sơ đồ khối sau, hỏi sai số xác lập của hệ là:', opts: ['$\\infty$', 'Kết quả khác.', '$\\frac{2}{51}$', '$0$'], ans: 3, exp: 'Theo đáp án chuẩn hóa trong bộ LTDKTD2222.docx.' },
+      { id: 5, origId: 5, chapId: 'z', chap: 'Biến đổi Z & Rời rạc', q: 'Cho hệ thống có hàm truyền $G(z) = \\frac{Y(z)}{R(z)} = \\frac{0{,}1}{z^2 - 1{,}3z + 0{,}4}$, khi tín hiệu đầu vào là $r(k) = \\delta(k)$ (điều kiện ban đầu bằng 0), thì chuỗi giá trị đầu ra $y(k)$ là:', opts: ['$y(k) = \\{0; 0; 0{,}1; 0{,}23; 0{,}359; \\dots\\}$', '$y(k) = \\{0; 0; 0{,}1; 0{,}13; 0{,}359; 0{,}1157; \\dots\\}$', '$y(k) = \\{0; 0{,}1; 0{,}23; 0{,}359; 0{,}4747; \\dots\\}$', '$y(k) = \\{0; 0; 0{,}1; 0{,}13; 0{,}129; 0{,}1157; \\dots\\}$'], ans: 3 },
+      { id: 6, origId: 6, chapId: 'z', chap: 'Biến đổi Z & Rời rạc', q: 'Kết luận nào về ưu điểm của hệ điều khiển số dưới đây là KHÔNG chính xác:', opts: ['Có khả năng tái lập trình.', 'Nhỏ gọn, tốn ít năng lượng.', 'Tốc độ xử lý, tính toán không bị giới hạn.', 'Giá thành rẻ.'], ans: 2 },
+      { id: 7, origId: 7, chapId: 'stab', chap: 'Ổn định & Jury', q: 'Phát biểu nào sau đây là KHÔNG đúng:', opts: ['Hệ thống điều khiển số nằm ở biên giới ổn định khi hệ có ít nhất 1 nghiệm cực là nghiệm ảo.', 'Hệ thống sẽ không ổn định nếu có một nghiệm nào đó nằm ngoài vòng tròn đơn vị.', 'Trên mặt phẳng Z, hệ thống sẽ ổn định khi tất cả các nghiệm số của phương trình đặc tính phân bố bên trong vòng tròn đơn vị.', 'Vòng tròn đơn vị là biên giới ổn định trên mặt phẳng Z.'], ans: 0 },
+      { id: 8, origId: 8, chapId: 'tf', chap: 'Hàm truyền & Sơ đồ khối', diagram: 'd_q8_no_mid', q: 'Biết $G_1(z) = \\mathcal{Z}\\{G_1(s)\\}$, $G_2(z) = \\mathcal{Z}\\{G_2(s)\\}$, $G_1G_2(z) = \\mathcal{Z}\\{G_1(s)G_2(s)\\}$. Hai khâu nối tiếp KHÔNG cách nhau bởi khâu lấy mẫu có hàm truyền $G(z)$ là:', opts: ['$G(z) = \\frac{Y(z)}{R(z)} = G_1(z)G_2(z)$', '$G(z) = \\frac{Y(z)}{R(z)} = \\frac{G(z)}{1 + G(z)}$', '$G(z) = \\frac{Y(z)}{R(z)} = \\frac{G(z)}{1 + GH(z)}$', '$G(z) = \\frac{Y(z)}{R(z)} = G_1G_2(z)$'], ans: 3 },
+      { id: 9, origId: 9, chapId: 'state', chap: 'Phương trình trạng thái', diagram: 'd_q9_state_fb', q: 'Phương trình đặc tính của hệ hồi tiếp trạng thái là:', opts: ['$\\det[zI + A_d + B_d K] = 0$', '$\\det[zI - A_d + B_d K] > 0$', '$\\det[zI - A_d - B_d K] = 0$', '$\\det[zI - A_d + B_d K] = 0$'], ans: 3 },
+      { id: 10, origId: 10, chapId: 'z', chap: 'Biến đổi Z & Rời rạc', q: 'Biến đổi z của $y(n) = x(n+2)u(n)$ là:', opts: ['$z^2X(z) + z^2x(0) + zx(1)$', '$z^2X(z) - z^2x(0) - zx(1)$', '$z^2X(z) - z^2x(0) + zx(1)$', '$z^2X(z) + z^2x(0) - zx(1)$'], ans: 1 },
+      { id: 11, origId: 11, chapId: 'ctrl', chap: 'Bộ điều khiển PID/Sớm-Trễ pha/Dead-beat', diagram: 'd_q11_lead_zoh', q: 'Cho hệ điều khiển số có sơ đồ bên dưới, để hệ có nghiệm cực mong muốn là $z = 0{,}15$, thì chu kỳ trích mẫu $T$ phải bằng:', opts: ['$0{,}1\\text{s}$', '$0{,}15\\text{s}$', '$0{,}7\\text{s}$', '$0{,}01\\text{s}$'], ans: 0, exp: 'PTĐT: $(z - 0{,}2) + 0{,}5T = 0$. Thay $z = 0{,}15 \\implies T = 0{,}1\\text{s}$.' },
+      { id: 12, origId: 12, chapId: 'ctrl', chap: 'Bộ điều khiển PID/Sớm-Trễ pha/Dead-beat', q: 'Cho hàm truyền của hệ thống hở được cho bởi $\\frac{e^{-2s}}{1 + 7s}$. Biết $T = 1\\text{ (s)}$, $k = 5$. Hàm truyền Dead-beat của hệ là:', opts: ['$D(z) = \\frac{1 - 0{,}267z^{-1} - z^{-3}}{0{,}153z^{-3}(1 - z^{-5})}$', '$D(z) = \\frac{1 - 0{,}467z^{-1} - z^{-3}}{0{,}153z^{-3}(1 - z^{-5})}$', '$D(z) = \\frac{1 - 0{,}867z^{-1}}{0{,}133z^{-3}} \\cdot \\frac{z^{-3}}{1 - z^{-5}}$', '$D(z) = \\frac{1 - 0{,}467z^{-1}}{0{,}173z^{-3}} \\cdot \\frac{1 - z^{-3}}{z^{-5}}$'], ans: 2 },
+      { id: 13, origId: 13, chapId: 'state', chap: 'Phương trình trạng thái', q: 'Cho hệ thống số có phương trình trạng thái với $A_d = \\begin{bmatrix} 0 & 1 \\\\ -0{,}7 & -1{,}7 \\end{bmatrix}$; $B_d = \\begin{bmatrix} 0 \\\\ 2 \\end{bmatrix}$; $C_d = \\begin{bmatrix} 1 & 0 \\end{bmatrix}$. Hàm truyền đạt của hệ là:', opts: ['$G(z) = \\frac{2}{z^2 - 1{,}7z + 0{,}7}$', '$G(z) = \\frac{2}{z^2 + 1{,}7z + 0{,}7}$', '$G(z) = \\frac{2}{z^2 - 2{,}7z + 0{,}7}$', '$G(z) = \\frac{5}{z^2 + 1{,}7z - 0{,}7}$'], ans: 1 },
+      { id: 14, origId: 14, chapId: 'state', chap: 'Phương trình trạng thái', q: 'Cho phương trình trạng thái của hệ ĐKS có các ma trận: $A = \\begin{bmatrix} 2{,}5 & 1 \\\\ -1 & 0 \\end{bmatrix}$; $B = \\begin{bmatrix} 0 \\\\ 1 \\end{bmatrix}$; $C = \\begin{bmatrix} 1 & 0 \\end{bmatrix}$; $D = 0$. Hệ có các cực là:', opts: ['$z_1 = 1{,}9;\\; z_2 = -0{,}61$', '$z_1 = 1{,}5;\\; z_2 = 0{,}57$', '$z_1 = 0{,}9;\\; z_2 = 0{,}82$', '$z_1 = 2{,}0;\\; z_2 = 0{,}50$'], ans: 3, exp: '$z^2 - 2{,}5z + 1 = (z - 2)(z - 0{,}5) = 0$.' },
+      { id: 15, origId: 15, chapId: 'tf', chap: 'Hàm truyền & Sơ đồ khối', diagram: 'd_q15_open_zoh', q: 'Cho hệ thống điều khiển rời rạc có sơ đồ khối như hình vẽ. Với $G(s) = \\frac{10}{s + 7}$, chu kỳ lấy mẫu $T = 0{,}2\\text{(s)}$. Hàm truyền hở của hệ là:', opts: ['$G(z) = \\frac{2{,}07}{z - 0{,}247}$', '$G(z) = \\frac{7{,}07}{z - 0{,}247}$', '$G(z) = \\frac{4{,}07}{z - 0{,}247}$', '$G(z) = \\frac{1{,}07}{z - 0{,}247}$'], ans: 3 },
+      { id: 16, origId: 16, chapId: 'tf', chap: 'Hàm truyền & Sơ đồ khối', diagram: 'd_q16_closed_zoh', q: 'Cho sơ đồ khối hệ thống điều khiển số như hình với $G(s) = \\frac{3}{s + 2}$, $T = 0{,}5$. Hàm truyền kín của hệ thống $G_K(z)$ là:', opts: ['$G_K(z) = \\frac{0{,}948}{z - 0{,}580}$', '$G(z) = \\frac{0{,}948}{0{,}368 - z}$', '$G_K(z) = \\frac{0{,}948}{z + 0{,}580}$', '$G_K(z) = \\frac{0{,}948}{z + 1}$'], ans: 2 },
+      { id: 17, origId: 17, chapId: 'z', chap: 'Biến đổi Z & Rời rạc', q: 'Cho $F(z) = \\frac{10z}{(z - 1)(z - 0{,}5)}$ thì:', opts: ['$f(k) = 20(1(k) - (0{,}5)^k)$', '$f(k) = 20((0{,}5)^k - 1(k))$', '$f(k) = 10(1(k) - (0{,}5)^k)$', '$f(k) = 10((0{,}5)^k - 1(k))$'], ans: 0 },
+      { id: 18, origId: 18, chapId: 'z', chap: 'Biến đổi Z & Rời rạc', q: 'Cho hệ thống có hàm truyền $G(z) = \\frac{0{,}1}{z^2 - 1{,}3z + 0{,}4} = \\frac{Y(z)}{R(z)}$, khi tín hiệu đầu vào là $r(k) = 1(k)$ (điều kiện ban đầu bằng 0), thì chuỗi giá trị đầu ra $y(k)$ là:', opts: ['$y(k) = \\{0; 0; 0{,}1; 0{,}13; 0{,}129; 0{,}1157; \\dots\\}$', '$y(k) = \\{0; 0{,}1; 0{,}13; 0{,}129; 0{,}1157; \\dots\\}$', '$y(k) = \\{0; 0; 0{,}1; 0{,}23; 0{,}359; \\dots\\}$', '$y(k) = \\{0; 0; 0{,}1; 0{,}23; 0{,}359; 0{,}4747; \\dots\\}$'], ans: 3 },
+      { id: 19, origId: 19, chapId: 'state', chap: 'Phương trình trạng thái', diagram: 'd_q19_state_05', q: 'Cho hệ thống điều khiển số có sơ đồ như hình vẽ, với $G = \\begin{bmatrix} 0 & 1 \\\\ -0{,}16 & -1 \\end{bmatrix}$; $H = \\begin{bmatrix} 0 \\\\ 1 \\end{bmatrix}$; $K = \\begin{bmatrix} 0{,}34 & -2 \\end{bmatrix}$; $C = \\begin{bmatrix} 1 & 0 \\end{bmatrix}$. Hàm truyền đạt $G_K(z)$ của hệ kín là:', opts: ['$G_k(z) = \\frac{K_0}{z^2 - z - 0{,}5}$', '$G_k(z) = \\frac{K_0}{z^2 - z + 0{,}5}$', '$G_k(z) = \\frac{K_0}{z^2 + z - 0{,}5}$', '$G_k(z) = \\frac{K_0}{z^2 + z + 0{,}5}$'], ans: 1 },
+      { id: 20, origId: 20, chapId: 'z', chap: 'Biến đổi Z & Rời rạc', q: 'Biến đổi z của $\\cos(\\omega n)u(n)$ là:', opts: ['$\\frac{z(z - \\cos\\omega)}{z^2 + 2z\\cos\\omega + 1}$', '$\\frac{z(z + \\cos\\omega)}{z^2 + 2z\\cos\\omega + 1}$', '$\\frac{z(z + \\cos\\omega)}{z^2 - 2z\\cos\\omega + 1}$', '$\\frac{z(z - \\cos\\omega)}{z^2 - 2z\\cos\\omega + 1}$'], ans: 3 },
+      { id: 21, origId: 21, chapId: 'tf', chap: 'Hàm truyền & Sơ đồ khối', q: 'Hệ thống hồi tiếp có khâu lấy mẫu trong kênh sai số có hàm truyền là:', opts: ['$G_k(z) = \\frac{G(z)}{1 + G(z)}$', '$G(z) = G_1G_2(z)$', '$G_k(z) = \\frac{G(z)}{1 + GH(z)}$', '$G(z) = G_1(z)G_2(z)$'], ans: 2 },
+      { id: 22, origId: 23, chapId: 'stab', chap: 'Ổn định & Jury', q: 'Hệ rời rạc ổn định theo tiêu chuẩn Jury là:', opts: ['Điều kiện cần và đủ để hệ thống ổn định là tất cả các hệ số hàng lẻ, cột 1 của bảng Jury đều dương.', 'Điều kiện cần và đủ để hệ thống ổn định là tất cả các hệ số hàng chẵn, cột 1 của bảng Jury đều dương.', 'Điều kiện cần và đủ để hệ thống ổn định là tất cả các hệ số hàng lẻ, cột 1 của bảng Jury đều âm.', 'Điều kiện cần và đủ để hệ thống ổn định là tất cả các hệ số hàng chẵn, cột 1 của bảng Jury đều âm.'], ans: 0 },
+      { id: 23, origId: 24, chapId: 'z', chap: 'Biến đổi Z & Rời rạc', q: 'Cho $x(k)$ là chuỗi tín hiệu rời rạc. Biến đổi Z hai phía của $x(k)$ là:', opts: ['$X(z) = \\sum_{k=+\\infty}^{-\\infty} x(k)z^{-k}$', '$X(z) = \\sum_{k=-\\infty}^{+\\infty} x(k)z^{k}$', '$X(z) = \\sum_{k=-\\infty}^{+\\infty} x(k)z^{-k}$', '$X(z) = \\sum_{k=0}^{+\\infty} x(k)z^{k}$'], ans: 2 },
+      { id: 24, origId: 25, chapId: 'ctrl', chap: 'Bộ điều khiển PID/Sớm-Trễ pha/Dead-beat', q: 'Dựa vào mối quan hệ giữa nghiệm zero $\\omega_{z0}$ và nghiệm cực $\\omega_{ws}$ mà ta phân loại bộ bù nếu $\\omega_{z0} < \\omega_{ws}$:', opts: ['Ta có bù không liên tục.', 'Ta có bù trễ pha.', 'Ta có bù liên tục.', 'Ta có bù sớm pha.'], ans: 3 },
+      { id: 25, origId: 26, chapId: 'stab', chap: 'Ổn định & Jury', q: 'Hệ thống điều khiển rời rạc ổn định là:', opts: ['Tất cả các nghiệm của phương trình đặc trưng đều nằm bên phải mặt phẳng phức.', 'Tất cả các nghiệm của phương trình đặc trưng đều nằm bên trong vòng tròn đơn vị.', 'Tất cả các nghiệm của phương trình đặc trưng đều nằm bên ngoài vòng tròn đơn vị.', 'Tất cả các nghiệm của phương trình đặc trưng đều nằm bên trái vòng tròn đơn vị.'], ans: 1 },
+      { id: 26, origId: 28, chapId: 'tf', chap: 'Hàm truyền & Sơ đồ khối', q: 'Phương trình sai phân mô tả hệ rời rạc có hàm truyền $G(z) = \\frac{z^2 + 3}{2z^3 + z^2 + 5z + 4}$ là:', opts: ['$c(k+3) + 0{,}5c(k+2) + 2{,}5c(k+1) + 2c(k) = 0{,}5r(k+2) + 1{,}5r(k)$', '$c(k+3) + 0{,}5c(k+2) + 2{,}5c(k+1) + 2c(k) = 0{,}5r(k-2) + 1{,}5r(k-1)$', '$c(k+3) = 0{,}5c(k+2) + 2{,}5c(k+1) + 2c(k) - 0{,}5r(k+2) + 1{,}5r(k)$', '$c(k-3) - 0{,}5c(k-2) + 2{,}5c(k-1) + 2c(k) = -0{,}5r(k+2) + 1{,}5r(k)$'], ans: 0 },
+      { id: 27, origId: 29, chapId: 'state', chap: 'Phương trình trạng thái', q: 'Xét tính ổn định cho hệ thống có mô hình trạng thái $x_{k+1} = \\begin{bmatrix} 2 & 1 \\\\ 0 & 3 \\end{bmatrix}x_k + \\begin{bmatrix} 2 \\\\ 1 \\end{bmatrix}u_k$, $y_k = \\begin{bmatrix} 1 & 2 \\end{bmatrix}x_k$:', opts: ['Hệ thống là ổn định.', 'Hệ thống không ổn định.', 'Hệ thống ổn định khi hiệu vào là hàm dirac.', 'Hệ thống ổn định khi tín hiệu vào là hàm nấc đơn vị.'], ans: 1, exp: 'Trị riêng $z_1 = 2 > 1$ và $z_2 = 3 > 1$ nằm ngoài vòng tròn đơn vị.' },
+      { id: 28, origId: 30, chapId: 'stab', chap: 'Ổn định & Jury', q: 'Quỹ đạo nghiệm số là:', opts: ['Tập hợp tất cả các nghiệm của phương trình đặc tính của hệ thống khi có một thông số nào đó trong hệ thay đổi từ $0 \\to \\infty$.', 'Tập hợp tất cả các điểm không của hàm truyền khi thông số thay đổi từ $0 \\to \\infty$.', 'Tập hợp tất cả các nghiệm của phương trình đặc tính khi thông số thay đổi từ $-\\infty \\to 0$.', 'Tập hợp tất cả các nghiệm của phương trình đặc tính khi thông số thay đổi từ $-\\infty \\to \\infty$.'], ans: 0 },
+      { id: 29, origId: 32, chapId: 'ctrl', chap: 'Bộ điều khiển PID/Sớm-Trễ pha/Dead-beat', diagram: 'd_q32_pi_zoh', q: 'Cho hệ điều khiển rời rạc có sơ đồ khối với bộ điều khiển $2 + 0{,}2\\frac{z}{z-1}$. Bộ điều khiển sử dụng trong sơ đồ là:', opts: ['Bộ điều khiển sớm pha.', 'Bộ điều khiển phản hồi trạng thái.', 'Bộ điều khiển phản hồi sai lệch PI.', 'Bộ điều khiển phản hồi sai lệch PD.'], ans: 2 },
+      { id: 30, origId: 33, chapId: 'ctrl', chap: 'Bộ điều khiển PID/Sớm-Trễ pha/Dead-beat', q: 'Một đối tượng điều khiển có hàm truyền $G(s) = \\frac{10}{10s + 1}$, tín hiệu đặt là hằng số, cần sử dụng bộ điều khiển nào để triệt tiêu được sai số xác lập:', opts: ['Bộ điều khiển phản hồi trạng thái.', 'Bộ điều khiển PI.', 'Bộ điều khiển sớm pha.', 'Bộ điều khiển PD.'], ans: 1 },
+      { id: 31, origId: 35, chapId: 'z', chap: 'Biến đổi Z & Rời rạc', diagram: 'd_q35_sampler', q: 'Đây là khâu gì?', opts: ['Khâu DAC.', 'Khâu giữ bậc 0.', 'Khâu lọc tín hiệu.', 'Khâu lấy mẫu dữ liệu.'], ans: 3 },
+      { id: 32, origId: 36, chapId: 'state', chap: 'Phương trình trạng thái', q: 'Cho hệ phương trình trạng thái với $A = \\begin{bmatrix} 0 & 1 \\\\ 8 & 8 \\end{bmatrix}$, $B = \\begin{bmatrix} 0 \\\\ 1 \\end{bmatrix}$, $C = \\begin{bmatrix} 1 & 0 \\end{bmatrix}$. Các cực của hệ thống là:', opts: ['$P_{z1} = 1{,}1;\\; P_{z2} = 0{,}9$', '$P_{z1} = -0{,}6;\\; P_{z2} = 0{,}9$', '$P_{z1} = 8{,}9;\\; P_{z2} = -0{,}9$', '$P_{z1} = 4{,}2;\\; P_{z2} = 2{,}1$'], ans: 2 },
+      { id: 33, origId: 40, chapId: 'stab', chap: 'Ổn định & Jury', diagram: 'd_q40_zoh_int1', q: 'Xét hệ điều khiển số có sơ đồ cấu trúc như hình sau. Hãy cho biết phát biểu nào sau đây là đúng:', opts: ['Với chu kỳ lấy mẫu $T = 0{,}1\\text{s}$ và $T = 1\\text{s}$ hệ thống ổn định; với $T = 4\\text{s}$ hệ thống không ổn định.', 'Với $T = 0{,}1\\text{s}$ hệ không ổn định; với $T = 4\\text{s}$ và $T = 1\\text{s}$ ổn định.', 'Với $T = 1\\text{s}$ hệ không ổn định; với $T = 4\\text{s}$ và $T = 0{,}1\\text{s}$ ổn định.', 'Với $T = 0{,}1\\text{s}$ và $T = 1\\text{s}$ không ổn định; với $T = 4\\text{s}$ ổn định.'], ans: 0 },
+      { id: 34, origId: 42, chapId: 'state', chap: 'Phương trình trạng thái', q: 'Hệ rời rạc cho hệ phương trình biến trạng thái $x(k+1) = A_d x(k) + B_d r(k)$, $c(k) = C_d x(k)$. Phương trình đặc tính của hệ là:', opts: ['$\\det(zI - A_d) = 1$', '$\\det(zI - A_d) = 0$', '$\\det(zI + A_d) = 1$', '$\\det(zI + A_d) = 0$'], ans: 1 },
+      { id: 35, origId: 45, chapId: 'stab', chap: 'Ổn định & Jury', diagram: 'd_q45_ks_zoh', q: 'Xét hệ điều khiển số có sơ đồ cấu trúc như hình sau ($K/s$, $T = 0{,}2\\text{s}$). Khi $K = 8$ hệ thống có ổn định không?', opts: ['Hệ thống không ổn định.', 'Cả 3 đáp án còn lại đều sai.', 'Hệ ở biên giới ổn định.', 'Hệ thống ổn định.'], ans: 3, exp: 'PTĐT: $z - 1 + 0{,}2K = 0 \\implies z = 1 - 1{,}6 = -0{,}6$ có $|z| < 1$.' },
+      { id: 36, origId: 47, chapId: 'stab', chap: 'Ổn định & Jury', diagram: 'd_q47_jury_abc', q: 'Cho hệ rời rạc có phương trình đặc trưng $z^3 - 3z^2 + 2z - 0{,}5 = 0$. Phân tích tính ổn định bằng cách lập bảng Jury, giá trị của $b$ ở hàng 3 cột 2 trong bảng Jury sẽ là:', opts: ['$2$', '$-4$', '$0{,}5$', '$-2$'], ans: 3, exp: '$b = \\begin{vmatrix} 1 & 2 \\\\ -0{,}5 & -3 \\end{vmatrix} = -3 - (-1) = -2$.' },
+      { id: 37, origId: 48, chapId: 'stab', chap: 'Ổn định & Jury', q: 'Cho hệ rời rạc có phương trình đặc trưng $(z + 0{,}5)(z - 0{,}2K) = 0$. Xác định $K$ để hệ ổn định:', opts: ['$K > 0$', 'Không có giá trị nào của $K$ để hệ ổn định.', '$-1 < K < 1$', '$-5 < K < 5$'], ans: 3 },
+      { id: 38, origId: 50, chapId: 'z', chap: 'Biến đổi Z & Rời rạc', q: 'Cho hệ thống điều khiển số có phương trình sai phân $y(n) - 2y(n-1) + y(n-2) = x(n) - x(n-1)$ có $y(n) = 0$ với mọi $n < 0$. Nếu $x(n) = \\delta(n)$ thì đáp ứng $y(n)$ là:', opts: ['$0$', '$2$', '$1$', '$-1$'], ans: 2 },
+      { id: 39, origId: 53, chapId: 'z', chap: 'Biến đổi Z & Rời rạc', q: 'Cho hệ thống điều khiển số có phương trình sai phân $y(n) - 2y(n-1) + y(n-2) = x(n) - x(n-1)$ có $y(n) = 0$ với mọi $n < 0$. Nếu $x(n) = \\delta(n)$ thì đáp ứng $y(n)$ của hệ tại $n = 3$ sẽ là:', opts: ['$2$', '$-1$', '$0$', '$1$'], ans: 3 },
+      { id: 40, origId: 54, chapId: 'z', chap: 'Biến đổi Z & Rời rạc', q: 'Dựa vào khâu lưu giữ bậc một hãy điền vào chỗ trống sau đây: "Đầu vào là ......... đầu ra là ......... có độ dốc được xác định từ hai mẫu trước đó."', opts: ['Hàm bậc nhất, xung Dirac.', 'Xung Dirac, hàm bậc nhất.', 'Xung đơn vị, hàm bậc hai.', 'Hàm bậc 2, xung đơn vị.'], ans: 1 },
+      { id: 41, origId: 55, chapId: 'stab', chap: 'Ổn định & Jury', q: 'Hệ điều khiển số có các nghiệm cực $z_1 = 0{,}52$; $z_2 = 0{,}34$; $z_3 = 0{,}52j$. Kết luận tính ổn định của hệ là:', opts: ['Hệ điều khiển số biên giới ổn định.', 'Hệ điều khiển số không xác định.', 'Hệ điều khiển số ổn định.', 'Hệ điều khiển số không ổn định.'], ans: 2 },
+      { id: 42, origId: 56, chapId: 'stab', chap: 'Ổn định & Jury', q: 'Hệ điều khiển số có các nghiệm cực $z_1 = 0{,}52$; $z_2 = 0{,}34 - 0{,}52j$; $z_3 = 0{,}34 + 0{,}52j$. Kết luận tính ổn định của hệ là:', opts: ['Hệ điều khiển số biên giới ổn định.', 'Hệ điều khiển số ổn định.', 'Hệ điều khiển số không xác định.', 'Hệ điều khiển số không ổn định.'], ans: 1 },
+      { id: 43, origId: 57, chapId: 'z', chap: 'Biến đổi Z & Rời rạc', q: 'Như thế nào gọi là cấu trúc lai?', opts: ['Là cấu trúc có tương tự và số.', 'Là cấu trúc có tương tự và điều khiển thông minh.', 'Là cấu trúc chỉ có số.', 'Là cấu trúc chỉ có tương tự.'], ans: 0 },
+      { id: 44, origId: 58, chapId: 'ctrl', chap: 'Bộ điều khiển PID/Sớm-Trễ pha/Dead-beat', q: 'Bộ điều khiển PID số có tác dụng gì trong hệ thống điều khiển?', opts: ['Chỉ tăng cường khả năng bù trễ thời gian của hệ thống.', 'Chỉ cải thiện độ nhạy và sai số điều khiển của hệ thống.', 'Giảm thiểu sai lệch tĩnh và cải thiện đáp ứng quá độ.', 'Tăng cường độ ổn định, nhưng không thay đổi đặc tính đáp ứng quá độ.'], ans: 2 },
+      { id: 45, origId: 60, chapId: 'z', chap: 'Biến đổi Z & Rời rạc', q: 'Cho hệ thống điều khiển số có phương trình sai phân $y(n) - 3y(n-1) + 2y(n-2) = x(n) - 2x(n-1)$. Giá trị của $y(3)$ khi $n \\ge 0$ với $x(n) = 1(n)$, điều kiện đầu $y(-1) = y(-2) = 1$ sẽ là:', opts: ['$3$', '$5$', '$6$', '$4$'], ans: 1 },
+      { id: 46, origId: 61, chapId: 'z', chap: 'Biến đổi Z & Rời rạc', q: 'Cho hệ thống điều khiển số có phương trình sai phân $y(n) = 0{,}25y(n-1) + x(n)$ và $x(n) = \\delta(n-1)$, biết $y(n) = 0$ với mọi $n < 1$ thì giá trị $y(1)$ sẽ là:', opts: ['$1/4$', '$1$', '$1/16$', '$0$'], ans: 1 },
+      { id: 47, origId: 62, chapId: 'stab', chap: 'Ổn định & Jury', q: 'Số nghiệm của đa thức $F(z) = 4z^3 - 8z^2 - z + 2$ nằm ngoài đường tròn đơn vị là bao nhiêu?', opts: ['$2$', '$4$', '$1$', '$3$'], ans: 0 },
+      { id: 48, origId: 67, chapId: 'state', chap: 'Phương trình trạng thái', q: 'Phát biểu nào sau đây là đúng nhất về tính điều khiển được:', opts: ['...trong một khoảng thời gian không giới hạn.', '...từ trạng thái cuối bất kỳ đến trạng thái ban đầu bất kỳ...', 'Hệ thống số được gọi là điều khiển được nếu ta tìm được vectơ điều khiển $U(k)$ để chuyển hệ thống từ trạng thái ban đầu bất kỳ đến trạng thái cuối bất kỳ trong một khoảng thời gian giới hạn.', 'Hệ thống số được gọi là không điều khiển được nếu ta tìm được vectơ điều khiển $U(k)$...'], ans: 2 },
+      { id: 49, origId: 68, chapId: 'stab', chap: 'Ổn định & Jury', q: 'Cho hệ thống rời rạc có phương trình đặc tính $5z^3 + 2z^2 + 3z + 2 = 0$. Xét tính ổn định của hệ thống trên:', opts: ['Hệ không ổn định.', 'Hệ thống liên tục.', 'Hệ thống bất biến.', 'Hệ ổn định.'], ans: 0 },
+      { id: 50, origId: 69, chapId: 'z', chap: 'Biến đổi Z & Rời rạc', q: 'Cho hệ mô tả bởi phương trình sai phân $y(n) - 2y(n-1) + y(n-2) = x(n) - x(n-1)$ có $y(n) = 0$ với mọi $n < 0$. Nếu $x(n) = 1(n)$ thì đáp ứng $y(n)$ sẽ là:', opts: ['$y(n) = (n+1)\\cdot 1(n)$', '$y(n) = (n-1)\\cdot 1(n)$', '$y(n) = n\\cdot 1(n)$', '$y(n) = (n+1)\\cdot 1(n+1)$'], ans: 2 },
+      { id: 51, origId: 71, chapId: 'tf', chap: 'Hàm truyền & Sơ đồ khối', q: 'Dạng mô tả toán học hệ điều khiển số trong miền Z là:', opts: ['Hàm truyền đạt.', 'Phương trình sai phân.', 'Phương trình trạng thái.', 'Phương trình vi phân.'], ans: 0 },
+      { id: 52, origId: 76, chapId: 'stab', chap: 'Ổn định & Jury', q: 'Hệ điều khiển số có cặp cực quyết định (theo bộ LTDKTD2222). Thời gian quá độ của hệ theo tiêu chuẩn $5\\%$ là:', opts: ['$1{,}54\\text{(s)}$', '$2{,}31\\text{(s)}$', '$1{,}36\\text{(s)}$', '$4{,}4\\text{(s)}$'], ans: 2 },
+      { id: 53, origId: 78, chapId: 'stab', chap: 'Ổn định & Jury', q: 'Cho hệ bậc 1 có nghiệm cực $z = 3e^{-T} - 2$, điều kiện của $T$ để hệ ổn định là:', opts: ['$T > 0{,}5\\text{(s)}$', 'Hệ luôn ổn định với mọi $T$.', '$0 < T < 1{,}0986\\text{(s)}$', '$0 < T < 0{,}5493\\text{(s)}$'], ans: 2 },
+      { id: 54, origId: 79, chapId: 'z', chap: 'Biến đổi Z & Rời rạc', q: 'Hệ điều khiển số bao gồm:', opts: ['Hệ thu thập xử lý tín hiệu vi xử lý.', 'Hệ thu thập xử lý tín hiệu vi xử lý, vi điều khiển, các hệ thống lớn có máy tính số.', 'Vi điều khiển.', 'Các hệ thống lớn có máy tính số.'], ans: 1 },
+      { id: 55, origId: 83, chapId: 'ctrl', chap: 'Bộ điều khiển PID/Sớm-Trễ pha/Dead-beat', q: 'Cho bộ điều khiển Dead beat $D(z) = \\frac{4z^2 + z + 2}{z^2 + z + 2}$. Thực thi bộ điều khiển trên theo công thức nào là đúng:', opts: ['$u(k) = 4e(k) + e(k-1) + 2e(k-2) - u(k-1) - 2u(k-2)$', '$u(k) = 2e(k) + e(k-1) + 4e(k-2) - u(k-1) - 2u(k-2)$', '$u(k) = 4e(k) + e(k-1) + 2e(k-2) - 2u(k-1) - u(k-2)$', '$u(k) = 4e(k) + e(k-1) + 2e(k-2) + 2u(k-1) + u(k-2)$'], ans: 0 },
+      { id: 56, origId: 91, chapId: 'z', chap: 'Biến đổi Z & Rời rạc', q: 'Phát biểu nào dưới đây là không đúng:', opts: ['Lựa chọn chu kì trích mẫu cần quan tâm đến tốc độ xử lý tính toán của thiết bị phần cứng.', 'Lựa chọn chu kì trích mẫu cần quan tâm đến tín hiệu đầu vào.', 'Lựa chọn chu kì trích mẫu cần quan tâm đến bản chất của quá trình biến đổi nhanh hay chậm.', 'Lựa chọn chu kì trích mẫu cần quan tâm đến tính ổn định của hệ.'], ans: 3 },
+      { id: 57, origId: 99, chapId: 'state', chap: 'Phương trình trạng thái', q: 'Phát biểu nào sau đây là đúng nhất về tính quan sát được:', opts: ['...theo các số liệu không đo được ở đầu ra $y(k)$...', 'Hệ thống số được gọi là quan sát được nếu theo các số liệu đã đo được ở đầu ra $y(k)$ ta có thể xác định được trạng thái $x(k)$ của nó.', 'Hệ thống số được gọi là không quan sát được nếu theo các số liệu đã đo được...', '...ta không thể xác định được trạng thái $x(k)$ của nó.'], ans: 1 },
+      { id: 58, origId: 107, chapId: 'stab', chap: 'Ổn định & Jury', q: 'Số nghiệm của đa thức $F(z) = 4z^3 - 8z^2 - z + 2$ nằm ngoài đường tròn đơn vị là (theo đáp án câu 107 file gốc):', opts: ['$2$', '$4$', '$1$', '$3$'], ans: 2 },
+      { id: 59, origId: 124, chapId: 'z', chap: 'Biến đổi Z & Rời rạc', q: 'Cho hệ thống điều khiển số có phương trình sai phân $c(k) - 1{,}518c(k-1) + 0{,}643c(k-2) = 0{,}042r(k-1) + 0{,}036r(k-2)$ với $c(-1)=c(-2)=0$, $r(-1)=r(-2)=0$. Đáp ứng đầu ra tại $k = 2$ với đầu vào là hàm nấc đơn vị là:', opts: ['$0{,}042$', '$0{,}106$', '$0{,}142$', '$0{,}184$'], ans: 2, exp: '$k=0: c(0)=0$; $k=1: c(1)=0{,}042$; $k=2: c(2)=1{,}518(0{,}042)+0{,}042+0{,}036 \\approx 0{,}142$.' },
+      { id: 60, origId: 146, chapId: 'stab', chap: 'Ổn định & Jury', q: 'Hệ điều khiển số có cặp cực quyết định (theo bộ LTDKTD2222). Độ vọt lố (POT) của hệ là:', opts: ['$15{,}43\\%$', '$12{,}11\\%$', '$13{,}63\\%$', '$8{,}51\\%$'], ans: 1 },
+      { id: 61, origId: 153, chapId: 'stab', chap: 'Ổn định & Jury', q: 'Điều kiện $\\lim_{n\\to\\infty} y_0(nT) = 0$ (với $y_0(nT)$ là nghiệm tổng quát của phương trình sai phân thuần nhất) đảm bảo:', opts: ['Hệ thống điều khiển số quan sát được.', 'Hệ thống điều khiển số không ổn định.', 'Hệ thống điều khiển số ổn định.', 'Hệ thống không điều khiển được.'], ans: 2 },
+      { id: 62, origId: 167, chapId: 'z', chap: 'Biến đổi Z & Rời rạc', q: 'Biến đổi z của $\\delta(n + 3)$ là:', opts: ['$1$', '$z^2$', '$z$', '$z^3$'], ans: 3 },
+      { id: 63, origId: 170, chapId: 'tf', chap: 'Hàm truyền & Sơ đồ khối', q: 'Bộ điều khiển $G_c(z)$ có phương trình giữa tín hiệu vào và tín hiệu ra như sau: $u(k) = 2e(k) - 5e(k-1)$. Suy ra $G_c(z)$:', opts: ['$G_c(z) = \\frac{1}{2 - 5z^{-1}}$', '$G_c(z) = 2 - 5z^{-1}$', '$G_c(z) = 2 + 5z^{-1}$', '$G_c(z) = 2 + 20z^{-1}$'], ans: 1 },
+      { id: 64, origId: 176, chapId: 'ctrl', chap: 'Bộ điều khiển PID/Sớm-Trễ pha/Dead-beat', q: 'Khâu trễ pha (phase lag compensator) được sử dụng trong thiết kế hệ thống điều khiển có tác dụng gì?', opts: ['Tăng độ ổn định của hệ thống, đồng thời cải thiện tốc độ đáp ứng.', 'Tăng độ ổn định và giảm tốc độ phản hồi của hệ thống.', 'Tăng độ ổn định và tăng tốc độ phản hồi của hệ thống.', 'Tăng tốc độ phản hồi của hệ thống bằng cách tăng hệ số khuếch đại.'], ans: 1 },
+      { id: 65, origId: 178, chapId: 'stab', chap: 'Ổn định & Jury', q: 'Hệ thống ổn định BIBO là:', opts: ['Tín hiệu vào bị chặn.', 'Tín hiệu vào bị chặn và tín hiệu ra không bị chặn.', 'Nếu tín hiệu vào bị chặn thì tín hiệu ra cũng bị chặn.', 'Tín hiệu ra bị chặn.'], ans: 2 },
+      { id: 66, origId: 189, chapId: 'z', chap: 'Biến đổi Z & Rời rạc', q: 'Máy tính số KHÔNG bao gồm thiết bị nào sau đây:', opts: ['Máy tính liên tục.', 'DSP.', 'Vi điều khiển.', 'Vi xử lý.'], ans: 0 },
+      { id: 67, origId: 191, chapId: 'stab', chap: 'Ổn định & Jury', q: 'Hiện tượng quá điều chỉnh (overshoot) là hiện tượng:', opts: ['Đáp ứng của hệ thống vượt quá giá trị xác lập của nó.', 'Đáp ứng của hệ thống dao động quanh giá trị xác lập.', 'Đáp ứng của hệ thống tiến về giá trị đặt.', 'Cả 3 đáp án còn lại đều sai.'], ans: 0 },
+      { id: 68, origId: 194, chapId: 'ctrl', chap: 'Bộ điều khiển PID/Sớm-Trễ pha/Dead-beat', q: 'Bộ điều khiển dead beat của hệ có tính chất:', opts: ['Bộ điều khiển có thời gian hiệu chỉnh hữu hạn.', 'Bộ điều khiển làm giảm thời gian quá độ của hệ.', 'Bộ điều khiển làm nhanh đáp ứng của hệ.', 'Bộ điều khiển có khả năng triệt tiêu sai số.'], ans: 0 },
+      { id: 69, origId: 196, chapId: 'stab', chap: 'Ổn định & Jury', q: 'Cho hệ điều khiển rời rạc bậc 2. Thiết kế bộ điều khiển $K$ theo phương pháp gán nghiệm cực, với cặp nghiệm cực nào dưới đây hệ sẽ ở trạng thái biên giới ổn định:', opts: ['$z_{1,2} = -0{,}6 \\pm j0{,}8$', '$z_{1,2} = -0{,}6 \\pm j0{,}65$', '$z_1 = -0{,}6;\\; z_2 = -1{,}2$', '$z_{1,2} = 0{,}5 \\pm j0{,}25$'], ans: 0, exp: '$|z| = \\sqrt{(-0{,}6)^2 + 0{,}8^2} = \\sqrt{0{,}36 + 0{,}64} = 1$.' },
+      { id: 70, origId: 197, chapId: 'stab', chap: 'Ổn định & Jury', q: 'Cho hệ bậc 1 có nghiệm cực $z = 3e^{-2T} - 2$, điều kiện của $T$ để hệ ổn định là:', opts: ['$T > 0{,}5\\text{(s)}$', '$0 < T < 1{,}0986\\text{(s)}$', 'Hệ luôn ổn định với mọi $T$.', '$0 < T < 0{,}5493\\text{(s)}$'], ans: 3, exp: '$-1 < 3e^{-2T}-2 < 1 \\iff 0 < 2T < \\ln 3 \\iff 0 < T < 0{,}5493\\text{(s)}$.' },
+      { id: 71, origId: 199, chapId: 'stab', chap: 'Ổn định & Jury', q: 'Hệ ổn định nếu phương trình đặc tính của hệ có các nghiệm thực hoặc nghiệm phức có:', opts: ['Môđun $> 1$.', 'Môđun $< 1$.', 'Môđun $> 0$.', 'Môđun $< 0$.'], ans: 1 },
+      { id: 72, origId: 209, chapId: 'stab', chap: 'Ổn định & Jury', diagram: 'd_q47_jury_abc', q: 'Cho hệ rời rạc có phương trình đặc trưng $z^3 - 3z^2 + 2z - 0{,}5 = 0$. Phân tích tính ổn định bằng cách lập bảng Jury, giá trị của $a$ ở hàng 3 cột 1 trong bảng Jury sẽ là:', opts: ['$-2$', '$0{,}75$', '$2$', '$0{,}5$'], ans: 1, exp: '$a = \\begin{vmatrix} 1 & -0{,}5 \\\\ -0{,}5 & 1 \\end{vmatrix} = 1 - 0{,}25 = 0{,}75$.' },
+      { id: 73, origId: 218, chapId: 'stab', chap: 'Ổn định & Jury', q: 'Nghiệm của phương trình sai phân của hệ rời rạc là $y(nT) = y_0(nT) + y_r(nT)$, trong đó $y_0(nT)$ là nghiệm tổng quát của PTSP thuần nhất, $y_r(nT)$ là nghiệm riêng. Thành phần nào ảnh hưởng đến tính ổn định của hệ?', opts: ['$y_r(nT)$', '$y_0(nT)$', '$y_0(nT), y_r(nT)$', 'Không có thành phần nào.'], ans: 1 }
+    ];
+
+    const TOTAL_Q = QUESTIONS_DATA.length;
+
+    const CHAPTERS = [
+      { id: 'all', label: `Tất cả (${TOTAL_Q})`, filter: () => true },
+      { id: 'z', label: 'Biến đổi Z & Rời rạc', filter: q => q.chapId === 'z' },
+      { id: 'tf', label: 'Hàm truyền & Sơ đồ khối', filter: q => q.chapId === 'tf' },
+      { id: 'stab', label: 'Ổn định & Jury', filter: q => q.chapId === 'stab' },
+      { id: 'ctrl', label: 'PID / Sớm-Trễ pha / Dead-beat', filter: q => q.chapId === 'ctrl' },
+      { id: 'state', label: 'Phương trình trạng thái', filter: q => q.chapId === 'state' },
+      { id: 'diag', label: 'Câu có sơ đồ / bảng', filter: q => Boolean(q.diagram) }
+    ];
+
+    // =========================================================================
+    // 3. QUẢN LÝ TRẠNG THÁI & LƯU TRỮ LOCALSTORAGE (key: ltdktd2222_progress_v1)
+    // =========================================================================
+    const STORAGE_KEY = 'ltdktd2222_progress_v1';
+
+    let userProgress = {
+      doneIds: [],
+      wrongIds: [],
+      starredIds: [],
+      lastAccuracy: 0
+    };
+
+    let optionsState = {
+      pracShuffleQ: false,
+      pracShuffleA: true,
+      examShuffleA: true,
+      smartShuffleA: true,
+      soundEnabled: true,
+      selectedChapId: 'all'
+    };
+
+    let session = {
+      mode: 'practice',
+      title: '',
+      questions: [],
+      currentIndex: 0,
+      userAnswers: {},
+      isSubmitted: false,
+      timerSeconds: 0,
+      elapsedSeconds: 0,
+      timerInterval: null
+    };
+
+    // =========================================================================
+    // 4. HỆ THỐNG ÂM THANH WEB AUDIO API
+    // =========================================================================
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playTone(type) {
+      if (!optionsState.soundEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        if (type === 'correct') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(587.33, now);
+          osc.frequency.setValueAtTime(880, now + 0.09);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+          osc.start(now);
+          osc.stop(now + 0.32);
+        } else if (type === 'wrong') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(240, now);
+          osc.frequency.linearRampToValueAtTime(165, now + 0.25);
+          gain.gain.setValueAtTime(0.16, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          osc.start(now);
+          osc.stop(now + 0.28);
+        } else {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(420, now);
+          gain.gain.setValueAtTime(0.06, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+          osc.start(now);
+          osc.stop(now + 0.07);
+        }
+      } catch (e) {}
+    }
+
+    function toggleSound() {
+      optionsState.soundEnabled = !optionsState.soundEnabled;
+      const icon = document.getElementById('sound-icon');
+      const label = document.getElementById('sound-label');
+      if (optionsState.soundEnabled) {
+        icon.textContent = '🔊';
+        label.textContent = 'Âm thanh: Bật';
+        playTone('click');
+      } else {
+        icon.textContent = '🔇';
+        label.textContent = 'Âm thanh: Tắt';
+      }
+      saveState();
+    }
+
+    // =========================================================================
+    // 5. LƯU & KHÔI PHỤC TIẾN ĐỘ
+    // =========================================================================
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed.progress) userProgress = { ...userProgress, ...parsed.progress };
+          if (parsed.options) optionsState = { ...optionsState, ...parsed.options };
+        }
+      } catch (e) {}
+      renderChapterPills();
+      syncAllTogglesUI();
+      updateDashboardStats();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          progress: userProgress,
+          options: optionsState
+        }));
+      } catch (e) {}
+    }
+
+    function updateDashboardStats() {
+      document.getElementById('stat-done').textContent = userProgress.doneIds.length;
+      document.getElementById('stat-total').textContent = `/${TOTAL_Q}`;
+      document.getElementById('stat-accuracy').textContent = `${userProgress.lastAccuracy}%`;
+      document.getElementById('stat-wrong').textContent = userProgress.wrongIds.length;
+      document.getElementById('badge-wrong-count').textContent = userProgress.wrongIds.length;
+      document.getElementById('badge-star-count').textContent = userProgress.starredIds.length;
+    }
+
+    // =========================================================================
+    // 6. TIỆN ÍCH UI & XÁO TRỘN (FISHER-YATES)
+    // =========================================================================
+    function showToast(msg, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const colorClass = type === 'error'
+        ? 'border-rose-400/50 bg-rose-950/90 text-rose-100'
+        : 'border-emerald-400/50 bg-emerald-950/90 text-emerald-100';
+      el.className = `px-4 py-3 rounded-xl border backdrop-blur-md shadow-xl text-xs sm:text-sm font-semibold transition-all duration-300 ${colorClass}`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(-8px)';
+        setTimeout(() => el.remove(), 300);
+      }, 2600);
+    }
+
+    function toggleOption(key) {
+      optionsState[key] = !optionsState[key];
+      playTone('click');
+      syncToggleUI(key);
+      saveState();
+    }
+
+    function syncToggleUI(key) {
+      const icon = document.getElementById(`icon-${key}`);
+      const text = document.getElementById(`text-${key}`);
+      if (!icon || !text) return;
+      if (optionsState[key]) {
+        icon.className = 'w-5 h-5 rounded-full bg-emerald-400 text-emerald-950 font-bold flex items-center justify-center text-xs shadow-[0_0_10px_rgba(52,211,153,0.6)] transition';
+        text.className = 'text-emerald-400 font-semibold transition';
+      } else {
+        icon.className = 'w-5 h-5 rounded-full border border-emerald-400/50 flex items-center justify-center text-xs transition bg-transparent text-transparent';
+        text.className = 'text-emerald-100/85 group-hover:text-white transition';
+      }
+    }
+
+    function syncAllTogglesUI() {
+      ['pracShuffleQ', 'pracShuffleA', 'examShuffleA', 'smartShuffleA'].forEach(syncToggleUI);
+      const icon = document.getElementById('sound-icon');
+      const label = document.getElementById('sound-label');
+      icon.textContent = optionsState.soundEnabled ? '🔊' : '🔇';
+      label.textContent = optionsState.soundEnabled ? 'Âm thanh: Bật' : 'Âm thanh: Tắt';
+    }
+
+    function renderChapterPills() {
+      const container = document.getElementById('chapter-pills');
+      container.innerHTML = '';
+      CHAPTERS.forEach(ch => {
+        const count = QUESTIONS_DATA.filter(ch.filter).length;
+        const btn = document.createElement('button');
+        const isActive = optionsState.selectedChapId === ch.id;
+        btn.className = `liquid-pill px-3.5 py-2 rounded-full text-xs sm:text-sm ${isActive ? 'active font-semibold' : 'font-medium text-emerald-100/90'}`;
+        btn.textContent = ch.id === 'all' ? ch.label : `${ch.label} (${count})`;
+        btn.onclick = () => {
+          playTone('click');
+          optionsState.selectedChapId = ch.id;
+          const matched = QUESTIONS_DATA.filter(ch.filter);
+          if (matched.length > 0 && ch.id === 'all') {
+            document.getElementById('prac-from').value = 1;
+            document.getElementById('prac-to').value = TOTAL_Q;
+          }
+          renderChapterPills();
+        };
+        container.appendChild(btn);
+      });
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function prepareSessionQuestions(rawQuestions, shuffleQ, shuffleA) {
+      const list = shuffleQ ? shuffleArray(rawQuestions) : [...rawQuestions];
+      return list.map(item => {
+        let mappedOpts = item.opts.map((optText, idx) => ({
+          text: optText,
+          isCorrect: idx === item.ans
+        }));
+        if (shuffleA) {
+          mappedOpts = shuffleArray(mappedOpts);
+        }
+        return {
+          ...item,
+          displayOpts: mappedOpts.map(o => o.text),
+          displayAns: mappedOpts.findIndex(o => o.isCorrect)
+        };
+      });
+    }
+
+    // =========================================================================
+    // 7. KHỞI TẠO CÁC CHẾ ĐỘ LUYỆN TẬP / THI THỬ / ÔN TẬP
+    // =========================================================================
+    function switchView(viewId) {
+      ['view-dashboard', 'view-quiz', 'view-result'].forEach(id => {
+        const el = document.getElementById(id);
+        if (id === viewId) {
+          el.classList.remove('hidden');
+          if (id !== 'view-dashboard') el.classList.add('flex');
+        } else {
+          el.classList.add('hidden');
+          el.classList.remove('flex');
+        }
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function startPractice() {
+      let subset = [];
+      let title = '';
+
+      if (optionsState.selectedChapId !== 'all') {
+        const ch = CHAPTERS.find(c => c.id === optionsState.selectedChapId);
+        subset = QUESTIONS_DATA.filter(ch.filter);
+        title = `Luyện tập · ${ch.label}`;
+      } else {
+        let from = parseInt(document.getElementById('prac-from').value, 10) || 1;
+        let to = parseInt(document.getElementById('prac-to').value, 10) || TOTAL_Q;
+        from = Math.max(1, Math.min(TOTAL_Q, from));
+        to = Math.max(1, Math.min(TOTAL_Q, to));
+        if (from > to) [from, to] = [to, from];
+        subset = QUESTIONS_DATA.filter(q => q.id >= from && q.id <= to);
+        title = `Luyện tập (Câu ${from}–${to})`;
+      }
+
+      if (subset.length === 0) {
+        showToast('Không tìm thấy câu hỏi phù hợp!', 'error');
+        return;
+      }
+
+      playTone('click');
+      session = {
+        mode: 'practice',
+        title,
+        questions: prepareSessionQuestions(subset, optionsState.pracShuffleQ, optionsState.pracShuffleA),
+        currentIndex: 0,
+        userAnswers: {},
+        isSubmitted: false,
+        timerSeconds: 0,
+        elapsedSeconds: 0,
+        timerInterval: null
+      };
+
+      document.getElementById('exam-timer-box').classList.add('hidden');
+      document.getElementById('btn-submit-exam').classList.add('hidden');
+      startElapsedCounter();
+      switchView('view-quiz');
+      renderQuestionGrid();
+      renderCurrentQuestion();
+    }
+
+    function startExam() {
+      let count = parseInt(document.getElementById('exam-count').value, 10) || 30;
+      let mins = parseInt(document.getElementById('exam-time').value, 10) || 30;
+      count = Math.max(1, Math.min(TOTAL_Q, count));
+      mins = Math.max(1, Math.min(180, mins));
+
+      const pool = shuffleArray(QUESTIONS_DATA).slice(0, count);
+
+      playTone('click');
+      session = {
+        mode: 'exam',
+        title: `Thi thử (${count} câu)`,
+        questions: prepareSessionQuestions(pool, false, optionsState.examShuffleA),
+        currentIndex: 0,
+        userAnswers: {},
+        isSubmitted: false,
+        timerSeconds: mins * 60,
+        elapsedSeconds: 0,
+        timerInterval: null
+      };
+
+      document.getElementById('exam-timer-box').classList.remove('hidden');
+      document.getElementById('btn-submit-exam').classList.remove('hidden');
+      startExamTimer();
+      switchView('view-quiz');
+      renderQuestionGrid();
+      renderCurrentQuestion();
+    }
+
+    function startWrongReview() {
+      if (userProgress.wrongIds.length === 0) {
+        showToast('Bạn chưa có câu sai nào cần ôn lại. Tuyệt vời!', 'info');
+        return;
+      }
+      const subset = QUESTIONS_DATA.filter(q => userProgress.wrongIds.includes(q.id));
+      playTone('click');
+      session = {
+        mode: 'wrong',
+        title: `Ôn tập câu sai (${subset.length} câu)`,
+        questions: prepareSessionQuestions(subset, true, optionsState.smartShuffleA),
+        currentIndex: 0,
+        userAnswers: {},
+        isSubmitted: false,
+        timerSeconds: 0,
+        elapsedSeconds: 0,
+        timerInterval: null
+      };
+      document.getElementById('exam-timer-box').classList.add('hidden');
+      document.getElementById('btn-submit-exam').classList.add('hidden');
+      startElapsedCounter();
+      switchView('view-quiz');
+      renderQuestionGrid();
+      renderCurrentQuestion();
+    }
+
+    function startStarredReview() {
+      if (userProgress.starredIds.length === 0) {
+        showToast('Bạn chưa đánh dấu ★ câu hỏi nào!', 'info');
+        return;
+      }
+      const subset = QUESTIONS_DATA.filter(q => userProgress.starredIds.includes(q.id));
+      playTone('click');
+      session = {
+        mode: 'starred',
+        title: `Câu đã đánh dấu ★ (${subset.length} câu)`,
+        questions: prepareSessionQuestions(subset, false, optionsState.smartShuffleA),
+        currentIndex: 0,
+        userAnswers: {},
+        isSubmitted: false,
+        timerSeconds: 0,
+        elapsedSeconds: 0,
+        timerInterval: null
+      };
+      document.getElementById('exam-timer-box').classList.add('hidden');
+      document.getElementById('btn-submit-exam').classList.add('hidden');
+      startElapsedCounter();
+      switchView('view-quiz');
+      renderQuestionGrid();
+      renderCurrentQuestion();
+    }
+
+    function startElapsedCounter() {
+      if (session.timerInterval) clearInterval(session.timerInterval);
+      session.timerInterval = setInterval(() => {
+        session.elapsedSeconds++;
+      }, 1000);
+    }
+
+    function startExamTimer() {
+      if (session.timerInterval) clearInterval(session.timerInterval);
+      updateTimerDisplay();
+      session.timerInterval = setInterval(() => {
+        session.timerSeconds--;
+        session.elapsedSeconds++;
+        updateTimerDisplay();
+        if (session.timerSeconds <= 0) {
+          clearInterval(session.timerInterval);
+          showToast('Hết thời gian làm bài! Hệ thống tự động chấm điểm.', 'info');
+          finishSession();
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const m = Math.floor(session.timerSeconds / 60);
+      const s = session.timerSeconds % 60;
+      const el = document.getElementById('exam-timer-text');
+      el.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      if (session.timerSeconds <= 60) {
+        el.classList.add('text-rose-400', 'animate-pulse');
+      } else {
+        el.classList.remove('text-rose-400', 'animate-pulse');
+      }
+    }
+
+    function exitToDashboard() {
+      if (session.timerInterval) clearInterval(session.timerInterval);
+      updateDashboardStats();
+      switchView('view-dashboard');
+    }
+
+    // =========================================================================
+    // 8. HIỂN THỊ CÂU HỎI, ĐÁP ÁN & LƯỚI SỐ
+    // =========================================================================
+    function renderCurrentQuestion() {
+      const qObj = session.questions[session.currentIndex];
+      const total = session.questions.length;
+
+      document.getElementById('quiz-mode-label').textContent = session.title;
+      document.getElementById('quiz-progress-text').textContent = `Câu ${session.currentIndex + 1} / ${total}`;
+      document.getElementById('q-chapter-badge').textContent = qObj.chap;
+      document.getElementById('q-original-id').textContent = `Câu gốc #${qObj.origId}`;
+      document.getElementById('q-text').innerHTML = `Câu ${session.currentIndex + 1}: ${qObj.q}`;
+
+      const diagBox = document.getElementById('q-diagram-container');
+      if (qObj.diagram && DIAGRAMS[qObj.diagram]) {
+        diagBox.innerHTML = DIAGRAMS[qObj.diagram];
+        diagBox.classList.remove('hidden');
+      } else {
+        diagBox.innerHTML = '';
+        diagBox.classList.add('hidden');
+      }
+
+      const isStarred = userProgress.starredIds.includes(qObj.id);
+      const starBtn = document.getElementById('btn-star-question');
+      const starIcon = document.getElementById('star-icon');
+      if (isStarred) {
+        starBtn.classList.add('border-amber-400/70', 'bg-amber-500/20', 'text-amber-300');
+        starIcon.classList.add('text-amber-400');
+      } else {
+        starBtn.classList.remove('border-amber-400/70', 'bg-amber-500/20', 'text-amber-300');
+        starIcon.classList.remove('text-amber-400');
+      }
+
+      const optionsContainer = document.getElementById('q-options');
+      optionsContainer.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+      const userChoice = session.userAnswers[session.currentIndex];
+      const showImmediateResult = (session.mode !== 'exam' && userChoice !== undefined) || session.isSubmitted;
+
+      qObj.displayOpts.forEach((optText, idx) => {
+        const card = document.createElement('div');
+        let stateClass = '';
+        let badgeClass = 'bg-emerald-950/90 text-emerald-200 border-emerald-500/30';
+
+        if (showImmediateResult) {
+          card.classList.add('disabled');
+          if (idx === qObj.displayAns) {
+            stateClass = 'correct';
+            badgeClass = 'bg-emerald-400 text-emerald-950 border-emerald-300 font-extrabold';
+          } else if (idx === userChoice && userChoice !== qObj.displayAns) {
+            stateClass = 'wrong';
+            badgeClass = 'bg-rose-500 text-white border-rose-300 font-extrabold';
+          }
+        } else if (userChoice === idx) {
+          stateClass = 'selected';
+          badgeClass = 'bg-emerald-400 text-emerald-950 border-emerald-300 font-extrabold';
+        }
+
+        card.className = `option-card p-3.5 sm:p-4 flex items-start gap-3.5 ${stateClass}`;
+        card.onclick = () => selectAnswer(idx);
+        card.innerHTML = `
+          <span class="w-7 h-7 rounded-lg border flex items-center justify-center text-xs font-bold shrink-0 mt-0.5 transition ${badgeClass}">
+            ${letters[idx]}
+          </span>
+          <div class="text-sm sm:text-base text-emerald-50 leading-relaxed flex-1 pt-0.5">${optText}</div>
+        `;
+        optionsContainer.appendChild(card);
+      });
+
+      const feedbackBox = document.getElementById('q-feedback');
+      if (showImmediateResult) {
+        feedbackBox.classList.remove('hidden');
+        const expHtml = qObj.exp ? `<div class="mt-1.5 text-emerald-100/90 font-normal">💡 <em>Lời giải:</em> ${qObj.exp}</div>` : '';
+        if (userChoice === qObj.displayAns) {
+          feedbackBox.className = 'mt-4 p-3.5 rounded-xl text-xs sm:text-sm font-semibold border border-emerald-400/45 bg-emerald-500/15 text-emerald-300 leading-relaxed';
+          feedbackBox.innerHTML = `✅ Chính xác! Đáp án đúng là <strong>${letters[qObj.displayAns]}</strong>.${expHtml}`;
+        } else if (userChoice !== undefined) {
+          feedbackBox.className = 'mt-4 p-3.5 rounded-xl text-xs sm:text-sm font-semibold border border-rose-400/45 bg-rose-500/15 text-rose-300 leading-relaxed';
+          feedbackBox.innerHTML = `❌ Chưa chính xác! Bạn chọn <strong>${letters[userChoice]}</strong>, đáp án đúng là <strong>${letters[qObj.displayAns]}</strong>.${expHtml}`;
+        } else {
+          feedbackBox.className = 'mt-4 p-3.5 rounded-xl text-xs sm:text-sm font-semibold border border-amber-400/40 bg-amber-500/15 text-amber-200 leading-relaxed';
+          feedbackBox.innerHTML = `⚠️ Chưa trả lời. Đáp án đúng là <strong>${letters[qObj.displayAns]}</strong>.${expHtml}`;
+        }
+      } else {
+        feedbackBox.classList.add('hidden');
+      }
+
+      document.getElementById('btn-prev-q').disabled = session.currentIndex === 0;
+      const nextBtn = document.getElementById('btn-next-q');
+      nextBtn.textContent = session.currentIndex === total - 1
+        ? (session.isSubmitted ? 'Xem tổng kết →' : (session.mode === 'exam' ? 'Nộp bài ✓' : 'Hoàn thành ✓'))
+        : 'Câu tiếp →';
+
+      updateGridHighlight();
+      renderMathIn(document.getElementById('view-quiz'));
+    }
+
+    function selectAnswer(optIdx) {
+      if (session.isSubmitted) return;
+      if (session.mode !== 'exam' && session.userAnswers[session.currentIndex] !== undefined) return;
+
+      const qObj = session.questions[session.currentIndex];
+      session.userAnswers[session.currentIndex] = optIdx;
+      const isCorrect = optIdx === qObj.displayAns;
+
+      if (!userProgress.doneIds.includes(qObj.id)) {
+        userProgress.doneIds.push(qObj.id);
+      }
+
+      if (session.mode !== 'exam') {
+        if (isCorrect) {
+          playTone('correct');
+          userProgress.wrongIds = userProgress.wrongIds.filter(id => id !== qObj.id);
+        } else {
+          playTone('wrong');
+          if (!userProgress.wrongIds.includes(qObj.id)) {
+            userProgress.wrongIds.push(qObj.id);
+          }
+        }
+        const answeredKeys = Object.keys(session.userAnswers);
+        let correctCount = 0;
+        answeredKeys.forEach(idx => {
+          if (session.userAnswers[idx] === session.questions[idx].displayAns) correctCount++;
+        });
+        userProgress.lastAccuracy = Math.round((correctCount / answeredKeys.length) * 100);
+        saveState();
+      } else {
+        playTone('click');
+      }
+
+      renderCurrentQuestion();
+    }
+
+    function toggleStarCurrent() {
+      const qObj = session.questions[session.currentIndex];
+      playTone('click');
+      if (userProgress.starredIds.includes(qObj.id)) {
+        userProgress.starredIds = userProgress.starredIds.filter(id => id !== qObj.id);
+        showToast('Đã bỏ đánh dấu ★ câu hỏi.');
+      } else {
+        userProgress.starredIds.push(qObj.id);
+        showToast('Đã đánh dấu ★ câu hỏi khó!');
+      }
+      saveState();
+      renderCurrentQuestion();
+    }
+
+    function prevQuestion() {
+      if (session.currentIndex > 0) {
+        session.currentIndex--;
+        renderCurrentQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      if (session.currentIndex < session.questions.length - 1) {
+        session.currentIndex++;
+        renderCurrentQuestion();
+      } else if (session.isSubmitted) {
+        switchView('view-result');
+      } else {
+        finishSession();
+      }
+    }
+
+    function renderQuestionGrid() {
+      const grid = document.getElementById('question-grid');
+      grid.innerHTML = '';
+      session.questions.forEach((q, idx) => {
+        const btn = document.createElement('button');
+        btn.id = `grid-btn-${idx}`;
+        btn.textContent = idx + 1;
+        btn.onclick = () => {
+          session.currentIndex = idx;
+          renderCurrentQuestion();
+        };
+        grid.appendChild(btn);
+      });
+      updateGridHighlight();
+    }
+
+    function updateGridHighlight() {
+      const answeredCount = Object.keys(session.userAnswers).length;
+      document.getElementById('grid-counter').textContent = `${answeredCount}/${session.questions.length}`;
+
+      session.questions.forEach((q, idx) => {
+        const btn = document.getElementById(`grid-btn-${idx}`);
+        if (!btn) return;
+        const userChoice = session.userAnswers[idx];
+        const isStarred = userProgress.starredIds.includes(q.id);
+        const isCurrent = idx === session.currentIndex;
+
+        let base = 'h-9 rounded-lg text-xs font-bold border transition flex items-center justify-center relative ';
+        if (userChoice !== undefined) {
+          if (session.mode === 'exam' && !session.isSubmitted) {
+            base += 'bg-emerald-500/25 border-emerald-400 text-emerald-200 ';
+          } else if (userChoice === q.displayAns) {
+            base += 'bg-emerald-500/30 border-emerald-400 text-emerald-200 ';
+          } else {
+            base += 'bg-rose-500/30 border-rose-400 text-rose-200 ';
+          }
+        } else if (session.isSubmitted) {
+          base += 'bg-rose-500/15 border-rose-400/40 text-rose-300 ';
+        } else if (isStarred) {
+          base += 'bg-amber-500/20 border-amber-400/70 text-amber-300 ';
+        } else {
+          base += 'bg-emerald-950/75 border-emerald-500/20 text-emerald-100/75 hover:border-emerald-400/50 ';
+        }
+        if (isCurrent) base += 'ring-2 ring-white scale-105 z-10 ';
+
+        btn.className = base;
+        btn.innerHTML = isStarred
+          ? `${idx + 1}<span class="absolute -top-1 -right-1 text-[9px] text-amber-400">★</span>`
+          : `${idx + 1}`;
+      });
+    }
+
+    // =========================================================================
+    // 9. KẾT THÚC & XEM LẠI KẾT QUẢ
+    // =========================================================================
+    function finishSession() {
+      if (session.timerInterval) clearInterval(session.timerInterval);
+      session.isSubmitted = true;
+
+      let correctCount = 0;
+      let unansweredCount = 0;
+      const total = session.questions.length;
+
+      session.questions.forEach((q, idx) => {
+        const choice = session.userAnswers[idx];
+        if (choice === undefined) {
+          unansweredCount++;
+        } else if (!userProgress.doneIds.includes(q.id)) {
+          userProgress.doneIds.push(q.id);
+        }
+        if (choice === q.displayAns) {
+          correctCount++;
+          userProgress.wrongIds = userProgress.wrongIds.filter(id => id !== q.id);
+        } else if (choice !== undefined) {
+          if (!userProgress.wrongIds.includes(q.id)) userProgress.wrongIds.push(q.id);
+        }
+      });
+
+      const wrongCount = total - correctCount - unansweredCount;
+      const accuracy = Math.round((correctCount / total) * 100);
+      const grade10 = ((correctCount / total) * 10).toFixed(2);
+      const mins = Math.floor(session.elapsedSeconds / 60);
+      const secs = session.elapsedSeconds % 60;
+
+      userProgress.lastAccuracy = accuracy;
+      saveState();
+      updateDashboardStats();
+
+      document.getElementById('res-grade10').textContent = grade10;
+      document.getElementById('res-score').textContent = `${correctCount}/${total}`;
+      document.getElementById('res-wrong').textContent = `${wrongCount}`;
+      document.getElementById('res-unanswered').textContent = `${unansweredCount}`;
+      document.getElementById('res-percent').textContent = `${accuracy}%`;
+      document.getElementById('res-duration').textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+      document.getElementById('result-subtitle').textContent = `${session.title} · Đã lưu tiến độ`;
+
+      const listEl = document.getElementById('result-review-list');
+      listEl.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+      session.questions.forEach((q, idx) => {
+        const c = session.userAnswers[idx];
+        const ok = c === q.displayAns;
+        const row = document.createElement('div');
+        row.className = `liquid-subcard p-3 flex items-center justify-between gap-3 text-xs sm:text-sm cursor-pointer border ${ok ? 'border-emerald-400/35' : 'border-rose-400/35'}`;
+        row.onclick = () => {
+          session.currentIndex = idx;
+          document.getElementById('btn-submit-exam').classList.add('hidden');
+          switchView('view-quiz');
+          renderQuestionGrid();
+          renderCurrentQuestion();
+        };
+        row.innerHTML = `
+          <span class="truncate text-emerald-50"><strong class="text-emerald-300">Câu ${idx + 1}</strong> (#${q.origId}): ${q.q.replace(/\$/g, '').slice(0, 68)}...</span>
+          <span class="shrink-0 font-mono font-bold ${ok ? 'text-emerald-400' : 'text-rose-400'}">${ok ? '✓ Đúng' : (c === undefined ? 'Chưa làm' : `✗ ${letters[c]}→${letters[q.displayAns]}`)}</span>
+        `;
+        listEl.appendChild(row);
+      });
+
+      playTone(accuracy >= 50 ? 'correct' : 'wrong');
+      switchView('view-result');
+    }
+
+    function reviewSessionDetails() {
+      session.currentIndex = 0;
+      document.getElementById('btn-submit-exam').classList.add('hidden');
+      switchView('view-quiz');
+      renderQuestionGrid();
+      renderCurrentQuestion();
+    }
+
+    function retrySessionWrong() {
+      const wrongInSession = session.questions.filter((q, idx) => session.userAnswers[idx] !== q.displayAns);
+      if (wrongInSession.length === 0) {
+        showToast('Bạn đã làm đúng toàn bộ câu hỏi trong phiên này!', 'info');
+        return;
+      }
+      playTone('click');
+      session = {
+        mode: 'wrong',
+        title: `Làm lại câu sai (${wrongInSession.length} câu)`,
+        questions: prepareSessionQuestions(wrongInSession, true, optionsState.smartShuffleA),
+        currentIndex: 0,
+        userAnswers: {},
+        isSubmitted: false,
+        timerSeconds: 0,
+        elapsedSeconds: 0,
+        timerInterval: null
+      };
+      document.getElementById('exam-timer-box').classList.add('hidden');
+      document.getElementById('btn-submit-exam').classList.add('hidden');
+      startElapsedCounter();
+      switchView('view-quiz');
+      renderQuestionGrid();
+      renderCurrentQuestion();
+    }
+
+    // =========================================================================
+    // 10. MODAL & PHÍM TẮT
+    // =========================================================================
+    function openFormulaModal() {
+      playTone('click');
+      const modal = document.getElementById('formula-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      renderMathIn(document.getElementById('formula-modal-body'));
+    }
+
+    function closeFormulaModal() {
+      const modal = document.getElementById('formula-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function openConfirmModal() {
+      const modal = document.getElementById('confirm-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeConfirmModal() {
+      const modal = document.getElementById('confirm-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function confirmResetProgress() {
+      userProgress = { doneIds: [], wrongIds: [], starredIds: [], lastAccuracy: 0 };
+      saveState();
+      updateDashboardStats();
+      closeConfirmModal();
+      playTone('click');
+      showToast('Đã xóa toàn bộ tiến độ ôn tập!');
+    }
+
+    function renderMathIn(target) {
+      if (typeof renderMathInElement === 'function' && target) {
+        renderMathInElement(target, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeFormulaModal();
+        closeConfirmModal();
+        return;
+      }
+      if (document.getElementById('view-quiz').classList.contains('hidden')) return;
+      if (e.target.tagName === 'INPUT') return;
+
+      const key = e.key.toUpperCase();
+      if (key === '1' || key === 'A') selectAnswer(0);
+      else if (key === '2' || key === 'B') selectAnswer(1);
+      else if (key === '3' || key === 'C') selectAnswer(2);
+      else if (key === '4' || key === 'D') selectAnswer(3);
+      else if (e.key === 'ArrowLeft') prevQuestion();
+      else if (e.key === 'ArrowRight') nextQuestion();
+      else if (e.key === '*') toggleStarCurrent();
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      setTimeout(() => renderMathIn(document.body), 300);
+    });
+  </script>
+</body>
+</html>
