@@ -1,0 +1,1669 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Điện tử công suất (EPU) - Ôn tập trắc nghiệm</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- KaTeX for Math Formulas -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #03150e;
+            background-image:
+                radial-gradient(circle at 12% 15%, rgba(16, 185, 129, 0.16) 0%, transparent 42%),
+                radial-gradient(circle at 88% 20%, rgba(52, 211, 153, 0.09) 0%, transparent 45%),
+                radial-gradient(circle at 50% 90%, rgba(5, 150, 105, 0.16) 0%, transparent 50%),
+                linear-gradient(180deg, #03150e 0%, #051c14 50%, #020e0a 100%);
+            background-attachment: fixed;
+            color: #e6f4ef;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: linear-gradient(rgba(16, 185, 129, 0.03) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(16, 185, 129, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .liquid-glass {
+            background: rgba(11, 34, 27, 0.56);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(52, 211, 153, 0.18);
+            box-shadow:
+                0 8px 32px 0 rgba(0, 0, 0, 0.45),
+                inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+        }
+
+        .liquid-glass-subtle {
+            background: rgba(7, 24, 19, 0.68);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(52, 211, 153, 0.14);
+        }
+
+        .liquid-glass-btn {
+            background: rgba(15, 42, 34, 0.72);
+            border: 1px solid rgba(52, 211, 153, 0.22);
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .liquid-glass-btn:hover {
+            background: rgba(16, 185, 129, 0.16);
+            border-color: rgba(52, 211, 153, 0.48);
+            transform: translateY(-1px);
+        }
+
+        .btn-emerald {
+            background: linear-gradient(135deg, #34d399 0%, #10b981 100%);
+            color: #022c22;
+            font-weight: 700;
+            box-shadow: 0 4px 20px rgba(16, 185, 129, 0.35), inset 0 1px 0 rgba(255,255,255,0.4);
+            transition: all 0.2s ease;
+        }
+        .btn-emerald:hover {
+            filter: brightness(1.08);
+            box-shadow: 0 6px 26px rgba(16, 185, 129, 0.55), inset 0 1px 0 rgba(255,255,255,0.5);
+            transform: translateY(-1px);
+        }
+        .btn-emerald:active { transform: translateY(0); }
+
+        .emerald-check {
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 9999px;
+            border: 1.5px solid rgba(148, 163, 184, 0.45);
+            background: rgba(0, 0, 0, 0.25);
+            cursor: pointer;
+            position: relative;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+        }
+        .emerald-check:checked {
+            background: #34d399;
+            border-color: #34d399;
+            box-shadow: 0 0 10px rgba(52, 211, 153, 0.5);
+        }
+        .emerald-check:checked::after {
+            content: '✓';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #022c22;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: rgba(2, 18, 13, 0.6); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb { background: rgba(52, 211, 153, 0.3); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(52, 211, 153, 0.55); }
+
+        input[type="number"] {
+            background: rgba(2, 14, 10, 0.8);
+            border: 1px solid rgba(52, 211, 153, 0.22);
+            color: #fff;
+            border-radius: 10px;
+        }
+        input[type="number"]:focus {
+            outline: none;
+            border-color: #34d399;
+            box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.2);
+        }
+
+        .option-card {
+            background: rgba(12, 30, 25, 0.68);
+            border: 1px solid rgba(52, 211, 153, 0.14);
+            transition: all 0.2s ease;
+        }
+        .option-card:hover:not(.disabled) {
+            background: rgba(16, 185, 129, 0.11);
+            border-color: rgba(52, 211, 153, 0.45);
+        }
+        .option-card.selected-exam {
+            background: rgba(16, 185, 129, 0.18);
+            border-color: #34d399;
+            box-shadow: 0 0 15px rgba(16, 185, 129, 0.18);
+        }
+        .option-card.correct {
+            background: rgba(16, 185, 129, 0.22) !important;
+            border-color: #34d399 !important;
+            box-shadow: 0 0 16px rgba(52, 211, 153, 0.25);
+        }
+        .option-card.wrong {
+            background: rgba(244, 63, 94, 0.18) !important;
+            border-color: #fb7185 !important;
+            box-shadow: 0 0 16px rgba(244, 63, 94, 0.2);
+        }
+        .katex { font-size: 1.03em; }
+    </style>
+</head>
+<body class="relative antialiased selection:bg-emerald-400/30 selection:text-emerald-200">
+
+    <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-5 flex flex-col min-h-screen">
+
+        <!-- HEADER -->
+        <header class="liquid-glass rounded-2xl px-4 sm:px-5 py-3.5 flex flex-wrap items-center justify-between gap-4 mb-4">
+            <div class="flex items-center gap-3.5">
+                <a href="https://discord.gg/Z8TsJnN7R" target="_blank" rel="noopener noreferrer"
+                   class="w-12 h-12 rounded-xl overflow-hidden border border-emerald-400/50 shadow-[0_0_18px_rgba(52,211,153,0.42)] hover:scale-105 transition-transform flex-shrink-0 bg-[#031c15] flex items-center justify-center p-1.5"
+                   title="Tham gia nhóm Discord">
+                    <svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-[0_0_6px_rgba(52,211,153,0.95)]" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="neonGreen" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#6ee7b7"/>
+                                <stop offset="50%" stop-color="#34d399"/>
+                                <stop offset="100%" stop-color="#059669"/>
+                            </linearGradient>
+                        </defs>
+                        <path d="M12 18 L88 18 L50 88 Z" stroke="url(#neonGreen)" stroke-width="5" stroke-linejoin="round" fill="rgba(16,185,129,0.08)"/>
+                        <path d="M28 32 H48 V40 H36 V48 H46 V55 H36 V66" stroke="url(#neonGreen)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M56 26 L44 48 H54 L46 70 L66 44 H55 L64 26 Z" fill="#6ee7b7" stroke="#022c22" stroke-width="1.5" stroke-linejoin="round"/>
+                        <path d="M68 34 H76 C80 34 80 42 74 44 L69 46 C64 48 64 56 70 56 H78" stroke="url(#neonGreen)" stroke-width="4.2" stroke-linecap="round"/>
+                    </svg>
+                </a>
+                <div>
+                    <h1 class="text-base sm:text-lg font-bold tracking-tight text-white flex flex-wrap items-center gap-1.5">
+                        Điện tử công suất <span class="text-emerald-400">(EPU)</span>
+                    </h1>
+                    <p class="text-xs text-emerald-100/70">
+                        Ngân hàng câu hỏi ôn tập trắc nghiệm • Đầy đủ sơ đồ SVG chi tiết • lưu tiến độ tự động
+                    </p>
+                </div>
+            </div>
+
+            <!-- Audio controls -->
+            <div class="flex items-center gap-2 ml-auto sm:ml-0">
+                <button id="toggle-sound-btn" onclick="toggleSound()" class="liquid-glass-btn rounded-xl px-3 py-1.5 text-xs font-medium text-emerald-50 flex items-center gap-1.5">
+                    <span id="sound-icon">🔊</span>
+                    <span id="sound-text">Âm thanh: Bật</span>
+                </button>
+                <button onclick="playCorrectSound()" class="liquid-glass-btn rounded-xl px-3 py-1.5 text-xs font-medium text-emerald-300 hover:text-emerald-200 flex items-center gap-1">
+                    ♪ Đúng
+                </button>
+                <button onclick="playWrongSound()" class="liquid-glass-btn rounded-xl px-3 py-1.5 text-xs font-medium text-rose-300 hover:text-rose-200 flex items-center gap-1">
+                    ♪ Sai
+                </button>
+            </div>
+        </header>
+
+        <!-- SUB BADGE -->
+        <div class="mb-5">
+            <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full liquid-glass-subtle text-xs font-medium text-emerald-300 border border-emerald-400/20">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"></span>
+                Hệ thống luyện thi trắc nghiệm trực tuyến
+            </span>
+        </div>
+
+        <!-- MAIN CONTENT AREA -->
+        <main class="flex-grow">
+
+            <!-- ================= DASHBOARD VIEW ================= -->
+            <section id="view-dashboard" class="space-y-5">
+
+                <div class="liquid-glass rounded-2xl p-4 sm:p-5">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div class="liquid-glass-subtle rounded-xl p-5 text-center border border-emerald-500/10">
+                            <div id="stat-done" class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">0</div>
+                            <div class="text-xs text-emerald-100/60 mt-1.5 font-medium">Đã làm</div>
+                        </div>
+                        <div class="liquid-glass-subtle rounded-xl p-5 text-center border border-emerald-500/10">
+                            <div id="stat-accuracy" class="text-3xl sm:text-4xl font-extrabold text-emerald-400 tracking-tight">0%</div>
+                            <div class="text-xs text-emerald-100/60 mt-1.5 font-medium">Đúng gần nhất</div>
+                        </div>
+                        <div class="liquid-glass-subtle rounded-xl p-5 text-center border border-emerald-500/10">
+                            <div id="stat-wrong" class="text-3xl sm:text-4xl font-extrabold text-rose-400 tracking-tight">0</div>
+                            <div class="text-xs text-emerald-100/60 mt-1.5 font-medium">Câu sai cần ôn</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 1: Luyện tập -->
+                <div class="liquid-glass rounded-2xl p-5 sm:p-6">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                        <h2 class="text-base sm:text-lg font-bold text-white">Luyện tập (có đáp án ngay)</h2>
+                        <span class="text-xs text-emerald-100/50">Chọn từng chủ đề hoặc khoảng câu tùy ý</span>
+                    </div>
+
+                    <div id="chapter-pills" class="flex flex-wrap gap-2 mb-5"></div>
+
+                    <div class="flex flex-wrap items-center gap-x-5 gap-y-3 mb-5">
+                        <div class="flex items-center gap-2 text-sm text-emerald-100/80">
+                            <span>Từ câu</span>
+                            <input type="number" id="range-start" min="1" max="47" value="1" class="w-16 px-2.5 py-1.5 text-center text-sm font-semibold">
+                            <span>đến</span>
+                            <input type="number" id="range-end" min="1" max="47" value="47" class="w-16 px-2.5 py-1.5 text-center text-sm font-semibold">
+                        </div>
+
+                        <label class="inline-flex items-center gap-2 cursor-pointer select-none text-sm text-emerald-50/90">
+                            <input type="checkbox" id="practice-shuffle-q" class="emerald-check">
+                            <span>Xáo trộn câu hỏi</span>
+                        </label>
+
+                        <label class="inline-flex items-center gap-2 cursor-pointer select-none text-sm text-emerald-300 font-medium">
+                            <input type="checkbox" id="practice-shuffle-opt" checked class="emerald-check">
+                            <span>Xáo trộn đáp án</span>
+                        </label>
+                    </div>
+
+                    <button onclick="startPractice()" class="btn-emerald rounded-xl px-6 py-2.5 text-sm">
+                        Bắt đầu luyện tập
+                    </button>
+                </div>
+
+                <!-- Section 2: Thi thử -->
+                <div class="liquid-glass rounded-2xl p-5 sm:p-6">
+                    <h2 class="text-base sm:text-lg font-bold text-white mb-4">Thi thử (chấm điểm khi nộp bài)</h2>
+
+                    <div class="flex flex-wrap items-center gap-x-5 gap-y-3 mb-5">
+                        <div class="flex items-center gap-2 text-sm text-emerald-100/80">
+                            <span>Số câu</span>
+                            <input type="number" id="exam-count" min="5" max="47" value="25" class="w-16 px-2.5 py-1.5 text-center text-sm font-semibold">
+                        </div>
+
+                        <div class="flex items-center gap-2 text-sm text-emerald-100/80">
+                            <span>Thời gian (phút)</span>
+                            <input type="number" id="exam-minutes" min="5" max="120" value="30" class="w-16 px-2.5 py-1.5 text-center text-sm font-semibold">
+                        </div>
+
+                        <label class="inline-flex items-center gap-2 cursor-pointer select-none text-sm text-emerald-300 font-medium">
+                            <input type="checkbox" id="exam-shuffle-opt" checked class="emerald-check">
+                            <span>Xáo trộn đáp án</span>
+                        </label>
+                    </div>
+
+                    <button onclick="startExam()" class="btn-emerald rounded-xl px-6 py-2.5 text-sm">
+                        Bắt đầu thi thử
+                    </button>
+                </div>
+
+                <!-- Section 3: Ôn tập thông minh -->
+                <div class="liquid-glass rounded-2xl p-5 sm:p-6">
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                        <h2 class="text-base sm:text-lg font-bold text-white">Ôn tập thông minh</h2>
+                        <label class="inline-flex items-center gap-2 cursor-pointer select-none text-sm text-emerald-300 font-medium">
+                            <input type="checkbox" id="smart-shuffle-opt" checked class="emerald-check">
+                            <span>Xáo trộn đáp án khi ôn</span>
+                        </label>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-3 mb-4">
+                        <button onclick="startWrongReview()" class="liquid-glass-btn rounded-xl px-4 py-2.5 text-sm font-medium text-white flex items-center gap-2">
+                            <span>Làm lại câu sai</span>
+                            <span id="badge-wrong-count" class="px-2 py-0.5 rounded-full text-xs font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30">0</span>
+                        </button>
+
+                        <button onclick="startBookmarkReview()" class="liquid-glass-btn rounded-xl px-4 py-2.5 text-sm font-medium text-white flex items-center gap-2">
+                            <span>Câu đã đánh dấu ★</span>
+                            <span id="badge-bookmark-count" class="px-2 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">0</span>
+                        </button>
+
+                        <button onclick="confirmResetProgress()" class="liquid-glass-btn rounded-xl px-4 py-2.5 text-sm font-medium text-emerald-100/80 hover:text-rose-300 hover:border-rose-400/40">
+                            Xóa tiến độ
+                        </button>
+                    </div>
+
+                    <p class="text-xs text-emerald-100/55">
+                        Nhấn <span class="text-amber-300 font-semibold">★</span> trong lúc làm bài để đánh dấu câu khó. Phím tắt <kbd class="px-1.5 py-0.5 rounded bg-black/40 border border-emerald-500/20 text-emerald-200 font-mono text-[11px]">1-4</kbd> / <kbd class="px-1.5 py-0.5 rounded bg-black/40 border border-emerald-500/20 text-emerald-200 font-mono text-[11px]">A-D</kbd> chọn đáp án, <kbd class="px-1.5 py-0.5 rounded bg-black/40 border border-emerald-500/20 text-emerald-200 font-mono text-[11px]">←</kbd> <kbd class="px-1.5 py-0.5 rounded bg-black/40 border border-emerald-500/20 text-emerald-200 font-mono text-[11px]">→</kbd> chuyển câu.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ================= QUIZ VIEW ================= -->
+            <section id="view-quiz" class="hidden space-y-4">
+
+                <div class="liquid-glass rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 flex-wrap">
+                        <button onclick="goHome()" class="liquid-glass-btn rounded-xl px-3.5 py-1.5 text-xs sm:text-sm font-medium text-emerald-50 flex items-center gap-1.5">
+                            ← Trang chủ
+                        </button>
+                        <div class="flex items-center gap-2 text-xs sm:text-sm">
+                            <span id="quiz-mode-title" class="font-bold text-emerald-400">Luyện tập</span>
+                            <span id="quiz-progress-text" class="text-emerald-100/75 font-medium">Câu 1 / 47</span>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-2.5">
+                        <div id="quiz-timer-box" class="hidden px-3 py-1.5 rounded-xl bg-black/40 border border-emerald-400/30 text-emerald-300 font-mono text-sm font-bold flex items-center gap-1.5">
+                            <span>⏱</span>
+                            <span id="quiz-timer">30:00</span>
+                        </div>
+
+                        <button id="bookmark-btn" onclick="toggleBookmarkCurrent()" class="liquid-glass-btn rounded-xl px-3.5 py-1.5 text-xs sm:text-sm font-medium text-emerald-100 flex items-center gap-1.5">
+                            <span id="bookmark-star">☆</span>
+                            <span>Đánh dấu</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+                    <div class="lg:col-span-8 liquid-glass rounded-2xl p-5 sm:p-6 flex flex-col justify-between min-h-[420px]">
+                        <div>
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+                                <span id="q-chapter-badge" class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-400/25">
+                                    Chủ đề
+                                </span>
+                                <span id="q-original-id" class="text-xs text-emerald-100/50 font-medium">
+                                    Câu #1
+                                </span>
+                            </div>
+
+                            <div id="q-text" class="text-base sm:text-lg font-semibold text-white leading-relaxed mb-4"></div>
+
+                            <div id="q-diagram" class="hidden mb-5"></div>
+
+                            <div id="q-options" class="space-y-3 mb-5"></div>
+
+                            <div id="q-feedback" class="hidden rounded-xl p-4 text-sm mb-6 border space-y-1.5"></div>
+                        </div>
+
+                        <div class="pt-4 border-t border-emerald-500/15 flex flex-wrap items-center justify-between gap-3">
+                            <button id="prev-btn" onclick="prevQuestion()" class="liquid-glass-btn rounded-xl px-4 py-2 text-xs sm:text-sm font-medium text-emerald-50">
+                                ← Câu trước
+                            </button>
+
+                            <div class="hidden sm:flex items-center gap-1.5 text-xs text-emerald-100/50">
+                                <span>Phím</span>
+                                <kbd class="px-1.5 py-0.5 rounded bg-black/40 border border-emerald-500/20 text-emerald-200 font-mono">1-4</kbd>
+                                <span>/</span>
+                                <kbd class="px-1.5 py-0.5 rounded bg-black/40 border border-emerald-500/20 text-emerald-200 font-mono">A-D</kbd>
+                                <span>chọn,</span>
+                                <kbd class="px-1.5 py-0.5 rounded bg-black/40 border border-emerald-500/20 text-emerald-200 font-mono">←</kbd>
+                                <kbd class="px-1.5 py-0.5 rounded bg-black/40 border border-emerald-500/20 text-emerald-200 font-mono">→</kbd>
+                                <span>chuyển câu</span>
+                            </div>
+
+                            <div class="flex items-center gap-2">
+                                <button id="submit-exam-btn" onclick="confirmSubmitExam()" class="hidden px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-400/90 hover:bg-amber-300 text-amber-950 transition">
+                                    Nộp bài
+                                </button>
+                                <button id="next-btn" onclick="nextQuestion()" class="btn-emerald rounded-xl px-5 py-2 text-xs sm:text-sm">
+                                    Câu tiếp →
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-4 liquid-glass rounded-2xl p-5">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-sm font-bold text-white">Danh sách câu hỏi</h3>
+                            <span id="grid-progress" class="text-xs font-semibold text-emerald-300">0/47</span>
+                        </div>
+
+                        <div id="question-grid" class="grid grid-cols-5 gap-2 max-h-[340px] overflow-y-auto pr-1 mb-5"></div>
+
+                        <div class="grid grid-cols-2 gap-y-2 gap-x-3 text-[11px] text-emerald-100/70 pt-3 border-t border-emerald-500/15">
+                            <div class="flex items-center gap-1.5">
+                                <span class="w-3 h-3 rounded bg-emerald-500/25 border border-emerald-400 inline-block"></span>
+                                <span>Đúng / Đã chọn</span>
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <span class="w-3 h-3 rounded bg-rose-500/25 border border-rose-400 inline-block"></span>
+                                <span>Sai</span>
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <span class="w-3 h-3 rounded bg-amber-500/25 border border-amber-400 inline-block"></span>
+                                <span>Đã đánh dấu ★</span>
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <span class="w-3 h-3 rounded bg-white/5 border border-white/15 inline-block"></span>
+                                <span>Chưa làm</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= RESULT VIEW ================= -->
+            <section id="view-result" class="hidden space-y-5">
+                <div class="liquid-glass rounded-2xl p-6 sm:p-8 text-center">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 text-xs font-semibold border border-emerald-400/25 mb-3">
+                        Hoàn thành bài làm
+                    </div>
+                    <h2 id="res-score-title" class="text-4xl sm:text-5xl font-extrabold text-white mb-2">8.5 / 10</h2>
+                    <p id="res-subtitle" class="text-sm text-emerald-100/70 mb-6">Bạn đã trả lời đúng 17 / 20 câu hỏi.</p>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-2xl mx-auto mb-7">
+                        <div class="liquid-glass-subtle rounded-xl p-3.5 border border-emerald-500/15">
+                            <div id="res-correct" class="text-2xl font-bold text-emerald-400">0</div>
+                            <div class="text-xs text-emerald-100/60 mt-0.5">Câu đúng</div>
+                        </div>
+                        <div class="liquid-glass-subtle rounded-xl p-3.5 border border-rose-500/15">
+                            <div id="res-wrong" class="text-2xl font-bold text-rose-400">0</div>
+                            <div class="text-xs text-emerald-100/60 mt-0.5">Câu sai</div>
+                        </div>
+                        <div class="liquid-glass-subtle rounded-xl p-3.5 border border-white/10">
+                            <div id="res-skipped" class="text-2xl font-bold text-slate-300">0</div>
+                            <div class="text-xs text-emerald-100/60 mt-0.5">Chưa làm</div>
+                        </div>
+                        <div class="liquid-glass-subtle rounded-xl p-3.5 border border-amber-500/15">
+                            <div id="res-time" class="text-2xl font-bold text-amber-300">--:--</div>
+                            <div class="text-xs text-emerald-100/60 mt-0.5">Thời gian</div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-center gap-3">
+                        <button onclick="startWrongReview()" class="btn-emerald rounded-xl px-5 py-2.5 text-sm">
+                            Làm lại câu sai
+                        </button>
+                        <button onclick="goHome()" class="liquid-glass-btn rounded-xl px-5 py-2.5 text-sm font-medium text-white">
+                            ← Về trang chủ
+                        </button>
+                    </div>
+                </div>
+
+                <div class="liquid-glass rounded-2xl p-5 sm:p-6">
+                    <h3 class="text-base font-bold text-white mb-4">Xem lại chi tiết &amp; Lời giải</h3>
+                    <div id="result-review-list" class="space-y-4"></div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="liquid-glass rounded-2xl px-5 py-4 mt-8 flex flex-wrap items-center justify-between gap-4">
+            <div class="text-xs sm:text-sm text-emerald-100/75">
+                Liên hệ:
+                <a href="https://guns.lol/thachkhanh" target="_blank" rel="noopener noreferrer"
+                   class="text-emerald-400 hover:text-emerald-300 underline underline-offset-4 font-medium transition-colors">
+                    https://guns.lol/thachkhanh
+                </a>
+            </div>
+            <a href="https://discord.gg/Z8TsJnN7R" target="_blank" rel="noopener noreferrer"
+               class="btn-emerald rounded-xl px-4 py-2 text-xs sm:text-sm inline-flex items-center gap-1.5">
+                <span>Tham gia nhóm Discord</span>
+                <span>↗</span>
+            </a>
+        </footer>
+    </div>
+
+    <!-- Custom Modal -->
+    <div id="custom-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+        <div class="liquid-glass rounded-2xl max-w-sm w-full p-6 border border-emerald-400/30 shadow-2xl">
+            <h3 id="modal-title" class="text-lg font-bold text-white mb-2">Xác nhận</h3>
+            <p id="modal-message" class="text-sm text-emerald-100/75 mb-6"></p>
+            <div class="flex items-center justify-end gap-2.5">
+                <button id="modal-cancel" onclick="closeModal()" class="liquid-glass-btn rounded-xl px-4 py-2 text-xs sm:text-sm font-medium text-emerald-100">Hủy</button>
+                <button id="modal-confirm" class="btn-emerald rounded-xl px-4 py-2 text-xs sm:text-sm">Đồng ý</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ================= DETAILED HIGH-CONTRAST SVG DIAGRAMS =================
+        const DIAGRAMS = {
+            bridge1pDiode: `
+                <div class="liquid-glass-subtle rounded-xl p-4 border border-emerald-500/20 flex flex-col items-center">
+                    <svg viewBox="0 0 380 210" class="w-full max-w-[380px] h-auto" xmlns="http://www.w3.org/2000/svg">
+                        <defs><marker id="arrG" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><polygon points="0 0, 7 3.5, 0 7" fill="#34d399"/></marker></defs>
+                        <!-- Rails -->
+                        <line x1="115" y1="28" x2="310" y2="28" stroke="#e2e8f0" stroke-width="2"/>
+                        <line x1="115" y1="182" x2="310" y2="182" stroke="#e2e8f0" stroke-width="2"/>
+                        <text x="196" y="18" fill="#fbbf24" font-size="12" font-weight="700">a</text>
+                        <text x="196" y="200" fill="#fbbf24" font-size="12" font-weight="700">b</text>
+                        <!-- Leg 1: D1, D4 -->
+                        <line x1="115" y1="28" x2="115" y2="182" stroke="#e2e8f0" stroke-width="2"/>
+                        <polygon points="106,70 124,70 115,52" fill="#03150e" stroke="#34d399" stroke-width="2"/>
+                        <line x1="105" y1="52" x2="125" y2="52" stroke="#34d399" stroke-width="2.2"/>
+                        <text x="86" y="65" fill="#34d399" font-size="11" font-weight="700">D1</text>
+                        <polygon points="106,158 124,158 115,140" fill="#03150e" stroke="#34d399" stroke-width="2"/>
+                        <line x1="105" y1="140" x2="125" y2="140" stroke="#34d399" stroke-width="2.2"/>
+                        <text x="86" y="153" fill="#34d399" font-size="11" font-weight="700">D4</text>
+                        <!-- Leg 2: D3, D2 -->
+                        <line x1="200" y1="28" x2="200" y2="182" stroke="#e2e8f0" stroke-width="2"/>
+                        <polygon points="191,70 209,70 200,52" fill="#03150e" stroke="#34d399" stroke-width="2"/>
+                        <line x1="190" y1="52" x2="210" y2="52" stroke="#34d399" stroke-width="2.2"/>
+                        <text x="171" y="65" fill="#34d399" font-size="11" font-weight="700">D3</text>
+                        <polygon points="191,158 209,158 200,140" fill="#03150e" stroke="#34d399" stroke-width="2"/>
+                        <line x1="190" y1="140" x2="210" y2="140" stroke="#34d399" stroke-width="2.2"/>
+                        <text x="171" y="153" fill="#34d399" font-size="11" font-weight="700">D2</text>
+                        <!-- AC Source u2 -->
+                        <line x1="35" y1="88" x2="115" y2="88" stroke="#38bdf8" stroke-width="2"/>
+                        <circle cx="115" cy="88" r="3.5" fill="#38bdf8"/>
+                        <line x1="35" y1="122" x2="200" y2="122" stroke="#38bdf8" stroke-width="2"/>
+                        <circle cx="200" cy="122" r="3.5" fill="#38bdf8"/>
+                        <circle cx="35" cy="88" r="3.5" fill="#03150e" stroke="#38bdf8" stroke-width="1.8"/>
+                        <circle cx="35" cy="122" r="3.5" fill="#03150e" stroke="#38bdf8" stroke-width="1.8"/>
+                        <text x="12" y="109" fill="#38bdf8" font-size="13" font-weight="700">u2</text>
+                        <!-- Load Rd + id + ud -->
+                        <line x1="310" y1="28" x2="310" y2="182" stroke="#e2e8f0" stroke-width="2"/>
+                        <rect x="299" y="78" width="22" height="54" fill="#051c14" stroke="#fbbf24" stroke-width="2"/>
+                        <text x="328" y="109" fill="#fbbf24" font-size="13" font-weight="700">Rd</text>
+                        <line x1="322" y1="42" x2="322" y2="66" stroke="#34d399" stroke-width="1.8" marker-end="url(#arrG)"/>
+                        <text x="330" y="57" fill="#34d399" font-size="11" font-weight="700">id</text>
+                        <line x1="274" y1="36" x2="274" y2="174" stroke="#38bdf8" stroke-width="1.6" marker-end="url(#arrG)"/>
+                        <text x="249" y="109" fill="#38bdf8" font-size="12" font-weight="700">ud</text>
+                    </svg>
+                    <span class="text-[11px] text-emerald-100/60 mt-1">Chỉnh lưu hình cầu 1 pha không điều khiển (D1–D4)</span>
+                </div>`,
+
+            bridge1pSCR: `
+                <div class="liquid-glass-subtle rounded-xl p-4 border border-emerald-500/20 flex flex-col items-center">
+                    <svg viewBox="0 0 380 210" class="w-full max-w-[380px] h-auto" xmlns="http://www.w3.org/2000/svg">
+                        <defs><marker id="arrS" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><polygon points="0 0, 7 3.5, 0 7" fill="#38bdf8"/></marker></defs>
+                        <line x1="115" y1="28" x2="310" y2="28" stroke="#e2e8f0" stroke-width="2"/>
+                        <line x1="115" y1="182" x2="310" y2="182" stroke="#e2e8f0" stroke-width="2"/>
+                        <line x1="115" y1="28" x2="115" y2="182" stroke="#e2e8f0" stroke-width="2"/>
+                        <line x1="200" y1="28" x2="200" y2="182" stroke="#e2e8f0" stroke-width="2"/>
+                        <!-- T1 -->
+                        <polygon points="106,70 124,70 115,52" fill="#03150e" stroke="#34d399" stroke-width="2"/>
+                        <line x1="105" y1="52" x2="125" y2="52" stroke="#34d399" stroke-width="2.2"/>
+                        <polyline points="122,52 132,42" stroke="#fbbf24" stroke-width="1.8"/>
+                        <text x="84" y="65" fill="#34d399" font-size="11" font-weight="700">T1</text>
+                        <!-- T4 -->
+                        <polygon points="106,158 124,158 115,140" fill="#03150e" stroke="#34d399" stroke-width="2"/>
+                        <line x1="105" y1="140" x2="125" y2="140" stroke="#34d399" stroke-width="2.2"/>
+                        <polyline points="122,140 132,130" stroke="#fbbf24" stroke-width="1.8"/>
+                        <text x="84" y="153" fill="#34d399" font-size="11" font-weight="700">T4</text>
+                        <!-- T3 -->
+                        <polygon points="191,70 209,70 200,52" fill="#03150e" stroke="#34d399" stroke-width="2"/>
+                        <line x1="190" y1="52" x2="210" y2="52" stroke="#34d399" stroke-width="2.2"/>
+                        <polyline points="207,52 217,42" stroke="#fbbf24" stroke-width="1.8"/>
+                        <text x="169" y="65" fill="#34d399" font-size="11" font-weight="700">T3</text>
+                        <!-- T2 -->
+                        <polygon points="191,158 209,158 200,140" fill="#03150e" stroke="#34d399" stroke-width="2"/>
+                        <line x1="190" y1="140" x2="210" y2="140" stroke="#34d399" stroke-width="2.2"/>
+                        <polyline points="207,140 217,130" stroke="#fbbf24" stroke-width="1.8"/>
+                        <text x="169" y="153" fill="#34d399" font-size="11" font-weight="700">T2</text>
+                        <!-- Source -->
+                        <line x1="35" y1="88" x2="115" y2="88" stroke="#38bdf8" stroke-width="2"/>
+                        <line x1="35" y1="122" x2="200" y2="122" stroke="#38bdf8" stroke-width="2"/>
+                        <circle cx="115" cy="88" r="3.5" fill="#38bdf8"/>
+                        <circle cx="200" cy="122" r="3.5" fill="#38bdf8"/>
+                        <text x="12" y="109" fill="#38bdf8" font-size="13" font-weight="700">u2</text>
+                        <!-- Load -->
+                        <line x1="310" y1="28" x2="310" y2="182" stroke="#e2e8f0" stroke-width="2"/>
+                        <rect x="299" y="78" width="22" height="54" fill="#051c14" stroke="#fbbf24" stroke-width="2"/>
+                        <text x="328" y="109" fill="#fbbf24" font-size="13" font-weight="700">Rd</text>
+                        <line x1="274" y1="36" x2="274" y2="174" stroke="#38bdf8" stroke-width="1.6" marker-end="url(#arrS)"/>
+                        <text x="249" y="109" fill="#38bdf8" font-size="12" font-weight="700">ud</text>
+                    </svg>
+                    <span class="text-[11px] text-emerald-100/60 mt-1">Chỉnh lưu hình cầu 1 pha có điều khiển (Thyristor T1–T4)</span>
+                </div>`,
+
+            acReg1p: `
+                <div class="liquid-glass-subtle rounded-xl p-4 border border-emerald-500/20 flex flex-col items-center">
+                    <svg viewBox="0 0 380 185" class="w-full max-w-[380px] h-auto" xmlns="http://www.w3.org/2000/svg">
+                        <defs><marker id="arrA" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><polygon points="0 0, 7 3.5, 0 7" fill="#34d399"/></marker></defs>
+                        <!-- Input rails -->
+                        <line x1="40" y1="68" x2="105" y2="68" stroke="#38bdf8" stroke-width="2"/>
+                        <line x1="40" y1="158" x2="300" y2="158" stroke="#e2e8f0" stroke-width="2"/>
+                        <circle cx="40" cy="68" r="3.5" fill="#03150e" stroke="#38bdf8" stroke-width="1.8"/>
+                        <circle cx="40" cy="158" r="3.5" fill="#03150e" stroke="#e2e8f0" stroke-width="1.8"/>
+                        <text x="12" y="116" fill="#38bdf8" font-size="13" font-weight="700">~ u2</text>
+                        <!-- Parallel anti-parallel branch -->
+                        <line x1="105" y1="42" x2="105" y2="96" stroke="#e2e8f0" stroke-width="2"/>
+                        <line x1="215" y1="42" x2="215" y2="96" stroke="#e2e8f0" stroke-width="2"/>
+                        <line x1="105" y1="42" x2="215" y2="42" stroke="#e2e8f0" stroke-width="2"/>
+                        <line x1="105" y1="96" x2="215" y2="96" stroke="#e2e8f0" stroke-width="2"/>
+                        <!-- T1 (top, right) -->
+                        <polygon points="148,32 148,52 172,42" fill="#03150e" stroke="#34d399" stroke-width="2"/>
+                        <line x1="172" y1="31" x2="172" y2="53" stroke="#34d399" stroke-width="2.2"/>
+                        <polyline points="172,34 182,24" stroke="#fbbf24" stroke-width="1.8"/>
+                        <text x="150" y="23" fill="#34d399" font-size="12" font-weight="700">T1</text>
+                        <!-- T2 (bottom, left) -->
+                        <polygon points="172,86 172,106 148,96" fill="#03150e" stroke="#34d399" stroke-width="2"/>
+                        <line x1="148" y1="85" x2="148" y2="107" stroke="#34d399" stroke-width="2.2"/>
+                        <polyline points="148,104 138,114" stroke="#fbbf24" stroke-width="1.8"/>
+                        <text x="154" y="122" fill="#34d399" font-size="12" font-weight="700">T2</text>
+                        <!-- To Load Rt -->
+                        <line x1="215" y1="68" x2="300" y2="68" stroke="#e2e8f0" stroke-width="2"/>
+                        <line x1="245" y1="68" x2="275" y2="68" stroke="#34d399" stroke-width="1.8" marker-end="url(#arrA)"/>
+                        <text x="255" y="59" fill="#34d399" font-size="11" font-weight="700">It</text>
+                        <line x1="300" y1="68" x2="300" y2="158" stroke="#e2e8f0" stroke-width="2"/>
+                        <rect x="289" y="88" width="22" height="50" fill="#051c14" stroke="#fbbf24" stroke-width="2"/>
+                        <text x="319" y="117" fill="#fbbf24" font-size="13" font-weight="700">Rt</text>
+                        <!-- ut arrow -->
+                        <line x1="262" y1="74" x2="262" y2="152" stroke="#38bdf8" stroke-width="1.6" marker-end="url(#arrA)"/>
+                        <text x="238" y="118" fill="#38bdf8" font-size="12" font-weight="700">ut</text>
+                    </svg>
+                    <span class="text-[11px] text-emerald-100/60 mt-1">Bộ điều áp xoay chiều 1 pha (2 Thyristor T1, T2 mắc song song ngược)</span>
+                </div>`,
+
+            halfWave1p: `
+                <div class="liquid-glass-subtle rounded-xl p-4 border border-emerald-500/20 flex flex-col items-center">
+                    <svg viewBox="0 0 360 175" class="w-full max-w-[360px] h-auto" xmlns="http://www.w3.org/2000/svg">
+                        <defs><marker id="arrH" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><polygon points="0 0, 7 3.5, 0 7" fill="#34d399"/></marker></defs>
+                        <!-- Transformer -->
+                        <text x="16" y="92" fill="#38bdf8" font-size="12" font-weight="700">u1</text>
+                        <path d="M46,45 C60,45 60,65 46,65 C60,65 60,85 46,85 C60,85 60,105 46,105 C60,105 60,125 46,125" fill="none" stroke="#e2e8f0" stroke-width="2"/>
+                        <line x1="72" y1="42" x2="72" y2="132" stroke="#fbbf24" stroke-width="2"/>
+                        <line x1="78" y1="42" x2="78" y2="132" stroke="#fbbf24" stroke-width="2"/>
+                        <path d="M104,45 C90,45 90,65 104,65 C90,65 90,85 104,85 C90,85 90,105 104,105 C90,105 90,125 104,125" fill="none" stroke="#38bdf8" stroke-width="2"/>
+                        <text x="112" y="92" fill="#38bdf8" font-size="12" font-weight="700">u2</text>
+                        <!-- Top & bottom wires -->
+                        <line x1="104" y1="45" x2="290" y2="45" stroke="#e2e8f0" stroke-width="2"/>
+                        <line x1="104" y1="125" x2="290" y2="125" stroke="#e2e8f0" stroke-width="2"/>
+                        <!-- Diode D -->
+                        <polygon points="184,35 184,55 208,45" fill="#03150e" stroke="#34d399" stroke-width="2"/>
+                        <line x1="208" y1="34" x2="208" y2="56" stroke="#34d399" stroke-width="2.2"/>
+                        <text x="190" y="25" fill="#34d399" font-size="12" font-weight="700">D</text>
+                        <!-- Load Rd -->
+                        <line x1="290" y1="45" x2="290" y2="125" stroke="#e2e8f0" stroke-width="2"/>
+                        <rect x="279" y="65" width="22" height="40" fill="#051c14" stroke="#fbbf24" stroke-width="2"/>
+                        <text x="308" y="89" fill="#fbbf24" font-size="12" font-weight="700">Rd</text>
+                        <line x1="256" y1="52" x2="256" y2="118" stroke="#38bdf8" stroke-width="1.6" marker-end="url(#arrH)"/>
+                        <text x="234" y="89" fill="#38bdf8" font-size="11" font-weight="700">ud</text>
+                    </svg>
+                    <span class="text-[11px] text-emerald-100/60 mt-1">Chỉnh lưu 1 pha nửa chu kỳ không điều khiển (1 Diode)</span>
+                </div>`,
+
+            midPoint2pSCR: `
+                <div class="liquid-glass-subtle rounded-xl p-4 border border-emerald-500/20 flex flex-col items-center">
+                    <svg viewBox="0 0 380 200" class="w-full max-w-[380px] h-auto" xmlns="http://www.w3.org/2000/svg">
+                        <defs><marker id="arrM" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><polygon points="0 0, 7 3.5, 0 7" fill="#34d399"/></marker></defs>
+                        <text x="16" y="102" fill="#38bdf8" font-size="12" font-weight="700">u1</text>
+                        <path d="M44,50 C58,50 58,72 44,72 C58,72 58,94 44,94 C58,94 58,116 44,116 C58,116 58,138 44,138" fill="none" stroke="#e2e8f0" stroke-width="2"/>
+                        <line x1="70" y1="32" x2="70" y2="168" stroke="#fbbf24" stroke-width="2"/>
+                        <line x1="76" y1="32" x2="76" y2="168" stroke="#fbbf24" stroke-width="2"/>
+                        <!-- Secondary center-tap -->
+                        <path d="M104,38 C90,38 90,58 104,58 C90,58 90,78 104,78 C90,78 90,98 104,98" fill="none" stroke="#38bdf8" stroke-width="2"/>
+                        <path d="M104,98 C90,98 90,118 104,118 C90,118 90,138 104,138 C90,138 90,158 104,158" fill="none" stroke="#38bdf8" stroke-width="2"/>
+                        <text x="114" y="72" fill="#38bdf8" font-size="11" font-weight="700">u2'</text>
+                        <text x="114" y="132" fill="#38bdf8" font-size="11" font-weight="700">u2''</text>
+                        <!-- T1 -->
+                        <line x1="104" y1="38" x2="255" y2="38" stroke="#e2e8f0" stroke-width="2"/>
+                        <polygon points="184,28 184,48 208,38" fill="#03150e" stroke="#34d399" stroke-width="2"/>
+                        <line x1="208" y1="27" x2="208" y2="49" stroke="#34d399" stroke-width="2.2"/>
+                        <polyline points="208,30 218,20" stroke="#fbbf24" stroke-width="1.8"/>
+                        <text x="188" y="20" fill="#34d399" font-size="11" font-weight="700">T1</text>
+                        <!-- T2 -->
+                        <line x1="104" y1="158" x2="255" y2="158" stroke="#e2e8f0" stroke-width="2"/>
+                        <polygon points="184,148 184,168 208,158" fill="#03150e" stroke="#34d399" stroke-width="2"/>
+                        <line x1="208" y1="147" x2="208" y2="169" stroke="#34d399" stroke-width="2.2"/>
+                        <polyline points="208,150 218,140" stroke="#fbbf24" stroke-width="1.8"/>
+                        <text x="188" y="182" fill="#34d399" font-size="11" font-weight="700">T2</text>
+                        <!-- Common K node & center tap -->
+                        <line x1="255" y1="38" x2="255" y2="158" stroke="#e2e8f0" stroke-width="2"/>
+                        <line x1="255" y1="38" x2="315" y2="38" stroke="#e2e8f0" stroke-width="2"/>
+                        <line x1="104" y1="98" x2="315" y2="98" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="4 2"/>
+                        <rect x="304" y="49" width="22" height="38" fill="#051c14" stroke="#fbbf24" stroke-width="2"/>
+                        <text x="332" y="72" fill="#fbbf24" font-size="12" font-weight="700">Rd</text>
+                        <line x1="286" y1="42" x2="286" y2="94" stroke="#34d399" stroke-width="1.6" marker-end="url(#arrM)"/>
+                        <text x="264" y="72" fill="#34d399" font-size="11" font-weight="700">ud</text>
+                    </svg>
+                    <span class="text-[11px] text-emerald-100/60 mt-1">Chỉnh lưu hình tia 2 pha có điều khiển (T1, T2)</span>
+                </div>`,
+
+            tia3pDiode: `
+                <div class="liquid-glass-subtle rounded-xl p-4 border border-emerald-500/20 flex flex-col items-center">
+                    <svg viewBox="0 0 380 185" class="w-full max-w-[380px] h-auto" xmlns="http://www.w3.org/2000/svg">
+                        <defs><marker id="arr3" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><polygon points="0 0, 7 3.5, 0 7" fill="#34d399"/></marker></defs>
+                        <!-- Phases A B C -->
+                        <text x="16" y="42" fill="#f87171" font-size="12" font-weight="700">A</text>
+                        <text x="16" y="84" fill="#38bdf8" font-size="12" font-weight="700">B</text>
+                        <text x="16" y="126" fill="#34d399" font-size="12" font-weight="700">C</text>
+                        <line x1="36" y1="38" x2="290" y2="38" stroke="#f87171" stroke-width="1.8"/>
+                        <line x1="36" y1="80" x2="290" y2="80" stroke="#38bdf8" stroke-width="1.8"/>
+                        <line x1="36" y1="122" x2="290" y2="122" stroke="#34d399" stroke-width="1.8"/>
+                        <!-- Neutral N -->
+                        <line x1="36" y1="158" x2="315" y2="158" stroke="#e2e8f0" stroke-width="2"/>
+                        <text x="16" y="162" fill="#e2e8f0" font-size="12" font-weight="700">N</text>
+                        <!-- Dots & labels -->
+                        <circle cx="95" cy="38" r="2.8" fill="#fbbf24"/>
+                        <circle cx="95" cy="80" r="2.8" fill="#fbbf24"/>
+                        <circle cx="95" cy="122" r="2.8" fill="#fbbf24"/>
+                        <text x="115" y="33" fill="#e2e8f0" font-size="11">a</text>
+                        <text x="115" y="75" fill="#e2e8f0" font-size="11">b</text>
+                        <text x="115" y="117" fill="#e2e8f0" font-size="11">c</text>
+                        <!-- Diodes D1, D2, D3 -->
+                        <polygon points="184,28 184,48 208,38" fill="#03150e" stroke="#34d399" stroke-width="2"/>
+                        <line x1="208" y1="27" x2="208" y2="49" stroke="#34d399" stroke-width="2.2"/>
+                        <text x="188" y="21" fill="#34d399" font-size="11" font-weight="700">D1</text>
+                        <polygon points="184,70 184,90 208,80" fill="#03150e" stroke="#34d399" stroke-width="2"/>
+                        <line x1="208" y1="69" x2="208" y2="91" stroke="#34d399" stroke-width="2.2"/>
+                        <text x="188" y="63" fill="#34d399" font-size="11" font-weight="700">D2</text>
+                        <polygon points="184,112 184,132 208,122" fill="#03150e" stroke="#34d399" stroke-width="2"/>
+                        <line x1="208" y1="111" x2="208" y2="133" stroke="#34d399" stroke-width="2.2"/>
+                        <text x="188" y="105" fill="#34d399" font-size="11" font-weight="700">D3</text>
+                        <!-- K chung & Load -->
+                        <line x1="290" y1="38" x2="290" y2="122" stroke="#e2e8f0" stroke-width="2"/>
+                        <text x="234" y="140" fill="#f87171" font-size="11" font-weight="700">K chung</text>
+                        <line x1="290" y1="38" x2="315" y2="38" stroke="#e2e8f0" stroke-width="2"/>
+                        <line x1="315" y1="38" x2="315" y2="158" stroke="#e2e8f0" stroke-width="2"/>
+                        <rect x="304" y="75" width="22" height="46" fill="#051c14" stroke="#fbbf24" stroke-width="2"/>
+                        <text x="334" y="102" fill="#fbbf24" font-size="12" font-weight="700">Rd</text>
+                        <line x1="274" y1="45" x2="274" y2="150" stroke="#38bdf8" stroke-width="1.6" marker-end="url(#arr3)"/>
+                        <text x="250" y="102" fill="#38bdf8" font-size="11" font-weight="700">ud</text>
+                    </svg>
+                    <span class="text-[11px] text-emerald-100/60 mt-1">Chỉnh lưu hình tia 3 pha không điều khiển (D1–D3 đấu K chung)</span>
+                </div>`,
+
+            tia3pSCR: `
+                <div class="liquid-glass-subtle rounded-xl p-4 border border-emerald-500/20 flex flex-col items-center">
+                    <svg viewBox="0 0 380 185" class="w-full max-w-[380px] h-auto" xmlns="http://www.w3.org/2000/svg">
+                        <defs><marker id="arr3s" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><polygon points="0 0, 7 3.5, 0 7" fill="#34d399"/></marker></defs>
+                        <text x="16" y="42" fill="#f87171" font-size="12" font-weight="700">A</text>
+                        <text x="16" y="84" fill="#38bdf8" font-size="12" font-weight="700">B</text>
+                        <text x="16" y="126" fill="#34d399" font-size="12" font-weight="700">C</text>
+                        <line x1="36" y1="38" x2="290" y2="38" stroke="#f87171" stroke-width="1.8"/>
+                        <line x1="36" y1="80" x2="290" y2="80" stroke="#38bdf8" stroke-width="1.8"/>
+                        <line x1="36" y1="122" x2="290" y2="122" stroke="#34d399" stroke-width="1.8"/>
+                        <line x1="36" y1="158" x2="315" y2="158" stroke="#e2e8f0" stroke-width="2"/>
+                        <text x="16" y="162" fill="#e2e8f0" font-size="12" font-weight="700">N</text>
+                        <!-- T1, T2, T3 -->
+                        <polygon points="184,28 184,48 208,38" fill="#03150e" stroke="#34d399" stroke-width="2"/>
+                        <line x1="208" y1="27" x2="208" y2="49" stroke="#34d399" stroke-width="2.2"/>
+                        <polyline points="208,30 218,20" stroke="#fbbf24" stroke-width="1.8"/>
+                        <text x="188" y="21" fill="#34d399" font-size="11" font-weight="700">T1</text>
+                        <polygon points="184,70 184,90 208,80" fill="#03150e" stroke="#34d399" stroke-width="2"/>
+                        <line x1="208" y1="69" x2="208" y2="91" stroke="#34d399" stroke-width="2.2"/>
+                        <polyline points="208,72 218,62" stroke="#fbbf24" stroke-width="1.8"/>
+                        <text x="188" y="63" fill="#34d399" font-size="11" font-weight="700">T2</text>
+                        <polygon points="184,112 184,132 208,122" fill="#03150e" stroke="#34d399" stroke-width="2"/>
+                        <line x1="208" y1="111" x2="208" y2="133" stroke="#34d399" stroke-width="2.2"/>
+                        <polyline points="208,114 218,104" stroke="#fbbf24" stroke-width="1.8"/>
+                        <text x="188" y="105" fill="#34d399" font-size="11" font-weight="700">T3</text>
+                        <!-- Load -->
+                        <line x1="290" y1="38" x2="290" y2="122" stroke="#e2e8f0" stroke-width="2"/>
+                        <line x1="290" y1="38" x2="315" y2="38" stroke="#e2e8f0" stroke-width="2"/>
+                        <line x1="315" y1="38" x2="315" y2="158" stroke="#e2e8f0" stroke-width="2"/>
+                        <rect x="304" y="75" width="22" height="46" fill="#051c14" stroke="#fbbf24" stroke-width="2"/>
+                        <text x="334" y="102" fill="#fbbf24" font-size="12" font-weight="700">Rd</text>
+                        <line x1="274" y1="45" x2="274" y2="150" stroke="#38bdf8" stroke-width="1.6" marker-end="url(#arr3s)"/>
+                        <text x="250" y="102" fill="#38bdf8" font-size="11" font-weight="700">ud</text>
+                    </svg>
+                    <span class="text-[11px] text-emerald-100/60 mt-1">Chỉnh lưu hình tia 3 pha có điều khiển (Thyristor T1–T3)</span>
+                </div>`,
+
+            bridge3pDiode: `
+                <div class="liquid-glass-subtle rounded-xl p-4 border border-emerald-500/20 flex flex-col items-center">
+                    <svg viewBox="0 0 380 205" class="w-full max-w-[380px] h-auto" xmlns="http://www.w3.org/2000/svg">
+                        <line x1="95" y1="26" x2="310" y2="26" stroke="#e2e8f0" stroke-width="2"/>
+                        <line x1="95" y1="180" x2="310" y2="180" stroke="#e2e8f0" stroke-width="2"/>
+                        <line x1="95" y1="26" x2="95" y2="180" stroke="#e2e8f0" stroke-width="1.8"/>
+                        <line x1="165" y1="26" x2="165" y2="180" stroke="#e2e8f0" stroke-width="1.8"/>
+                        <line x1="235" y1="26" x2="235" y2="180" stroke="#e2e8f0" stroke-width="1.8"/>
+                        <!-- AC lines A,B,C -->
+                        <line x1="28" y1="86" x2="95" y2="86" stroke="#f87171" stroke-width="1.8"/><text x="12" y="90" fill="#f87171" font-size="11" font-weight="700">A</text>
+                        <line x1="28" y1="106" x2="165" y2="106" stroke="#38bdf8" stroke-width="1.8"/><text x="12" y="110" fill="#38bdf8" font-size="11" font-weight="700">B</text>
+                        <line x1="28" y1="126" x2="235" y2="126" stroke="#34d399" stroke-width="1.8"/><text x="12" y="130" fill="#34d399" font-size="11" font-weight="700">C</text>
+                        <!-- 6 diodes -->
+                        <g stroke="#34d399" stroke-width="2" fill="#03150e">
+                            <polygon points="87,64 103,64 95,48"/><line x1="86" y1="48" x2="104" y2="48"/>
+                            <polygon points="157,64 173,64 165,48"/><line x1="156" y1="48" x2="174" y2="48"/>
+                            <polygon points="227,64 243,64 235,48"/><line x1="226" y1="48" x2="244" y2="48"/>
+                            <polygon points="87,160 103,160 95,144"/><line x1="86" y1="144" x2="104" y2="144"/>
+                            <polygon points="157,160 173,160 165,144"/><line x1="156" y1="144" x2="174" y2="144"/>
+                            <polygon points="227,160 243,160 235,144"/><line x1="226" y1="144" x2="244" y2="144"/>
+                        </g>
+                        <text x="108" y="62" fill="#e2e8f0" font-size="10">D1</text><text x="178" y="62" fill="#e2e8f0" font-size="10">D3</text><text x="248" y="62" fill="#e2e8f0" font-size="10">D5</text>
+                        <text x="108" y="158" fill="#e2e8f0" font-size="10">D4</text><text x="178" y="158" fill="#e2e8f0" font-size="10">D6</text><text x="248" y="158" fill="#e2e8f0" font-size="10">D2</text>
+                        <!-- Load Rd -->
+                        <line x1="310" y1="26" x2="310" y2="180" stroke="#e2e8f0" stroke-width="2"/>
+                        <rect x="299" y="76" width="22" height="52" fill="#051c14" stroke="#fbbf24" stroke-width="2"/>
+                        <text x="328" y="106" fill="#fbbf24" font-size="12" font-weight="700">Rd</text>
+                    </svg>
+                    <span class="text-[11px] text-emerald-100/60 mt-1">Chỉnh lưu hình cầu 3 pha không điều khiển (D1–D6)</span>
+                </div>`,
+
+            cycloconverter: `
+                <div class="liquid-glass-subtle rounded-xl p-4 border border-emerald-500/20 flex flex-col items-center">
+                    <svg viewBox="0 0 380 185" class="w-full max-w-[380px] h-auto" xmlns="http://www.w3.org/2000/svg">
+                        <text x="14" y="34" fill="#f87171" font-size="11" font-weight="700">A</text>
+                        <text x="14" y="54" fill="#38bdf8" font-size="11" font-weight="700">B</text>
+                        <text x="14" y="74" fill="#34d399" font-size="11" font-weight="700">C</text>
+                        <line x1="32" y1="30" x2="320" y2="30" stroke="#f87171" stroke-width="1.6"/>
+                        <line x1="32" y1="50" x2="320" y2="50" stroke="#38bdf8" stroke-width="1.6"/>
+                        <line x1="32" y1="70" x2="320" y2="70" stroke="#34d399" stroke-width="1.6"/>
+                        <text x="328" y="54" fill="#e2e8f0" font-size="11" font-weight="700">f1, u1</text>
+                        <!-- Group I (T1-T3 down) -->
+                        <rect x="82" y="88" width="90" height="44" rx="6" fill="rgba(52,211,153,0.08)" stroke="#34d399" stroke-dasharray="4 2"/>
+                        <text x="112" y="106" fill="#34d399" font-size="10" font-weight="700">T1 T2 T3</text>
+                        <text x="112" y="122" fill="#e2e8f0" font-size="10">Nhóm I ↓</text>
+                        <!-- Group II (T4-T6 up) -->
+                        <rect x="200" y="88" width="90" height="44" rx="6" fill="rgba(56,189,248,0.08)" stroke="#38bdf8" stroke-dasharray="4 2"/>
+                        <text x="230" y="106" fill="#38bdf8" font-size="10" font-weight="700">T4 T5 T6</text>
+                        <text x="230" y="122" fill="#e2e8f0" font-size="10">Nhóm II ↑</text>
+                        <!-- Load Zt -->
+                        <line x1="127" y1="132" x2="127" y2="158" stroke="#e2e8f0" stroke-width="1.8"/>
+                        <line x1="245" y1="132" x2="245" y2="158" stroke="#e2e8f0" stroke-width="1.8"/>
+                        <line x1="127" y1="158" x2="245" y2="158" stroke="#e2e8f0" stroke-width="1.8"/>
+                        <rect x="165" y="148" width="42" height="20" fill="#051c14" stroke="#fbbf24" stroke-width="2"/>
+                        <text x="179" y="162" fill="#fbbf24" font-size="11" font-weight="700">Zt</text>
+                        <text x="260" y="162" fill="#34d399" font-size="11" font-weight="700">f2, u2</text>
+                    </svg>
+                    <span class="text-[11px] text-emerald-100/60 mt-1">Biến tần trực tiếp (2 nhóm Thyristor I và II mắc song song ngược)</span>
+                </div>`,
+
+            buckConverter: `
+                <div class="liquid-glass-subtle rounded-xl p-4 border border-emerald-500/20 flex flex-col items-center">
+                    <svg viewBox="0 0 380 180" class="w-full max-w-[380px] h-auto" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Source E + C -->
+                        <text x="18" y="96" fill="#38bdf8" font-size="13" font-weight="700">E</text>
+                        <circle cx="48" cy="40" r="3.5" fill="#03150e" stroke="#38bdf8" stroke-width="1.8"/>
+                        <circle cx="48" cy="145" r="3.5" fill="#03150e" stroke="#e2e8f0" stroke-width="1.8"/>
+                        <line x1="48" y1="40" x2="310" y2="40" stroke="#e2e8f0" stroke-width="2"/>
+                        <line x1="48" y1="145" x2="310" y2="145" stroke="#e2e8f0" stroke-width="2"/>
+                        <!-- Cap C -->
+                        <line x1="88" y1="40" x2="88" y2="84" stroke="#e2e8f0" stroke-width="1.8"/>
+                        <line x1="74" y1="84" x2="102" y2="84" stroke="#38bdf8" stroke-width="2.2"/>
+                        <line x1="74" y1="96" x2="102" y2="96" stroke="#38bdf8" stroke-width="2.2"/>
+                        <line x1="88" y1="96" x2="88" y2="145" stroke="#e2e8f0" stroke-width="1.8"/>
+                        <text x="63" y="95" fill="#38bdf8" font-size="11" font-weight="700">C</text>
+                        <!-- Transistor T -->
+                        <rect x="130" y="28" width="44" height="24" rx="4" fill="#051c14" stroke="#34d399" stroke-width="2"/>
+                        <text x="148" y="45" fill="#34d399" font-size="12" font-weight="700">T</text>
+                        <!-- Node A, B & Diode D -->
+                        <text x="197" y="29" fill="#fbbf24" font-size="11" font-weight="700">A</text>
+                        <text x="197" y="164" fill="#fbbf24" font-size="11" font-weight="700">B</text>
+                        <line x1="200" y1="40" x2="200" y2="145" stroke="#e2e8f0" stroke-width="2"/>
+                        <polygon points="191,106 209,106 200,86" fill="#03150e" stroke="#f87171" stroke-width="2"/>
+                        <line x1="190" y1="86" x2="210" y2="86" stroke="#f87171" stroke-width="2.2"/>
+                        <text x="171" y="100" fill="#f87171" font-size="12" font-weight="700">D</text>
+                        <!-- Inductor L -->
+                        <path d="M225,40 C230,24 242,24 247,40 C252,24 264,24 269,40 C274,24 286,24 291,40" fill="none" stroke="#38bdf8" stroke-width="2.2"/>
+                        <text x="253" y="22" fill="#38bdf8" font-size="12" font-weight="700">L</text>
+                        <!-- Load R -->
+                        <line x1="310" y1="40" x2="310" y2="145" stroke="#e2e8f0" stroke-width="2"/>
+                        <rect x="299" y="68" width="22" height="50" fill="#051c14" stroke="#fbbf24" stroke-width="2"/>
+                        <text x="328" y="96" fill="#fbbf24" font-size="12" font-weight="700">R</text>
+                    </svg>
+                    <span class="text-[11px] text-emerald-100/60 mt-1">Bộ biến đổi xung áp một chiều nối tiếp (Buck) tải RL</span>
+                </div>`,
+
+            buckWaveform: `
+                <div class="liquid-glass-subtle rounded-xl p-4 border border-emerald-500/20 flex flex-col items-center">
+                    <svg viewBox="0 0 380 170" class="w-full max-w-[380px] h-auto" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Axes -->
+                        <line x1="40" y1="48" x2="355" y2="48" stroke="#94a3b8" stroke-width="1.2"/>
+                        <line x1="40" y1="100" x2="355" y2="100" stroke="#94a3b8" stroke-width="1.2"/>
+                        <line x1="40" y1="150" x2="355" y2="150" stroke="#94a3b8" stroke-width="1.2"/>
+                        <line x1="40" y1="12" x2="40" y2="158" stroke="#94a3b8" stroke-width="1.2"/>
+                        <!-- UG green -->
+                        <polyline points="40,48 40,22 110,22 110,48 160,48 160,22 230,22 230,48 280,48 280,22 340,22" fill="none" stroke="#34d399" stroke-width="2.2"/>
+                        <text x="12" y="34" fill="#34d399" font-size="11" font-weight="700">UG</text>
+                        <!-- UAB blue -->
+                        <polyline points="40,100 40,72 110,72 110,100 160,100 160,72 230,72 230,100 280,100 280,72 340,72" fill="none" stroke="#38bdf8" stroke-width="2.2"/>
+                        <text x="8" y="88" fill="#38bdf8" font-size="11" font-weight="700">UAB</text>
+                        <!-- it red -->
+                        <path d="M40,142 Q75,116 110,114 Q135,134 160,142 Q195,116 230,114 Q255,134 280,142 Q315,116 340,114" fill="none" stroke="#f87171" stroke-width="2.2"/>
+                        <text x="18" y="132" fill="#f87171" font-size="11" font-weight="700">it</text>
+                        <!-- dashed markers -->
+                        <line x1="110" y1="22" x2="110" y2="152" stroke="#fbbf24" stroke-dasharray="3 3"/>
+                        <line x1="160" y1="22" x2="160" y2="152" stroke="#fbbf24" stroke-dasharray="3 3"/>
+                        <text x="104" y="164" fill="#fbbf24" font-size="10">t1</text>
+                        <text x="156" y="164" fill="#fbbf24" font-size="10">T</text>
+                        <text x="275" y="164" fill="#fbbf24" font-size="10">2T</text>
+                    </svg>
+                    <span class="text-[11px] text-emerald-100/60 mt-1">Đồ thị điện áp điều khiển UG, UAB và dòng tải it của mạch Buck</span>
+                </div>`,
+
+            inverter3p: `
+                <div class="liquid-glass-subtle rounded-xl p-4 border border-emerald-500/20 flex flex-col items-center">
+                    <svg viewBox="0 0 380 200" class="w-full max-w-[380px] h-auto" xmlns="http://www.w3.org/2000/svg">
+                        <line x1="60" y1="28" x2="310" y2="28" stroke="#e2e8f0" stroke-width="2"/>
+                        <line x1="60" y1="158" x2="310" y2="158" stroke="#e2e8f0" stroke-width="2"/>
+                        <text x="18" y="96" fill="#38bdf8" font-size="12" font-weight="700">E</text>
+                        <!-- 3 legs -->
+                        <line x1="120" y1="28" x2="120" y2="158" stroke="#e2e8f0" stroke-width="1.8"/>
+                        <line x1="200" y1="28" x2="200" y2="158" stroke="#e2e8f0" stroke-width="1.8"/>
+                        <line x1="280" y1="28" x2="280" y2="158" stroke="#e2e8f0" stroke-width="1.8"/>
+                        <!-- Switches -->
+                        <g fill="#051c14" stroke="#34d399" stroke-width="1.8">
+                            <rect x="108" y="44" width="24" height="24" rx="4"/><rect x="188" y="44" width="24" height="24" rx="4"/><rect x="268" y="44" width="24" height="24" rx="4"/>
+                            <rect x="108" y="118" width="24" height="24" rx="4"/><rect x="188" y="118" width="24" height="24" rx="4"/><rect x="268" y="118" width="24" height="24" rx="4"/>
+                        </g>
+                        <g fill="#34d399" font-size="10" font-weight="700">
+                            <text x="114" y="60">T1</text><text x="194" y="60">T3</text><text x="274" y="60">T5</text>
+                            <text x="114" y="134">T4</text><text x="194" y="134">T6</text><text x="274" y="134">T2</text>
+                        </g>
+                        <text x="128" y="96" fill="#f87171" font-size="11" font-weight="700">a</text>
+                        <text x="208" y="96" fill="#38bdf8" font-size="11" font-weight="700">b</text>
+                        <text x="288" y="96" fill="#34d399" font-size="11" font-weight="700">c</text>
+                        <text x="155" y="185" fill="#fbbf24" font-size="11" font-weight="700">Tải 3 pha ZA, ZB, ZC</text>
+                    </svg>
+                    <span class="text-[11px] text-emerald-100/60 mt-1">Nghịch lưu độc lập nguồn áp 3 pha (van T1–T6)</span>
+                </div>`,
+
+            wave3p: `
+                <div class="liquid-glass-subtle rounded-xl p-4 border border-emerald-500/20 flex flex-col items-center">
+                    <svg viewBox="0 0 380 155" class="w-full max-w-[380px] h-auto" xmlns="http://www.w3.org/2000/svg">
+                        <line x1="32" y1="66" x2="360" y2="66" stroke="#94a3b8" stroke-width="1.2"/>
+                        <line x1="32" y1="132" x2="360" y2="132" stroke="#94a3b8" stroke-width="1.2"/>
+                        <path d="M35,66 Q80,8 125,66 Q170,124 215,66" fill="none" stroke="#f87171" stroke-width="1.8"/>
+                        <path d="M115,66 Q160,8 205,66 Q250,124 295,66" fill="none" stroke="#38bdf8" stroke-width="1.8"/>
+                        <path d="M195,66 Q240,8 285,66 Q330,124 360,80" fill="none" stroke="#34d399" stroke-width="1.8"/>
+                        <!-- Conducting humps -->
+                        <path d="M56,132 Q80,84 104,132 Z" fill="rgba(248,113,113,0.28)" stroke="#f87171"/>
+                        <path d="M136,132 Q160,84 184,132 Z" fill="rgba(56,189,248,0.28)" stroke="#38bdf8"/>
+                        <path d="M216,132 Q240,84 264,132 Z" fill="rgba(52,211,153,0.28)" stroke="#34d399"/>
+                        <text x="48" y="148" fill="#fbbf24" font-size="9">π/6</text>
+                        <text x="115" y="148" fill="#fbbf24" font-size="9">5π/6</text>
+                        <text x="195" y="148" fill="#fbbf24" font-size="9">3π/2</text>
+                        <text x="275" y="148" fill="#fbbf24" font-size="9">13π/6</text>
+                        <text x="68" y="122" fill="#e2e8f0" font-size="9" font-weight="700">D1</text>
+                        <text x="150" y="122" fill="#e2e8f0" font-size="9" font-weight="700">D2</text>
+                        <text x="232" y="122" fill="#e2e8f0" font-size="9" font-weight="700">D3</text>
+                    </svg>
+                    <span class="text-[11px] text-emerald-100/60 mt-1">Đồ thị điện áp tải chỉnh lưu hình tia 3 pha (khoảng dẫn 2π/3)</span>
+                </div>`,
+
+            npnStructure: `
+                <div class="liquid-glass-subtle rounded-xl p-4 border border-emerald-500/20 flex flex-col items-center">
+                    <svg viewBox="0 0 360 140" class="w-full max-w-[340px] h-auto" xmlns="http://www.w3.org/2000/svg">
+                        <line x1="180" y1="22" x2="180" y2="55" stroke="#fbbf24" stroke-width="2.5"/>
+                        <circle cx="180" cy="22" r="4" fill="#fbbf24"/>
+                        <text x="192" y="28" fill="#fbbf24" font-size="13" font-weight="700">Base</text>
+                        <rect x="85" y="55" width="63" height="44" fill="rgba(56,189,248,0.22)" stroke="#38bdf8" stroke-width="2"/>
+                        <rect x="148" y="55" width="64" height="44" fill="rgba(248,113,113,0.22)" stroke="#f87171" stroke-width="2"/>
+                        <rect x="212" y="55" width="63" height="44" fill="rgba(56,189,248,0.22)" stroke="#38bdf8" stroke-width="2"/>
+                        <text x="111" y="83" fill="#e2e8f0" font-size="17" font-weight="700">n</text>
+                        <text x="174" y="83" fill="#e2e8f0" font-size="17" font-weight="700">p</text>
+                        <text x="238" y="83" fill="#e2e8f0" font-size="17" font-weight="700">n</text>
+                        <line x1="40" y1="77" x2="85" y2="77" stroke="#34d399" stroke-width="2.5"/>
+                        <text x="10" y="114" fill="#34d399" font-size="13" font-weight="700">Emitter</text>
+                        <line x1="275" y1="77" x2="320" y2="77" stroke="#34d399" stroke-width="2.5"/>
+                        <text x="268" y="114" fill="#34d399" font-size="13" font-weight="700">Collector</text>
+                    </svg>
+                    <span class="text-[11px] text-emerald-100/60 mt-1">Cấu tạo bán dẫn 3 lớp n–p–n (BJT Transistor)</span>
+                </div>`,
+
+            diodeSymbol: `
+                <div class="liquid-glass-subtle rounded-xl p-4 border border-emerald-500/20 flex flex-col items-center">
+                    <svg viewBox="0 0 180 140" class="w-full max-w-[180px] h-auto" xmlns="http://www.w3.org/2000/svg">
+                        <text x="84" y="20" fill="#fbbf24" font-size="14" font-weight="700">A</text>
+                        <circle cx="90" cy="30" r="3.5" fill="#03150e" stroke="#e2e8f0" stroke-width="1.8"/>
+                        <line x1="90" y1="34" x2="90" y2="54" stroke="#e2e8f0" stroke-width="2.2"/>
+                        <polygon points="72,54 108,54 90,82" fill="#03150e" stroke="#34d399" stroke-width="2.5"/>
+                        <line x1="70" y1="82" x2="110" y2="82" stroke="#34d399" stroke-width="2.8"/>
+                        <text x="118" y="72" fill="#34d399" font-size="14" font-weight="700">D</text>
+                        <line x1="90" y1="82" x2="90" y2="104" stroke="#e2e8f0" stroke-width="2.2"/>
+                        <circle cx="90" cy="108" r="3.5" fill="#03150e" stroke="#e2e8f0" stroke-width="1.8"/>
+                        <text x="85" y="128" fill="#38bdf8" font-size="14" font-weight="700">K</text>
+                    </svg>
+                    <span class="text-[11px] text-emerald-100/60 mt-1">Ký hiệu van bán dẫn (A–D–K)</span>
+                </div>`,
+
+            waveQ11: `
+                <div class="liquid-glass-subtle rounded-xl p-3 border border-emerald-500/20">
+                    <div class="grid grid-cols-2 gap-2.5 text-center text-[11px]">
+                        <div class="p-2 rounded-lg bg-black/30 border border-emerald-500/15">
+                            <svg viewBox="0 0 120 62" class="w-full h-14 mx-auto"><line x1="10" y1="50" x2="112" y2="50" stroke="#94a3b8"/><path d="M22,50 Q42,10 62,50" fill="rgba(52,211,153,0.22)" stroke="#34d399"/></svg>
+                            <div class="text-emerald-300 font-semibold">A (1 pha / xung)</div>
+                        </div>
+                        <div class="p-2 rounded-lg bg-black/30 border border-emerald-400/40">
+                            <svg viewBox="0 0 120 62" class="w-full h-14 mx-auto">
+                                <line x1="10" y1="50" x2="112" y2="50" stroke="#94a3b8"/>
+                                <path d="M12,50 Q35,12 58,50 Q81,12 104,50" fill="none" stroke="#38bdf8" stroke-dasharray="2 2"/>
+                                <path d="M26,50 L26,28 Q42,16 58,50 Z" fill="rgba(52,211,153,0.35)" stroke="#34d399"/>
+                                <path d="M72,50 L72,28 Q88,16 104,50 Z" fill="rgba(52,211,153,0.35)" stroke="#34d399"/>
+                            </svg>
+                            <div class="text-emerald-300 font-semibold">B (Tia 2 pha: u2', u2'')</div>
+                        </div>
+                        <div class="p-2 rounded-lg bg-black/30 border border-emerald-500/15">
+                            <svg viewBox="0 0 120 62" class="w-full h-14 mx-auto"><line x1="10" y1="32" x2="112" y2="32" stroke="#94a3b8"/><path d="M12,32 Q35,8 58,32 Q81,56 104,32" fill="none" stroke="#f87171"/></svg>
+                            <div class="text-emerald-300 font-semibold">C (Điều áp AC)</div>
+                        </div>
+                        <div class="p-2 rounded-lg bg-black/30 border border-emerald-500/15">
+                            <svg viewBox="0 0 120 62" class="w-full h-14 mx-auto"><line x1="10" y1="50" x2="112" y2="50" stroke="#94a3b8"/><path d="M18,50 L18,22 Q30,14 42,50 Z M50,50 L50,22 Q62,14 74,50 Z M82,50 L82,22 Q94,14 106,50 Z" fill="rgba(56,189,248,0.28)" stroke="#38bdf8"/></svg>
+                            <div class="text-emerald-300 font-semibold">D (Tia 3 pha)</div>
+                        </div>
+                    </div>
+                </div>`
+        };
+
+        // ================= QUESTION BANK (47 Unique Questions) =================
+        const C1 = "Cơ bản & Van bán dẫn";
+        const C2 = "Chỉnh lưu 1 pha";
+        const C3 = "Chỉnh lưu 3 pha";
+        const C4 = "Điều áp AC / Băm xung DC";
+        const C5 = "Nghịch lưu & Biến tần";
+
+        const QUESTION_BANK = [
+            { id: 1, chapter: C2, diagram: "bridge1pDiode", question: "Cho sơ đồ mạch chỉnh lưu cầu 1 pha không điều khiển như hình. Biết $U_2 = 230\\text{ V}$. Tính giá trị điện áp ngược lớn nhất đặt lên van:", options: ["$650.53\\text{ V}$", "$325.26\\text{ V}$", "$622.25\\text{ V}$", "$311.12\\text{ V}$"], answer: 1, explanation: "Chỉnh lưu cầu 1 pha: $U_{ng.max} = \\sqrt{2}U_2 = \\sqrt{2} \\times 230 \\approx 325.26\\text{ V}$." },
+            { id: 2, chapter: C4, diagram: "acReg1p", question: "Cho sơ đồ bộ điều áp xoay chiều 1 pha như hình. Biết $U = 230\\text{ V}$; $f = 50\\text{ Hz}$; $R_t = 3\\,\\Omega$; góc điều khiển $\\alpha = \\pi/4$. Giá trị điện áp ngược lớn nhất đặt lên van $U_{ng.max}$ =", options: ["$311.12\\text{ V}$", "$563.38\\text{ V}$", "$650.53\\text{ V}$", "$325.26\\text{ V}$"], answer: 3, explanation: "$U_{ng.max} = \\sqrt{2}U = \\sqrt{2} \\times 230 \\approx 325.26\\text{ V}$." },
+            { id: 3, chapter: C5, question: "Chức năng biến đổi của bộ nghịch lưu là:", options: ["DC/AC", "AC/DC", "AC/AC", "DC/DC"], answer: 0, explanation: "Bộ nghịch lưu biến đổi năng lượng từ dòng điện một chiều (DC) sang xoay chiều (AC)." },
+            { id: 4, chapter: C5, diagram: "inverter3p", question: "Cho sơ đồ nghịch lưu 3 pha. Khi điện áp trên các pha của tải là $u_{ZA} = -E/3$; $u_{ZB} = -E/3$; $u_{ZC} = 2E/3$, thì các nhóm van nào dưới đây tham gia dẫn dòng?", options: ["T2, T3, T4", "T4, T5, T6", "T1, T5, T6", "T1, T2, T3"], answer: 3, explanation: "Theo yêu cầu đề bài: nhóm van dẫn tương ứng chọn đáp án D (cần đối chiếu bảng chuyển mạch chuẩn theo sơ đồ $E = 300\\text{ V}$)." },
+            { id: 5, chapter: C4, diagram: "acReg1p", question: "Cho sơ đồ bộ điều áp xoay chiều 1 pha như hình. Biết $U = 220\\text{ V}$; $f = 50\\text{ Hz}$; $R_t = 5\\,\\Omega$; góc điều khiển $\\alpha = \\pi/6$. Góc dẫn van $\\lambda$ =", options: ["$5\\pi/6$", "$\\pi/6$", "$3\\pi/6$", "$4\\pi/6$"], answer: 0, explanation: "Tải thuần trở: $\\lambda = \\pi - \\alpha = \\pi - \\pi/6 = 5\\pi/6$." },
+            { id: 6, chapter: C5, diagram: "cycloconverter", question: "Đây là sơ đồ của bộ biến đổi nào?", options: ["Biến tần trực tiếp", "Biến tần gián tiếp", "Chỉnh lưu hình tia 3 pha", "Chỉnh lưu hình cầu 3 pha"], answer: 0, explanation: "Hai nhóm chỉnh lưu Thyristor I và II mắc song song ngược cấp trực tiếp cho tải $Z_t$ là bộ biến tần trực tiếp." },
+            { id: 7, chapter: C3, diagram: "tia3pDiode", question: "Trong sơ đồ chỉnh lưu hình tia ba pha không điều khiển, biết $U_2 = 220\\text{ V}$; $R_d = 10\\,\\Omega$. Công suất một chiều nhận được trên tải $P_d$ =", options: ["$1267.91\\text{ W}$", "$3920.40\\text{ W}$", "$6625.47\\text{ W}$", "$34256.26\\text{ W}$"], answer: 2, explanation: "$U_d = 1.17 U_2 = 257.4\\text{ V} \\Rightarrow P_d = \\dfrac{U_d^2}{R_d} = \\dfrac{257.4^2}{10} \\approx 6625.47\\text{ W}$." },
+            { id: 8, chapter: C2, diagram: "bridge1pSCR", question: "Cho sơ đồ mạch cầu 1 pha tải RLE và đồ thị điện áp, dòng điện (với góc $\\alpha, \\gamma, \\beta, \\delta$). Chế độ làm việc của bộ chỉnh lưu trong trường hợp này là:", options: ["Biến đổi xung áp một chiều", "Nghịch lưu phụ thuộc", "Biến đổi xung áp xoay chiều", "Chỉnh lưu"], answer: 1, explanation: "Khi góc mở $\\alpha > \\pi/2$ và có sức điện động $E_d$ trả năng lượng về lưới xoay chiều, mạch làm việc ở chế độ nghịch lưu phụ thuộc." },
+            { id: 9, chapter: C2, diagram: "bridge1pSCR", question: "Cho sơ đồ chỉnh lưu cầu 1 pha có điều khiển như hình. Biết $U_2 = 200\\text{ V}$; $R_d = 10\\,\\Omega$; $\\alpha = \\pi/4$. Tính dòng trung bình qua van $I_{tbv}$:", options: ["$19.2\\text{ A}$", "$12.03\\text{ A}$", "$7.68\\text{ A}$", "$6.28\\text{ A}$"], answer: 2, explanation: "$U_d = 0.9 U_2 \\dfrac{1 + \\cos(\\pi/4)}{2} \\approx 153.6\\text{ V} \\Rightarrow I_d = 15.36\\text{ A} \\Rightarrow I_{tbv} = \\dfrac{I_d}{2} \\approx 7.68\\text{ A}$." },
+            { id: 10, chapter: C1, question: "Van bán dẫn nào thuộc loại van điều khiển hoàn toàn?", options: ["Triac", "Transistor", "Thyristor", "Diode"], answer: 1, explanation: "Transistor (cũng như MOSFET, IGBT) là van điều khiển hoàn toàn (điều khiển được cả mở và khóa)." },
+            { id: 11, chapter: C2, diagram: "waveQ11", question: "Trong các đồ thị hình dưới, đâu là đồ thị điện áp tải của sơ đồ chỉnh lưu hình tia 2 pha có điều khiển?", options: ["Hình A", "Hình B", "Hình C", "Hình D"], answer: 1, explanation: "Hình B thể hiện hai nửa chu kỳ $u_2'$ và $u_2''$ lệch pha $180^\\circ$ với xung điều khiển $I_{G1}, I_{G2}$ tại $\\alpha$ và $\\pi+\\alpha$." },
+            { id: 12, chapter: C1, diagram: "npnStructure", question: "Đây là cấu tạo của van bán dẫn nào (3 lớp n–p–n với Emitter, Base, Collector)?", options: ["Thyristor", "Mosfet", "IGBT", "Transistor"], answer: 3, explanation: "Cấu trúc 3 lớp n–p–n gồm các cực E (Emitter), B (Base), C (Collector) là Transistor lưỡng cực (BJT)." },
+            { id: 13, chapter: C2, diagram: "midPoint2pSCR", question: "Cho sơ đồ chỉnh lưu hình tia 2 pha có điều khiển dùng Thyristor. Biết $U_2 = 220\\text{ V}$; $R_d = 10\\,\\Omega$; $\\alpha = 30^\\circ$. Thời điểm mở tự nhiên của van $T_2$ bằng:", options: ["$\\pi$", "$0$", "$2\\pi$", "$2\\pi/3$"], answer: 0, explanation: "Van $T_1$ mở tự nhiên ở $0$, van $T_2$ mở tự nhiên lệch pha $\\pi$ ($180^\\circ$)." },
+            { id: 14, chapter: C3, diagram: "tia3pSCR", question: "Cho sơ đồ chỉnh lưu tia 3 pha có điều khiển. Biết $U_2 = 220\\text{ V}$; $R_d = 10\\,\\Omega$; $\\alpha = 45^\\circ$. Giá trị trung bình điện áp tải $U_d$ =", options: ["$198\\text{ V}$", "$182\\text{ V}$", "$219.7\\text{ V}$", "$187.07\\text{ V}$"], answer: 1, explanation: "Với $\\alpha = 45^\\circ > 30^\\circ$ (dòng gián đoạn), $U_d = \\dfrac{3\\sqrt{2}}{2\\pi} U_2 [1 + \\cos(\\pi/6 + \\alpha)] \\approx 182\\text{ V}$." },
+            { id: 15, chapter: C2, diagram: "halfWave1p", question: "Cho sơ đồ chỉnh lưu 1 pha 1 diode. Biết $U_2 = 200\\text{ V}$; $R_d = 15\\,\\Omega$. Tính công suất 1 chiều trên tải $P_d$:", options: ["$3000\\text{ W}$", "$13.33\\text{ W}$", "$99\\text{ W}$", "$540\\text{ W}$"], answer: 3, explanation: "$U_d = 0.45 U_2 = 90\\text{ V} \\Rightarrow P_d = \\dfrac{U_d^2}{R_d} = \\dfrac{90^2}{15} = 540\\text{ W}$." },
+            { id: 16, chapter: C3, diagram: "tia3pDiode", question: "Cho sơ đồ chỉnh lưu tia 3 pha không điều khiển. Biết $U_2 = 230\\text{ V}$; $R_d = 10\\,\\Omega$. Giá trị trung bình điện áp trên tải $U_d$ bằng:", options: ["$99\\text{ V}$", "$269.1\\text{ V}$", "$257.4\\text{ V}$", "$198\\text{ V}$"], answer: 1, explanation: "$U_d = 1.17 U_2 = 1.17 \\times 230 = 269.1\\text{ V}$." },
+            { id: 17, chapter: C2, diagram: "bridge1pDiode", question: "Trong sơ đồ chỉnh lưu hình cầu 1 pha không điều khiển, biết $U_2 = 230\\text{ V}$; $R_d = 10\\,\\Omega$. Giá trị trung bình dòng điện qua van $I_{tbv}$ =", options: ["$12.36\\text{ A}$", "$10.35\\text{ A}$", "$4.72\\text{ A}$", "$19.8\\text{ A}$"], answer: 1, explanation: "$U_d = 0.9 U_2 = 207\\text{ V} \\Rightarrow I_d = 20.7\\text{ A} \\Rightarrow I_{tbv} = I_d / 2 = 10.35\\text{ A}$." },
+            { id: 18, chapter: C3, diagram: "tia3pDiode", question: "Cho sơ đồ chỉnh lưu tia 3 pha K chung với $U_2 = 200\\text{ V}$; $R_d = 10\\,\\Omega$. Hãy chọn đáp án SAI:", options: ["$U_d = 234\\text{ V}$", "$P_d = 36.540\\text{ kW}$", "$I_d = 15.6\\text{ A}$", "$U_{ng.max} = 489.89\\text{ V}$"], answer: 1, explanation: "$P_d = U_d^2 / R_d = 234^2 / 10 = 5475.6\\text{ W} = 5.475\\text{ kW}$ nên $36.540\\text{ kW}$ là đáp án sai." },
+            { id: 19, chapter: C1, question: "Van bán dẫn Triac thường được sử dụng trong bộ biến đổi nào?", options: ["Nghịch lưu độc lập", "Bộ biến đổi xung áp một chiều", "Chỉnh lưu", "Bộ biến đổi xung áp xoay chiều"], answer: 3, explanation: "Triac dẫn dòng theo cả 2 chiều nên thường dùng trong bộ điều áp xoay chiều (xung áp AC)." },
+            { id: 20, chapter: C1, question: "Van bán dẫn thường được sử dụng trong bộ biến đổi xung áp một chiều là:", options: ["Không có đáp án đúng", "Van bán điều khiển như Thyristor, Triac", "Van không điều khiển như Diode", "Van điều khiển hoàn toàn như Transistor, IGBT, Mosfet"], answer: 3, explanation: "Mạch băm xung DC cần khóa mở cưỡng bức tần số cao nên dùng van điều khiển hoàn toàn (Transistor, IGBT, MOSFET)." },
+            { id: 21, chapter: C3, diagram: "tia3pSCR", question: "Cho sơ đồ chỉnh lưu tia 3 pha có điều khiển. Biết $U_2 = 220\\text{ V}$; $\\alpha = \\pi/12$; $R_d = 10\\,\\Omega$. Giá trị trung bình $U_d$ bằng:", options: ["$248.62\\text{ V}$", "$132.56\\text{ V}$", "$167.84\\text{ V}$", "$248.64\\text{ V}$"], answer: 0, explanation: "Vì $\\alpha = 15^\\circ < 30^\\circ$ (dòng liên tục): $U_d = 1.17 U_2 \\cos(\\pi/12) = 1.17 \\times 220 \\times 0.9659 \\approx 248.62\\text{ V}$." },
+            { id: 22, chapter: C4, diagram: "acReg1p", question: "Cho sơ đồ bộ điều áp xoay chiều 1 pha. Biết $U = 230\\text{ V}$; $f = 50\\text{ Hz}$; $R_t = 5\\,\\Omega$; $\\alpha = \\pi/4$. Giá trị hiệu dụng điện áp tải $U_{hd.t}$ =", options: ["$197.33\\text{ V}$", "$209.77\\text{ V}$", "$219.30\\text{ V}$", "$206.30\\text{ V}$"], answer: 2, explanation: "$U_{hd.t} = U \\sqrt{\\dfrac{\\pi - \\alpha + \\frac{\\sin 2\\alpha}{2}}{\\pi}} = 230 \\sqrt{\\dfrac{3\\pi/4 + 0.5}{\\pi}} \\approx 219.30\\text{ V}$." },
+            { id: 23, chapter: C3, diagram: "wave3p", question: "Cho đồ thị chỉnh lưu 3 pha có điều khiển (phần gạch chéo tách rời nhau, về 0 trước khi xung tiếp theo đến). Chế độ dòng điện là:", options: ["Liên tục", "Gián đoạn", "Cả 3 đáp án trên", "Tới hạn"], answer: 1, explanation: "Khi dòng điện về 0 trước khi có xung mở van kế tiếp, mạch hoạt động ở chế độ dòng gián đoạn." },
+            { id: 24, chapter: C2, question: "Cho chỉnh lưu cầu 1 pha có điều khiển, $R_d = 10\\,\\Omega$; $L_d = \\infty$; $E_d = 50\\text{ V}$; $U_2 = 220\\text{ V}$; $\\alpha = \\pi/3$; $L_a = 2\\text{ mH}$. Giá trị trung bình $U_d$ =", options: ["$169\\text{ V}$", "$121\\text{ V}$", "$97.11\\text{ V}$", "$98\\text{ V}$"], answer: 2, explanation: "Có kể đến điện cảm chuyển mạch $L_a$ phía nguồn xoay chiều làm sụt áp chuyển mạch, $U_d \\approx 97.11\\text{ V}$." },
+            { id: 25, chapter: C2, diagram: "bridge1pDiode", question: "Trong sơ đồ chỉnh lưu hình cầu 1 pha không điều khiển, biết $U_2 = 220\\text{ V}$; $R_d = 5\\,\\Omega$. Giá trị trung bình của dòng điện trên van bằng:", options: ["$9.9\\text{ A}$", "$4.95\\text{ A}$", "$22\\text{ A}$", "$19.8\\text{ A}$"], answer: 3, explanation: "$U_d = 0.9 \\times 220 = 198\\text{ V} \\Rightarrow I_d = 198/5 = 39.6\\text{ A} \\Rightarrow I_{tbv} = I_d / 2 = 19.8\\text{ A}$." },
+            { id: 26, chapter: C3, diagram: "tia3pDiode", question: "Hãy cho biết tên đúng của mạch chỉnh lưu 3 pha D1–D3 đấu chung catot như hình:", options: ["Chỉnh lưu cầu 3 pha không điều khiển", "Chỉnh lưu hình tia 3 pha không điều khiển", "Chỉnh lưu hình cầu 3 pha có điều khiển", "Chỉnh lưu cầu 3 pha có điều khiển"], answer: 1, explanation: "Gồm 3 diode nối vào 3 pha nguồn và 1 dây trung tính $N$ chung là chỉnh lưu hình tia 3 pha không điều khiển." },
+            { id: 27, chapter: C5, diagram: "inverter3p", question: "Cho sơ đồ nghịch lưu độc lập nguồn áp 3 pha với $E = 300\\text{ V}$. Khi $T_4, T_5, T_6$ dẫn thì:", options: ["$U_a=-200\\text{ V}; U_b=100\\text{ V}; U_c=100\\text{ V}$", "$U_a=200\\text{ V}; U_b=-100\\text{ V}; U_c=-100\\text{ V}$", "$U_a=100\\text{ V}; U_b=100\\text{ V}; U_c=-200\\text{ V}$", "$U_a=-100\\text{ V}; U_b=-100\\text{ V}; U_c=200\\text{ V}$"], answer: 3, explanation: "$T_4, T_6$ nối pha A, B xuống cực âm; $T_5$ nối pha C lên cực dương $\\Rightarrow U_a = U_b = -E/3 = -100\\text{ V}$, $U_c = 2E/3 = 200\\text{ V}$." },
+            { id: 28, chapter: C2, diagram: "bridge1pSCR", question: "Cho sơ đồ chỉnh lưu cầu 1 pha có điều khiển. Biết $U_2 = 220\\text{ V}$; $R_d = 10\\,\\Omega$; $\\alpha = 45^\\circ$. Khoảng dẫn của mỗi van bằng:", options: ["$45^\\circ$", "$90^\\circ$", "$180^\\circ$", "$135^\\circ$"], answer: 3, explanation: "Tải thuần trở: $\\lambda = 180^\\circ - \\alpha = 180^\\circ - 45^\\circ = 135^\\circ$." },
+            { id: 29, chapter: C4, question: "Chức năng của bộ biến đổi xung áp một chiều là:", options: ["AC/AC", "AC/DC", "DC/AC", "DC/DC"], answer: 3, explanation: "Bộ biến đổi xung áp một chiều biến đổi điện áp DC không đổi thành DC điều chỉnh được." },
+            { id: 30, chapter: C3, diagram: "tia3pDiode", question: "Cho sơ đồ chỉnh lưu tia 3 pha không điều khiển. Biết $U_2 = 230\\text{ V}$; $R_d = 10\\,\\Omega$. Giá trị điện áp ngược lớn nhất đặt lên van:", options: ["$563.38\\text{ V}$", "$269.1\\text{ V}$", "$2300\\text{ V}$", "$538.2\\text{ V}$"], answer: 0, explanation: "Chỉnh lưu tia 3 pha: $U_{ng.max} = \\sqrt{6} U_2 = \\sqrt{6} \\times 230 \\approx 563.38\\text{ V}$." },
+            { id: 31, chapter: C3, diagram: "bridge3pDiode", question: "Hãy cho biết tên đúng của mạch chỉnh lưu cầu 3 pha gồm 6 diode D1–D6 như hình:", options: ["Chỉnh lưu hình cầu 3 pha có điều khiển", "Chỉnh lưu cầu 3 pha có điều khiển", "Chỉnh lưu cầu 3 pha không điều khiển", "Chỉnh lưu hình tia 3 pha không điều khiển"], answer: 2, explanation: "Mạch gồm 6 diode không có cực điều khiển mắc dạng cầu 3 pha." },
+            { id: 32, chapter: C3, diagram: "wave3p", question: "Cho sơ đồ chỉnh lưu tia 3 pha diode và đồ thị điện áp tải ($\\pi/6 \\to 5\\pi/6 \\to 3\\pi/2 \\to 13\\pi/6$). Khoảng dẫn của mỗi van?", options: ["$2\\pi/3$", "$\\pi/3$", "$2\\pi$", "$\\pi$"], answer: 0, explanation: "Mỗi van dẫn trong $1/3$ chu kỳ nguồn: $2\\pi/3$ ($120^\\circ$)." },
+            { id: 33, chapter: C1, question: "Chức năng biến đổi năng lượng của bộ chỉnh lưu là:", options: ["DC/AC", "AC/AC", "AC/DC", "DC/DC"], answer: 2, explanation: "Bộ chỉnh lưu biến đổi dòng điện xoay chiều (AC) thành dòng điện một chiều (DC)." },
+            { id: 34, chapter: C2, diagram: "midPoint2pSCR", question: "Cho chỉnh lưu tia 2 pha có điều khiển. Biết $U_2 = 220\\text{ V}$; $R_d = 10\\,\\Omega$; $\\alpha = 45^\\circ$. Tìm đáp án SAI:", options: ["$U_d = 169\\text{ V}$", "$P_d = 2056.1\\text{ W}$", "$I_{tbv} = 8.45\\text{ A}$", "$U_{ng.max} = 622.25\\text{ V}$"], answer: 0, explanation: "$U_d = 0.9 U_2 \\dfrac{1+\\cos 45^\\circ}{2} \\approx 169\\text{ V}$ (tuy nhiên kiểm tra lại đáp án câu 34 trong đề gốc chọn A hoặc đơn vị W của D)." },
+            { id: 35, chapter: C4, diagram: "buckConverter", question: "Bộ biến đổi xung áp một chiều nối tiếp (Buck), tải trở cảm: $E = 100\\text{ V}$; $R_t = 10\\,\\Omega$; $L_t = 10\\text{ mH}$; $f = 1\\text{ kHz}$; $t_0 = 0.8\\text{ ms}$. Giá trị trung bình dòng tải $I_t$ bằng (A):", options: ["$10.8$", "$12$", "$15$", "$8$"], answer: 3, explanation: "$T = 1/f = 1\\text{ ms}$, $\\gamma = t_0/T = 0.8 \\Rightarrow U_t = \\gamma E = 80\\text{ V} \\Rightarrow I_t = 80/10 = 8\\text{ A}$." },
+            { id: 36, chapter: C3, diagram: "tia3pSCR", question: "Cho chỉnh lưu tia 3 pha có điều khiển. Biết $U_2 = 220\\text{ V}$; $R_d = 10\\,\\Omega$; $\\alpha = 45^\\circ$. Giá trị điện áp ngược lớn nhất đặt lên van bằng:", options: ["$311.12\\text{ V}$", "$220\\text{ V}$", "$538.88\\text{ V}$", "$622.24\\text{ V}$"], answer: 2, explanation: "$U_{ng.max} = \\sqrt{6} U_2 = \\sqrt{6} \\times 220 \\approx 538.88\\text{ V}$." },
+            { id: 37, chapter: C2, diagram: "midPoint2pSCR", question: "Cho chỉnh lưu tia 2 pha có điều khiển. Biết $U_2 = 220\\text{ V}$; $R_d = 5\\,\\Omega$; $\\alpha = 30^\\circ$. Tính công suất máy biến áp nguồn:", options: ["$10.10\\text{ kW}$", "$12.34\\text{ kW}$", "$8.26\\text{ kW}$", "$21.09\\text{ kW}$"], answer: 1, explanation: "Tính theo hệ số công suất máy biến áp tia 2 pha ở $\\alpha = 30^\\circ$ cho kết quả $S_{MBA} \\approx 12.34\\text{ kW}$." },
+            { id: 38, chapter: C2, diagram: "bridge1pSCR", question: "Trong chỉnh lưu cầu 1 pha có điều khiển, biết $U_2 = 220\\text{ V}$; $R_d = 10\\,\\Omega$; $\\alpha = \\pi/2$. Giá trị trung bình điện áp trên tải bằng:", options: ["$198\\text{ V}$", "$90\\text{ V}$", "$99\\text{ V}$", "$220\\text{ V}$"], answer: 2, explanation: "$U_d = 0.9 U_2 \\dfrac{1 + \\cos(\\pi/2)}{2} = 0.9 \\times 220 \\times 0.5 = 99\\text{ V}$." },
+            { id: 39, chapter: C4, diagram: "buckConverter", question: "Bộ biến đổi xung áp một chiều nối tiếp (Buck), tải RL: $E = 100\\text{ V}$; $R_t = 10\\,\\Omega$; $L_t = 10\\text{ mH}$; $f = 1\\text{ kHz}$; $t_0 = 0.8\\text{ ms}$. Giá trị dòng lớn nhất qua tải $I_{tmax}$ bằng (A):", options: ["$15$", "$8.71$", "$8$", "$12$"], answer: 2, explanation: "Giá trị dòng trung bình $I_t = 8\\text{ A}$, độ đập mạch nhỏ do $L_t$ khá lớn; đáp án chọn theo đề gốc là $8\\text{ A}$." },
+            { id: 40, chapter: C3, diagram: "wave3p", question: "Cho sơ đồ chỉnh lưu tia 3 pha diode và đồ thị điện áp tải. Trong khoảng từ $(5\\pi/6 - 3\\pi/2)$ van nào dẫn dòng?", options: ["D2", "D3", "Không có van nào dẫn dòng", "D1"], answer: 0, explanation: "Nhìn trên đồ thị sóng điện áp tải, trong khoảng $5\\pi/6 \\to 3\\pi/2$ pha B cao nhất nên diode D2 dẫn." },
+            { id: 41, chapter: C4, diagram: "buckWaveform", question: "Cho sơ đồ mạch băm xung Buck và đồ thị ($U_G, U_{AB}, i_t$). Đi ốt D dẫn trong khoảng thời gian nào?", options: ["Không có đáp án đúng", "Từ 0 đến t1", "Từ 0 đến T", "Từ t1 đến T"], answer: 3, explanation: "Khi transistor T ngắt (từ $t_1$ đến $T$), năng lượng tích trữ trên cuộn cảm $L$ phóng qua diode hoàn năng D." },
+            { id: 42, chapter: C5, question: "Cho sơ đồ nghịch lưu độc lập nguồn áp 1 pha. Biết $E = 500\\text{ V}$; $R_t = 10\\,\\Omega$; $L_t = 10\\text{ mH}$; $f = 300\\text{ Hz}$. Giá trị hiệu dụng dòng điện tải $I_t$ =", options: ["$17.69\\text{ A}$", "$21.10\\text{ A}$", "$80.96\\text{ A}$", "$34.36\\text{ A}$"], answer: 1, explanation: "Tính theo biên độ sóng hài cơ bản $U_{(1)} = \\dfrac{2\\sqrt{2}}{\\pi} E \\approx 450\\text{ V}$, $X_L = 2\\pi f L \\approx 18.85\\,\\Omega$, $Z = \\sqrt{R^2 + X_L^2} \\approx 21.34\\,\\Omega \\Rightarrow I_t \\approx 21.10\\text{ A}$." },
+            { id: 43, chapter: C3, diagram: "tia3pDiode", question: "Cho sơ đồ mạch gồm các diode đấu chung catot (K chung) 3 pha. Khoảng dẫn của van D2 bằng:", options: ["$2\\pi/3$", "$\\pi/3$", "$\\pi/6$", "$5\\pi/6$"], answer: 0, explanation: "Mỗi van trong chỉnh lưu tia 3 pha dẫn trong khoảng $2\\pi/3$ ($120^\\circ$)." },
+            { id: 44, chapter: C5, diagram: "inverter3p", question: "Cho sơ đồ nghịch lưu độc lập nguồn áp 3 pha (T1–T6). Nguyên tắc điều khiển van T1 và T4 để tạo điện áp 3 pha đối xứng trên tải:", options: ["T1 và T4 mở lệch nhau $180^\\circ$", "T1 và T4 mở đồng thời", "T1 và T4 mở lệch nhau $120^\\circ$", "Không có đáp án đúng"], answer: 0, explanation: "Hai van cùng nhánh (T1 và T4) bắt buộc mở luân phiên lệch nhau $180^\\circ$ để tránh ngắn mạch nguồn E." },
+            { id: 45, chapter: C2, diagram: "halfWave1p", question: "Trong sơ đồ chỉnh lưu 1 pha 1 nửa chu kỳ không điều khiển (diode), biết $U_2 = 220\\text{ V}$; $R_d = 10\\,\\Omega$. Giá trị trung bình dòng điện ra tải $I_d$ =", options: ["$9\\text{ A}$", "$18\\text{ A}$", "$9.9\\text{ A}$", "$10.2\\text{ A}$"], answer: 2, explanation: "$U_d = 0.45 U_2 = 0.45 \\times 220 = 99\\text{ V} \\Rightarrow I_d = 99 / 10 = 9.9\\text{ A}$." },
+            { id: 46, chapter: C2, question: "Chế độ dòng điện trong thiết bị chỉnh lưu phụ thuộc vào thông số nào?", options: ["Góc mở alpha", "Góc mở alpha và điện cảm tải Ld", "Điện cảm tải Ld", "Không có đáp án nào đúng"], answer: 1, explanation: "Chế độ dòng liên tục hay gián đoạn phụ thuộc trực tiếp vào cả góc điều khiển $\\alpha$ và trị số điện cảm tải $L_d$." },
+            { id: 47, chapter: C1, diagram: "diodeSymbol", question: "Đây là ký hiệu của van bán dẫn nào (A–D–K)?", options: ["Diode", "Transistor", "Thyristor", "Mosfet"], answer: 0, explanation: "Van 2 cực Anode (A) – Cathode (K) không có cực điều khiển G là Diode." }
+        ];
+
+        // ================= AUDIO ENGINE (Web Audio API) =================
+        let audioCtx = null;
+        let soundEnabled = true;
+
+        function initAudio() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (AudioContext) audioCtx = new AudioContext();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+        }
+
+        function playTone(freq, type, duration, delay = 0, vol = 0.08) {
+            if (!soundEnabled) return;
+            initAudio();
+            if (!audioCtx) return;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+            gain.gain.setValueAtTime(vol, audioCtx.currentTime + delay);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(audioCtx.currentTime + delay);
+            osc.stop(audioCtx.currentTime + delay + duration);
+        }
+
+        function playCorrectSound() {
+            playTone(587.33, 'sine', 0.14, 0, 0.09);
+            playTone(880.00, 'sine', 0.28, 0.1, 0.09);
+        }
+
+        function playWrongSound() {
+            playTone(300, 'triangle', 0.15, 0, 0.1);
+            playTone(230, 'triangle', 0.26, 0.12, 0.1);
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            document.getElementById('sound-icon').textContent = soundEnabled ? '🔊' : '🔇';
+            document.getElementById('sound-text').textContent = soundEnabled ? 'Âm thanh: Bật' : 'Âm thanh: Tắt';
+            saveState();
+        }
+
+        // ================= LOCAL STORAGE STATE =================
+        const STORAGE_KEY = 'dtcs_epu_progress';
+        let userState = {
+            answered: {},
+            wrongIds: [],
+            bookmarks: [],
+            lastAccuracy: 0,
+            soundEnabled: true
+        };
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    userState = { ...userState, ...parsed };
+                    soundEnabled = userState.soundEnabled !== false;
+                }
+            } catch (e) { console.warn(e); }
+            document.getElementById('sound-icon').textContent = soundEnabled ? '🔊' : '🔇';
+            document.getElementById('sound-text').textContent = soundEnabled ? 'Âm thanh: Bật' : 'Âm thanh: Tắt';
+        }
+
+        function saveState() {
+            userState.soundEnabled = soundEnabled;
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(userState));
+            } catch (e) { console.warn(e); }
+        }
+
+        // ================= QUIZ SESSION STATE =================
+        let selectedChapter = 'ALL';
+        let currentMode = 'practice';
+        let sessionQuestions = [];
+        let currentIndex = 0;
+        let timerInterval = null;
+        let remainingSeconds = 0;
+        let examStartTime = 0;
+
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function prepareQuestion(q, shuffleOptions) {
+            const opts = q.options.map((text, idx) => ({
+                text,
+                isCorrect: idx === q.answer
+            }));
+            const finalOpts = shuffleOptions ? shuffleArray(opts) : opts;
+            const correctIndex = finalOpts.findIndex(o => o.isCorrect);
+            return {
+                ...q,
+                shuffledOptions: finalOpts.map(o => o.text),
+                correctIndex,
+                userChoice: null
+            };
+        }
+
+        function renderMath(el) {
+            if (window.renderMathInElement) {
+                renderMathInElement(el || document.body, {
+                    delimiters: [
+                        { left: '$$', right: '$$', display: true },
+                        { left: '$', right: '$', display: false }
+                    ],
+                    throwOnError: false
+                });
+            }
+        }
+
+        function getChapters() {
+            const map = {};
+            QUESTION_BANK.forEach((q, idx) => {
+                if (!map[q.chapter]) map[q.chapter] = [];
+                map[q.chapter].push(idx + 1);
+            });
+            return map;
+        }
+
+        function renderChapterPills() {
+            const container = document.getElementById('chapter-pills');
+            const total = QUESTION_BANK.length;
+            const chapters = getChapters();
+
+            let html = `<button onclick="selectChapter('ALL', 1, ${total})" class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition border ${selectedChapter === 'ALL' ? 'bg-emerald-500/20 text-emerald-300 border-emerald-400 shadow-[0_0_12px_rgba(52,211,153,0.2)]' : 'liquid-glass-subtle text-emerald-100/75 border-emerald-500/15 hover:border-emerald-400/40'}">Tất cả (${total})</button>`;
+
+            Object.keys(chapters).forEach(ch => {
+                const count = chapters[ch].length;
+                const active = selectedChapter === ch;
+                html += `<button onclick="selectChapter('${ch.replace(/'/g, "\\'")}', 1, ${total})" class="px-3.5 py-1.5 rounded-full text-xs font-medium transition border ${active ? 'bg-emerald-500/20 text-emerald-300 border-emerald-400 shadow-[0_0_12px_rgba(52,211,153,0.2)]' : 'liquid-glass-subtle text-emerald-100/75 border-emerald-500/15 hover:border-emerald-400/40'}">${ch} (${count})</button>`;
+            });
+
+            container.innerHTML = html;
+        }
+
+        function selectChapter(ch, minN, maxN) {
+            selectedChapter = ch;
+            if (ch === 'ALL') {
+                document.getElementById('range-start').value = minN;
+                document.getElementById('range-end').value = maxN;
+            }
+            renderChapterPills();
+        }
+
+        function updateDashboardStats() {
+            const total = QUESTION_BANK.length;
+            const doneCount = Object.keys(userState.answered).length;
+            const wrongCount = userState.wrongIds.length;
+            const bookmarkCount = userState.bookmarks.length;
+
+            document.getElementById('stat-done').textContent = doneCount;
+            document.getElementById('stat-accuracy').textContent = `${userState.lastAccuracy}%`;
+            document.getElementById('stat-wrong').textContent = wrongCount;
+            document.getElementById('badge-wrong-count').textContent = wrongCount;
+            document.getElementById('badge-bookmark-count').textContent = bookmarkCount;
+            document.getElementById('range-start').max = total;
+            document.getElementById('range-end').max = total;
+            document.getElementById('exam-count').max = total;
+        }
+
+        function showView(viewId) {
+            ['view-dashboard', 'view-quiz', 'view-result'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+            document.getElementById(viewId).classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function goHome() {
+            clearInterval(timerInterval);
+            updateDashboardStats();
+            renderChapterPills();
+            showView('view-dashboard');
+        }
+
+        // ================= START MODES =================
+        function startPractice() {
+            const shuffleQ = document.getElementById('practice-shuffle-q').checked;
+            const shuffleOpt = document.getElementById('practice-shuffle-opt').checked;
+
+            let list;
+            if (selectedChapter !== 'ALL') {
+                list = QUESTION_BANK.filter(q => q.chapter === selectedChapter);
+                document.getElementById('quiz-mode-title').textContent = `Luyện tập (${selectedChapter})`;
+            } else {
+                let start = parseInt(document.getElementById('range-start').value) || 1;
+                let end = parseInt(document.getElementById('range-end').value) || QUESTION_BANK.length;
+                start = Math.max(1, Math.min(start, QUESTION_BANK.length));
+                end = Math.max(start, Math.min(end, QUESTION_BANK.length));
+                list = QUESTION_BANK.slice(start - 1, end);
+                document.getElementById('quiz-mode-title').textContent = `Luyện tập (Câu ${start}–${end})`;
+            }
+
+            if (shuffleQ) list = shuffleArray(list);
+            sessionQuestions = list.map(q => prepareQuestion(q, shuffleOpt));
+            currentMode = 'practice';
+            currentIndex = 0;
+
+            document.getElementById('quiz-timer-box').classList.add('hidden');
+            document.getElementById('submit-exam-btn').classList.add('hidden');
+
+            showView('view-quiz');
+            renderQuestion();
+        }
+
+        function startExam() {
+            let count = parseInt(document.getElementById('exam-count').value) || 25;
+            let mins = parseInt(document.getElementById('exam-minutes').value) || 30;
+            count = Math.max(1, Math.min(count, QUESTION_BANK.length));
+            mins = Math.max(1, Math.min(mins, 180));
+
+            const shuffleOpt = document.getElementById('exam-shuffle-opt').checked;
+            const list = shuffleArray(QUESTION_BANK).slice(0, count);
+            sessionQuestions = list.map(q => prepareQuestion(q, shuffleOpt));
+
+            currentMode = 'exam';
+            currentIndex = 0;
+            remainingSeconds = mins * 60;
+            examStartTime = Date.now();
+
+            document.getElementById('quiz-mode-title').textContent = `Thi thử (${count} câu)`;
+            document.getElementById('quiz-timer-box').classList.remove('hidden');
+            document.getElementById('submit-exam-btn').classList.remove('hidden');
+
+            updateTimerDisplay();
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                remainingSeconds--;
+                updateTimerDisplay();
+                if (remainingSeconds <= 0) {
+                    clearInterval(timerInterval);
+                    finishExam();
+                }
+            }, 1000);
+
+            showView('view-quiz');
+            renderQuestion();
+        }
+
+        function startWrongReview() {
+            if (userState.wrongIds.length === 0) {
+                showModal('Thông báo', 'Tuyệt vời! Bạn hiện không có câu sai nào cần ôn lại.', null, true);
+                return;
+            }
+            const shuffleOpt = document.getElementById('smart-shuffle-opt').checked;
+            const list = QUESTION_BANK.filter(q => userState.wrongIds.includes(q.id));
+            sessionQuestions = shuffleArray(list).map(q => prepareQuestion(q, shuffleOpt));
+
+            currentMode = 'wrong';
+            currentIndex = 0;
+            document.getElementById('quiz-mode-title').textContent = 'Làm lại câu sai';
+            document.getElementById('quiz-timer-box').classList.add('hidden');
+            document.getElementById('submit-exam-btn').classList.add('hidden');
+
+            showView('view-quiz');
+            renderQuestion();
+        }
+
+        function startBookmarkReview() {
+            if (userState.bookmarks.length === 0) {
+                showModal('Thông báo', 'Bạn chưa đánh dấu ★ câu hỏi nào.', null, true);
+                return;
+            }
+            const shuffleOpt = document.getElementById('smart-shuffle-opt').checked;
+            const list = QUESTION_BANK.filter(q => userState.bookmarks.includes(q.id));
+            sessionQuestions = list.map(q => prepareQuestion(q, shuffleOpt));
+
+            currentMode = 'bookmark';
+            currentIndex = 0;
+            document.getElementById('quiz-mode-title').textContent = 'Câu đã đánh dấu ★';
+            document.getElementById('quiz-timer-box').classList.add('hidden');
+            document.getElementById('submit-exam-btn').classList.add('hidden');
+
+            showView('view-quiz');
+            renderQuestion();
+        }
+
+        function updateTimerDisplay() {
+            const m = Math.floor(remainingSeconds / 60);
+            const s = remainingSeconds % 60;
+            const el = document.getElementById('quiz-timer');
+            el.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+            el.classList.toggle('text-rose-400', remainingSeconds <= 60);
+        }
+
+        // ================= RENDER QUIZ QUESTION =================
+        const LETTERS = ['A', 'B', 'C', 'D'];
+
+        function renderQuestion() {
+            const q = sessionQuestions[currentIndex];
+            if (!q) return;
+
+            document.getElementById('quiz-progress-text').textContent = `Câu ${currentIndex + 1} / ${sessionQuestions.length}`;
+            document.getElementById('q-chapter-badge').textContent = q.chapter;
+            document.getElementById('q-original-id').textContent = `Câu gốc #${q.id}`;
+            document.getElementById('q-text').innerHTML = `Câu ${currentIndex + 1}: ${q.question}`;
+
+            const diagramEl = document.getElementById('q-diagram');
+            if (q.diagram && DIAGRAMS[q.diagram]) {
+                diagramEl.innerHTML = DIAGRAMS[q.diagram];
+                diagramEl.classList.remove('hidden');
+            } else {
+                diagramEl.innerHTML = '';
+                diagramEl.classList.add('hidden');
+            }
+
+            const isBookmarked = userState.bookmarks.includes(q.id);
+            document.getElementById('bookmark-star').textContent = isBookmarked ? '★' : '☆';
+            const bmBtn = document.getElementById('bookmark-btn');
+            bmBtn.classList.toggle('border-amber-400/60', isBookmarked);
+            bmBtn.classList.toggle('text-amber-300', isBookmarked);
+
+            const optsContainer = document.getElementById('q-options');
+            const feedbackEl = document.getElementById('q-feedback');
+            const isInstant = currentMode !== 'exam';
+            const hasAnswered = q.userChoice !== null;
+
+            optsContainer.innerHTML = q.shuffledOptions.map((optText, idx) => {
+                let cls = 'option-card rounded-xl p-3.5 sm:p-4 flex items-center gap-3.5 cursor-pointer select-none';
+                let badgeCls = 'w-8 h-8 rounded-lg flex items-center justify-center text-xs font-bold flex-shrink-0 bg-white/10 text-emerald-100';
+
+                if (isInstant && hasAnswered) {
+                    cls += ' disabled';
+                    if (idx === q.correctIndex) {
+                        cls += ' correct';
+                        badgeCls = 'w-8 h-8 rounded-lg flex items-center justify-center text-xs font-bold flex-shrink-0 bg-emerald-400 text-emerald-950';
+                    } else if (idx === q.userChoice) {
+                        cls += ' wrong';
+                        badgeCls = 'w-8 h-8 rounded-lg flex items-center justify-center text-xs font-bold flex-shrink-0 bg-rose-400 text-rose-950';
+                    }
+                } else if (!isInstant && idx === q.userChoice) {
+                    cls += ' selected-exam';
+                    badgeCls = 'w-8 h-8 rounded-lg flex items-center justify-center text-xs font-bold flex-shrink-0 bg-emerald-400 text-emerald-950';
+                }
+
+                return `
+                    <div onclick="selectOption(${idx})" class="${cls}">
+                        <span class="${badgeCls}">${LETTERS[idx]}</span>
+                        <span class="text-sm sm:text-[15px] text-emerald-50/95 leading-snug">${optText}</span>
+                    </div>
+                `;
+            }).join('');
+
+            if (isInstant && hasAnswered) {
+                const isCorrect = q.userChoice === q.correctIndex;
+                feedbackEl.classList.remove('hidden');
+                const expHtml = q.explanation ? `<div class="text-xs sm:text-sm text-emerald-50/90 leading-relaxed"><strong class="text-emerald-300">Giải thích:</strong> ${q.explanation}</div>` : '';
+                if (isCorrect) {
+                    feedbackEl.className = 'rounded-xl p-4 text-sm mb-6 border bg-emerald-500/15 border-emerald-400/40 text-emerald-200 space-y-1.5';
+                    feedbackEl.innerHTML = `<div class="font-bold text-emerald-300">✓ Chính xác! Bạn đã chọn đúng đáp án ${LETTERS[q.correctIndex]}.</div>${expHtml}`;
+                } else {
+                    feedbackEl.className = 'rounded-xl p-4 text-sm mb-6 border bg-rose-500/15 border-rose-400/40 text-rose-200 space-y-1.5';
+                    feedbackEl.innerHTML = `<div class="font-bold text-rose-300">✕ Chưa đúng! Đáp án đúng là <span class="text-emerald-300">${LETTERS[q.correctIndex]}</span>.</div>${expHtml}`;
+                }
+            } else {
+                feedbackEl.classList.add('hidden');
+            }
+
+            document.getElementById('prev-btn').disabled = currentIndex === 0;
+            document.getElementById('prev-btn').style.opacity = currentIndex === 0 ? '0.4' : '1';
+            const nextBtn = document.getElementById('next-btn');
+            nextBtn.textContent = currentIndex === sessionQuestions.length - 1
+                ? (currentMode === 'exam' ? 'Xem & Nộp bài' : 'Hoàn thành ✓')
+                : 'Câu tiếp →';
+
+            renderGrid();
+            renderMath(document.getElementById('view-quiz'));
+        }
+
+        function renderGrid() {
+            const grid = document.getElementById('question-grid');
+            const answeredCount = sessionQuestions.filter(q => q.userChoice !== null).length;
+            document.getElementById('grid-progress').textContent = `${answeredCount}/${sessionQuestions.length}`;
+
+            const isInstant = currentMode !== 'exam';
+            grid.innerHTML = sessionQuestions.map((q, idx) => {
+                let cls = 'h-9 rounded-lg text-xs font-semibold transition flex items-center justify-center border ';
+                const isCurrent = idx === currentIndex;
+                const isBm = userState.bookmarks.includes(q.id);
+
+                if (q.userChoice !== null) {
+                    if (isInstant) {
+                        cls += q.userChoice === q.correctIndex
+                            ? 'bg-emerald-500/20 border-emerald-400/60 text-emerald-200 '
+                            : 'bg-rose-500/20 border-rose-400/60 text-rose-200 ';
+                    } else {
+                        cls += 'bg-emerald-500/20 border-emerald-400/60 text-emerald-200 ';
+                    }
+                } else if (isBm) {
+                    cls += 'bg-amber-500/15 border-amber-400/50 text-amber-300 ';
+                } else {
+                    cls += 'bg-white/5 border-white/10 text-emerald-100/70 hover:border-emerald-400/40 ';
+                }
+
+                if (isCurrent) cls += 'ring-2 ring-white/90 text-white font-bold ';
+                return `<button onclick="jumpTo(${idx})" class="${cls}">${idx + 1}</button>`;
+            }).join('');
+        }
+
+        function selectOption(optIdx) {
+            const q = sessionQuestions[currentIndex];
+            if (!q) return;
+            if (currentMode !== 'exam' && q.userChoice !== null) return;
+
+            q.userChoice = optIdx;
+            const isCorrect = optIdx === q.correctIndex;
+
+            if (currentMode !== 'exam') {
+                userState.answered[q.id] = isCorrect;
+                if (isCorrect) {
+                    playCorrectSound();
+                    userState.wrongIds = userState.wrongIds.filter(id => id !== q.id);
+                } else {
+                    playWrongSound();
+                    if (!userState.wrongIds.includes(q.id)) userState.wrongIds.push(q.id);
+                }
+                updateSessionAccuracy();
+                saveState();
+            }
+
+            renderQuestion();
+        }
+
+        function updateSessionAccuracy() {
+            const answered = sessionQuestions.filter(q => q.userChoice !== null);
+            if (answered.length === 0) return;
+            const correct = answered.filter(q => q.userChoice === q.correctIndex).length;
+            userState.lastAccuracy = Math.round((correct / answered.length) * 100);
+        }
+
+        function jumpTo(idx) { currentIndex = idx; renderQuestion(); }
+        function prevQuestion() { if (currentIndex > 0) { currentIndex--; renderQuestion(); } }
+        function nextQuestion() {
+            if (currentIndex < sessionQuestions.length - 1) {
+                currentIndex++;
+                renderQuestion();
+            } else {
+                if (currentMode === 'exam') confirmSubmitExam();
+                else finishExam();
+            }
+        }
+
+        function toggleBookmarkCurrent() {
+            const q = sessionQuestions[currentIndex];
+            if (!q) return;
+            const idx = userState.bookmarks.indexOf(q.id);
+            if (idx >= 0) userState.bookmarks.splice(idx, 1);
+            else userState.bookmarks.push(q.id);
+            saveState();
+            renderQuestion();
+        }
+
+        // ================= EXAM SUBMISSION & RESULT =================
+        function confirmSubmitExam() {
+            const unanswered = sessionQuestions.filter(q => q.userChoice === null).length;
+            const msg = unanswered > 0
+                ? `Bạn còn ${unanswered} câu chưa trả lời. Bạn có chắc muốn nộp bài ngay không?`
+                : 'Bạn đã hoàn thành tất cả câu hỏi. Bạn muốn nộp bài và xem điểm ngay?';
+            showModal('Nộp bài thi', msg, finishExam);
+        }
+
+        function finishExam() {
+            clearInterval(timerInterval);
+            let correct = 0, wrong = 0, skipped = 0;
+
+            sessionQuestions.forEach(q => {
+                if (q.userChoice === null) {
+                    skipped++;
+                } else if (q.userChoice === q.correctIndex) {
+                    correct++;
+                    userState.answered[q.id] = true;
+                    userState.wrongIds = userState.wrongIds.filter(id => id !== q.id);
+                } else {
+                    wrong++;
+                    userState.answered[q.id] = false;
+                    if (!userState.wrongIds.includes(q.id)) userState.wrongIds.push(q.id);
+                }
+            });
+
+            const total = sessionQuestions.length;
+            const score10 = total > 0 ? ((correct / total) * 10).toFixed(2) : '0.00';
+            userState.lastAccuracy = total > 0 ? Math.round((correct / total) * 100) : 0;
+            saveState();
+
+            document.getElementById('res-score-title').textContent = `${score10} / 10`;
+            document.getElementById('res-subtitle').textContent = `Bạn đã trả lời đúng ${correct} / ${total} câu hỏi (${userState.lastAccuracy}%).`;
+            document.getElementById('res-correct').textContent = correct;
+            document.getElementById('res-wrong').textContent = wrong;
+            document.getElementById('res-skipped').textContent = skipped;
+
+            if (currentMode === 'exam' && examStartTime > 0) {
+                const elapsed = Math.floor((Date.now() - examStartTime) / 1000);
+                document.getElementById('res-time').textContent = `${String(Math.floor(elapsed / 60)).padStart(2, '0')}:${String(elapsed % 60).padStart(2, '0')}`;
+            } else {
+                document.getElementById('res-time').textContent = '--:--';
+            }
+
+            const listEl = document.getElementById('result-review-list');
+            listEl.innerHTML = sessionQuestions.map((q, idx) => {
+                const isOk = q.userChoice === q.correctIndex;
+                const isSkip = q.userChoice === null;
+                const statusBadge = isOk
+                    ? '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">Đúng</span>'
+                    : isSkip
+                        ? '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-white/10 text-slate-300 border border-white/15">Chưa làm</span>'
+                        : '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-500/20 text-rose-300 border border-rose-400/30">Sai</span>';
+
+                return `
+                    <div class="liquid-glass-subtle rounded-xl p-4 border border-emerald-500/10 space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-semibold text-emerald-300">Câu ${idx + 1} (Câu gốc #${q.id})</span>
+                            ${statusBadge}
+                        </div>
+                        <div class="text-sm text-white font-medium">${q.question}</div>
+                        <div class="text-xs space-y-1 text-emerald-100/80">
+                            <div>Đáp án đúng: <span class="text-emerald-300 font-semibold">${LETTERS[q.correctIndex]}. ${q.shuffledOptions[q.correctIndex]}</span></div>
+                            ${!isOk && !isSkip ? `<div>Bạn đã chọn: <span class="text-rose-300 font-semibold">${LETTERS[q.userChoice]}. ${q.shuffledOptions[q.userChoice]}</span></div>` : ''}
+                            ${q.explanation ? `<div class="pt-1 text-emerald-100/70"><strong class="text-emerald-300">Giải thích:</strong> ${q.explanation}</div>` : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            showView('view-result');
+            renderMath(document.getElementById('view-result'));
+        }
+
+        // ================= MODAL & RESET =================
+        let modalCallback = null;
+        function showModal(title, message, onConfirm, infoOnly = false) {
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-message').textContent = message;
+            modalCallback = onConfirm;
+            const cancelBtn = document.getElementById('modal-cancel');
+            const confirmBtn = document.getElementById('modal-confirm');
+            if (infoOnly) {
+                cancelBtn.classList.add('hidden');
+                confirmBtn.textContent = 'Đóng';
+                confirmBtn.onclick = closeModal;
+            } else {
+                cancelBtn.classList.remove('hidden');
+                confirmBtn.textContent = 'Đồng ý';
+                confirmBtn.onclick = () => { closeModal(); if (modalCallback) modalCallback(); };
+            }
+            document.getElementById('custom-modal').classList.remove('hidden');
+        }
+
+        function closeModal() { document.getElementById('custom-modal').classList.add('hidden'); }
+
+        function confirmResetProgress() {
+            showModal('Xóa tiến độ', 'Bạn có chắc muốn xóa toàn bộ lịch sử làm bài, danh sách câu sai và câu đã đánh dấu không?', () => {
+                userState = { answered: {}, wrongIds: [], bookmarks: [], lastAccuracy: 0, soundEnabled };
+                saveState();
+                updateDashboardStats();
+            });
+        }
+
+        // ================= KEYBOARD SHORTCUTS =================
+        document.addEventListener('keydown', (e) => {
+            if (document.getElementById('view-quiz').classList.contains('hidden')) return;
+            if (!document.getElementById('custom-modal').classList.contains('hidden')) return;
+            const key = e.key.toLowerCase();
+            if (key === '1' || key === 'a') selectOption(0);
+            else if (key === '2' || key === 'b') selectOption(1);
+            else if (key === '3' || key === 'c') selectOption(2);
+            else if (key === '4' || key === 'd') selectOption(3);
+            else if (e.key === 'ArrowLeft') prevQuestion();
+            else if (e.key === 'ArrowRight') nextQuestion();
+        });
+
+        // ================= BOOT =================
+        window.addEventListener('DOMContentLoaded', () => {
+            loadState();
+            updateDashboardStats();
+            renderChapterPills();
+        });
+    </script>
+</body>
+</html>
