@@ -1402,7 +1402,7 @@
                 subtitle: 'Luyện tập điều khiển & Các thiết bị',
                 badge: 'Trắc nghiệm Online',
                 bannerTheme: 'mint',
-                iconType: 'cpu'
+                iconType: 'cpu',
             }
 
         ];
@@ -1416,7 +1416,8 @@
                 subtitle: 'Điều hướng tia năng lượng qua lăng kính phát sáng',
                 badge: 'Chơi ngay Online',
                 bannerTheme: 'emerald',
-                iconType: 'prism'
+                iconType: 'prism',
+                bannerImage: 'https://i.postimg.cc/vHh2Kv6f/Anh-chup-man-hinh-2026-12-28-103048.png'
             },
             {
                 id: 'BLOOP',
@@ -1426,11 +1427,21 @@
                 subtitle: 'Điều hướng rọt nước',
                 badge: 'Chơi ngay Online',
                 bannerTheme: 'emerald',
-                iconType: 'inverter'
+                iconType: 'inverter',
+                bannerImage: 'https://i.postimg.cc/B65RnftF/Anh-chup-man-hinh-2026-12-28-104539.png'
             }
         ];
 
-        function getBannerIllustration(theme, iconType) {
+        function getBannerIllustration(theme, iconType, bannerImage = null) {
+             if (bannerImage) {
+                 return `
+            <div class="relative h-40 w-full overflow-hidden border-b border-white/40 dark:border-emerald-400/15 bg-emerald-950">
+                <img src="${bannerImage}" alt="Banner" loading="lazy"
+                     class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                <div class="absolute inset-0 bg-gradient-to-t from-emerald-950/80 via-transparent to-black/20 pointer-events-none"></div>
+            </div>
+        `;
+         }
             const gradients = {
                 emerald: 'from-emerald-400/35 via-green-300/30 to-teal-300/35 dark:from-emerald-600/35 dark:via-emerald-800/40 dark:to-teal-900/45',
                 teal: 'from-teal-400/35 via-emerald-300/30 to-cyan-300/35 dark:from-teal-600/35 dark:via-emerald-800/40 dark:to-cyan-900/45',
@@ -1477,7 +1488,7 @@
                      class="stagger-card group liquid-glass liquid-spotlight liquid-glass-card glass-shine rounded-3xl overflow-hidden flex flex-col justify-between focus:outline-none focus:ring-2 focus:ring-emerald-400">
                     <div>
                         <div class="relative">
-                            ${getBannerIllustration(course.bannerTheme, course.iconType)}
+                            ${getBannerIllustration(course.bannerTheme, course.iconType, course.bannerImage)}
                             <span class="absolute bottom-3 left-4 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-950/75 text-emerald-200 backdrop-blur-md border border-emerald-400/30 flex items-center gap-1.5">
                                 <span class="text-amber-400">⚡</span> ${course.badge}
                             </span>
@@ -1548,7 +1559,7 @@
                      class="stagger-card group liquid-glass liquid-spotlight liquid-glass-card glass-shine rounded-3xl overflow-hidden flex flex-col justify-between focus:outline-none focus:ring-2 focus:ring-emerald-400">
                     <div>
                         <div class="relative">
-                            ${getBannerIllustration(game.bannerTheme, game.iconType)}
+                            ${getBannerIllustration(game.bannerTheme, game.iconType, game.bannerImage)}
                             <span class="absolute bottom-3 left-4 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-950/75 text-emerald-200 backdrop-blur-md border border-emerald-400/30 flex items-center gap-1.5">
                                 <span class="text-amber-400">🎮</span> ${game.badge}
                             </span>
