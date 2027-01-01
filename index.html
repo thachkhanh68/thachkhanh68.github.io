@@ -668,7 +668,7 @@
                             <div class="absolute -inset-3 rounded-full bg-gradient-to-tr from-emerald-400 via-teal-400 to-green-300 opacity-50 dark:opacity-70 blur-xl group-hover:opacity-90 transition-opacity duration-500"></div>
                             <div class="relative w-52 h-52 sm:w-64 sm:h-64 lg:w-72 lg:h-72 rounded-full p-1.5 bg-gradient-to-tr from-emerald-400 via-teal-300 to-emerald-500 shadow-2xl">
                                 <div class="w-full h-full rounded-full overflow-hidden bg-emerald-950/85 relative flex items-center justify-center">
-                                    <img id="profileAvatarImg" src="https://thachkhanh68.github.io/20240506_012900000_iOS.jpg" data-fallback-step="0" alt="Nguyễn Thạch Khánh" decoding="async" fetchpriority="high" onerror="handleAvatarError(this)" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+                                    <img id="profileAvatarImg" src="./20240506_012900000_iOS.jpg" data-fallback-step="0" alt="Nguyễn Thạch Khánh" decoding="async" fetchpriority="high" onerror="handleAvatarError(this)" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
                                     <div id="profileAvatarFallback" class="hidden w-full h-full flex flex-col items-center justify-center bg-gradient-to-b from-emerald-800 to-emerald-950 text-emerald-200">
                                         <span class="font-display font-extrabold text-5xl tracking-wider">NTK</span>
                                         <span class="text-xs mt-1 opacity-75">EPU Automation</span>
@@ -973,7 +973,7 @@
                 </div>
                 <div class="rounded-2xl overflow-hidden border border-emerald-400/25 bg-emerald-950/30 relative">
                     <div class="px-4 py-2 bg-black/25 text-[11px] text-emerald-200/80 flex items-center justify-between">
-                        <span id="appModalUrlText" class="truncate max-w-[70%]">https://thachkhanh68.github.io/</span>
+                        <span id="appModalUrlText" class="truncate max-w-[70%]">https://thachkhanh68.id.vn/</span>
                         <span class="text-emerald-400 font-semibold">● Sẵn sàng</span>
                     </div>
                     <div class="p-5 text-center space-y-3 bg-gradient-to-b from-emerald-500/5 to-teal-500/10">
@@ -998,16 +998,16 @@
 
     <script>
         const courses = [
-            { id: 'lsd', title: 'LỊCH SỬ ĐẢNG', url: 'https://thachkhanh68.github.io/LSD.html', tag: 'Lý luận chính trị', subtitle: 'Ôn tập trắc nghiệm Lịch sử Đảng Cộng sản Việt Nam', badge: 'Trắc nghiệm Online', bannerTheme: 'emerald', iconType: 'book' },
-            { id: 'tacn-p1', title: 'TIẾNG ANH CHUYÊN NGÀNH P1', url: 'https://thachkhanh68.github.io/TACN.html', tag: 'Ngoại ngữ chuyên ngành', subtitle: 'Từ vựng & Ngữ pháp kỹ thuật - Phần 1', badge: 'Trắc nghiệm Online', bannerTheme: 'teal', iconType: 'globe' },
-            { id: 'tacn-p2', title: 'TIẾNG ANH CHUYÊN NGÀNH P2', url: 'https://thachkhanh68.github.io/TACNP2.html', tag: 'Ngoại ngữ chuyên ngành', subtitle: 'Đọc hiểu & Thuật ngữ tự động hóa - Phần 2', badge: 'Trắc nghiệm Online', bannerTheme: 'emerald', iconType: 'globe' },
-            { id: 'tacn-p3', title: 'TIẾNG ANH CHUYÊN NGÀNH P3', url: 'https://thachkhanh68.github.io/TACNP3.html', tag: 'Ngoại ngữ chuyên ngành', subtitle: 'Luyện tập tổng hợp & Chuyên sâu - Phần 3', badge: 'Trắc nghiệm Online', bannerTheme: 'teal', iconType: 'globe' },
-            { id: 'dldlkd', title: 'ĐẠI LƯỢNG ĐO LƯỜNG KHÔNG ĐIỆN', url: 'https://thachkhanh68.github.io/DLDLKD.html', tag: 'Kỹ thuật đo lường', subtitle: 'Cảm biến & Đo lường công nghiệp', badge: 'Trắc nghiệm Online', bannerTheme: 'mint', iconType: 'cpu' },
-            { id: 'ltdktd2', title: 'LÝ THUYẾT ĐIỀU KHIỂN TỰ ĐỘNG 2', url: 'https://thachkhanh68.github.io/LTDKTD2.html', tag: 'Tự động hóa chuyên ngành', subtitle: 'Luyện tập tổng hợp & Chuyên sâu', badge: 'Trắc nghiệm Online', bannerTheme: 'mint', iconType: 'computer' },
-            { id: 'ltdktd2-P2', title: 'LÝ THUYẾT ĐIỀU KHIỂN TỰ ĐỘNG 2 P2 (Đề phòng máy)', url: 'https://thachkhanh68.github.io/LTDKTD2-P2.html', tag: 'Tự động hóa chuyên ngành', subtitle: 'Luyện tập tổng hợp & Chuyên sâu', badge: 'Trắc nghiệm Online', bannerTheme: 'mint', iconType: 'computer' },
-            { id: 'ltdktd2-P3', title: 'LÝ THUYẾT ĐIỀU KHIỂN TỰ ĐỘNG 2 P3 (Đề phòng máy)', url: 'https://thachkhanh68.github.io/LTDKTD2-P3.html', tag: 'Tự động hóa chuyên ngành', subtitle: 'Luyện tập tổng hợp & Chuyên sâu', badge: 'Trắc nghiệm Online', bannerTheme: 'mint', iconType: 'computer' },
-            { id: 'DTCS-P5', title: 'ĐIỆN TỬ CÔNG SUẤT FULL 399 CÂU (PHÒNG MÁY)', url: 'https://thachkhanh68.github.io/dtcs_full.html', tag: 'Tự động hóa chuyên ngành', subtitle: 'Luyện tập điện tử & Điều khiển công suất', badge: 'Trắc nghiệm Online', bannerTheme: 'mint', iconType: 'power' },
-            { id: 'ĐKLOGIC', title: 'ĐIỀU KHIỂN LOGIC VÀ THIẾT BỊ KHẢ TRÌNH (Đề phòng máy)', url: 'https://thachkhanh68.github.io/plc_epu_full.html', tag: 'Tự động hóa chuyên ngành', subtitle: 'Luyện tập điều khiển & Các thiết bị', badge: 'Trắc nghiệm Online', bannerTheme: 'mint', iconType: 'cpu' }
+            { id: 'lsd', title: 'LỊCH SỬ ĐẢNG', url: './LSD.html', tag: 'Lý luận chính trị', subtitle: 'Ôn tập trắc nghiệm Lịch sử Đảng Cộng sản Việt Nam', badge: 'Trắc nghiệm Online', bannerTheme: 'emerald', iconType: 'book' },
+            { id: 'tacn-p1', title: 'TIẾNG ANH CHUYÊN NGÀNH P1', url: './TACN.html', tag: 'Ngoại ngữ chuyên ngành', subtitle: 'Từ vựng & Ngữ pháp kỹ thuật - Phần 1', badge: 'Trắc nghiệm Online', bannerTheme: 'teal', iconType: 'globe' },
+            { id: 'tacn-p2', title: 'TIẾNG ANH CHUYÊN NGÀNH P2', url: './TACNP2.html', tag: 'Ngoại ngữ chuyên ngành', subtitle: 'Đọc hiểu & Thuật ngữ tự động hóa - Phần 2', badge: 'Trắc nghiệm Online', bannerTheme: 'emerald', iconType: 'globe' },
+            { id: 'tacn-p3', title: 'TIẾNG ANH CHUYÊN NGÀNH P3', url: './TACNP3.html', tag: 'Ngoại ngữ chuyên ngành', subtitle: 'Luyện tập tổng hợp & Chuyên sâu - Phần 3', badge: 'Trắc nghiệm Online', bannerTheme: 'teal', iconType: 'globe' },
+            { id: 'dldlkd', title: 'ĐẠI LƯỢNG ĐO LƯỜNG KHÔNG ĐIỆN', url: './DLDLKD.html', tag: 'Kỹ thuật đo lường', subtitle: 'Cảm biến & Đo lường công nghiệp', badge: 'Trắc nghiệm Online', bannerTheme: 'mint', iconType: 'cpu' },
+            { id: 'ltdktd2', title: 'LÝ THUYẾT ĐIỀU KHIỂN TỰ ĐỘNG 2', url: './LTDKTD2.html', tag: 'Tự động hóa chuyên ngành', subtitle: 'Luyện tập tổng hợp & Chuyên sâu', badge: 'Trắc nghiệm Online', bannerTheme: 'mint', iconType: 'computer' },
+            { id: 'ltdktd2-P2', title: 'LÝ THUYẾT ĐIỀU KHIỂN TỰ ĐỘNG 2 P2 (Đề phòng máy)', url: './LTDKTD2-P2.html', tag: 'Tự động hóa chuyên ngành', subtitle: 'Luyện tập tổng hợp & Chuyên sâu', badge: 'Trắc nghiệm Online', bannerTheme: 'mint', iconType: 'computer' },
+            { id: 'ltdktd2-P3', title: 'LÝ THUYẾT ĐIỀU KHIỂN TỰ ĐỘNG 2 P3 (Đề phòng máy)', url: './LTDKTD2-P3.html', tag: 'Tự động hóa chuyên ngành', subtitle: 'Luyện tập tổng hợp & Chuyên sâu', badge: 'Trắc nghiệm Online', bannerTheme: 'mint', iconType: 'computer' },
+            { id: 'DTCS-P5', title: 'ĐIỆN TỬ CÔNG SUẤT FULL 399 CÂU (PHÒNG MÁY)', url: './dtcs_full.html', tag: 'Tự động hóa chuyên ngành', subtitle: 'Luyện tập điện tử & Điều khiển công suất', badge: 'Trắc nghiệm Online', bannerTheme: 'mint', iconType: 'power' },
+            { id: 'ĐKLOGIC', title: 'ĐIỀU KHIỂN LOGIC VÀ THIẾT BỊ KHẢ TRÌNH (Đề phòng máy)', url: './plc_epu_full.html', tag: 'Tự động hóa chuyên ngành', subtitle: 'Luyện tập điều khiển & Các thiết bị', badge: 'Trắc nghiệm Online', bannerTheme: 'mint', iconType: 'cpu' }
         ];
 
         const games = [
@@ -1169,7 +1169,7 @@
             document.getElementById('appModalTag').textContent = item.tag;
             document.getElementById('appModalTitle').textContent = item.title;
             document.getElementById('appModalSubtitle').textContent = item.subtitle;
-            document.getElementById('appModalUrlText').textContent = item.url;
+            document.getElementById('appModalUrlText').textContent = new URL(item.url, window.location.href).href;
             document.getElementById('appModalDirectLink').href = item.url;
             document.getElementById('appModalIconBox').textContent = type === 'course' ? '📚' : '🎮';
             document.getElementById('iosAppLaunchModal').classList.add('open');
